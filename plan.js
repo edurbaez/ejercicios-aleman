@@ -732,7 +732,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-03", label: "Gramática: Oraciones de relativo", minutes: 5 },
         { app: "B1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -746,6 +747,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -757,7 +759,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-09", label: "Gramática: Pasiva básica", minutes: 5 },
         { app: "B1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -771,6 +774,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -782,7 +786,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-15", label: "Gramática: Relativsätze mit Präposition", minutes: 5 },
         { app: "B1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -796,6 +801,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -807,7 +813,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-21", label: "Gramática: Temporale Präpositionen", minutes: 5 },
         { app: "B1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     // Semana 2 (días 8-14): termina primera pasada (b1-22…b1-31) + repaso
@@ -822,6 +829,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -833,7 +841,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-27", label: "Gramática: Positions- und Direktionsverben", minutes: 5 },
         { app: "B1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -847,6 +856,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -858,7 +868,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-02", label: "Repaso: Konjunktiv II", minutes: 5 },
         { app: "B1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -872,6 +883,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -883,7 +895,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-08", label: "Repaso: Infinitivo con \"zu\"", minutes: 5 },
         { app: "B1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche: Feedback geben", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche: Feedback geben", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -896,6 +909,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     // Semana 3 (días 15-21): consolidación con chat-reformulaciones.html (b1-01…b1-10) y kasus.html
@@ -907,7 +921,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=b1-02", label: "Reformulación: Konjunktiv II", minutes: 5 },
         { app: "B1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -920,6 +935,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -931,7 +947,8 @@ window.PLANS = {
         { app: "kasus.html?nivel=b1&caso=Todos&relleno=ndekl", label: "Entrenador: n-Deklination", minutes: 5 },
         { app: "B1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -944,6 +961,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -954,7 +972,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=b1-14", label: "Reformulación: Infinitivo sin \"zu\"", minutes: 5 },
         { app: "B1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche: Feedback geben", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche: Feedback geben", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -967,6 +986,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -977,7 +997,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-12", label: "Repaso: Wenn vs. als", minutes: 5 },
         { app: "B1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     // Semana 4 (días 22-30): repaso cruzado final + simulacro
@@ -991,6 +1012,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -1001,7 +1023,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-27", label: "Repaso: Positions- und Direktionsverben", minutes: 5 },
         { app: "B1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -1014,6 +1037,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -1024,7 +1048,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-28", label: "Repaso: Das Verb lassen", minutes: 5 },
         { app: "B1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche: Feedback geben", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche: Feedback geben", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -1037,6 +1062,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -1047,7 +1073,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-31", label: "Repaso: Partizip I als Adjektiv", minutes: 5 },
         { app: "B1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -1061,6 +1088,7 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
         { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
         { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -1071,7 +1099,8 @@ window.PLANS = {
         { app: "gramatica.html#b1-06", label: "Repaso ligero: Conectores subordinantes", minutes: 5 },
         { app: "B1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
         { app: "escritura.html?level=B1&tipo=foro", label: "Simulacro examen: Opinión en foro (evaluación completa, activar Modo examen)", minutes: 20 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 }
+        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
@@ -1084,6 +1113,7 @@ window.PLANS = {
         { app: "mundliche.html?level=B1&teil=praesentation", label: "Simulacro examen Teil 2: Präsentation (activar Modo examen)", minutes: 20 },
         { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Simulacro examen Teil 3: Feedback geben (activar Modo examen)", minutes: 10 },
         { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     }
   ],
@@ -1099,7 +1129,8 @@ window.PLANS = {
         { app: "gramatica.html#b2-03", label: "Gramática: Comparaciones y consecuencias irreales", minutes: 5 },
         { app: "B2.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=foro", label: "Escritura: Forumsbeitrag", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1113,6 +1144,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=reclamacion", label: "Escritura: Reclamación formal", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1124,7 +1156,8 @@ window.PLANS = {
         { app: "gramatica.html#b2-09", label: "Gramática: Futur II", minutes: 5 },
         { app: "B2.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=email-trabajo", label: "Escritura: E-Mail laboral", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1138,6 +1171,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=foro", label: "Escritura: Forumsbeitrag", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1149,7 +1183,8 @@ window.PLANS = {
         { app: "gramatica.html#b2-15", label: "Gramática: Conectores de dos partes", minutes: 5 },
         { app: "B2.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=reclamacion", label: "Escritura: Reclamación formal", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1163,6 +1198,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=email-trabajo", label: "Escritura: E-Mail laboral", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     // Semana 2 (días 7-14): repaso de las 17 reglas
@@ -1175,7 +1211,8 @@ window.PLANS = {
         { app: "gramatica.html#b2-03", label: "Repaso: Comparaciones y consecuencias irreales", minutes: 5 },
         { app: "B2.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=foro", label: "Escritura: Forumsbeitrag", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1189,6 +1226,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=reclamacion", label: "Escritura: Reclamación formal", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1200,7 +1238,8 @@ window.PLANS = {
         { app: "gramatica.html#b2-09", label: "Repaso: Futur II", minutes: 5 },
         { app: "B2.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=email-trabajo", label: "Escritura: E-Mail laboral", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1214,6 +1253,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=foro", label: "Escritura: Forumsbeitrag", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1225,7 +1265,8 @@ window.PLANS = {
         { app: "gramatica.html#b2-15", label: "Repaso: Conectores de dos partes", minutes: 5 },
         { app: "B2.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=reclamacion", label: "Escritura: Reclamación formal", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1239,6 +1280,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=email-trabajo", label: "Escritura: E-Mail laboral", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1250,7 +1292,8 @@ window.PLANS = {
         { app: "gramatica.html#b2-04", label: "Repaso: Pasiva con agente (von/durch)", minutes: 5 },
         { app: "B2.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=foro", label: "Escritura: Forumsbeitrag", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1264,6 +1307,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=reclamacion", label: "Escritura: Reclamación formal", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     // Semana 3 (días 15-21): consolidación oral con chat-reformulaciones.html
@@ -1276,7 +1320,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=b2-10", label: "Reformulación: Finalidad y contraste con infinitivo", minutes: 5 },
         { app: "B2.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=email-trabajo", label: "Escritura: E-Mail laboral", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1290,6 +1335,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=foro", label: "Escritura: Forumsbeitrag", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1301,7 +1347,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=b2-16", label: "Reformulación: Nominalizaciones", minutes: 5 },
         { app: "B2.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=reclamacion", label: "Escritura: Reclamación formal", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1315,6 +1362,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=email-trabajo", label: "Escritura: E-Mail laboral", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1326,7 +1374,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=b2-05", label: "Reformulación: Pasiva con verbos modales", minutes: 5 },
         { app: "B2.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=foro", label: "Escritura: Forumsbeitrag", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1340,6 +1389,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=reclamacion", label: "Escritura: Reclamación formal", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1351,7 +1401,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=b2-11", label: "Reformulación: Concesión y adversación", minutes: 5 },
         { app: "B2.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=email-trabajo", label: "Escritura: E-Mail laboral", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     // Semana 4 (días 22-30): repaso cruzado final + simulacro
@@ -1366,6 +1417,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=foro", label: "Escritura: Forumsbeitrag", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1377,7 +1429,8 @@ window.PLANS = {
         { app: "gramatica.html#b2-17", label: "Repaso: Partículas modales", minutes: 5 },
         { app: "B2.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=reclamacion", label: "Escritura: Reclamación formal", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1391,6 +1444,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=email-trabajo", label: "Escritura: E-Mail laboral", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1402,7 +1456,8 @@ window.PLANS = {
         { app: "gramatica.html#b2-06", label: "Repaso: Passivsätze ohne Subjekt", minutes: 5 },
         { app: "B2.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=foro", label: "Escritura: Forumsbeitrag", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1416,6 +1471,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=reclamacion", label: "Escritura: Reclamación formal", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Mündliche: Eine Situation beschreiben", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1427,7 +1483,8 @@ window.PLANS = {
         { app: "gramatica.html#b2-12", label: "Repaso: Konsekutive Nebensätze", minutes: 5 },
         { app: "B2.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=email-trabajo", label: "Escritura: E-Mail laboral", minutes: 15 },
-        { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=diskussion", label: "Mündliche: Diskussion", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1441,6 +1498,7 @@ window.PLANS = {
         { app: "escritura.html?level=B2&tipo=foro", label: "Escritura: Forumsbeitrag", minutes: 15 },
         { app: "mundliche.html?level=B2&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1451,7 +1509,8 @@ window.PLANS = {
         { app: "gramatica.html#b2-17", label: "Repaso ligero: Partículas modales", minutes: 5 },
         { app: "B2.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
         { app: "escritura.html?level=B2&tipo=reclamacion", label: "Simulacro examen: Reclamación formal (evaluación completa)", minutes: 20 },
-        { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Simulacro examen: Eine Situation beschreiben (activar Modo examen)", minutes: 10 }
+        { app: "mundliche.html?level=B2&teil=bildbeschreibung", label: "Simulacro examen: Eine Situation beschreiben (activar Modo examen)", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B2 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1464,6 +1523,7 @@ window.PLANS = {
         { app: "mundliche.html?level=B2&teil=praesentation", label: "Simulacro examen: Präsentation (activar Modo examen)", minutes: 10 },
         { app: "mundliche.html?level=B2&teil=diskussion", label: "Simulacro examen: Diskussion (activar Modo examen)", minutes: 20 },
         { app: "lectura veloz.html?level=B2", label: "Lectura: Comprensión B2 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B2", label: "Lectura extensiva: ✨ Generar texto B2 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     }
   ],
@@ -1480,7 +1540,8 @@ window.PLANS = {
       tasks: [
         { app: "gramatica.html#B2", label: "Diagnóstico: 📝 Examen de gramática B2 — anota las reglas en las que fallas", minutes: 15 },
         { app: "gramatica.html#C1", label: "Diagnóstico: 📝 Examen C1 (aún no has visto las reglas) — guarda la nota como punto de partida", minutes: 15 },
-        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Diagnóstico: Stellungnahme (55 min con timer.html, sin diccionario, igual que en el simulacro) — guarda la nota", minutes: 55 }
+        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Diagnóstico: Stellungnahme (55 min con timer.html, sin diccionario, igual que en el simulacro) — guarda la nota", minutes: 55 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1491,7 +1552,8 @@ window.PLANS = {
         { app: "gramatica.html#c1-15", label: "Gramática: Cohesión textual — lee y haz 🎯 Practicar", minutes: 10 },
         { app: "C1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=vortrag", label: "Diagnóstico oral: 🎓 Simulacro completo con 📝 Modo examen — guarda el veredicto", minutes: 25 },
-        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 }
+        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1502,7 +1564,8 @@ window.PLANS = {
         { app: "gramatica.html#c1-19", label: "Gramática: Nebensatz ↔ Präpositionalgruppe — lee y haz 🎯 Practicar", minutes: 10 },
         { app: "C1.html?set=conectores", label: "Vocabulario: conectores", minutes: 10 },
         { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — estructura con einerseits/andererseits y zwar … aber, enlaza párrafos con darüber/dabei y usa ≥3 nominalizaciones", minutes: 25 },
-        { app: "kasus.html?nivel=b2&relleno=adjetivo&modo=escribir", label: "Base B2: declinación de adjetivos (modo escribir)", minutes: 10 }
+        { app: "kasus.html?nivel=b2&relleno=adjetivo&modo=escribir", label: "Base B2: declinación de adjetivos (modo escribir)", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=conectores", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «conectores» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1514,7 +1577,8 @@ window.PLANS = {
         { app: "C1.html?set=redemittel", label: "Vocabulario: Redemittel (Vortrag, Diskussion y carta formal)", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=vortrag", label: "Mündliche (Teil 1): Vortrag — sigue el panel 🗒️ Redemittel para la estructura y usa al menos 2 veces «lässt sich» o «ist zu + Inf.»", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=diskussion", label: "Mündliche (Teil 2): Diskussion sobre el tema del Vortrag", minutes: 10 },
-        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 }
+        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=redemittel", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «redemittel» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1526,7 +1590,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=c1-22,c1-15", label: "Reformulación (repaso día 2): Konnektoren + cohesión textual", minutes: 10 },
         { app: "C1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 10 },
         { app: "escritura.html?level=C1&tipo=carta-formal", label: "Escritura (Teil 2): Carta formal — incluye un atributo participial extendido", minutes: 20 },
-        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 }
+        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1538,7 +1603,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=c1-18,c1-19", label: "Reformulación (repaso día 3): Nominalstil + Nebensatz ↔ Präposition", minutes: 10 },
         { app: "C1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=diskussion", label: "Mündliche (Teil 2): Diskussion — resume en Konjunktiv I lo que dijo tu interlocutor", minutes: 10 },
-        { app: "chat-voz.html", label: "Comprensión auditiva: chat de voz C1 — intenta entender sin leer el texto", minutes: 15 }
+        { app: "chat-voz.html", label: "Comprensión auditiva: chat de voz C1 — intenta entender sin leer el texto", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1547,7 +1613,8 @@ window.PLANS = {
       tasks: [
         { app: "chat-reformulaciones.html?rule=c1-01,c1-02", label: "Reformulación (repaso día 4): lassen + sich, sein + zu", minutes: 10 },
         { app: "gramatica.html#C1", label: "Gramática: 🔁 repasa las reglas pendientes (SRS)", minutes: 10 },
-        { app: "lectura veloz.html?level=C1", label: "Recuperación: haz hoy las tareas de los días 1–6 que se quedaron sin abrir (punto gris en el calendario); si vas al día, una Comprensión C1 extra", minutes: 20 }
+        { app: "lectura veloz.html?level=C1", label: "Recuperación: haz hoy las tareas de los días 1–6 que se quedaron sin abrir (punto gris en el calendario); si vas al día, una Comprensión C1 extra", minutes: 20 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     // Semana 2 (días 8-14): reglas propias de C1 + primer control
@@ -1559,7 +1626,8 @@ window.PLANS = {
         { app: "gramatica.html#c1-06", label: "Gramática: Strukturen mit Ersatzinfinitiv — lee y haz 🎯 Practicar", minutes: 10 },
         { app: "chat-reformulaciones.html?rule=c1-03,c1-04", label: "Reformulación (repaso día 5): Gerundivum + Atributo participial", minutes: 10 },
         { app: "C1.html?set=verbos", label: "Vocabulario: verbos", minutes: 10 },
-        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — cita una fuente en Konjunktiv I y usa un «hätte … müssen»", minutes: 25 }
+        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — cita una fuente en Konjunktiv I y usa un «hätte … müssen»", minutes: 25 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1570,7 +1638,8 @@ window.PLANS = {
         { app: "gramatica.html#c1-14", label: "Gramática: Colocaciones verbonominales — lee y haz 🎯 Practicar", minutes: 10 },
         { app: "chat-reformulaciones.html?rule=c1-22,c1-15,c1-20,c1-08", label: "Reformulación (repaso días 2 y 6): Konnektoren, cohesión, Indirekte Rede, Aufforderungen", minutes: 15 },
         { app: "C1.html?set=nomen-verb", label: "Vocabulario: Nomen-Verb-Verbindungen", minutes: 10 },
-        { app: "escritura.html?level=C1&tipo=carta-formal", label: "Escritura (Teil 2): Carta formal — usa hinsichtlich/bezüglich y 2 Funktionsverbgefüge", minutes: 20 }
+        { app: "escritura.html?level=C1&tipo=carta-formal", label: "Escritura (Teil 2): Carta formal — usa hinsichtlich/bezüglich y 2 Funktionsverbgefüge", minutes: 20 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=nomen-verb", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «nomen-verb» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1583,7 +1652,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=c1-18,c1-19", label: "Reformulación (repaso día 3): Nominalstil + Präpositionalgruppe", minutes: 10 },
         { app: "C1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=diskussion", label: "Mündliche (Teil 2): Diskussion — matiza con dürfte / könnte, concede con durchaus/schon antes de contradecir y usa 2 Redemittel de «Widersprechen» del panel", minutes: 10 },
-        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 }
+        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1594,7 +1664,8 @@ window.PLANS = {
         { app: "gramatica.html#c1-13", label: "Gramática: Modale Nebensätze mit indem — lee y haz 🎯 Practicar", minutes: 10 },
         { app: "chat-reformulaciones.html?rule=c1-01,c1-02,c1-05,c1-06", label: "Reformulación (repaso días 4 y 8): lassen/sein + zu, Irrealis, Ersatzinfinitiv", minutes: 15 },
         { app: "C1.html?set=tema%3A%20econom%C3%ADa", label: "Vocabulario: tema economía", minutes: 10 },
-        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — justifica con da/wobei, explica el cómo con indem y usa 3 conectores distintos", minutes: 25 }
+        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — justifica con da/wobei, explica el cómo con indem y usa 3 conectores distintos", minutes: 25 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=tema%3A%20econom%C3%ADa", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «tema: economía» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1606,7 +1677,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=c1-03,c1-04,c1-21,c1-14", label: "Reformulación (repaso días 5 y 9): Gerundivum, Partizipialattribut, Genitiv-Präp., FVG", minutes: 15 },
         { app: "C1.html?set=verbos-prep", label: "Vocabulario: verbos con preposición", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=vortrag", label: "Mündliche (Teil 1): Vortrag — empieza con una inversión enfática (Nie zuvor …, Erst wenn …)", minutes: 10 },
-        { app: "chat-voz.html", label: "Comprensión auditiva: chat de voz C1 — intenta entender sin leer el texto", minutes: 15 }
+        { app: "chat-voz.html", label: "Comprensión auditiva: chat de voz C1 — intenta entender sin leer el texto", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=verbos-prep", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «verbos-prep» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1619,7 +1691,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=c1-20,c1-08,c1-07,c1-24,c1-23", label: "Reformulación (repaso días 6 y 10): Indirekte Rede, Aufforderungen, evidencialidad, modales subjetivos, partículas", minutes: 15 },
         { app: "C1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 10 },
         { app: "escritura.html?level=C1&tipo=carta-formal", label: "Escritura (Teil 2): Carta formal", minutes: 20 },
-        { app: "kasus.html?nivel=b2&relleno=adjetivo&modo=escribir", label: "Base B2: declinación de adjetivos (modo escribir)", minutes: 10 }
+        { app: "kasus.html?nivel=b2&relleno=adjetivo&modo=escribir", label: "Base B2: declinación de adjetivos (modo escribir)", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1628,7 +1701,8 @@ window.PLANS = {
       tasks: [
         { app: "gramatica.html#C1", label: "Control: 📝 Examen C1 — compara con el día 1 y anota las reglas con fallos", minutes: 15 },
         { app: "chat-reformulaciones.html?rule=c1-12,c1-13", label: "Reformulación (repaso día 11): da/wobei + indem", minutes: 10 },
-        { app: "lectura veloz.html?level=C1", label: "Recuperación: haz hoy las tareas de los días 8–13 que se quedaron sin abrir (punto gris en el calendario); si vas al día, una Comprensión C1 extra", minutes: 20 }
+        { app: "lectura veloz.html?level=C1", label: "Recuperación: haz hoy las tareas de los días 8–13 que se quedaron sin abrir (punto gris en el calendario); si vas al día, una Comprensión C1 extra", minutes: 20 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     // Semana 3 (días 15-21): integración — reformulación espaciada, SRS y producción larga
@@ -1640,7 +1714,8 @@ window.PLANS = {
         { app: "gramatica.html#C1", label: "Gramática: 🔁 repasa las reglas pendientes (SRS)", minutes: 10 },
         { app: "C1.html?set=nomen-verb", label: "Vocabulario: Nomen-Verb-Verbindungen", minutes: 10 },
         { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — antes de escribir, relee las correcciones de los días 1, 3, 8 y 11 y evita esos errores", minutes: 25 },
-        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 }
+        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=nomen-verb", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «nomen-verb» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1651,7 +1726,8 @@ window.PLANS = {
         { app: "C1.html?set=tema%3A%20derecho", label: "Vocabulario: tema derecho", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=vortrag", label: "Mündliche (Teil 1): Vortrag", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=diskussion", label: "Mündliche (Teil 2): Diskussion sobre el tema de tu Vortrag", minutes: 10 },
-        { app: "chat-voz.html", label: "Comprensión auditiva: chat de voz C1 — intenta entender sin leer el texto", minutes: 15 }
+        { app: "chat-voz.html", label: "Comprensión auditiva: chat de voz C1 — intenta entender sin leer el texto", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=tema%3A%20derecho", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «tema: derecho» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1662,7 +1738,8 @@ window.PLANS = {
         { app: "gramatica.html#C1", label: "Gramática: 🔁 repasa las reglas pendientes (SRS)", minutes: 10 },
         { app: "C1.html?set=conectores", label: "Vocabulario: conectores", minutes: 10 },
         { app: "escritura.html?level=C1&tipo=carta-formal", label: "Escritura (Teil 2): Carta formal — registro formal: FVG + preposiciones de genitivo", minutes: 25 },
-        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 }
+        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=conectores", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «conectores» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1672,7 +1749,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=c1-12,c1-13", label: "Reformulación (repaso día 11): da/wobei + indem", minutes: 10 },
         { app: "C1.html?set=tema%3A%20trabajo", label: "Vocabulario: tema trabajo", minutes: 10 },
         { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — incluye Nominalstil, Konjunktiv I, una preposición de genitivo y un conector de dos partes", minutes: 30 },
-        { app: "kasus.html?nivel=b2&relleno=adjetivo&modo=escribir", label: "Base B2: declinación de adjetivos (modo escribir)", minutes: 10 }
+        { app: "kasus.html?nivel=b2&relleno=adjetivo&modo=escribir", label: "Base B2: declinación de adjetivos (modo escribir)", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=tema%3A%20trabajo", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «tema: trabajo» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1684,7 +1762,8 @@ window.PLANS = {
         { app: "C1.html?set=redemittel", label: "Vocabulario: Redemittel", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=vortrag", label: "Mündliche (Teil 1): Vortrag — abre con una inversión enfática y estructura con Konnektoren", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=diskussion", label: "Mündliche (Teil 2): Diskussion sobre el tema de tu Vortrag", minutes: 10 },
-        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 }
+        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=redemittel", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «redemittel» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1694,7 +1773,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=c1-09,c1-10,c1-11,c1-18,c1-20", label: "Reformulación (repaso día 13 + bloque clave): compuestos, trennbar, irgend-, Nominalstil, Indirekte Rede", minutes: 15 },
         { app: "C1.html?set=tema%3A%20salud", label: "Vocabulario: tema salud", minutes: 10 },
         { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — escribe, lee la corrección y envía una 2.ª versión mejorada del mismo texto", minutes: 35 },
-        { app: "chat-voz.html", label: "Comprensión auditiva: chat de voz C1 — intenta entender sin leer el texto", minutes: 15 }
+        { app: "chat-voz.html", label: "Comprensión auditiva: chat de voz C1 — intenta entender sin leer el texto", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=tema%3A%20salud", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «tema: salud» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1703,7 +1783,8 @@ window.PLANS = {
       tasks: [
         { app: "gramatica.html#C1", label: "Control: 📝 Examen C1 (todas las reglas) — compara con los días 1 y 14", minutes: 15 },
         { app: "chat-reformulaciones.html?rule=c1-21,c1-22,c1-24", label: "Reformulación: Genitiv-Präp., Konnektoren, modales subjetivos", minutes: 10 },
-        { app: "lectura veloz.html?level=C1", label: "Recuperación: haz hoy las tareas de los días 15–20 que se quedaron sin abrir (punto gris en el calendario); si vas al día, una Comprensión C1 extra", minutes: 20 }
+        { app: "lectura veloz.html?level=C1", label: "Recuperación: haz hoy las tareas de los días 15–20 que se quedaron sin abrir (punto gris en el calendario); si vas al día, una Comprensión C1 extra", minutes: 20 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     // Semana 4 (días 22-30): formato Goethe C1, simulacros y refuerzo de puntos débiles
@@ -1715,7 +1796,8 @@ window.PLANS = {
         { app: "C1.html?set=redemittel", label: "Vocabulario: Redemittel — repásalos antes del oral", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=vortrag", label: "Mündliche (Teil 1): Vortrag con 📝 Modo examen — al final, revisa en la evaluación qué Redemittel usaste", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=diskussion", label: "Mündliche (Teil 2): Diskussion con 📝 Modo examen", minutes: 10 },
-        { app: "chat-reformulaciones.html?rule=c1-18,c1-19,c1-21", label: "Reformulación: Nominalstil, Präpositionalgruppe, Genitiv-Präp.", minutes: 10 }
+        { app: "chat-reformulaciones.html?rule=c1-18,c1-19,c1-21", label: "Reformulación: Nominalstil, Präpositionalgruppe, Genitiv-Präp.", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=redemittel", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «redemittel» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1723,7 +1805,8 @@ window.PLANS = {
       focus: "Simulacro Schreiben: Teil 1 + Teil 2 cronometrados (80 min)",
       tasks: [
         { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Simulacro Schreiben Teil 1: Stellungnahme (55 min con timer.html, sin diccionario)", minutes: 55 },
-        { app: "escritura.html?level=C1&tipo=carta-formal", label: "Simulacro Schreiben Teil 2: Carta formal (25 min con timer.html) — anota tus 3 errores más repetidos", minutes: 25 }
+        { app: "escritura.html?level=C1&tipo=carta-formal", label: "Simulacro Schreiben Teil 2: Carta formal (25 min con timer.html) — anota tus 3 errores más repetidos", minutes: 25 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1734,7 +1817,8 @@ window.PLANS = {
         { app: "gramatica.html#C1", label: "Gramática: 🔁 repasa las reglas pendientes (SRS)", minutes: 10 },
         { app: "C1.html?set=tema%3A%20identidad", label: "Vocabulario: tema identidad", minutes: 10 },
         { app: "chat-voz.html", label: "Comprensión auditiva: chat de voz C1 — intenta entender sin leer el texto", minutes: 15 },
-        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 }
+        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=tema%3A%20identidad", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «tema: identidad» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1745,7 +1829,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=c1-01,c1-02,c1-03,c1-04", label: "Reformulación: alternativas a la pasiva + Partizipialattribut", minutes: 10 },
         { app: "C1.html?set=verbos-prep", label: "Vocabulario: verbos con preposición", minutes: 10 },
         { app: "gramatica.html#C1", label: "Gramática: 🔁 repasa las reglas pendientes (SRS)", minutes: 10 },
-        { app: "kasus.html?nivel=b2&relleno=adjetivo&modo=escribir", label: "Base B2: declinación de adjetivos (modo escribir)", minutes: 10 }
+        { app: "kasus.html?nivel=b2&relleno=adjetivo&modo=escribir", label: "Base B2: declinación de adjetivos (modo escribir)", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=verbos-prep", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «verbos-prep» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1754,7 +1839,8 @@ window.PLANS = {
       tasks: [
         { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — revisa antes de enviar tus 3 errores del día 23", minutes: 35 },
         { app: "C1.html?set=nomen-verb", label: "Vocabulario: Nomen-Verb-Verbindungen", minutes: 10 },
-        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 20 }
+        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 20 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=nomen-verb", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «nomen-verb» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1766,7 +1852,8 @@ window.PLANS = {
         { app: "C1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=vortrag", label: "Mündliche (Teil 1): Vortrag", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=diskussion", label: "Mündliche (Teil 2): Diskussion sobre el tema de tu Vortrag", minutes: 10 },
-        { app: "chat-voz.html", label: "Comprensión auditiva: chat de voz C1 — intenta entender sin leer el texto", minutes: 15 }
+        { app: "chat-voz.html", label: "Comprensión auditiva: chat de voz C1 — intenta entender sin leer el texto", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1776,7 +1863,8 @@ window.PLANS = {
         { app: "chat-reformulaciones.html", label: "Reformulación: elige las reglas C1 con peor resultado en el examen del día 27", minutes: 15 },
         { app: "escritura.html?level=C1&tipo=carta-formal", label: "Escritura (Teil 2): Carta formal", minutes: 25 },
         { app: "C1.html?set=conectores", label: "Vocabulario: conectores", minutes: 10 },
-        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 20 }
+        { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 20 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=conectores", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «conectores» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1784,7 +1872,8 @@ window.PLANS = {
       focus: "Simulacro final (1/2): Lesen + Schreiben Teil 1",
       tasks: [
         { app: "lectura veloz.html?level=C1", label: "Simulacro Lesen: Teile 1, 2 y 3 seguidos, sin pausas", minutes: 30 },
-        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Simulacro Schreiben Teil 1: Stellungnahme (55 min con timer.html, sin diccionario) — compara la nota con el día 1", minutes: 55 }
+        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Simulacro Schreiben Teil 1: Stellungnahme (55 min con timer.html, sin diccionario) — compara la nota con el día 1", minutes: 55 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
@@ -1793,7 +1882,8 @@ window.PLANS = {
       tasks: [
         { app: "mundliche.html?level=C1&teil=vortrag", label: "Simulacro final oral: 🎓 Simulacro completo con 📝 Modo examen — compara con el día 2", minutes: 25 },
         { app: "escritura.html?level=C1&tipo=carta-formal", label: "Simulacro Schreiben Teil 2: Carta formal (25 min con timer.html)", minutes: 25 },
-        { app: "gramatica.html#C1", label: "Control final: 📝 Examen C1 — compara con los días 1, 14, 21 y 27", minutes: 15 }
+        { app: "gramatica.html#C1", label: "Control final: 📝 Examen C1 — compara con los días 1, 14, 21 y 27", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     }
   ],

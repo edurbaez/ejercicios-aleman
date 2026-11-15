@@ -1944,14 +1944,17 @@ mark.comp-vocab-mark { background: color-mix(in srgb, #ffd54f 70%, transparent);
             compARefreshListas();
         }
 
+        let compAListasReq = 0;
         async function compARefreshListas() {
+            const req = ++compAListasReq;
             const sel = document.getElementById('comp-a-lista');
             const level = compALevel;
             sel.length = 1;
             sel.value = '';
             try {
                 const cats = await sprintLevelCategorized(level.toLowerCase());
-                if (level !== compALevel) return;
+                // Overlapping refreshes (init + mode switch + deep link) would otherwise append duplicate options.
+                if (req !== compAListasReq || level !== compALevel) return;
                 Object.keys(cats).forEach(name => {
                     const o = document.createElement('option');
                     o.value = name;
@@ -2119,6 +2122,26 @@ mark.comp-vocab-mark { background: color-mix(in srgb, #ffd54f 70%, transparent);
         document.querySelectorAll('.comp-a-level-pill').forEach(p => p.classList.toggle('active', p.dataset.level === compALevel));
         compARefreshListas();
         compRenderHistorialGen();
+
+        /* Deep link: lectura veloz.html?modo=mitexto&level=C1&lista=tema%3A%20econom%C3%ADa
+           Opens Comprensión → Mi texto with level + vocabulary list preselected. It does not
+           generate on load (each generation is a paid API call); the student presses ✨. */
+        (async function initMiTextoDeepLink() {
+            const p = new URLSearchParams(location.search);
+            if (p.get('modo') !== 'mitexto') return;
+            const level = (p.get('level') || '').toUpperCase();
+            if (COMP_A_LEVELS.includes(level)) {
+                compALevel = level;
+                localStorage.setItem('comp_a_level', level);
+                document.querySelectorAll('.comp-a-level-pill').forEach(pl => pl.classList.toggle('active', pl.dataset.level === level));
+            }
+            compSwitchMode('A');
+            await compARefreshListas();
+            const lista = p.get('lista');
+            const sel = document.getElementById('comp-a-lista');
+            if (lista && [...sel.options].some(o => o.value === lista)) sel.value = lista;
+            document.getElementById('comp-a-gen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        })();
 
         // comp-reintentar-btn es compartido: Modo A llama compReintentar(), Modo B llama modoB_reset().
         document.getElementById('comp-reintentar-btn').addEventListener('click', function() {

@@ -17,6 +17,10 @@
 
   let DATA = {};
 
+  // Progressive unlock in the selection game: start with UNLOCK_STEP words, add UNLOCK_STEP more every UNLOCK_AT correct answers.
+  const UNLOCK_STEP = 10;
+  const UNLOCK_AT = 15;
+
   const State = {
     activeSets:       new Set(),
     es:               [],
@@ -44,6 +48,8 @@
     roundToken:       0,
     modoSRS:          false,
     modoEscritura:    localStorage.getItem(ESCRITURA_KEY) === '1',
+    unlocked:         UNLOCK_STEP,
+    blockCorrect:     0,
   };
 
   const $ = id => document.getElementById(id);
@@ -60,14 +66,23 @@
   }
 
   function shuffleUniqueIndexes(length, count, forcedIndex = null) {
-    const set = new Set();
+    const set = new Set(forcedIndex !== null ? [forcedIndex] : []);
     while (set.size < count) set.add(Math.floor(Math.random() * length));
     const arr = [...set];
-    if (forcedIndex !== null) arr[Math.floor(Math.random() * count)] = forcedIndex;
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
     return arr;
   }
 
-  function nextUnseenIndex() {
+  function selectionPoolSize() {
+    const len = State.de.length;
+    if (State.modoSRS) return len;
+    return Math.min(len, Math.max(State.unlocked, 4));
+  }
+
+  function nextUnseenIndex(poolSize = State.de.length) {
     if (!State.de.length) return 0;
 
     // SRS mode: only pick from due words
@@ -85,11 +100,11 @@
       }
     }
 
-    if (State.vistos.length >= State.de.length - 3) State.vistos = [];
+    if (State.vistos.filter(i => i < poolSize).length >= poolSize - 3) State.vistos = [];
     let tries = 0;
-    let idx = Math.floor(Math.random() * State.de.length);
+    let idx = Math.floor(Math.random() * poolSize);
     while (State.vistos.includes(idx) && tries < 20) {
-      idx = Math.floor(Math.random() * State.de.length);
+      idx = Math.floor(Math.random() * poolSize);
       tries++;
     }
     State.vistos.push(idx);
@@ -148,6 +163,7 @@
     });
     State.es = combinedEs; State.de = combinedDe;
     State.vistos = []; State.erroresSet.clear(); State.currentIndex = null; State.optionIdxs = [];
+    State.unlocked = UNLOCK_STEP; State.blockCorrect = 0;
     if ($('aciertos')) safeText($('aciertos'), '0');
     if ($('errores'))  safeText($('errores'),  '0');
     stopTimer(); State.timerStarted = false; State.seconds = 0;
@@ -260,14 +276,15 @@
     }
     State.selectionLock = false;
     State.roundToken++;
-    const idx = nextUnseenIndex();
+    const pool = selectionPoolSize();
+    const idx = nextUnseenIndex(pool);
     State.currentIndex = idx;
     safeText($('palabra'), State.modoInverso ? State.de[idx] : State.es[idx]);
     if (State.modoEscritura) {
       resetWritingInput();
       return;
     }
-    State.optionIdxs = shuffleUniqueIndexes(State.de.length, 4, idx);
+    State.optionIdxs = shuffleUniqueIndexes(pool, Math.min(4, pool), idx);
     ['op1', 'op2', 'op3', 'op4'].forEach((id, slot) => {
       const el = $(id);
       if (!el) return;
@@ -318,7 +335,17 @@
         if (erEl) erEl.textContent = String(parseInt(erEl.textContent || '0', 10) + 1);
       }
     }
+    if (correct && !State.modoSRS) registerUnlockProgress();
     updateSRSBtnUI();
+  }
+
+  function registerUnlockProgress() {
+    if (State.unlocked >= State.de.length) return;
+    State.blockCorrect++;
+    if (State.blockCorrect < UNLOCK_AT) return;
+    State.blockCorrect = 0;
+    State.unlocked = Math.min(State.de.length, State.unlocked + UNLOCK_STEP);
+    showToast(`🔓 +${UNLOCK_STEP} palabras nuevas (${State.unlocked}/${State.de.length})`);
   }
 
   function handleSelectionPick(chosenWordIndex, token) {

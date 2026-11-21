@@ -17,9 +17,16 @@
 
   let DATA = {};
 
-  // Progressive unlock in the selection game: start with UNLOCK_STEP words, add UNLOCK_STEP more every UNLOCK_AT correct answers.
+  // Progressive unlock in the selection game. A new block of UNLOCK_STEP words opens when every word of the
+  // newest block was answered correctly at least once AND the last UNLOCK_WINDOW answers reach UNLOCK_ACCURACY.
+  // Too many errors on already-unlocked (older) words closes the newest block again.
   const UNLOCK_STEP = 10;
-  const UNLOCK_AT = 15;
+  const UNLOCK_WINDOW = 15;
+  const UNLOCK_ACCURACY = 0.8;
+  const RELOCK_WINDOW = 10;
+  const RELOCK_ACCURACY = 0.5;
+  const NEW_WORD_BIAS = 0.6;
+  const UNLOCK_STORE_KEY = 'vocab_unlock_' + APP;
 
   const State = {
     activeSets:       new Set(),
@@ -49,7 +56,9 @@
     modoSRS:          false,
     modoEscritura:    localStorage.getItem(ESCRITURA_KEY) === '1',
     unlocked:         UNLOCK_STEP,
-    blockCorrect:     0,
+    blockHits:        new Set(),
+    recent:           [],
+    recentOld:        [],
   };
 
   const $ = id => document.getElementById(id);
@@ -80,6 +89,63 @@
     const len = State.de.length;
     if (State.modoSRS) return len;
     return Math.min(len, Math.max(State.unlocked, 4));
+  }
+
+  function unlockKey() {
+    return [...State.activeSets].sort().join('|');
+  }
+
+  function readUnlockStore() {
+    try { return JSON.parse(localStorage.getItem(UNLOCK_STORE_KEY) || '{}') || {}; } catch { return {}; }
+  }
+
+  function saveUnlockProgress() {
+    if (!State.activeSets.size) return;
+    try {
+      const store = readUnlockStore();
+      store[unlockKey()] = { unlocked: State.unlocked, hits: [...State.blockHits] };
+      localStorage.setItem(UNLOCK_STORE_KEY, JSON.stringify(store));
+    } catch {}
+  }
+
+  function loadUnlockProgress() {
+    const entry = readUnlockStore()[unlockKey()];
+    const len = State.de.length;
+    State.unlocked = Math.max(UNLOCK_STEP, Math.min(len, parseInt(entry?.unlocked, 10) || UNLOCK_STEP));
+    State.recent = []; State.recentOld = [];
+    const { start, end } = blockRange();
+    const inBlock = new Set(State.de.slice(start, end));
+    State.blockHits = new Set((entry?.hits || []).filter(w => inBlock.has(w)));
+  }
+
+  // Newest unlocked block: [start, end) in State.de.
+  function blockRange() {
+    const end = Math.min(State.unlocked, State.de.length);
+    const start = end > 0 ? Math.floor((end - 1) / UNLOCK_STEP) * UNLOCK_STEP : 0;
+    return { start, end };
+  }
+
+  function pendingBlockIndexes() {
+    const { start, end } = blockRange();
+    const out = [];
+    for (let i = start; i < end; i++) if (!State.blockHits.has(State.de[i])) out.push(i);
+    return out;
+  }
+
+  function accuracy(arr) {
+    return arr.length ? arr.filter(Boolean).length / arr.length : 0;
+  }
+
+  function pickSelectionIndex(poolSize) {
+    if (!State.modoSRS) {
+      const pending = pendingBlockIndexes().filter(i => i !== State.currentIndex && i < poolSize);
+      if (pending.length && Math.random() < NEW_WORD_BIAS) {
+        const pick = pending[Math.floor(Math.random() * pending.length)];
+        State.vistos.push(pick);
+        return pick;
+      }
+    }
+    return nextUnseenIndex(poolSize);
   }
 
   function nextUnseenIndex(poolSize = State.de.length) {
@@ -155,6 +221,7 @@
       if ($('errores'))  safeText($('errores'),  '0');
       stopTimer(); State.timerStarted = false; State.seconds = 0;
       if ($('tiempo')) safeText($('tiempo'), '00:00');
+      renderUnlockStatus();
       return;
     }
     const combinedEs = [], combinedDe = [];
@@ -163,7 +230,7 @@
     });
     State.es = combinedEs; State.de = combinedDe;
     State.vistos = []; State.erroresSet.clear(); State.currentIndex = null; State.optionIdxs = [];
-    State.unlocked = UNLOCK_STEP; State.blockCorrect = 0;
+    loadUnlockProgress();
     if ($('aciertos')) safeText($('aciertos'), '0');
     if ($('errores'))  safeText($('errores'),  '0');
     stopTimer(); State.timerStarted = false; State.seconds = 0;
@@ -277,8 +344,9 @@
     State.selectionLock = false;
     State.roundToken++;
     const pool = selectionPoolSize();
-    const idx = nextUnseenIndex(pool);
+    const idx = pickSelectionIndex(pool);
     State.currentIndex = idx;
+    renderUnlockStatus();
     safeText($('palabra'), State.modoInverso ? State.de[idx] : State.es[idx]);
     if (State.modoEscritura) {
       resetWritingInput();
@@ -335,17 +403,69 @@
         if (erEl) erEl.textContent = String(parseInt(erEl.textContent || '0', 10) + 1);
       }
     }
-    if (correct && !State.modoSRS) registerUnlockProgress();
+    if (!State.modoSRS) registerUnlockProgress(correct);
     updateSRSBtnUI();
   }
 
-  function registerUnlockProgress() {
-    if (State.unlocked >= State.de.length) return;
-    State.blockCorrect++;
-    if (State.blockCorrect < UNLOCK_AT) return;
-    State.blockCorrect = 0;
-    State.unlocked = Math.min(State.de.length, State.unlocked + UNLOCK_STEP);
-    showToast(`🔓 +${UNLOCK_STEP} palabras nuevas (${State.unlocked}/${State.de.length})`);
+  function registerUnlockProgress(correct) {
+    const idx = State.currentIndex;
+    const len = State.de.length;
+    if (idx === null || !len) return;
+    const { start, end } = blockRange();
+    if (correct && idx >= start && idx < end) State.blockHits.add(State.de[idx]);
+    State.recent.push(correct);
+    if (State.recent.length > UNLOCK_WINDOW) State.recent.shift();
+    if (idx < start) {
+      State.recentOld.push(correct);
+      if (State.recentOld.length > RELOCK_WINDOW) State.recentOld.shift();
+    }
+
+    if (State.unlocked > UNLOCK_STEP && State.recentOld.length >= RELOCK_WINDOW
+        && accuracy(State.recentOld) < RELOCK_ACCURACY) {
+      State.unlocked = Math.max(UNLOCK_STEP, start);
+      const prev = blockRange();
+      State.blockHits = new Set(State.de.slice(prev.start, prev.end));
+      State.recent = []; State.recentOld = [];
+      showToast(`🔒 Muchos errores: volvemos a ${State.unlocked} palabras para reforzar`);
+    } else if (State.unlocked < len && State.recent.length >= UNLOCK_WINDOW
+        && accuracy(State.recent) >= UNLOCK_ACCURACY && pendingBlockIndexes().length === 0) {
+      State.unlocked = Math.min(len, State.unlocked + UNLOCK_STEP);
+      State.blockHits.clear();
+      State.recent = []; State.recentOld = [];
+      showToast(`🔓 +${UNLOCK_STEP} palabras nuevas (${State.unlocked}/${len})`);
+    }
+    saveUnlockProgress();
+    renderUnlockStatus();
+  }
+
+  function renderUnlockStatus() {
+    let el = $('unlock-status');
+    if (!el) {
+      const word = $('palabra');
+      if (!word) return;
+      el = document.createElement('div');
+      el.id = 'unlock-status';
+      el.style.cssText = 'text-align:center;font-size:13px;opacity:.75;margin:4px 0 8px;';
+      word.insertAdjacentElement('beforebegin', el);
+    }
+    const len = State.de.length;
+    if (!len || State.modoSRS) { el.style.display = 'none'; return; }
+    el.style.display = '';
+    const unlocked = Math.min(State.unlocked, len);
+    if (unlocked >= len && pendingBlockIndexes().length === 0) {
+      el.textContent = `🔓 Todas las palabras desbloqueadas (${len})`;
+      return;
+    }
+    const { start, end } = blockRange();
+    const hits = end - start - pendingBlockIndexes().length;
+    const acc = Math.round(accuracy(State.recent) * 100);
+    const parts = [`🔓 ${unlocked}/${len} palabras`, `bloque nuevo: ${hits}/${end - start} acertadas`];
+    if (unlocked < len) {
+      parts.push(State.recent.length >= UNLOCK_WINDOW
+        ? `precisión ${acc}% (necesitas ${UNLOCK_ACCURACY * 100}%)`
+        : `respuestas ${State.recent.length}/${UNLOCK_WINDOW}`);
+    }
+    el.textContent = parts.join(' · ');
   }
 
   function handleSelectionPick(chosenWordIndex, token) {
@@ -771,6 +891,7 @@
   }
 
   function updateSRSBtnUI() {
+    renderUnlockStatus();
     const btn = $('btn-srs');
     if (!btn) return;
     const due = srsDueIndices();

@@ -674,6 +674,7 @@
         { href: 'C1.html', label: 'C1', bodyId: 'page-c1' },
         { href: 'C2.html', label: 'C2', bodyId: 'page-c2' },
     ] },
+    { href: 'oraciones.html', label: 'Oraciones', bodyId: 'page-ora' },
     { href: 'gramatica.html', label: 'Gramática', bodyId: 'page-gram' },
     { href: 'lectura veloz.html', label: 'Entrenamiento de lectura', bodyId: 'page-lv' },
     { href: 'escritura.html', label: 'Escritura', bodyId: 'page-esc' },
@@ -818,6 +819,7 @@
     'mundliche': 'Práctica Oral',
     'escritura': 'Escritura',
     'aussprache': 'Pronunciación',
+    'oraciones': 'Oraciones',
     'auth': 'Acceso / Autenticación',
   };
   const _INFRA_EVENTS = new Set(['session_start', 'session_end', 'mode_change', 'auto_session_end']);
@@ -1111,7 +1113,7 @@
     'page-gram': 'gramatica', 'page-lv': 'lectura-veloz', 'page-esc': 'escritura',
     'page-cr': 'chat-reformulaciones', 'page-kas': 'kasus', 'page-cv': 'chat-voz', 'page-cv2': 'chatvoz2',
     'page-mp': 'mundliche', 'page-dic': 'diccionario', 'page-cor': 'corrector', 'page-plan': 'plan',
-    'page-aus': 'aussprache', 'page-home': 'home',
+    'page-aus': 'aussprache', 'page-ora': 'oraciones', 'page-home': 'home',
   };
   const DT_PREFIX = 'ejaleman_daily_time_';
   const DT_TICK_MS = 15000;

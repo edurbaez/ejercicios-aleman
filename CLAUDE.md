@@ -21,7 +21,7 @@ Per-file detail is split out of this file. Subdir `CLAUDE.md` files load automat
 | Area | Detail lives in |
 |------|-----------------|
 | Quiz apps A1–C2, `shared-game.js`, their PWA files, B1/B2 notes | `docs/apps/vocab-quiz.md` |
-| One doc per root app (+ its JS/data and implementation notes) | `docs/apps/{lectura-veloz,mundliche,escritura,kasus,chat-voz,corrector,diccionario,chat-reformulaciones,gramatica,plan,landing,timer,aussprache}.md` |
+| One doc per root app (+ its JS/data and implementation notes) | `docs/apps/{lectura-veloz,mundliche,escritura,kasus,chat-voz,corrector,diccionario,chat-reformulaciones,gramatica,plan,landing,timer,aussprache,oraciones}.md` |
 | `auth.js`, `config.js`, `onboarding.js` | `docs/apps/auth.md` |
 | `styles.css` / `Data*.json` | `docs/styles.md` / `docs/data.md` |
 | `chatvoz2/`, `admin/`, `teacher/`, `marketing/`, `scripts/` | `<subdir>/CLAUDE.md` |
@@ -50,6 +50,7 @@ Per-file detail is split out of this file. Subdir `CLAUDE.md` files load automat
 | `gramaticaA1.html` … `gramaticaC2.html` (6 files) | Static JS-free per-level grammar references, hand-transcribed from `GRAMMAR_DATA`. Detail: `docs/apps/gramatica.md` |
 | `plan.html` | 30-day study plan SPA, progress synced to `user_data.plan_progress`; installable PWA. Detail: `docs/apps/plan.md` |
 | `timer.html` | Installable interval / pomodoro / countdown timer, open to everyone (`data-access-free`), presets + own sounds only in IndexedDB. Detail: `docs/apps/timer.md` |
+| `oraciones.html` | One AI sentence per word of any list (any level) at a chosen CEFR level + topic, applying that level's rules; local sets + TTS repetition. Detail: `docs/apps/oraciones.md` |
 | `aussprache.html` | Pronunciation reference (rules → Spanish-spelling approximations, examples with browser TTS 🔊), filter by category. Detail: `docs/apps/aussprache.md` |
 | `admin/index.html` | Admin-only dashboard (stats, users, access control, reports). Detail: `admin/CLAUDE.md` |
 | `teacher/index.html` | Admin/teacher class planner per level (martes/jueves classes vs `GRAMMAR_DATA`). Detail: `teacher/CLAUDE.md` |
@@ -62,10 +63,11 @@ Files in `api/`. All require Supabase JWT auth (except cron ones) and are rate l
 
 | File | Purpose |
 |------|---------|
-| `chat.js` | OpenAI `gpt-4o-mini` proxy + actions `generate-reading`, `generate-practice`, `generate-reformulaciones`, `generate-kasus`, `generate-mitexto`, `lookup-word`, `evaluate-writing`. |
+| `chat.js` | OpenAI `gpt-4o-mini` proxy + actions `generate-reading`, `generate-practice`, `generate-reformulaciones`, `generate-kasus`, `generate-mitexto`, `generate-sentences`, `lookup-word`, `evaluate-writing`. |
 | `_kasus.js` | Level config + server-side prompt/validator for `generate-kasus` (`kasus.html`); not a function (`_` prefix). |
 | `_writing.js` | Shared escritura grading: task normalization, server-side weighted score, prompt, `writing_submissions` insert (service role); not a function. |
 | `_reformulaciones.js` | Guided Umformung prompts + review/filter helpers for `generate-reformulaciones` and `scripts/generate-reformulaciones.js`; not a function. |
+| `_sentences.js` | Server-side prompts (generation + correction pass) and validators for `generate-sentences` (`oraciones.html`); not a function. |
 | `_practice.js` | Server-side prompt + `ruleId` whitelist for `generate-practice` (loads `grammar-data-*.js`); not a function (`_` prefix). |
 | `_reading-topics.js` | Shared data for `generate-reading` (`TEMAS`, `READING_SPECS`, `READING_TEILE_SPECS`…); not a function (`_` prefix). |
 | `whisper.js` | Audio transcription, model forced server-side to `gpt-4o-mini-transcribe`; enforces voice-STT daily cap. |
@@ -173,12 +175,13 @@ Files in `supabase/migrations/`, run manually in the Supabase SQL editor. Full d
 | `pdf-worksheet.js` | Shared jsPDF A4 worksheet builder (`window.PdfWorksheet`) for `lectura veloz.html` and `teacher/tareas.html`. Detail: `teacher/CLAUDE.md` |
 | `shared-game.js` | Quiz engine (state, TTS, SM-2 SRS, lists, Modo Escritura). Detail: `docs/apps/vocab-quiz.md` |
 | `chat-personalize.js` | `window.ChatPersonalize`: shared "Personalizar" modal (profile, scenarios, custom scenarios, AI persona) for both voice chats. Detail: `docs/apps/chat-voz.md` |
-| `personal-lists.js` | `window.PersonalLists` append to the quiz's IndexedDB personal lists (+ `word_lists` sync) from the voice chats' 💬 Expresiones. Detail: `docs/apps/chat-voz.md` |
+| `personal-lists.js` | `window.PersonalLists` append to the quiz's IndexedDB personal lists (+ `word_lists` sync) from the voice chats' 💬 Expresiones; read-only `getLists()`/`systemLists()` for `oraciones.html`. Detail: `docs/apps/chat-voz.md` |
 | `diccionario.js` | All JS for `diccionario.html`. Detail: `docs/apps/diccionario.md` |
 | `corrector.js` | All JS for `corrector.html`. Detail: `docs/apps/corrector.md` |
 | `gramatica.js` | SPA logic for `gramatica.html` (Practicar quiz, Modo Examen). Detail: `docs/apps/gramatica.md` |
 | `plan.js` | `window.PLANS` data (a1–c2 × 30 days). Detail: `docs/apps/plan.md` |
 | `timer.js` | All JS for `timer.html` (phase engine, Web Audio, IndexedDB). Detail: `docs/apps/timer.md` |
+| `oraciones.js` | All JS for `oraciones.html` (batched generation, IndexedDB `oraciones-db`, own TTS repetition player). Detail: `docs/apps/oraciones.md` |
 | `aussprache.js` | All JS for `aussprache.html` (render, category filter, `speechSynthesis` de-DE). Detail: `docs/apps/aussprache.md` |
 | `onboarding.js` | First-visit guided tour on `index.html`. Detail: `docs/apps/auth.md` |
 

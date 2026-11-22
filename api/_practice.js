@@ -29,7 +29,7 @@ export const PRACTICE_SYSTEM_PROMPT =
 
 const rulesCache = {};
 
-function levelRules(level) {
+export function levelRules(level) {
     if (!rulesCache[level]) {
         const ctx = { window: {} };
         const src = readFileSync(join(process.cwd(), `grammar-data-${level.toLowerCase()}.js`), 'utf8');

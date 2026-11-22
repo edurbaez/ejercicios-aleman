@@ -2,6 +2,7 @@ import { verifyJWT, createRateLimiter, checkAccess, fetchWithRetry, validateProx
 import { KASUS_VERIFY_SYSTEM, buildKasusPrompt, normalizeKasusItem, validKasusItem, kasusVerified, validateKasusRequest, kasusRuleId } from './_kasus.js';
 import { normalizeTask, countWords, weightedScore, writingEvalSystem, writingEvalUser, saveSubmission } from './_writing.js';
 import { PRACTICE_SYSTEM_PROMPT, findRule, buildPracticePrompt, cleanSentence } from './_practice.js';
+import { SENTENCES_MODEL, SENTENCES_REVIEW_MODEL, SENTENCES_SYSTEM_PROMPT, SENTENCES_REVIEW_SYSTEM, normalizeSentenceRequest, assignRules, buildSentencesPrompt, buildReviewPrompt as buildSentencesReviewPrompt, validateSentences, applySentenceReview } from './_sentences.js';
 import { GENERATION_SYSTEM as REFORMULACIONES_SYSTEM, levelGuide as reformulacionesGuide, buildGuidedPrompt, buildReviewPrompt, filterCandidates, applyReview } from './_reformulaciones.js';
 import { TEMAS, PERSONAS, LUGARES, TONOS, MOMENTOS, CONFLICTOS, READING_SPECS, READING_TEILE_SPECS, READING_CALIDAD, pick } from './_reading-topics.js';
 
@@ -17,6 +18,7 @@ const ACTIONS = {
     'generate-kasus':    { run: (req, res) => generateKasus(req, res),    perMin: createRateLimiter(6, 60_000, 'rl:kasus'),    perDay: createRateLimiter(60, DAY_MS, 'rl:kasus:day') },
     'generate-mitexto':  { run: (req, res) => generateMiTexto(req, res),  perMin: createRateLimiter(4, 60_000, 'rl:mitexto'),  perDay: createRateLimiter(30, DAY_MS, 'rl:mitexto:day') },
     'evaluate-writing':  { run: (req, res, sub) => evaluateWriting(req, res, sub),  perMin: createRateLimiter(6, 60_000, 'rl:writing'),  perDay: createRateLimiter(40, DAY_MS, 'rl:writing:day') },
+    'generate-sentences': { run: (req, res) => generateSentences(req, res), perMin: createRateLimiter(6, 60_000, 'rl:sentences'), perDay: createRateLimiter(60, DAY_MS, 'rl:sentences:day') },
     'lookup-word':       { run: (req, res) => lookupWord(req, res),       perMin: createRateLimiter(30, 60_000, 'rl:lookup'),  perDay: createRateLimiter(500, DAY_MS, 'rl:lookup:day') },
 };
 
@@ -633,6 +635,51 @@ async function generateKasus(req, res) {
     } catch {
         return res.status(500).json({ error: 'Error interno' });
     }
+}
+
+// ── generate-sentences: one sentence per word for oraciones.html ──────────────
+// Not stored server-side (the student keeps the sets in IndexedDB).
+async function generateSentences(req, res) {
+    const reqData = normalizeSentenceRequest(req.body || {});
+    if (reqData.error) return res.status(400).json({ error: reqData.error });
+    const { level, tema, words } = reqData;
+    if (!process.env.OPENAI_API_KEY) {
+        return res.status(500).json({ error: 'OPENAI_API_KEY no configurada en Vercel' });
+    }
+    let assigned;
+    try { assigned = assignRules(level, words.length); } catch { return res.status(500).json({ error: 'Datos de gramática no disponibles' }); }
+    if (!assigned.length) return res.status(500).json({ error: 'Datos de gramática no disponibles' });
+
+    try {
+        const parsed = await sentencesCall(SENTENCES_MODEL, 0.8, SENTENCES_SYSTEM_PROMPT, buildSentencesPrompt(level, tema, words, assigned));
+        if (!parsed) return res.status(502).json({ error: 'No se pudieron generar las oraciones' });
+        let oraciones = validateSentences(parsed, words, assigned);
+        // Best-effort: if the correction pass fails, the unreviewed sentences are still returned.
+        const reviewed = await sentencesCall(SENTENCES_REVIEW_MODEL, 0, SENTENCES_REVIEW_SYSTEM, buildSentencesReviewPrompt(oraciones));
+        if (reviewed) oraciones = applySentenceReview(oraciones, reviewed);
+        return res.status(200).json({ level, tema, oraciones });
+    } catch {
+        return res.status(500).json({ error: 'Error interno' });
+    }
+}
+
+async function sentencesCall(model, temperature, system, user) {
+    const aiRes = await fetchWithRetry('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+            Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            model,
+            max_tokens: 3000,
+            temperature,
+            response_format: { type: 'json_object' },
+            messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+        }),
+    });
+    if (!aiRes.ok) return null;
+    try { return JSON.parse((await aiRes.json()).choices[0].message.content); } catch { return null; }
 }
 
 // ── generate-mitexto: free-reading text for Comprensión "Mi texto" ──────────────

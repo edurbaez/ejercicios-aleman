@@ -1,5 +1,5 @@
-// Shared access to the vocab quiz's personal lists (IndexedDB `listas-personales`),
-// for pages that don't load shared-game.js. Schema and DB version must stay in sync
+// Shared access to the vocab quiz's personal lists (IndexedDB `listas-personales`)
+// and system lists, for pages that don't load shared-game.js. Schema and DB version must stay in sync
 // with abrirDBListasP() / guardarListaP() in shared-game.js.
 (function () {
   const LP_DB = 'listas-personales', LP_STORE = 'listas', LP_SYS_STORE = 'sys-cache';
@@ -86,5 +86,36 @@
     return { added, skipped };
   }
 
-  window.PersonalLists = { listNames, appendToList };
+  async function getLists() {
+    return (await getAll()).filter(l => Array.isArray(l.de) && l.de.length);
+  }
+
+  // Same lookup order and cache key as loadSystemLists() in shared-game.js:
+  // sys-cache (5 min) → Supabase word_lists → Data{LEVEL}.json.
+  const SYS_CACHE_TTL = 5 * 60 * 1000;
+  async function systemLists(level) {
+    try {
+      const db = await openDb();
+      const entry = await new Promise(resolve => {
+        const req = db.transaction(LP_SYS_STORE).objectStore(LP_SYS_STORE).get('lists-' + level);
+        req.onsuccess = () => resolve(req.result); req.onerror = () => resolve(null);
+      });
+      if (entry && Date.now() - entry.cached_at < SYS_CACHE_TTL) return entry.lists;
+    } catch {}
+    try {
+      if (window.sb) {
+        const { data, error } = await window.sb.from('word_lists').select('name, words')
+          .eq('app_id', level).eq('is_system', true);
+        if (!error && data?.length) {
+          const lists = {};
+          data.forEach(r => { lists[r.name] = r.words; });
+          return lists;
+        }
+      }
+    } catch {}
+    const r = await fetch(`Data${level.toUpperCase()}.json`);
+    return r.json();
+  }
+
+  window.PersonalLists = { listNames, appendToList, getLists, systemLists };
 })();

@@ -172,6 +172,8 @@ Files in `supabase/migrations/`, run manually in the Supabase SQL editor. Full d
 | `auth.js` | Shared auth, login modal, stats panel, `NAV_ITEMS` menu, time/session tracking, feedback FAB, access gate. Detail: `docs/apps/auth.md` |
 | `pdf-worksheet.js` | Shared jsPDF A4 worksheet builder (`window.PdfWorksheet`) for `lectura veloz.html` and `teacher/tareas.html`. Detail: `teacher/CLAUDE.md` |
 | `shared-game.js` | Quiz engine (state, TTS, SM-2 SRS, lists, Modo Escritura). Detail: `docs/apps/vocab-quiz.md` |
+| `chat-personalize.js` | `window.ChatPersonalize`: shared "Personalizar" modal (profile, scenarios, custom scenarios, AI persona) for both voice chats. Detail: `docs/apps/chat-voz.md` |
+| `personal-lists.js` | `window.PersonalLists` append to the quiz's IndexedDB personal lists (+ `word_lists` sync) from the voice chats' 💬 Expresiones. Detail: `docs/apps/chat-voz.md` |
 | `diccionario.js` | All JS for `diccionario.html`. Detail: `docs/apps/diccionario.md` |
 | `corrector.js` | All JS for `corrector.html`. Detail: `docs/apps/corrector.md` |
 | `gramatica.js` | SPA logic for `gramatica.html` (Practicar quiz, Modo Examen). Detail: `docs/apps/gramatica.md` |

@@ -94,6 +94,7 @@ AI voice conversation app for practicing German at any CEFR level.
 - Selectable masculine/feminine voice
 - Customizable AI role and user context via modal
 - 📖 Vocabulary button: sends the current conversation to `/api/chat` and lists the 8-12 most relevant words/expressions for the selected level (prioritizing the AI's own input), with translation, type and the sentence they appeared in; tap an entry to hear it
+- 💬 Expresiones button: extracts 6-10 reusable/adaptable expressions (templates with "…") said by the student (corrected) or the AI, copyable to the clipboard and saveable into a personal vocab-quiz list (`personal-lists.js`); also in Chat de Voz 2
 - Dark mode toggle
 
 ---
@@ -287,6 +288,12 @@ Single source of truth for Supabase credentials. Exposes `window.SUPA_URL` and `
 
 ### `shared-game.js`
 Game engine shared between `B2.html` and `B1.html`. Contains state management, multiple-choice quiz logic, TTS loop, timer, personal lists (IndexedDB), wake lock, and PWA registration. Each page declares `window.APP_CONFIG` with page-specific values (`appId`, `dataFile`, `limitKey`, `darkKey`, `swFile`, `syncId`, `accent`) before loading this script. Exposes `window.toggleDarkMode`, `window.toggleModoInverso`, `window.copiarErrores`, `window.guardarNuevaLista`.
+
+### `personal-lists.js`
+Exposes `window.PersonalLists` (`listNames()`, `appendToList(nombre, [{de, es}])`) over the vocab quiz's IndexedDB `listas-personales` store (same schema/version as `shared-game.js`), deduplicating by `de` and syncing to `word_lists` best-effort. Used by `chat-voz.html` and `chatvoz2/index.html` to save expressions so they show up in the quiz as `mis: <name>`.
+
+### `chat-personalize.js`
+Exposes `window.ChatPersonalize` (`init(opts)`, `open()`, `close()`, `getConfig()`, `getScenario(key)`, `exportState()`, `mergeRemote(remote)`): the "Personalizar" modal of `chat-voz.html` and `chatvoz2/index.html` — persistent student profile, scenario catalog + user-created scenarios, AI persona with per-scenario cache. It injects its own modal markup and stores everything in `localStorage` under the app's prefix (`cv_` / `cv2_`); only `chat-voz.html` syncs it to Supabase (via the `onPersist` hook). Prompt building stays in each app.
 
 ### `styles.css`
 Shared stylesheet for all pages. Starts with a `:root` block that centralises the brand colours as CSS variables: `--color-b2` (#1976D2), `--color-b2-dark` (#1565C0), `--color-b1` (#388E3C), `--color-b1-dark` (#2E7D32), `--color-danger` (#D32F2F), `--color-danger-dark` (#B71C1C), `--radius` (8px), `--gap` (12px). Changing a colour in one place propagates across all components automatically.

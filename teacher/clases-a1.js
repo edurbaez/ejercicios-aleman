@@ -3,7 +3,7 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
 (function () {
   var RULES = {
     'a1-01': {
-      intro: 'En español solo hay dos géneros (el/la), pero en alemán hay tres: der (masculino), die (femenino) y das (neutro) — y el género no siempre sigue la biología: "das Mädchen" (la chica) es neutro. Desde el primer día conviene insistir en que el artículo se aprende PEGADO al sustantivo, nunca la palabra sola, porque de este artículo dependerá después toda la declinación (acusativo, dativo…). En plural, alemán regala una simplificación: los tres géneros colapsan en uno solo, die, sin excepción.',
+      intro: 'En español solo hay dos géneros (el/la), pero en alemán hay tres: der (masculino), die (femenino) y das (neutro) — y el género no siempre sigue la biología: "das Mädchen" (la muchacha) es neutro. Desde el primer día conviene insistir en que el artículo se aprende PEGADO al sustantivo, nunca la palabra sola, porque de este artículo dependerá después toda la declinación (acusativo, dativo…). En plural, alemán regala una simplificación: los tres géneros colapsan en uno solo, die, sin excepción.',
       practica: [
         { incorrecto: 'Der Mädchen spielt im Garten.', correcto: 'Das Mädchen spielt im Garten.' },
         { incorrecto: 'Ich habe der Auto.', correcto: 'Ich habe das Auto.' },
@@ -11,7 +11,7 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       ],
       pasos: [
         { titulo: '🟦 1. Tres géneros, no dos', texto: 'A diferencia del español (el/la), alemán distingue der/die/das. No hay forma de adivinarlo por lógica: hay que memorizarlo con cada palabra nueva, como si el artículo fuera parte del propio sustantivo.' },
-        { titulo: '🟩 2. El género no sigue la biología ni el español', texto: '"das Mädchen" es neutro aunque se refiera a una chica; "der Tisch" (la mesa) es masculino aunque en español sea femenino. Nunca traduzcas el género desde el español — es la trampa más frecuente en A1.' },
+        { titulo: '🟩 2. El género no sigue la biología ni el español', texto: '"das Mädchen" es neutro aunque se refiera a una muchacha; "der Tisch" (la mesa) es masculino aunque en español sea femenino. Nunca traduzcas el género desde el español — es la trampa más frecuente en A1.' },
         { titulo: '🟧 3. Patrones que ayudan (no son regla absoluta)', texto: 'Terminaciones en -ung/-heit/-keit/-schaft → casi siempre die. Terminaciones en -chen/-lein → siempre das. Infinitivos usados como sustantivo (das Essen, das Lernen) → siempre das.' },
         { titulo: '🟨 4. Plural: siempre die', texto: 'Es la única simplificación real: en plural desaparece la distinción de género, todos los sustantivos usan "die" (die Männer, die Frauen, die Kinder).' },
         { titulo: '🟪 5. Truco de estudio', texto: 'Recomienda fichas de vocabulario coloreadas por género (azul=der, rojo=die, verde=das). El cerebro asocia color+palabra más rápido que memorizar la lista suelta, y evita el reflejo de traducir el género del español.' }
@@ -23,30 +23,30 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       practica: [
         { incorrecto: 'Bin Student.', correcto: 'Ich bin Student.' },
         { incorrecto: 'Du sind mein Chef.', correcto: 'Sie sind mein Chef.' },
-        { incorrecto: 'Ich sehe Sie oft.', correcto: 'Ich sehe sie oft.' }
+        { incorrecto: 'Kommen sie aus Venezuela, Herr Ruiz?', correcto: 'Kommen Sie aus Venezuela, Herr Ruiz?' }
       ],
       pasos: [
         { titulo: '🟦 1. El pronombre nunca se omite', texto: 'A diferencia del español, donde la conjugación ya indica quién habla, en alemán el pronombre sujeto es obligatorio en toda frase: "Ich bin müde", no "Bin müde".' },
-        { titulo: '🟩 2. Tabla completa', texto: 'Conviene presentarla entera desde el primer día, singular y plural juntos.', tabla: { headers: ['Singular', '', 'Plural', ''], rows: [['ich', 'yo', 'wir', 'nosotros'], ['du', 'tú', 'ihr', 'vosotros'], ['er/sie/es', 'él/ella/ello', 'sie / Sie', 'ellos / usted']] } },
-        { titulo: '🟧 3. du vs. Sie: más estricto que tú/usted', texto: 'Con desconocidos adultos siempre "Sie"; con amigos, familia y niños, "du". A diferencia del español, mezclar registro suena mucho más incorrecto en alemán que en español.' },
+        { titulo: '🟩 2. Tabla completa', texto: 'Conviene presentarla entera desde el primer día, singular y plural juntos.', tabla: { headers: ['Singular', '', 'Plural', ''], rows: [['ich', 'yo', 'wir', 'nosotros'], ['du', 'tú', 'ihr', 'ustedes (informal)'], ['er/sie/es', 'él/ella/(neutro)', 'sie / Sie', 'ellos(as) / usted(es)']] } },
+        { titulo: '🟧 3. du vs. Sie: más estricto que tú/usted', texto: 'Con desconocidos adultos siempre "Sie"; con amigos, familia y niños, "du". Mezclar registro suena mucho más incorrecto en alemán que en español. Ojo: "ustedes" se traduce de dos maneras — ihr si se tutea a esas personas (amigos, familia, compañeros) y Sie si se les trata de usted.' },
         { titulo: '🟨 4. La mayúscula como señal', texto: '"Sie" con mayúscula en medio de la frase es siempre tratamiento formal. "sie" en minúscula puede ser "ella" o "ellos" — solo el contexto y la conjugación del verbo lo aclaran.' }
       ],
       resumen: 'El pronombre sujeto es obligatorio en alemán, a diferencia del español. "Sie" (mayúscula) es el tratamiento formal y lleva verbo en forma de plural; "sie" (minúscula) es ella o ellos, según contexto.'
     },
     'a1-03': {
-      intro: '"Sein" (ser/estar) y "haben" (tener) son los dos verbos más importantes del alemán y ambos son completamente irregulares — hay que memorizar su conjugación entera antes de avanzar, porque además de su significado propio serán los auxiliares del Perfekt más adelante. Ojo con los calcos del español: "tener hambre/miedo/razón" se dice con haben en alemán, no con sein, aunque en español usemos "tener".',
+      intro: '"Sein" (ser/estar) y "haben" (tener) son los dos verbos más importantes del alemán y ambos son completamente irregulares — hay que memorizar su conjugación entera antes de avanzar, porque además de su significado propio serán los auxiliares del Perfekt más adelante. Ojo con los calcos del español: la edad va con sein (Ich bin 25 Jahre alt, nunca *Ich habe 25 Jahre) y el frío o el calor con "mir ist" (Mir ist kalt, no *Ich habe kalt). En cambio "tener hambre/sed/miedo/razón" coincide con haben (Hunger/Durst/Angst/Recht haben).',
       practica: [
-        { incorrecto: 'Ich bin Hunger.', correcto: 'Ich habe Hunger.' },
+        { incorrecto: 'Ich habe 25 Jahre.', correcto: 'Ich bin 25 Jahre alt.' },
         { incorrecto: 'Er hat müde.', correcto: 'Er ist müde.' },
-        { incorrecto: 'Wir sind zwei Kinder.', correcto: 'Wir haben zwei Kinder.' }
+        { incorrecto: 'Ich habe kalt.', correcto: 'Mir ist kalt.' }
       ],
       pasos: [
         { titulo: '🟦 1. Sein cubre ser Y estar', texto: 'El español distingue ser/estar; alemán no — "sein" cubre ambos usos según contexto ("ich bin müde" = estoy cansado, "ich bin Lehrer" = soy profesor).' },
         { titulo: '🟩 2. Tabla de conjugación', texto: 'Ambos verbos son irregulares y se memorizan enteros, sin atajos.', tabla: { headers: ['', 'sein', 'haben'], rows: [['ich', 'bin', 'habe'], ['du', 'bist', 'hast'], ['er/sie/es', 'ist', 'hat'], ['wir', 'sind', 'haben'], ['ihr', 'seid', 'habt'], ['sie/Sie', 'sind', 'haben']] } },
-        { titulo: '🟧 3. Expresiones fijas con haben', texto: 'Hunger haben, Durst haben, Angst haben, Recht haben — en español decimos "tener hambre/sed/miedo/razón" con tener, coincide con haben, pero el riesgo es usar "sein" por calco de "estoy con hambre". Memorizar como bloque: haben + sustantivo.' },
-        { titulo: '🟨 4. Preview: futuros auxiliares', texto: 'Adelanta que estos dos verbos volverán a aparecer más adelante como auxiliares de tiempos compuestos — cuanto mejor se automaticen ahora, más fácil será entonces.' }
+        { titulo: '🟧 3. Las interferencias reales del español', texto: 'Edad: "tengo 25 años" → Ich bin 25 Jahre alt (sein + alt). Frío/calor: "tengo frío" → Mir ist kalt / Mir ist warm (como chunk; el dativo mir se ve en a1-14). En cambio Hunger/Durst/Angst/Recht haben coinciden con el "tener" español y casi no dan problemas.' },
+        { titulo: '🟨 4. Preview: futuros auxiliares', texto: 'Adelanta que estos dos verbos volverán como auxiliares del Perfekt (a1-25) y en pasado como war/hatte (a1-26) — cuanto mejor se automaticen ahora, más fácil será entonces.' }
       ],
-      resumen: 'Sein=ser/estar (sin distinción); haben=tener. Ambos completamente irregulares, se memorizan enteros. Expresiones como Hunger/Angst/Recht haben van siempre con haben, no con sein, aunque el español sugiera "estar".'
+      resumen: 'Sein=ser/estar (sin distinción); haben=tener. Ambos completamente irregulares, se memorizan enteros. Interferencias reales: la edad va con sein (Ich bin 25 Jahre alt) y el frío/calor con "mir ist" (Mir ist kalt), aunque en español se diga "tener".'
     },
     'a1-04': {
       intro: 'Los verbos regulares alemanes siguen un patrón muy mecánico: se quita "-en" del infinitivo y se añaden terminaciones fijas según el pronombre — mucho más regular que el español, donde conviven tres conjugaciones (-ar/-er/-ir) con muchas irregularidades. La única complicación son dos ajustes fonéticos: raíces en -t/-d insertan una -e-, y raíces en -s/-ß/-z simplifican la terminación de "du".',
@@ -58,8 +58,8 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       pasos: [
         { titulo: '🟦 1. Quitar -en, añadir terminación', texto: 'lernen → lern- + terminación según el pronombre. Es mecánico: no hay conjugaciones distintas como en español (-ar/-er/-ir), una sola tabla sirve para casi todos los verbos.' },
         { titulo: '🟩 2. Tabla de terminaciones', texto: '', tabla: { headers: ['Pronombre', 'Terminación', 'lernen'], rows: [['ich', '-e', 'lerne'], ['du', '-st', 'lernst'], ['er/sie/es', '-t', 'lernt'], ['wir', '-en', 'lernen'], ['ihr', '-t', 'lernt'], ['sie/Sie', '-en', 'lernen']] } },
-        { titulo: '🟧 3. Ajuste con raíz en -t/-d', texto: 'arbeiten, reden: se inserta una -e- antes de -st y -t para poder pronunciarlo: du arbeitest, er arbeitet (no "arbeitst"/"arbeitt").' },
-        { titulo: '🟨 4. Ajuste con raíz en -s/-ß/-z', texto: 'reisen, heißen: la forma "du" no dobla la -s, solo añade -t: du reist (no "du reisst").' },
+        { titulo: '🟧 3. Ajuste con raíz en -t/-d', texto: 'arbeiten, reden (y también rechnen, öffnen, atmen, regnen): se inserta una -e- antes de -st y -t para poder pronunciarlo: du arbeitest, er arbeitet, es regnet (no "arbeitst"/"arbeitt").' },
+        { titulo: '🟨 4. Ajuste con raíz en -s/-ß/-z', texto: 'reisen, heißen, tanzen: la forma "du" no dobla la -s, solo añade -t: du reist, du heißt (no "du reisst", "du heißst"). Wie heißt du? es la primera pregunta del examen oral.' },
         { titulo: '🟪 5. Truco de memorización', texto: 'Las dos formas más usadas en clase son "ich" (siempre -e) y "er/sie/es" (siempre -t) — automatízalas primero, el resto se aprende casi solo por repetición.' }
       ],
       resumen: 'Raíz del infinitivo + terminación (-e/-st/-t/-en/-t/-en). Si la raíz termina en -t/-d se inserta -e- (arbeitet); si termina en -s/-ß/-z, "du" solo añade -t (reist). Mucho más regular que el español.'
@@ -74,7 +74,7 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       pasos: [
         { titulo: '🟦 1. La pregunta rápida del profesor', texto: '¿En positivo pondrías "un/una" o nada delante del sustantivo? → usa "kein". ¿Niegas un verbo, un adjetivo o un sustantivo con "el/la"? → usa "nicht".' },
         { titulo: '🟩 2. Kein se declina como ein', texto: 'kein/keine/kein en nominativo, keinen en masculino acusativo — exactamente la misma tabla que "ein" (regla siguiente), solo se añade la "k-" inicial.' },
-        { titulo: '🟧 3. Posición de nicht', texto: 'Normalmente al final de la frase, o justo antes del elemento que se quiere negar con más énfasis (un adjetivo, un adverbio, una preposición): "Das ist nicht gut", "Ich komme nicht heute".' },
+        { titulo: '🟧 3. Posición de nicht', texto: 'Si niega toda la frase, va al final: "Ich komme heute nicht", "Ich mag den Film nicht". Va delante de adjetivos, adverbios de modo y complementos con preposición: "Das ist nicht gut", "Ich fahre nicht nach Berlin". "Nicht heute" solo funciona en contraste (…nicht heute, sondern morgen). Error típico del hispanohablante: poner nicht delante del verbo como el "no" español (*Ich nicht komme).' },
         { titulo: '🟨 4. Error típico a vigilar', texto: 'Usar "nicht" delante de un sustantivo sin artículo (como en el ejemplo de práctica "nicht Kaffee") — ahí siempre corresponde "kein/keinen".' }
       ],
       resumen: '"Nicht" niega verbos, adjetivos y sustantivos con artículo definido/posesivo. "Kein" niega sustantivos que llevarían "ein" o van sin artículo, y se declina igual que "ein". El español no distingue esto: hay que automatizarlo con práctica.'
@@ -105,9 +105,9 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
         { titulo: '🟦 1. Estructura básica', texto: '[W-Wort] + [verbo] + [sujeto] + [resto] — la palabra interrogativa siempre abre la frase, seguida directamente del verbo conjugado (regla V2, se retomará en a1-08).' },
         { titulo: '🟩 2. Tabla de W-Wörter', texto: '', tabla: { headers: ['Pregunta', 'Significado'], rows: [['wer', 'quién'], ['was', 'qué'], ['wo', 'dónde (posición)'], ['wohin', 'adónde (dirección)'], ['woher', 'de dónde'], ['wann', 'cuándo'], ['wie', 'cómo'], ['warum', 'por qué'], ['wie viel/viele', 'cuánto/cuántos']] } },
         { titulo: '🟧 3. wo / wohin / woher: la distinción que el español no marca', texto: '"¿Dónde vas?" en español cubre posición y dirección; en alemán "wo" es solo posición estática, "wohin" es movimiento hacia un lugar, "woher" es origen. Practicar los tres juntos con gestos (aquí / hacia allí / desde allí) ayuda a fijarlo.' },
-        { titulo: '🟨 4. wer se declina', texto: 'wer (nominativo) → wen (acusativo) → wem (dativo) → wessen (genitivo) — sigue el mismo patrón que el artículo definido masculino, adelanto útil para cuando lleguen a acusativo/dativo.' }
+        { titulo: '🟨 4. wer se declina', texto: 'wer (nominativo) → wen (acusativo) → wem (dativo) — sigue el mismo patrón que el artículo definido masculino (der → den → dem), adelanto útil para cuando lleguen a acusativo/dativo. Las preguntas de sí/no, sin W-Wort, se ven en a1-27.' }
       ],
-      resumen: 'Estructura: [W-Wort]+[verbo]+[sujeto]+[resto]. La distinción clave para hispanohablantes es wo (posición) / wohin (dirección) / woher (origen), que el español no separa. "Wer" se declina como el artículo masculino.'
+      resumen: 'Estructura: [W-Wort]+[verbo]+[sujeto]+[resto]. La distinción clave para hispanohablantes es wo (posición) / wohin (dirección) / woher (origen), que el español no separa. "Wer" cambia como el artículo masculino (wen, wem).'
     },
     'a1-08': {
       intro: 'La regla más importante del alemán, y la que más contrasta con el español: el verbo conjugado ocupa SIEMPRE la segunda posición de la frase (V2), sin importar qué elemento vaya primero. En español el orden es mucho más libre y el verbo no tiene una posición fija; en alemán, si algo distinto al sujeto abre la frase, el sujeto y el verbo se invierten para que el verbo se mantenga en su sitio.',
@@ -155,7 +155,7 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       resumen: '"ein/eine/ein" = un/una, se niega con "kein/keine/kein" (misma declinación + "k-"). Diferencia clave: "ein" no tiene plural (se omite en positivo), pero "keine" sí existe para negar sustantivos en plural.'
     },
     'a1-11': {
-      intro: 'El español también tiene verbos con cambio vocálico en presente (poder→puedo, pedir→pido), así que el concepto no es nuevo para el alumno — pero en alemán el cambio solo afecta a "du" y "er/sie/es", nunca a ich/wir/ihr/sie, mientras que en español el cambio afecta a todas las personas salvo nosotros/vosotros. Aprovecha ese paralelismo para explicar la idea, pero marca bien la diferencia de qué personas cambian.',
+      intro: 'El español también tiene verbos con cambio vocálico en presente (poder→puedo, pedir→pido), así que el concepto no es nuevo para el alumno — pero en alemán el cambio solo afecta a "du" y "er/sie/es", nunca a ich/wir/ihr/sie, mientras que en español el cambio afecta a todas las personas salvo nosotros (puedo, puedes, puede, pueden — pero podemos). Aprovecha ese paralelismo para explicar la idea, pero marca bien la diferencia de qué personas cambian.',
       practica: [
         { incorrecto: 'Du esst gern Pizza.', correcto: 'Du isst gern Pizza.' },
         { incorrecto: 'Er sprecht Deutsch.', correcto: 'Er spricht Deutsch.' },
@@ -163,8 +163,8 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       ],
       pasos: [
         { titulo: '🟦 1. Paralelismo con el español', texto: 'Igual que "poder"→"puedo" cambia la vocal solo en algunas personas, alemán también tiene verbos así — pero aquí el cambio ocurre SOLO en du y er/sie/es, nunca en ich, wir, ihr, sie/Sie.' },
-        { titulo: '🟩 2. Los tres patrones', texto: '', tabla: { headers: ['Patrón', 'Infinitiv', 'du', 'er/sie/es'], rows: [['e → i', 'essen', 'isst', 'isst'], ['e → i', 'sprechen', 'sprichst', 'spricht'], ['e → ie', 'lesen', 'liest', 'liest'], ['a → ä', 'fahren', 'fährst', 'fährt']] } },
-        { titulo: '🟧 3. No hay regla que prediga cuáles cambian', texto: 'Se aprenden verbo por verbo, junto con su forma "er" (la que más varía) — igual que se aprende el artículo con el sustantivo.' },
+        { titulo: '🟩 2. Los tres patrones', texto: '', tabla: { headers: ['Patrón', 'Infinitiv', 'du', 'er/sie/es'], rows: [['e → i', 'essen', 'isst', 'isst'], ['e → i', 'sprechen', 'sprichst', 'spricht'], ['e → i (+ mm)', 'nehmen', 'nimmst', 'nimmt'], ['e → ie', 'lesen', 'liest', 'liest'], ['a → ä', 'fahren', 'fährst', 'fährt'], ['au → äu', 'laufen', 'läufst', 'läuft']] } },
+        { titulo: '🟧 3. No hay regla que prediga cuáles cambian', texto: 'Se aprenden verbo por verbo, junto con su forma "er" (la que más varía) — igual que se aprende el artículo con el sustantivo. Añade los frecuentes de A1: helfen (hilft), treffen (trifft), vergessen (vergisst), y los especiales wissen (ich/er weiß), werden (du wirst, er wird), mögen (ich/er mag).' },
         { titulo: '🟨 4. Truco de repaso', texto: 'Si la forma "ich" es totalmente regular (ich esse, ich fahre), revisa siempre aparte la forma "er" del mismo verbo: es la que concentra la irregularidad.' }
       ],
       resumen: 'Un grupo de verbos cambia la vocal SOLO en du/er-sie-es (e→i, e→ie, a→ä) — igual concepto que en español, pero afecta a menos personas. Se memoriza verbo por verbo junto con su forma "er".'
@@ -174,13 +174,14 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       practica: [
         { incorrecto: 'Das ist mein Mutter.', correcto: 'Das ist meine Mutter.' },
         { incorrecto: 'Ich liebe meine Vater.', correcto: 'Ich liebe meinen Vater.' },
-        { incorrecto: 'Das sind meine Kind.', correcto: 'Das ist mein Kind.' }
+        { incorrecto: 'Das sind meine Kind.', correcto: 'Das sind meine Kinder.' }
       ],
       pasos: [
         { titulo: '🟦 1. Misma declinación que ein/kein', texto: 'mein/meine/mein en nominativo, meinen en masculino acusativo — exactamente el patrón ya visto, solo cambia la raíz (mein-, dein-, sein-…).' },
         { titulo: '🟩 2. Tabla base', texto: '', tabla: { headers: ['', 'Masc.', 'Fem.', 'Neutro', 'Plural'], rows: [['Nom.', 'mein', 'meine', 'mein', 'meine'], ['Akk.', 'meinen', 'meine', 'mein', 'meine']] } },
         { titulo: '🟧 3. La terminación depende del sustantivo, no del dueño', texto: 'Error típico: pensar que "mi madre" lleva la misma terminación que "mi padre" porque ambos son "mi". En realidad depende del género de "Mutter" (fem.) vs. "Vater" (masc.), no de quién posee.' },
-        { titulo: '🟨 4. Excepción ortográfica: euer', texto: '"euer" pierde la segunda -e- al llevar terminación: euer Vater, pero eure Mutter (no "euere"). Es la única irregularidad de todo el bloque.' }
+        { titulo: '🟨 4. Excepción ortográfica: euer', texto: '"euer" pierde la segunda -e- al llevar terminación: euer Vater, pero eure Mutter (no "euere"). Es la única irregularidad de todo el bloque.' },
+        { titulo: '🟪 5. El "su" español', texto: 'El español tiene un solo "su"; el alemán obliga a elegir según el poseedor: sein (de él), ihr (de ella o de ellos), Ihr (de usted/ustedes formal). Practica con fotos de familia: "Das ist Carlos und sein Bruder" / "Das ist María und ihr Bruder".' }
       ],
       resumen: 'Los posesivos (mein, dein, sein, ihr, unser, euer, ihr/Ihr) se declinan exactamente como "ein"/"kein": la terminación depende del género y caso del sustantivo poseído, no de la persona que posee. Excepción: euer→eure.'
     },
@@ -210,7 +211,7 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
         { titulo: '🟦 1. Tabla completa acusativo/dativo', texto: '', tabla: { headers: ['Nominativ', 'Akkusativ', 'Dativ'], rows: [['ich', 'mich', 'mir'], ['du', 'dich', 'dir'], ['er', 'ihn', 'ihm'], ['sie (ella)', 'sie', 'ihr'], ['es', 'es', 'ihm'], ['wir', 'uns', 'uns'], ['ihr', 'euch', 'euch'], ['sie (ellos)', 'sie', 'ihnen'], ['Sie', 'Sie', 'Ihnen']] } },
         { titulo: '🟩 2. No son derivables, se memorizan', texto: 'A diferencia del artículo (der→den es un patrón claro), estas formas no siguen una regla derivable de la raíz — se memorizan como bloque, igual que sein/haben.' },
         { titulo: '🟧 3. El caso lo exige el verbo, no la traducción', texto: '"helfen" (ayudar) exige dativo en alemán aunque en español "ayudar a alguien" suene a objeto directo. Aprende el verbo junto con su caso, no traduzcas mecánicamente desde el español.' },
-        { titulo: '🟨 4. Truco de memorización', texto: 'wir, ihr y du(dat.) ya son parcialmente conocidos: uns y euch son iguales en acusativo y dativo, lo que reduce el esfuerzo real de memorización a la mitad de la tabla.' }
+        { titulo: '🟨 4. Truco de memorización', texto: 'uns y euch son iguales en acusativo y dativo, y er/es comparten el dativo ihm: menos formas nuevas de las que parece. La trampa real es ihr, que es "ustedes" (Nom.), "a ella" (Dat.) y "su, de ella" (posesivo, a1-12).' }
       ],
       resumen: 'Los pronombres cambian de forma en acusativo (mich, dich, ihn…) y dativo (mir, dir, ihm…); se memorizan como bloque. Ojo con verbos como "helfen" que exigen dativo aunque el español sugiera objeto directo.'
     },
@@ -223,7 +224,7 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       ],
       pasos: [
         { titulo: '🟦 1. Tabla de preposiciones temporales', texto: '', tabla: { headers: ['Preposición', 'Uso', 'Ejemplo'], rows: [['im', 'meses y estaciones', 'im Januar, im Winter'], ['am', 'días y fechas', 'am Montag, am 3. Mai'], ['um', 'hora exacta', 'um 8 Uhr'], ['von...bis', 'periodo', 'von Montag bis Freitag'], ['nach', 'después de', 'nach der Arbeit'], ['vor', 'antes de', 'vor dem Essen']] } },
-        { titulo: '🟩 2. Por qué im y am son contracciones', texto: '"im" = in + dem (dativo neutro) → por eso se usa con meses/estaciones. "am" = an + dem → por eso se usa con días/fechas. Explicar el origen ayuda a que no se mezclen por casualidad.' },
+        { titulo: '🟩 2. Por qué im y am son contracciones', texto: '"im" = in + dem y "am" = an + dem; dem es el dativo masculino (y neutro), y los meses, estaciones y días son masculinos (der Januar, der Winter, der Montag) → im Januar, am Montag. Partes del día: am Morgen, am Abend, pero in der Nacht. Explicar el origen ayuda a que no se mezclen por casualidad.' },
         { titulo: '🟧 3. Categoría, no lógica libre', texto: 'A diferencia del español, donde "en/el/a" se eligen con bastante libertad, en alemán cada preposición está fija a su categoría temporal y no son intercambiables.' },
         { titulo: '🟨 4. Truco de memorización', texto: 'Asocia cada preposición a su categoría como bloque cerrado: im=mes/estación, am=día/fecha, um=hora exacta. Memorizado así, el error de mezclar im/am prácticamente desaparece.' }
       ],
@@ -234,7 +235,7 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       practica: [
         { incorrecto: 'Ich bin müde, aber arbeite ich weiter.', correcto: 'Ich bin müde, aber ich arbeite weiter.' },
         { incorrecto: 'Ich komme nicht, denn ich bin krank bin.', correcto: 'Ich komme nicht, denn ich bin krank.' },
-        { incorrecto: 'Ich bleibe zu Hause, denn ich bin krank weil.', correcto: 'Ich bleibe zu Hause, weil ich krank bin.' }
+        { incorrecto: 'Ich bleibe zu Hause, weil ich bin krank.', correcto: 'Ich bleibe zu Hause, weil ich krank bin.' }
       ],
       pasos: [
         { titulo: '🟦 1. Tabla de conjunciones', texto: '', tabla: { headers: ['Conjunción', 'Significado'], rows: [['und', 'y'], ['aber', 'pero'], ['oder', 'o'], ['denn', 'porque / pues']] } },
@@ -260,19 +261,19 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       resumen: 'Las palabras compuestas se forman uniendo sustantivos; el género y número los determina siempre la ÚLTIMA parte, no la primera. El orden de las partes cambia el significado por completo. A veces se inserta -s-/-n- de enlace.'
     },
     'a1-18': {
-      intro: 'Además de los prefijos separables clásicos (a1-20), hay verbos formados con un sustantivo o adjetivo + verbo (Rad fahren, fernsehen, spazieren gehen) que se comportan exactamente igual: en la frase principal, la parte no verbal salta al final, formando el mismo "marco verbal" que ya se practicará con los separables. El español no tiene un fenómeno directamente comparable, así que conviene presentarlo como una extensión de la regla de los separables, no como algo nuevo desde cero.',
+      intro: 'Además de los prefijos separables clásicos (a1-20), hay verbos formados con un sustantivo, un adjetivo/adverbio u otro verbo + verbo (Rad fahren, fernsehen, spazieren gehen, kennenlernen) que se comportan exactamente igual: en la frase principal, la primera parte salta al final, formando el mismo "marco verbal" que ya se practicará con los separables. El español no tiene un fenómeno directamente comparable, así que conviene presentarlo como una extensión de la regla de los separables, no como algo nuevo desde cero.',
       practica: [
         { incorrecto: 'Ich fahre Rad gern.', correcto: 'Ich fahre gern Rad.' },
         { incorrecto: 'Wir gehen spazieren jeden Abend.', correcto: 'Wir gehen jeden Abend spazieren.' },
-        { incorrecto: 'Ich habe kennengelernt ihn letztes Jahr.', correcto: 'Ich habe ihn letztes Jahr kennengelernt.' }
+        { incorrecto: 'Im Kurs lerne ich kennen viele Leute.', correcto: 'Im Kurs lerne ich viele Leute kennen.' }
       ],
       pasos: [
-        { titulo: '🟦 1. Mismo comportamiento que los separables', texto: 'El verbo conjugado ocupa la posición 2 como siempre, y la parte no verbal (Rad, spazieren, fern, kennen) salta al final de la frase — igual que un prefijo separable clásico.' },
-        { titulo: '🟩 2. Ejemplos frecuentes', texto: 'Rad fahren (montar en bici), spazieren gehen (ir de paseo), fernsehen (ver la tele), kennenlernen (conocer a alguien) — vocabulario de uso muy cotidiano en A1.' },
-        { titulo: '🟧 3. En Perfekt, una sola palabra', texto: 'El participio se escribe junto: ferngesehen, kennengelernt — aunque en el infinitivo algunas de estas combinaciones se escriban en dos palabras (Rad fahren, spazieren gehen).' },
-        { titulo: '🟨 4. Pregunta de control', texto: '¿El verbo va acompañado de un sustantivo o adjetivo "pegado" a su significado? Si es así, esa parte casi siempre salta al final de la frase, igual que un prefijo separable.' }
+        { titulo: '🟦 1. Mismo comportamiento que los separables', texto: 'El verbo conjugado ocupa la posición 2 como siempre, y la primera parte (Rad, spazieren, fern, kennen) salta al final de la frase — igual que un prefijo separable clásico. Ojo: spazieren y kennen son verbos: spazieren gehen y kennenlernen son verbo + verbo.' },
+        { titulo: '🟩 2. Ejemplos frecuentes', texto: 'Rad fahren (andar en bicicleta), spazieren gehen (salir a caminar), fernsehen (ver televisión), kennenlernen (conocer a alguien) — vocabulario de uso muy cotidiano en A1.' },
+        { titulo: '🟧 3. En Perfekt (a1-25), una sola palabra', texto: 'El participio se escribe junto: ferngesehen, kennengelernt — aunque en el infinitivo algunas de estas combinaciones se escriban en dos palabras (Rad fahren, spazieren gehen).' },
+        { titulo: '🟨 4. Pregunta de control', texto: '¿El verbo va acompañado de otra palabra "pegada" a su significado (Rad, fern, spazieren, kennen)? Si es así, esa parte casi siempre salta al final de la frase, igual que un prefijo separable.' }
       ],
-      resumen: 'Verbos formados con sustantivo/adjetivo + verbo (Rad fahren, fernsehen, kennenlernen) se comportan como los separables: la parte no verbal salta al final de la frase principal, y en Perfekt el participio se escribe junto.'
+      resumen: 'Verbos formados con sustantivo, adjetivo/adverbio o verbo + verbo (Rad fahren, fernsehen, spazieren gehen, kennenlernen) se comportan como los separables: la primera parte salta al final de la frase principal, y en Perfekt el participio se escribe junto.'
     },
     'a1-19': {
       intro: 'El género gramatical debe aprenderse con cada palabra, pero hay patrones de terminación bastante fiables que ayudan a predecirlo en la mayoría de los casos — útiles como apoyo, nunca como regla absoluta, porque siempre hay excepciones frecuentes (como "der Junge", masculino a pesar de terminar en -e). Conviene insistir en no traducir el género desde el español, fuente constante de errores en A1.',
@@ -290,22 +291,22 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       resumen: 'Patrones fiables: días/meses/estaciones y agentes en -er → der; -e, -ung/-heit/-keit/-schaft → die; -chen/-lein (siempre, sin excepción) e infinitivos sustantivados → das. Son ayuda, no regla absoluta — hay excepciones como "der Junge".'
     },
     'a1-20': {
-      intro: 'Muchos verbos alemanes tienen un prefijo separable (auf-, an-, ein-, aus-, mit-…) que en la frase principal salta al final, creando el llamado "marco verbal" (Satzklammer) — un fenómeno que el español no tiene, donde el verbo siempre queda junto ("te llamo", no "te llam-o -o al final"). Es una de las estructuras más visibles y distintivas del alemán frente al español.',
+      intro: 'Muchos verbos alemanes tienen un prefijo separable (auf-, an-, ein-, aus-, mit-…) que en la frase principal salta al final, creando el llamado "marco verbal" (Satzklammer) — un fenómeno que el español no tiene: en español nunca partimos el verbo, pero en alemán an|rufen se parte — Ich rufe dich an. Es una de las estructuras más visibles y distintivas del alemán frente al español.',
       practica: [
         { incorrecto: 'Ich anrufe dich.', correcto: 'Ich rufe dich an.' },
         { incorrecto: 'Der Laden aufmacht um 9.', correcto: 'Der Laden macht um 9 auf.' },
         { incorrecto: 'Er hat das Licht gemacht aus.', correcto: 'Er hat das Licht ausgemacht.' }
       ],
       pasos: [
-        { titulo: '🟦 1. Tabla de contextos', texto: '', tabla: { headers: ['Contexto', 'Posición del prefijo', 'Ejemplo (anrufen)'], rows: [['Frase principal', 'Al final', 'Ich rufe dich an.'], ['Subordinada', 'Unido al verbo (final)', '…weil ich dich anrufe.'], ['Infinitivo', 'Unido', '…dich anzurufen'], ['Partizip II', 'ge- insertado', 'angerufen']] } },
+        { titulo: '🟦 1. Tabla de contextos', texto: '', tabla: { headers: ['Contexto', 'Posición del prefijo', 'Ejemplo (anrufen)'], rows: [['Frase principal', 'Al final', 'Ich rufe dich an.'], ['Con modal (a1-22)', 'Unido, infinitivo al final', 'Ich muss dich anrufen.'], ['Subordinada (A2)', 'Unido al verbo (final)', '…weil ich dich anrufe.'], ['Partizip II (a1-25)', 'ge- insertado', 'angerufen']] } },
         { titulo: '🟩 2. El prefijo es tónico', texto: 'Los prefijos separables se acentúan al pronunciarlos (AN-rufen, AUF-machen), lo que ayuda a distinguirlos de los inseparables (be-, ver-, er-…), que son átonos y nunca se separan.' },
         { titulo: '🟧 3. En Partizip II, "ge-" se cuela en medio', texto: 'aus-ge-macht, ein-ge-kauft, an-ge-rufen — si el alumno ve una forma larga con "ge-" en el medio, es la señal de un verbo separable en Perfekt.' },
         { titulo: '🟨 4. Contraste con el español', texto: 'En español el verbo nunca se parte en dos: "te llamo" queda junto siempre. En alemán, la frase principal exige que la partícula viaje al final — es un cambio de hábito mental, no solo gramatical.' }
       ],
-      resumen: 'Verbos con prefijo separable: en frase principal el prefijo salta al final (marco verbal); en subordinada, infinitivo y Partizip II va unido, con "ge-" insertado en el participio (ausgemacht). Fenómeno sin equivalente directo en español.'
+      resumen: 'Verbos con prefijo separable: en frase principal el prefijo salta al final (marco verbal); con modal, en subordinada y en Partizip II va unido, con "ge-" insertado en el participio (ausgemacht). Fenómeno sin equivalente directo en español.'
     },
     'a1-21': {
-      intro: 'El español conjuga el imperativo de forma distinta según tú/vosotros/usted (habla/hablad/hable), y alemán hace algo parecido con tres formas (du/ihr/Sie) — pero la forma "du" es más simple de lo esperado: solo la raíz del verbo, sin terminación ni pronombre. Ojo con los verbos que cambian vocal en presente (a1-11): algunos mantienen el cambio en imperativo y otros no.',
+      intro: 'El español conjuga el imperativo según tú/usted/ustedes (habla/hable/hablen), y alemán hace algo parecido con tres formas: du, ihr (ustedes de confianza) y Sie (usted o ustedes formal), así que "¡Hablen!" tiene dos traducciones (Sprecht! / Sprechen Sie!) — pero la forma "du" es más simple de lo esperado: solo la raíz del verbo, sin terminación ni pronombre. Ojo con los verbos que cambian vocal en presente (a1-11): algunos mantienen el cambio en imperativo y otros no.',
       practica: [
         { incorrecto: 'Du kommst her!', correcto: 'Komm her!' },
         { incorrecto: 'Kommt Sie herein!', correcto: 'Kommen Sie herein!' },
@@ -313,12 +314,117 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
       ],
       pasos: [
         { titulo: '🟦 1. Tabla de las tres formas', texto: '', tabla: { headers: ['Forma', 'Estructura', 'kommen', 'lesen (e→ie)'], rows: [['du', 'raíz', 'Komm!', 'Lies!'], ['ihr', 'raíz + -t', 'Kommt!', 'Lest!'], ['Sie', 'inf. + Sie', 'Kommen Sie!', 'Lesen Sie!']] } },
-        { titulo: '🟩 2. du = solo la raíz', texto: 'Ni terminación ni pronombre: "Komm!", "Lern!" — más corto incluso que el imperativo español informal.' },
+        { titulo: '🟩 2. du = solo la raíz', texto: 'Ni terminación ni pronombre: "Komm!", "Lern!" — más corto incluso que el imperativo español informal. Excepción: si la raíz termina en -t/-d (o consonante + m/n) se añade -e: "Warte!", "Arbeite!", "Öffne!". En la vida real casi siempre va con bitte: "Komm bitte!", "Warten Sie bitte!".' },
         { titulo: '🟧 3. El cambio vocálico e→i/ie se mantiene', texto: 'Los verbos que cambian e→i/ie en "du" presente (lesen→liest, sprechen→spricht) mantienen ese cambio en imperativo: "Lies!", "Sprich!".' },
         { titulo: '🟨 4. El cambio a→ä NO se mantiene', texto: 'fahren→fährst en presente, pero el imperativo vuelve a la "a" original: "Fahr!" (no "Fähr!") — la excepción más memorizable de esta regla.' },
-        { titulo: '🟪 5. Formas irregulares de sein/haben', texto: '"Sei ruhig!" (sé tranquilo) y "Hab Geduld!" (ten paciencia) son las formas irregulares de sein y haben — se memorizan aparte, no siguen ningún patrón de la tabla.' }
+        { titulo: '🟪 5. Formas irregulares de sein/haben', texto: '"Sei ruhig!" (¡Tranquilo! / ¡Silencio!) y "Hab Geduld!" (¡Ten paciencia!) son las formas irregulares de sein y haben — se memorizan aparte. sein completo: Sei! / Seid! / Seien Sie!' }
       ],
       resumen: 'Imperativo: du=raíz sola, ihr=raíz+-t, Sie=infinitivo+Sie pospuesto. El cambio e→i/ie de a1-11 se mantiene (Lies!), pero a→ä no (Fahr!, no Fähr!). Sein y haben tienen formas irregulares propias: Sei…!, Hab…!.'
+    },
+    'a1-22': {
+      intro: 'En español los dos verbos van juntos ("tengo que trabajar", "puedo venir"); en alemán el modal conjugado va en posición 2 y el infinitivo se va al final de la frase, formando el mismo marco verbal que los separables. Es la estructura más rentable del A1: con "Ich möchte…" el alumno ya puede pedir en un café o una tienda, y con "Kannst du…?" / "Können Sie…?" resuelve el Teil 3 del examen oral (pedir algo). Conviene presentar möchte primero como chunk y luego la tabla.',
+      practica: [
+        { incorrecto: 'Ich kann kommen nicht morgen.', correcto: 'Ich kann morgen nicht kommen.' },
+        { incorrecto: 'Er kannt gut Deutsch sprechen.', correcto: 'Er kann gut Deutsch sprechen.' },
+        { incorrecto: 'Ich will einen Kaffee, bitte.', correcto: 'Ich möchte einen Kaffee, bitte.' }
+      ],
+      pasos: [
+        { titulo: '🟦 1. Empieza por möchte', texto: '"Ich möchte einen Kaffee / ein Wasser / zwei Brötchen, bitte." Primero como fórmula de cortesía (= quisiera), sin explicar la gramática. Luego con infinitivo: "Ich möchte Deutsch lernen".' },
+        { titulo: '🟩 2. Tabla de los modales', texto: 'Señala las dos claves: en singular cambia la vocal (können → ich kann) e ich = er/sie/es, sin terminación.', tabla: { headers: ['', 'können', 'müssen', 'wollen', 'dürfen', 'möchte'], rows: [['ich', 'kann', 'muss', 'will', 'darf', 'möchte'], ['du', 'kannst', 'musst', 'willst', 'darfst', 'möchtest'], ['er/sie/es', 'kann', 'muss', 'will', 'darf', 'möchte'], ['wir', 'können', 'müssen', 'wollen', 'dürfen', 'möchten'], ['ihr', 'könnt', 'müsst', 'wollt', 'dürft', 'möchtet'], ['sie/Sie', 'können', 'müssen', 'wollen', 'dürfen', 'möchten']] } },
+        { titulo: '🟧 3. El marco: modal en 2, infinitivo al final', texto: '"Ich MUSS heute lange ARBEITEN." Todo lo demás (tiempo, lugar, nicht) va en medio. Con separables, el infinitivo queda unido: "Ich muss früh aufstehen". En la pregunta de sí/no el modal abre la frase: "Kannst du mir helfen?" (a1-27).' },
+        { titulo: '🟨 4. Matices que confunden', texto: 'können = poder y también saber hacer algo (Ich kann schwimmen = sé nadar). "Ich will…" para pedir suena brusco: en la tienda, möchte. nicht müssen = no hace falta (Du musst nicht kommen); nicht dürfen = prohibido (Hier darf man nicht rauchen).' }
+      ],
+      resumen: 'können, müssen, wollen, dürfen y möchte: modal conjugado en posición 2, infinitivo al final (marco verbal). ich = er/sie/es, sin terminación (ich/er kann). möchte es la forma cortés de pedir; nicht müssen ≠ nicht dürfen.'
+    },
+    'a1-23': {
+      intro: 'La hora es la primera fuente de puntos del Hören A1 y una trampa clásica para hispanohablantes: "halb drei" son las 2:30, no las 3:30, porque halb mira a la hora siguiente. Hay además dos sistemas: el oficial de 24 h (horarios, radio, anuncios: vierzehn Uhr zwanzig) y el informal de 12 h (zwanzig nach zwei). El "un cuarto para las tres" venezolano ayuda: Viertel vor drei funciona igual, y halb drei es "media hora para las tres".',
+      practica: [
+        { incorrecto: 'Es ist halb drei. (= 3:30)', correcto: 'Es ist halb vier. (= 3:30)' },
+        { incorrecto: 'Welche Stunde ist es?', correcto: 'Wie spät ist es? / Wie viel Uhr ist es?' },
+        { incorrecto: 'Der Kurs beginnt am acht Uhr.', correcto: 'Der Kurs beginnt um acht Uhr.' }
+      ],
+      pasos: [
+        { titulo: '🟦 1. Preguntar y responder', texto: '"Wie spät ist es?" / "Wie viel Uhr ist es?" → "Es ist drei Uhr." Para el momento de una acción: "Um wie viel Uhr…?" → "Um drei." Uhr = hora del reloj; Stunde = duración (zwei Stunden).' },
+        { titulo: '🟩 2. Oficial vs. informal', texto: '', tabla: { headers: ['Hora', 'Oficial', 'Informal'], rows: [['8:05', 'acht Uhr fünf', 'fünf nach acht'], ['8:15', 'acht Uhr fünfzehn', 'Viertel nach acht'], ['8:30', 'acht Uhr dreißig', 'halb neun'], ['8:45', 'acht Uhr fünfundvierzig', 'Viertel vor neun'], ['20:10', 'zwanzig Uhr zehn', 'zehn nach acht']] } },
+        { titulo: '🟧 3. halb: la trampa', texto: 'Dibuja un reloj y marca que halb neun está ANTES de las nueve. Practica en parejas con un reloj de cartón: uno pone la hora, el otro la dice en informal.' },
+        { titulo: '🟨 4. Números 21–99 al revés', texto: 'fünfundvierzig = "cinco y cuarenta". Haz un dictado de horas oficiales (14:45, 21:35…): es exactamente el formato del Hören Teil 2 y 3 (anuncios y mensajes telefónicos).' }
+      ],
+      resumen: 'Wie spät ist es? → Es ist… · um + hora para el momento. Oficial (24 h, con Uhr) vs. informal (nach, vor, Viertel, halb). halb mira a la hora siguiente: halb neun = 8:30. Uhr ≠ Stunde.'
+    },
+    'a1-24': {
+      intro: 'El español usa "en" y "a" para casi todo (en autobús, en el médico, al trabajo); el alemán reparte esos significados entre mit, zu, bei, nach, in… y todas llevan dativo. En A1 no conviene presentarlo como tabla de declinación, sino como bloques fijos de la vida diaria (mit dem Bus, zur Arbeit, zum Arzt, beim Arzt, nach Hause, zu Hause, im Kino) que el alumno repite hasta automatizarlos. La regla completa de las Wechselpräpositionen (Wo? dativo / Wohin? acusativo) queda para A2.',
+      practica: [
+        { incorrecto: 'Ich fahre mit der Bus.', correcto: 'Ich fahre mit dem Bus.' },
+        { incorrecto: 'Ich gehe zu die Arbeit.', correcto: 'Ich gehe zur Arbeit.' },
+        { incorrecto: 'Ich bin nach Hause.', correcto: 'Ich bin zu Hause.' }
+      ],
+      pasos: [
+        { titulo: '🟦 1. Seis preposiciones, siempre dativo', texto: 'aus – bei – mit – nach – von – zu. Con ellas: der/das → dem, die → der, plural → den + -n (mit den Kindern).' },
+        { titulo: '🟩 2. Chunks antes que tabla', texto: '', tabla: { headers: ['Chunk', 'Español'], rows: [['mit dem Bus / mit dem Auto', 'en autobús / en carro'], ['zur Arbeit / zur Schule', 'al trabajo / a la escuela'], ['zum Arzt / beim Arzt', 'al médico / en el médico'], ['nach Hause / zu Hause', 'a casa / en casa'], ['aus Venezuela / nach Deutschland', 'de Venezuela / a Alemania'], ['im Kino / am Bahnhof', 'en el cine / en la estación']] } },
+        { titulo: '🟧 3. Contracciones', texto: 'zu + dem = zum, zu + der = zur, bei + dem = beim, von + dem = vom, in + dem = im, an + dem = am. Son la forma normal; "zu dem Arzt" suena raro.' },
+        { titulo: '🟨 4. Interferencia: "ir a…"', texto: 'Ciudades y países → nach (nach Berlin); personas y muchos lugares → zu (zum Arzt, zu Maria); dentro de un edificio → in (ins Kino, como chunk). Y el transporte nunca con "in": mit dem Bus, no *im Bus fahren.' }
+      ],
+      resumen: 'aus, bei, mit, nach, von, zu llevan siempre dativo (dem/der/dem/den+n); in/an/auf + dativo responden a Wo?. En A1 se aprenden como chunks: mit dem Bus, zur Arbeit, zum/beim Arzt, nach Hause / zu Hause, im Kino.'
+    },
+    'a1-25': {
+      intro: 'El Perfekt es el pasado de la conversación en alemán, y el examen A1 lo pide para contar algo sencillo (una postal, el fin de semana). El concepto no es nuevo para el hispanohablante —"he comido" existe—, pero en Venezuela casi no se usa al hablar ("comí"); hay que insistir en que "Ich habe gegessen" se traduce normalmente como "comí". La dificultad real son el marco (auxiliar en 2, participio al final) y la elección haben/sein. En A1 basta con 15-20 participios frecuentes.',
+      practica: [
+        { incorrecto: 'Ich habe gegessen eine Pizza.', correcto: 'Ich habe eine Pizza gegessen.' },
+        { incorrecto: 'Wir haben nach Berlin gefahren.', correcto: 'Wir sind nach Berlin gefahren.' },
+        { incorrecto: 'Er hat gearbeitet viel.', correcto: 'Er hat viel gearbeitet.' }
+      ],
+      pasos: [
+        { titulo: '🟦 1. El marco del pasado', texto: '"Ich HABE gestern Deutsch GELERNT." Auxiliar conjugado en posición 2, participio al final y sin cambiar. Mismo esquema que modales y separables: el alumno ya lo conoce.' },
+        { titulo: '🟩 2. Participios frecuentes', texto: 'Regulares: ge- + raíz + -t (gemacht, gekauft, gelernt, gearbeitet). Irregulares: ge- + raíz + -en, a veces con otra vocal (gegessen, getrunken, gesehen, geschlafen, gegangen). Sin ge-: -ieren y be-/ver-/er- (telefoniert, verstanden, bekommen). Separables: eingekauft, angerufen, aufgestanden.' },
+        { titulo: '🟧 3. ¿haben o sein?', texto: 'sein con movimiento de A a B (gehen, fahren, kommen, fliegen), cambio de estado (aufstehen) y bleiben; haben con todo lo demás. Gesto útil: si el cuerpo se desplaza, sein.' },
+        { titulo: '🟨 4. Actividad tipo examen', texto: '"Was hast du am Wochenende gemacht?" en parejas, 3 frases cada uno, y luego una postal de 30 palabras (Schreiben Teil 2). Para sein/haben en pasado, pasar a war/hatte (a1-26).' }
+      ],
+      resumen: 'Perfekt = haben/sein en posición 2 + Partizip II al final. sein con movimiento de lugar, cambio de estado y bleiben; haben con el resto. Es el pasado normal al hablar: "Ich habe gegessen" = comí.'
+    },
+    'a1-26': {
+      intro: 'Con sein y haben el alemán no usa el Perfekt sino el Präteritum, incluso al hablar: "Ich war krank", "Ich hatte keine Zeit". Para el hispanohablante es fácil porque war/hatte cubren a la vez el imperfecto y el indefinido (estaba/estuve, tenía/tuve) y no hay que elegir entre ambos. La única clave formal es que ich y er/sie/es coinciden sin terminación, como en los modales.',
+      practica: [
+        { incorrecto: 'Ich bin gestern krank gewesen.', correcto: 'Ich war gestern krank.' },
+        { incorrecto: 'Ich waren gestern zu Hause.', correcto: 'Ich war gestern zu Hause.' },
+        { incorrecto: 'Wir hatte keine Zeit.', correcto: 'Wir hatten keine Zeit.' }
+      ],
+      pasos: [
+        { titulo: '🟦 1. Tabla', texto: '', tabla: { headers: ['', 'sein', 'haben'], rows: [['ich', 'war', 'hatte'], ['du', 'warst', 'hattest'], ['er/sie/es', 'war', 'hatte'], ['wir', 'waren', 'hatten'], ['ihr', 'wart', 'hattet'], ['sie/Sie', 'waren', 'hatten']] } },
+        { titulo: '🟩 2. Sin elegir aspecto', texto: 'war = era / estaba / fui / estuve; hatte = tenía / tuve. El alumno no tiene que decidir entre imperfecto e indefinido.' },
+        { titulo: '🟧 3. Combinar con el Perfekt', texto: '"Ich war in Berlin und habe viel gesehen." Regla práctica de A1: war/hatte para sein y haben, Perfekt para todos los demás verbos.' },
+        { titulo: '🟨 4. Preguntas útiles', texto: '"Wo warst du gestern?", "Wie war der Urlaub?", "Hattest du Zeit?" — en parejas, respuestas cortas con war/hatte.' }
+      ],
+      resumen: 'sein → war, haben → hatte: el pasado normal de estos dos verbos, también al hablar. ich = er/sie/es (war, hatte). Cubren a la vez el imperfecto y el indefinido español.'
+    },
+    'a1-27': {
+      intro: 'En español una pregunta de sí/no se hace solo con la entonación ("¿Tú vienes?"); en alemán es obligatorio mover el verbo a la posición 1 ("Kommst du?"). Además, el alemán tiene una tercera respuesta que el español no tiene: doch, para decir "sí" a una pregunta negativa ("Hast du keinen Hunger?" — "Doch!"). Ambas cosas aparecen constantemente en el Sprechen Teil 2 (preguntar y responder con tarjetas).',
+      practica: [
+        { incorrecto: 'Du hast Zeit?', correcto: 'Hast du Zeit?' },
+        { incorrecto: 'Kommst du nicht? — Ja, ich komme.', correcto: 'Kommst du nicht? — Doch, ich komme.' },
+        { incorrecto: 'Kannst du kommen morgen?', correcto: 'Kannst du morgen kommen?' }
+      ],
+      pasos: [
+        { titulo: '🟦 1. Verbo en posición 1', texto: '"Wohnst du in Caracas?", "Ist das dein Auto?", "Sprechen Sie Spanisch?". Con modal o separable el marco se mantiene: "Kannst du mir helfen?", "Rufst du mich an?".' },
+        { titulo: '🟩 2. Entonación', texto: 'Ja/Nein-Frage: sube al final ↗. W-Frage (a1-07): baja al final ↘. Practica en pares: "Wo wohnst du? ↘" / "Wohnst du in Berlin? ↗".' },
+        { titulo: '🟧 3. ja / nein / doch', texto: '', tabla: { headers: ['Pregunta', 'Sí', 'No'], rows: [['Hast du Zeit?', 'Ja.', 'Nein.'], ['Hast du keine Zeit?', 'Doch!', 'Nein.'], ['Kommst du nicht mit?', 'Doch, ich komme mit.', 'Nein, ich komme nicht mit.']] } },
+        { titulo: '🟨 4. Actividad tipo examen', texto: 'Tarjetas del Teil 2 (Thema: Essen, Wochenende…): cada alumno formula una pregunta de sí/no con la palabra de su tarjeta y el compañero responde con ja/nein/doch + frase completa.' }
+      ],
+      resumen: 'Ja/Nein-Frage: verbo conjugado en posición 1 + sujeto (Kommst du?), entonación ascendente. A una pregunta negativa, "sí" se dice doch. No basta con la entonación como en español.'
+    },
+    'a1-28': {
+      intro: '"Hay" en español es invariable y no tiene sujeto; el alemán dice "es gibt" + acusativo, con "es" obligatorio y el verbo siempre en singular, también ante plurales. Los errores típicos son omitir es (*Gibt einen Park), concordar con el plural (*Es geben viele Cafés) y olvidar el acusativo masculino (*Es gibt ein Park). Es la estructura básica para describir la ciudad, la casa o un menú.',
+      practica: [
+        { incorrecto: 'In meiner Stadt gibt einen Park.', correcto: 'In meiner Stadt gibt es einen Park.' },
+        { incorrecto: 'Es gibt ein Supermarkt.', correcto: 'Es gibt einen Supermarkt.' },
+        { incorrecto: 'Es geben viele Cafés.', correcto: 'Es gibt viele Cafés.' }
+      ],
+      pasos: [
+        { titulo: '🟦 1. Fórmula fija', texto: 'es gibt + acusativo = hay. Siempre gibt, en singular y en plural. Pregunta: "Gibt es hier eine Apotheke?" Negación: "Es gibt keinen / keine / kein…".' },
+        { titulo: '🟩 2. Solo cambia el masculino', texto: '', tabla: { headers: ['', 'Masc.', 'Fem.', 'Neutro', 'Plural'], rows: [['Es gibt…', 'einen Park', 'eine Bank', 'ein Café', 'viele Cafés'], ['Es gibt kein…', 'keinen Park', 'keine Bank', 'kein Café', 'keine Cafés']] } },
+        { titulo: '🟧 3. V2 con es', texto: 'Si la frase empieza por otro elemento, inversión: "Hier gibt es…", "In meiner Straße gibt es…". "es" nunca desaparece.' },
+        { titulo: '🟨 4. Actividad', texto: '"Meine Stadt": cada alumno describe su ciudad o su barrio con 5 frases con es gibt / es gibt kein…, usando el vocabulario de la lista "vivienda" y "transporte".' }
+      ],
+      resumen: 'es gibt + acusativo = hay. Verbo siempre gibt (también con plural), "es" obligatorio, inversión si algo va en posición 1 (Hier gibt es…). Solo cambia el masculino: einen / keinen.'
     }
   };
 
@@ -333,43 +439,56 @@ window.TEACHER_CLASES = window.TEACHER_CLASES || {};
     return b;
   }
 
-  var NOTA_FINAL = 'Nota para el profesor: esto es repaso final de cierre de curso — no introduzcas matices nuevos, el objetivo es consolidar antes del simulacro.';
-  var NOTA_LIBRE = 'Nota para el profesor: es repaso libre de consolidación de fin de semana — retómalo con ejemplos nuevos, sin añadir contenido nuevo a la regla.';
+  var NOTA_LIBRE = 'Nota para el profesor: día de recuperación del plan — retómala con ejemplos nuevos, sin añadir contenido nuevo a la regla.';
   var NOTA_SIMULACRO = 'Nota para el profesor: repaso puntual y breve antes del simulacro — no es momento de explicar nada nuevo, solo refrescar lo esencial.';
 
+  function repasoPlan(id) {
+    return repaso(id, 'Nota para el profesor: en el plan del alumno hoy toca repasar esta regla (recuperación a D+1) — práctica breve con ejemplos nuevos, sin contenido nuevo.');
+  }
+
+  function consolida(id, desdeDia) {
+    return repaso(id, 'Nota para el profesor: el alumno ya estudió esta regla en el plan el día ' + desdeDia + ' — en clase no la presentes desde cero: resuelve dudas y consolídala con práctica oral.');
+  }
+
+  function day(n, semana, focus, live, reglas) {
+    return { day: n, semana: semana, focus: focus, ruleIds: reglas.map(function (r) { return r.ruleId; }), esClaseEnVivo: live, contenido: { reglas: reglas } };
+  }
+
+  // Mirrors PLANS.a1 (plan.js): one new rule per day; each live class consolidates every
+  // rule the plan introduced since the previous class and never previews later ones.
   window.TEACHER_CLASES.a1 = [
-    { day: 1, semana: 1, focus: 'Artículos definidos + Pronombres personales + Verbos sein y haben', ruleIds: ['a1-01', 'a1-02', 'a1-03'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-01'), base('a1-02'), base('a1-03') ] } },
-    { day: 2, semana: 1, focus: 'Presente verbos regulares + Negación: nicht y kein + Acusativo básico', ruleIds: ['a1-04', 'a1-05', 'a1-06'], esClaseEnVivo: true, contenido: { reglas: [ base('a1-04'), base('a1-05'), base('a1-06') ] } },
-    { day: 3, semana: 1, focus: 'W-Fragen + Orden de palabras + Plurales', ruleIds: ['a1-07', 'a1-08', 'a1-09'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-07'), base('a1-08'), base('a1-09') ] } },
-    { day: 4, semana: 1, focus: 'Artículo indefinido y su negación + Verben mit Vokalwechsel + Possessivartikel', ruleIds: ['a1-10', 'a1-11', 'a1-12'], esClaseEnVivo: true, contenido: { reglas: [ base('a1-10'), base('a1-11'), base('a1-12') ] } },
-    { day: 5, semana: 1, focus: 'Artikel interrogativ und demonstrativ + Personalpronomen: Akkusativ und Dativ + Temporale Präpositionen', ruleIds: ['a1-13', 'a1-14', 'a1-15'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-13'), base('a1-14'), base('a1-15') ] } },
-    { day: 6, semana: 1, focus: 'Hauptsätze verbinden: Position 0 + Komposita + Zusammengesetzte Verben', ruleIds: ['a1-16', 'a1-17', 'a1-18'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-16'), base('a1-17'), base('a1-18') ] } },
-    { day: 7, semana: 1, focus: 'Genusregeln + Verbos separables + Imperativo', ruleIds: ['a1-19', 'a1-20', 'a1-21'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-19'), base('a1-20'), base('a1-21') ] } },
+    day(1, 1, 'Presentarse: pronombres personales', false, [ base('a1-02') ]),
+    day(2, 1, 'Clase: pronombres personales + sein y haben (ich bin…, ich habe…)', true, [ consolida('a1-02', 1), base('a1-03') ]),
+    day(3, 1, 'Presente regular (heißen, kommen, wohnen) + repaso de sein y haben', false, [ base('a1-04'), repasoPlan('a1-03') ]),
+    day(4, 1, 'Clase: presente regular + W-Fragen (Wie heißt du? Woher kommst du?)', true, [ consolida('a1-04', 3), base('a1-07') ]),
+    day(5, 1, 'Ja/Nein-Fragen y doch + repaso de W-Fragen', false, [ base('a1-27'), repasoPlan('a1-07') ]),
+    day(6, 1, 'Orden de palabras (V2) + repaso de Ja/Nein-Fragen', false, [ base('a1-08'), repasoPlan('a1-27') ]),
+    day(7, 1, 'Recuperación semana 1: orden de palabras', false, [ repaso('a1-08', NOTA_LIBRE) ]),
 
-    { day: 8, semana: 2, focus: 'Artículos definidos + Artículo indefinido y su negación + Genusregeln', ruleIds: ['a1-01', 'a1-10', 'a1-19'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-01'), base('a1-10'), base('a1-19') ] } },
-    { day: 9, semana: 2, focus: 'Pronombres personales + Possessivartikel + Personalpronomen: Akkusativ und Dativ', ruleIds: ['a1-02', 'a1-12', 'a1-14'], esClaseEnVivo: true, contenido: { reglas: [ base('a1-02'), base('a1-12'), base('a1-14') ] } },
-    { day: 10, semana: 2, focus: 'Verbos sein y haben + Presente verbos regulares + Verben mit Vokalwechsel', ruleIds: ['a1-03', 'a1-04', 'a1-11'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-03'), base('a1-04'), base('a1-11') ] } },
-    { day: 11, semana: 2, focus: 'Negación: nicht y kein + Acusativo básico + Artikel interrogativ und demonstrativ', ruleIds: ['a1-05', 'a1-06', 'a1-13'], esClaseEnVivo: true, contenido: { reglas: [ base('a1-05'), base('a1-06'), base('a1-13') ] } },
-    { day: 12, semana: 2, focus: 'W-Fragen + Orden de palabras + Hauptsätze verbinden: Position 0', ruleIds: ['a1-07', 'a1-08', 'a1-16'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-07'), base('a1-08'), base('a1-16') ] } },
-    { day: 13, semana: 2, focus: 'Plurales + Temporale Präpositionen + Komposita', ruleIds: ['a1-09', 'a1-15', 'a1-17'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-09'), base('a1-15'), base('a1-17') ] } },
-    { day: 14, semana: 2, focus: 'Zusammengesetzte Verben + Verbos separables + Imperativo', ruleIds: ['a1-18', 'a1-20', 'a1-21'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-18'), base('a1-20'), base('a1-21') ] } },
+    day(8, 2, 'Artículos definidos + repaso de Ja/Nein-Fragen', false, [ base('a1-01'), repasoPlan('a1-27') ]),
+    day(9, 2, 'Clase: Ja/Nein-Fragen, V2 y artículos + ein/kein (qué hay en mi nevera)', true, [ consolida('a1-27', 5), consolida('a1-08', 6), consolida('a1-01', 8), base('a1-10') ]),
+    day(10, 2, 'Acusativo básico (Ich nehme einen Kaffee) + repaso de ein/kein', false, [ base('a1-06'), repasoPlan('a1-10') ]),
+    day(11, 2, 'Clase: acusativo + Modalverben y möchte (pedir con cortesía)', true, [ consolida('a1-06', 10), base('a1-22') ]),
+    day(12, 2, 'nicht y kein + repaso de los modales', false, [ base('a1-05'), repasoPlan('a1-22') ]),
+    day(13, 2, 'Plurales (Was kosten die Äpfel?) + repaso de nicht/kein', false, [ base('a1-09'), repasoPlan('a1-05') ]),
+    day(14, 2, 'Recuperación semana 2: plurales + patrones de género', false, [ repaso('a1-09', NOTA_LIBRE), base('a1-19') ]),
 
-    { day: 15, semana: 3, focus: 'Acusativo aplicado: artículos, artículo indefinido negado y pronombres', ruleIds: ['a1-06', 'a1-10', 'a1-14'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-06'), base('a1-10'), base('a1-14') ] } },
-    { day: 16, semana: 3, focus: 'El marco verbal (Satzklammer): orden de palabras, Position 0 y verbos separables', ruleIds: ['a1-08', 'a1-16', 'a1-20'], esClaseEnVivo: true, contenido: { reglas: [ base('a1-08'), base('a1-16'), base('a1-20') ] } },
-    { day: 17, semana: 3, focus: 'Presente regular vs. cambio vocálico vs. imperativo', ruleIds: ['a1-04', 'a1-11', 'a1-21'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-04'), base('a1-11'), base('a1-21') ] } },
-    { day: 18, semana: 3, focus: 'Negación, posesivos y género gramatical', ruleIds: ['a1-05', 'a1-12', 'a1-19'], esClaseEnVivo: true, contenido: { reglas: [ base('a1-05'), base('a1-12'), base('a1-19') ] } },
-    { day: 19, semana: 3, focus: 'Pronombres interrogativos: wer, wo, welcher y dieser', ruleIds: ['a1-02', 'a1-07', 'a1-13'], esClaseEnVivo: false, contenido: { reglas: [ base('a1-02'), base('a1-07'), base('a1-13') ] } },
-    { day: 20, semana: 3, focus: 'Repaso libre: preposiciones temporales, compuestos y verbos compuestos', ruleIds: ['a1-15', 'a1-17', 'a1-18'], esClaseEnVivo: false, contenido: { reglas: [ repaso('a1-15', NOTA_LIBRE), repaso('a1-17', NOTA_LIBRE), repaso('a1-18', NOTA_LIBRE) ] } },
-    { day: 21, semana: 3, focus: 'Repaso general de cierre de semana: artículos, sein/haben y plurales', ruleIds: ['a1-01', 'a1-03', 'a1-09'], esClaseEnVivo: false, contenido: { reglas: [ repaso('a1-01', NOTA_LIBRE), repaso('a1-03', NOTA_LIBRE), repaso('a1-09', NOTA_LIBRE) ] } },
+    day(15, 3, 'Die Uhrzeit + repaso de nicht/kein', false, [ base('a1-23'), repasoPlan('a1-05') ]),
+    day(16, 3, 'Clase: negación, plurales, género y la hora + preposiciones temporales (am, um, im)', true, [ consolida('a1-05', 12), consolida('a1-09', 13), consolida('a1-19', 14), consolida('a1-23', 15), base('a1-15') ]),
+    day(17, 3, 'Verbos separables (Ich stehe um 7 Uhr auf) + repaso de preposiciones temporales', false, [ base('a1-20'), repasoPlan('a1-15') ]),
+    day(18, 3, 'Clase: verbos separables + Vokalwechsel (du liest, er fährt)', true, [ consolida('a1-20', 17), base('a1-11') ]),
+    day(19, 3, 'Possessivartikel (la familia) + repaso de Vokalwechsel', false, [ base('a1-12'), repasoPlan('a1-11') ]),
+    day(20, 3, 'und, aber, oder, denn (Position 0) + repaso de posesivos', false, [ base('a1-16'), repasoPlan('a1-12') ]),
+    day(21, 3, 'Recuperación semana 3: Position 0 + Komposita', false, [ repaso('a1-16', NOTA_LIBRE), base('a1-17') ]),
 
-    { day: 22, semana: 4, focus: 'Repaso final: artículos definidos, pronombres personales y acusativo básico', ruleIds: ['a1-01', 'a1-02', 'a1-03'], esClaseEnVivo: false, contenido: { reglas: [ repaso('a1-01', NOTA_FINAL), repaso('a1-02', NOTA_FINAL), repaso('a1-03', NOTA_FINAL) ] } },
-    { day: 23, semana: 4, focus: 'Repaso final: presente regular, negación y acusativo básico', ruleIds: ['a1-04', 'a1-05', 'a1-06'], esClaseEnVivo: true, contenido: { reglas: [ repaso('a1-04', NOTA_FINAL), repaso('a1-05', NOTA_FINAL), repaso('a1-06', NOTA_FINAL) ] } },
-    { day: 24, semana: 4, focus: 'Repaso final: W-Fragen, orden de palabras y plurales', ruleIds: ['a1-07', 'a1-08', 'a1-09'], esClaseEnVivo: false, contenido: { reglas: [ repaso('a1-07', NOTA_FINAL), repaso('a1-08', NOTA_FINAL), repaso('a1-09', NOTA_FINAL) ] } },
-    { day: 25, semana: 4, focus: 'Repaso final: artículo indefinido negado, Vokalwechsel y Possessivartikel', ruleIds: ['a1-10', 'a1-11', 'a1-12'], esClaseEnVivo: true, contenido: { reglas: [ repaso('a1-10', NOTA_FINAL), repaso('a1-11', NOTA_FINAL), repaso('a1-12', NOTA_FINAL) ] } },
-    { day: 26, semana: 4, focus: 'Repaso final: artículos interrogativos/demostrativos, Akkusativ und Dativ y preposiciones temporales', ruleIds: ['a1-13', 'a1-14', 'a1-15'], esClaseEnVivo: false, contenido: { reglas: [ repaso('a1-13', NOTA_FINAL), repaso('a1-14', NOTA_FINAL), repaso('a1-15', NOTA_FINAL) ] } },
-    { day: 27, semana: 4, focus: 'Repaso final: Position 0, Komposita y verbos compuestos', ruleIds: ['a1-16', 'a1-17', 'a1-18'], esClaseEnVivo: false, contenido: { reglas: [ repaso('a1-16', NOTA_FINAL), repaso('a1-17', NOTA_FINAL), repaso('a1-18', NOTA_FINAL) ] } },
-    { day: 28, semana: 4, focus: 'Repaso libre: reglas de género, verbos separables e imperativo', ruleIds: ['a1-19', 'a1-20', 'a1-21'], esClaseEnVivo: false, contenido: { reglas: [ repaso('a1-19', NOTA_LIBRE), repaso('a1-20', NOTA_LIBRE), repaso('a1-21', NOTA_LIBRE) ] } },
-    { day: 29, semana: 4, focus: 'Simulacro final A1 (día 1/2): escritura evaluada + Teil 1 oral', ruleIds: ['a1-06'], esClaseEnVivo: false, contenido: { reglas: [ repaso('a1-06', NOTA_SIMULACRO) ] } },
-    { day: 30, semana: 4, focus: 'Simulacro final A1 (día 2/2): los 3 Teile orales completos, puntuación 0-100', ruleIds: ['a1-20'], esClaseEnVivo: false, contenido: { reglas: [ repaso('a1-20', NOTA_SIMULACRO) ] } }
+    day(22, 4, 'es gibt + Akkusativ (mi casa, mi barrio) + repaso de posesivos', false, [ base('a1-28'), repasoPlan('a1-12') ]),
+    day(23, 4, 'Clase: posesivos, Position 0, Komposita y es gibt + preposiciones con dativo (mit dem Bus, in der Küche)', true, [ consolida('a1-12', 19), consolida('a1-16', 20), consolida('a1-17', 21), consolida('a1-28', 22), base('a1-24') ]),
+    day(24, 4, 'Imperativo (Nehmen Sie den Bus! Komm bitte!) + repaso de preposiciones con dativo', false, [ base('a1-21'), repasoPlan('a1-24') ]),
+    day(25, 4, 'Clase: imperativo + Perfekt básico (ich habe gearbeitet, ich bin gefahren)', true, [ consolida('a1-21', 24), base('a1-25') ]),
+    day(26, 4, 'Pronombres en acusativo y dativo + repaso del Perfekt', false, [ base('a1-14'), repasoPlan('a1-25') ]),
+    day(27, 4, 'war y hatte + repaso de pronombres Akk/Dat', false, [ base('a1-26'), repasoPlan('a1-14') ]),
+    day(28, 4, 'welcher / dieser + repaso de war/hatte', false, [ base('a1-13'), repasoPlan('a1-26') ]),
+    day(29, 4, 'Simulacro Goethe A1 (1/2): Hören + Lesen + Schreiben', false, [ repaso('a1-13', NOTA_SIMULACRO) ]),
+    day(30, 4, 'Simulacro Goethe A1 (2/2): Sprechen (3 Teile) + examen mixto de gramática (todas las reglas)', false, [])
   ];
 })();

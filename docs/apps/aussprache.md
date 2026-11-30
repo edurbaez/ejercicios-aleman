@@ -13,3 +13,7 @@ Detail doc split out of the root `CLAUDE.md` (which keeps a one-line index entry
 ## Adding a rule
 
 Append an object to `window.AUSSPRACHE` with an existing `categoria`; cards are grouped by category in `AUSSPRACHE_CATEGORIAS` order and keep array order within a category. No other file needs changes.
+
+## Conventions update (A1 review)
+
+`aproximacion`: `h` = soft aspirated h (air only), `ç` = Ich-Laut (very soft "sh"), `j` = Spanish j only for the Ach-Laut, `ŋ` = «ng». New category `ritmo` ("Acento y pausas": word stress, Knacklaut) plus cards `larga-abierta`, `sin-e-protetica`, `schwa`. Note: the legend in `aussprache.html` (line ~35) still describes the old `j` convention and should be updated to match.

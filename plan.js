@@ -1,361 +1,371 @@
 window.PLANS = {
   a1: [
-    // Semana 1: Saludos + artículos
+    // Semana 1 (días 1-7): sonidos, presentarse (tema: datos personales). 1 regla nueva/día + repaso D+1/D+3/D+7
     {
       day: 1, week: 1,
-      focus: "Artículos definidos + Pronombres personales + Verbos sein y haben",
+      focus: "🎯 Semana 1 — Puedo saludar, decir cómo me llamo, de dónde soy y dónde vivo, deletrear mi nombre y dar mi teléfono. Hoy: los sonidos del alemán + pre-test (sin nota)",
       tasks: [
-        { app: "gramatica.html#a1-01", label: "Gramática: Artículos definidos", minutes: 5 },
-        { app: "gramatica.html#a1-02", label: "Gramática: Pronombres personales", minutes: 5 },
-        { app: "gramatica.html#a1-03", label: "Gramática: Verbos sein y haben", minutes: 5 },
-        { app: "A1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=sms", label: "Escritura: SMS", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A1.html?set=esenciales", label: "🧪 Pre-test (sin nota): abre «esenciales» y responde 10 palabras sin estudiar antes; anota cuántas aciertas", minutes: 5 },
+        { app: "timer.html", label: "🎙️ Pre-test oral (sin nota): pon 1 minuto y graba con tu celular cómo te presentas en alemán, aunque sea «Hallo, ich bin…». Guárdala: la compararás el día 30", minutes: 3 },
+        { app: "aussprache.html", label: "Sonidos: vocales largas y cortas, Umlaute (ä, ö, ü) y ei/ie — escucha cada ejemplo con 🔊 y repítelo", minutes: 10 },
+        { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones» — siguiente bloque de 10, pulsa Leer para oírlas (saludos y despedidas)", minutes: 7 },
+        { app: "gramatica.html#a1-02", label: "Gramática nueva: Pronombres personales — lee la ficha y pulsa 🎯 Practicar", minutes: 6 }
       ]
     },
     {
       day: 2, week: 1,
-      focus: "Presente verbos regulares + Negación: nicht y kein + Acusativo básico",
+      focus: "Puedo decir «ich bin…» y «ich habe…» y deletrear mi nombre con el alfabeto alemán. Día de clase: carga ligera",
       tasks: [
-        { app: "gramatica.html#a1-04", label: "Gramática: Presente verbos regulares", minutes: 5 },
-        { app: "gramatica.html#a1-05", label: "Gramática: Negación: nicht y kein", minutes: 5 },
-        { app: "kasus.html?nivel=a1&caso=Akkusativ&relleno=articulo", label: "Gramática: Acusativo básico", minutes: 5 },
-        { app: "A1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=postal", label: "Escritura: Postal", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche: Fragen und Antworten", minutes: 10 }
+        { app: "A1.html?set=expresiones", label: "Calentamiento SRS: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "aussprache.html", label: "Sonidos: consonantes (ch, sch, z, s, w, v, j) — repite los ejemplos y luego deletrea tu nombre en voz alta", minutes: 8 },
+        { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a1-03", label: "Gramática nueva: Verbos sein y haben — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-02", label: "Repaso espaciado — 🎯 Practicar en cada una: Pronombres personales (ayer)", minutes: 4 }
       ]
     },
     {
       day: 3, week: 1,
-      focus: "W-Fragen + Orden de palabras + Plurales",
+      focus: "Puedo decir cómo me llamo, de dónde soy y dónde vivo (heißen, kommen, wohnen)",
       tasks: [
-        { app: "gramatica.html#a1-07", label: "Gramática: W-Fragen", minutes: 5 },
-        { app: "gramatica.html#a1-08", label: "Gramática: Orden de palabras", minutes: 5 },
-        { app: "gramatica.html#a1-09", label: "Gramática: Plurales", minutes: 5 },
-        { app: "A1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=email", label: "Escritura: E-Mail", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche: Bitte formulieren", minutes: 10 }
+        { app: "A1.html?set=expresiones", label: "Calentamiento SRS: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en A1, escenario 💬 Libre — dile «Stell dich bitte vor» y escucha cómo se presenta (las palabras nuevas te las explica en español)", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20datos%20personales", label: "Palabras nuevas: «tema: datos personales» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: datos personales», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "gramatica.html#a1-04", label: "Gramática nueva: Presente verbos regulares — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-03", label: "Repaso espaciado — 🎯 Practicar en cada una: Verbos sein y haben (ayer)", minutes: 4 },
+        { app: "escritura.html?level=A1&tipo=formular", label: "Escritura: 📋 Formular (Schreiben Teil 1) — lee el texto corto y rellena los 5 datos: Name, Wohnort, Telefonnummer… (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
       ]
     },
     {
       day: 4, week: 1,
-      focus: "Artículo indefinido y su negación + Verben mit Vokalwechsel + Possessivartikel",
+      focus: "Puedo hacer y responder preguntas personales: Wie heißt du? Woher kommst du? Wo wohnst du? Día de clase",
       tasks: [
-        { app: "gramatica.html#a1-10", label: "Gramática: Artículo indefinido y su negación", minutes: 5 },
-        { app: "gramatica.html#a1-11", label: "Gramática: Verben mit Vokalwechsel", minutes: 5 },
-        { app: "gramatica.html#a1-12", label: "Gramática: Possessivartikel", minutes: 5 },
-        { app: "A1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=sms", label: "Escritura: SMS", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20datos%20personales", label: "Calentamiento SRS: abre «tema: datos personales», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20datos%20personales", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: datos personales» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20datos%20personales", label: "Palabras nuevas: «tema: datos personales» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a1-07", label: "Gramática nueva: W-Fragen — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-04", label: "Repaso espaciado — 🎯 Practicar en cada una: Presente verbos regulares (ayer) · Pronombres personales (hace 3 días)", minutes: 4 },
+        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche Teil 1: abre 🗒️ Redemittel y 📖 Ver respuesta modelo, escúchala y luego graba tu presentación (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
       ]
     },
     {
       day: 5, week: 1,
-      focus: "Artikel interrogativ und demonstrativ + Personalpronomen: Akkusativ und Dativ + Temporale Präpositionen",
+      focus: "Puedo preguntar y responder con sí/no (Kommst du aus Venezuela? — Nein, …) y decir números y mi teléfono",
       tasks: [
-        { app: "gramatica.html#a1-13", label: "Gramática: Artikel interrogativ und demonstrativ", minutes: 5 },
-        { app: "gramatica.html#a1-14", label: "Gramática: Personalpronomen: Akkusativ und Dativ", minutes: 5 },
-        { app: "gramatica.html#a1-15", label: "Gramática: Temporale Präpositionen", minutes: 5 },
-        { app: "A1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=postal", label: "Escritura: Postal", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche: Fragen und Antworten", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20datos%20personales", label: "Calentamiento SRS: abre «tema: datos personales», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha números: en el chat de voz A1 pídele «Sag mir bitte fünf Telefonnummern, langsam» y anótalas", minutes: 7 },
+        { app: "A1.html?set=esenciales", label: "Palabras nuevas: «esenciales» — siguiente bloque de 10, pulsa Leer para oírlas (números y pronombres)", minutes: 7 },
+        { app: "aussprache.html", label: "Pronunciación: categoría «Final de palabra» y «Acento y pausas» — repite los ejemplos con 🔊", minutes: 5 },
+        { app: "gramatica.html#a1-27", label: "Gramática nueva: Ja/Nein-Fragen y doch — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-07", label: "Repaso espaciado — 🎯 Practicar en cada una: W-Fragen (ayer) · Verbos sein y haben (hace 3 días)", minutes: 4 },
+        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche Teil 1: preséntate, deletrea tu apellido y di tu número; mira el 📖 modelo antes (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
       ]
     },
     {
       day: 6, week: 1,
-      focus: "Hauptsätze verbinden: Position 0 + Komposita + Zusammengesetzte Verben",
+      focus: "Puedo decir a qué me dedico y poner el verbo en 2.ª posición (Heute arbeite ich…)",
       tasks: [
-        { app: "gramatica.html#a1-16", label: "Gramática: Hauptsätze verbinden: Position 0", minutes: 5 },
-        { app: "gramatica.html#a1-17", label: "Gramática: Komposita", minutes: 5 },
-        { app: "gramatica.html#a1-18", label: "Gramática: Zusammengesetzte Verben", minutes: 5 },
-        { app: "A1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=email", label: "Escritura: E-Mail", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche: Bitte formulieren", minutes: 10 }
+        { app: "A1.html?set=esenciales", label: "Calentamiento SRS: abre «esenciales», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20trabajo%20y%20servicios", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: trabajo y servicios» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20trabajo%20y%20servicios", label: "Palabras nuevas: «tema: trabajo y servicios» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: trabajo y servicios», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "gramatica.html#a1-08", label: "Gramática nueva: Orden de palabras — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-27", label: "Repaso espaciado — 🎯 Practicar en cada una: Ja/Nein-Fragen y doch (ayer) · Presente verbos regulares (hace 3 días)", minutes: 4 },
+        { app: "escritura.html?level=A1&tipo=email&tema=contarle%20a%20un%20amigo%20nuevo%20qui%C3%A9n%20eres%20y%20a%20qu%C3%A9%20te%20dedicas", label: "Escritura: e-mail breve sobre ti y tu trabajo o estudios (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
       ]
     },
     {
       day: 7, week: 1,
-      focus: "Genusregeln + Verbos separables + Imperativo",
+      focus: "🔄 Día de recuperación (sin regla nueva). Kann-Check semana 1: ¿puedo presentarme, deletrear mi nombre y dar mi número? Si no, repite la tarea de ese día",
       tasks: [
-        { app: "gramatica.html#a1-19", label: "Gramática: Genusregeln", minutes: 5 },
-        { app: "gramatica.html#a1-20", label: "Gramática: Verbos separables", minutes: 5 },
-        { app: "gramatica.html#a1-21", label: "Gramática: Imperativo", minutes: 5 },
-        { app: "A1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=sms", label: "Escritura: SMS", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 1–6 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 8 },
+        { app: "A1.html?set=tema%3A%20datos%20personales", label: "Repaso SRS grande: abre «tema: datos personales», añade «expresiones» y «esenciales», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "gramatica.html#a1-08", label: "Repaso espaciado — 🎯 Practicar en cada una: Orden de palabras (ayer) · W-Fragen (hace 3 días)", minutes: 4 },
+        { app: "chat-voz.html", label: "Conversación libre (sin presión): chat de voz A1, 💬 Libre — preséntate y deja que te haga preguntas", minutes: 8 }
       ]
     },
-    // Semana 2: consolidación temática (familias de reglas relacionadas)
+    // Semana 2 (días 8-14): comer, beber y comprar (tema: comida y bebida, ropa y compras)
     {
       day: 8, week: 2,
-      focus: "Artículos definidos + Artículo indefinido y su negación + Genusregeln",
+      focus: "🎯 Semana 2 — Puedo pedir en una cafetería, decir qué como y bebo, preguntar precios y comprar. Hoy: der/die/das con la comida",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a1-01", label: "Gramática: Artículos definidos", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=a1-10", label: "Gramática: Artículo indefinido y su negación", minutes: 5 },
-        { app: "gramatica.html#a1-19", label: "Gramática: Genusregeln", minutes: 5 },
-        { app: "A1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=postal", label: "Escritura: Postal", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche: Fragen und Antworten", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20trabajo%20y%20servicios", label: "Calentamiento SRS: abre «tema: trabajo y servicios», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20comida%20y%20bebida", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: comida y bebida» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Palabras nuevas: «tema: comida y bebida» — siguiente bloque de 10, pulsa Leer para oírlas (fíjate en el artículo de cada palabra)", minutes: 7 },
+        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: comida y bebida», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "gramatica.html#a1-01", label: "Gramática nueva: Artículos definidos — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-27", label: "Repaso espaciado — 🎯 Practicar en cada una: Ja/Nein-Fragen y doch (hace 3 días) · Pronombres personales (hace 1 semana)", minutes: 4 },
+        { app: "escritura.html?level=A1&tipo=sms&tema=decirle%20a%20un%20amigo%20qu%C3%A9%20comes%20y%20bebes%20normalmente", label: "Escritura: mensaje corto sobre lo que comes y bebes (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
       ]
     },
     {
       day: 9, week: 2,
-      focus: "Pronombres personales + Possessivartikel + Personalpronomen: Akkusativ und Dativ",
+      focus: "Puedo decir qué hay y qué no hay en mi nevera: ein / kein. Día de clase",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a1-02", label: "Gramática: Pronombres personales", minutes: 5 },
-        { app: "gramatica.html#a1-12", label: "Gramática: Possessivartikel", minutes: 5 },
-        { app: "gramatica.html#a1-14", label: "Gramática: Personalpronomen: Akkusativ und Dativ", minutes: 5 },
-        { app: "A1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=email", label: "Escritura: E-Mail", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche: Bitte formulieren", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Calentamiento SRS: abre «tema: comida y bebida», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz A1, escenario ☕ Cafetería — deja que el mesero te ofrezca cosas y escucha sin leer el texto", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Palabras nuevas: «tema: comida y bebida» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a1-10", label: "Gramática nueva: Artículo indefinido y su negación — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-01", label: "Repaso espaciado — 🎯 Practicar en cada una: Artículos definidos (ayer) · Orden de palabras (hace 3 días) · Verbos sein y haben (hace 1 semana)", minutes: 4 },
+        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche Teil 2: mira 🗒️ Redemittel, escucha el 📖 modelo y luego pregunta y responde con las tarjetas (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
       ]
     },
     {
       day: 10, week: 2,
-      focus: "Verbos sein y haben + Presente verbos regulares + Verben mit Vokalwechsel",
+      focus: "Puedo decir qué tomo o compro: Ich nehme einen Kaffee, ich kaufe einen Apfel (Akkusativ)",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a1-03", label: "Gramática: Verbos sein y haben", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=a1-04", label: "Gramática: Presente verbos regulares", minutes: 5 },
-        { app: "gramatica.html#a1-11", label: "Gramática: Verben mit Vokalwechsel", minutes: 5 },
-        { app: "A1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=sms", label: "Escritura: SMS", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Calentamiento SRS: abre «tema: comida y bebida», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=A1", label: "Lectura A1 (Leseverstehen): obtén un texto y resuélvelo — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
+        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Palabras nuevas: «tema: comida y bebida» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: comida y bebida», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "gramatica.html#a1-06", label: "Gramática nueva: Acusativo básico — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-10", label: "Repaso espaciado — 🎯 Practicar en cada una: Artículo indefinido y su negación (ayer) · Presente verbos regulares (hace 1 semana)", minutes: 4 },
+        { app: "kasus.html?nivel=a1&caso=Akkusativ&relleno=articulo", label: "Práctica aplicada: kasus A1, Akkusativ, artículos (der → den, ein → einen)", minutes: 4 }
       ]
     },
     {
       day: 11, week: 2,
-      focus: "Negación: nicht y kein + Acusativo básico + Artikel interrogativ und demonstrativ",
+      focus: "Puedo pedir con cortesía: Ich möchte…, Kann ich…?, Ich muss… Día de clase",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a1-05", label: "Gramática: Negación: nicht y kein", minutes: 5 },
-        { app: "kasus.html?nivel=a1&caso=Akkusativ&relleno=articulo", label: "Gramática: Acusativo básico", minutes: 5 },
-        { app: "gramatica.html#a1-13", label: "Gramática: Artikel interrogativ und demonstrativ", minutes: 5 },
-        { app: "A1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=postal", label: "Escritura: Postal", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche: Fragen und Antworten", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Calentamiento SRS: abre «tema: comida y bebida», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha y pide: chat de voz A1, ☕ Cafetería — pide algo con «Ich möchte…, bitte»", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20ropa%20y%20compras", label: "Palabras nuevas: «tema: ropa y compras» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a1-22", label: "Gramática nueva: Modalverben y möchte — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-06", label: "Repaso espaciado — 🎯 Practicar en cada una: Acusativo básico (ayer) · Artículos definidos (hace 3 días) · W-Fragen (hace 1 semana)", minutes: 4 },
+        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche Teil 3: pide cosas con Ich möchte… / Können Sie bitte…? — mira 🗒️ Redemittel y el 📖 modelo antes de grabar (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
       ]
     },
     {
       day: 12, week: 2,
-      focus: "W-Fragen + Orden de palabras + Hauptsätze verbinden: Position 0",
+      focus: "Puedo decir lo que no quiero o no tengo: nicht / kein",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a1-07", label: "Gramática: W-Fragen", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=a1-08", label: "Gramática: Orden de palabras", minutes: 5 },
-        { app: "gramatica.html#a1-16", label: "Gramática: Hauptsätze verbinden: Position 0", minutes: 5 },
-        { app: "A1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=email", label: "Escritura: E-Mail", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche: Bitte formulieren", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20ropa%20y%20compras", label: "Calentamiento SRS: abre «tema: ropa y compras», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20ropa%20y%20compras", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: ropa y compras» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20ropa%20y%20compras", label: "Palabras nuevas: «tema: ropa y compras» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: ropa y compras», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "gramatica.html#a1-05", label: "Gramática nueva: Negación: nicht y kein — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-22", label: "Repaso espaciado — 🎯 Practicar en cada una: Modalverben y möchte (ayer) · Artículo indefinido y su negación (hace 3 días) · Ja/Nein-Fragen y doch (hace 1 semana)", minutes: 4 },
+        { app: "chat-voz.html", label: "Roleplay: chat de voz A1, escenario 🛒 Supermercado — pregunta «Was kostet…?» y di qué no necesitas", minutes: 8 }
       ]
     },
     {
       day: 13, week: 2,
-      focus: "Plurales + Temporale Präpositionen + Komposita",
+      focus: "Puedo hablar de varias cosas (plurales) y preguntar precios: Was kosten die Äpfel?",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a1-09", label: "Gramática: Plurales", minutes: 5 },
-        { app: "gramatica.html#a1-15", label: "Gramática: Temporale Präpositionen", minutes: 5 },
-        { app: "gramatica.html#a1-17", label: "Gramática: Komposita", minutes: 5 },
-        { app: "A1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=sms", label: "Escritura: SMS", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20ropa%20y%20compras", label: "Calentamiento SRS: abre «tema: ropa y compras», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=A1", label: "Lectura A1 (Leseverstehen): obtén un texto y resuélvelo — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
+        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Palabras nuevas: «tema: comida y bebida» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a1-09", label: "Gramática nueva: Plurales — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-05", label: "Repaso espaciado — 🎯 Practicar en cada una: Negación: nicht y kein (ayer) · Acusativo básico (hace 3 días) · Orden de palabras (hace 1 semana)", minutes: 4 },
+        { app: "escritura.html?level=A1&tipo=email&tema=invitar%20a%20un%20amigo%20a%20comer%20en%20tu%20casa%20y%20decirle%20qu%C3%A9%20hay%20de%20comer", label: "Escritura: e-mail de invitación a comer (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
       ]
     },
     {
       day: 14, week: 2,
-      focus: "Zusammengesetzte Verben + Verbos separables + Imperativo",
+      focus: "🔄 Día de recuperación (sin regla nueva). Kann-Check semana 2: ¿puedo pedir en una cafetería, preguntar un precio y decir qué no quiero?",
       tasks: [
-        { app: "gramatica.html#a1-18", label: "Gramática: Zusammengesetzte Verben", minutes: 5 },
-        { app: "gramatica.html#a1-20", label: "Gramática: Verbos separables", minutes: 5 },
-        { app: "gramatica.html#a1-21", label: "Gramática: Imperativo", minutes: 5 },
-        { app: "A1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=postal", label: "Escritura: Postal", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche: Fragen und Antworten", minutes: 10 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 8–13 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 8 },
+        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Repaso SRS grande: abre «tema: comida y bebida», añade «tema: ropa y compras», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "gramatica.html#a1-09", label: "Repaso espaciado — 🎯 Practicar en cada una: Plurales (ayer) · Modalverben y möchte (hace 3 días)", minutes: 4 },
+        { app: "gramatica.html#a1-19", label: "💡 Consejo opcional: Genusregeln — trucos para adivinar der/die/das (no hace falta memorizarlo)", minutes: 3 },
+        { app: "lectura veloz.html?level=A1", label: "Lectura A1 (Leseverstehen): obtén un texto y resuélvelo — 🧪 mini-simulacro Lesen: ahora sí con ⏱️ Modo examen activado", minutes: 8 }
       ]
     },
-    // Semana 3: consolidación de los 10 puntos gramaticales de A1
+    // Semana 3 (días 15-21): hora, rutina, citas, familia y tiempo libre
     {
       day: 15, week: 3,
-      focus: "Acusativo aplicado: artículos, artículo indefinido negado y pronombres",
+      focus: "🎯 Semana 3 — Puedo decir la hora, contar mi rutina, quedar con alguien y hablar de mi familia y mi tiempo libre. Hoy: Wie spät ist es?",
       tasks: [
-        { app: "kasus.html?nivel=a1&caso=Akkusativ&relleno=articulo", label: "Gramática: Acusativo básico", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=a1-10", label: "Gramática: Artículo indefinido y su negación", minutes: 5 },
-        { app: "gramatica.html#a1-14", label: "Gramática: Personalpronomen: Akkusativ und Dativ", minutes: 5 },
-        { app: "A1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=email", label: "Escritura: E-Mail", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche: Bitte formulieren", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20ropa%20y%20compras", label: "Calentamiento SRS: abre «tema: ropa y compras», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha horas: en el chat de voz A1 pídele «Sag mir bitte fünf Uhrzeiten» y anótalas", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20hora%20y%20calendario", label: "Palabras nuevas: «tema: hora y calendario» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: hora y calendario», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "gramatica.html#a1-23", label: "Gramática nueva: Die Uhrzeit — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-05", label: "Repaso espaciado — 🎯 Practicar en cada una: Negación: nicht y kein (hace 3 días) · Artículos definidos (hace 1 semana)", minutes: 4 },
+        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche Teil 2: pregunta y responde con las tarjetas; usa Wann…? / Um wie viel Uhr…? (desde esta semana ya puedes mirar la nota)", minutes: 8 }
       ]
     },
     {
       day: 16, week: 3,
-      focus: "El marco verbal (Satzklammer): orden de palabras, Position 0 y verbos separables",
+      focus: "Puedo decir cuándo hago algo: am Montag, um 8 Uhr, im Juli. Día de clase",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a1-08", label: "Gramática: Orden de palabras", minutes: 5 },
-        { app: "gramatica.html#a1-16", label: "Gramática: Hauptsätze verbinden: Position 0", minutes: 5 },
-        { app: "gramatica.html#a1-20", label: "Gramática: Verbos separables", minutes: 5 },
-        { app: "A1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=sms", label: "Escritura: SMS", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20hora%20y%20calendario", label: "Calentamiento SRS: abre «tema: hora y calendario», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20hora%20y%20calendario", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: hora y calendario» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20hora%20y%20calendario", label: "Palabras nuevas: «tema: hora y calendario» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a1-15", label: "Gramática nueva: Temporale Präpositionen — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-23", label: "Repaso espaciado — 🎯 Practicar en cada una: Die Uhrzeit (ayer) · Plurales (hace 3 días) · Artículo indefinido y su negación (hace 1 semana)", minutes: 4 },
+        { app: "escritura.html?level=A1&tipo=sms&tema=proponerle%20a%20un%20amigo%20una%20cita%3A%20qu%C3%A9%20d%C3%ADa%20y%20a%20qu%C3%A9%20hora", label: "Escritura: mensaje corto para quedar con un amigo (día y hora)", minutes: 8 }
       ]
     },
     {
       day: 17, week: 3,
-      focus: "Presente regular vs. cambio vocálico vs. imperativo",
+      focus: "Puedo contar mi rutina: Ich stehe um 7 Uhr auf (verbos separables)",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a1-04", label: "Gramática: Presente verbos regulares", minutes: 5 },
-        { app: "gramatica.html#a1-11", label: "Gramática: Verben mit Vokalwechsel", minutes: 5 },
-        { app: "gramatica.html#a1-21", label: "Gramática: Imperativo", minutes: 5 },
-        { app: "A1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=postal", label: "Escritura: Postal", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche: Fragen und Antworten", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20hora%20y%20calendario", label: "Calentamiento SRS: abre «tema: hora y calendario», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz A1, 💬 Libre — pídele «Erzähl mir bitte deinen Tag» y escucha su rutina", minutes: 7 },
+        { app: "A1.html?set=verbos%20separables", label: "Palabras nuevas: «verbos separables» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «verbos separables», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "gramatica.html#a1-20", label: "Gramática nueva: Verbos separables — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-15", label: "Repaso espaciado — 🎯 Practicar en cada una: Temporale Präpositionen (ayer) · Acusativo básico (hace 1 semana)", minutes: 4 },
+        { app: "escritura.html?level=A1&tipo=email&tema=contarle%20a%20un%20amigo%20tu%20rutina%20de%20un%20d%C3%ADa%20normal", label: "Escritura: e-mail sobre tu rutina diaria (solo presente)", minutes: 8 }
       ]
     },
     {
       day: 18, week: 3,
-      focus: "Negación, posesivos y género gramatical",
+      focus: "Puedo hablar de lo que hago en mi tiempo libre: Ich lese, du liest, er fährt… Día de clase",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a1-05", label: "Gramática: Negación: nicht y kein", minutes: 5 },
-        { app: "gramatica.html#a1-12", label: "Gramática: Possessivartikel", minutes: 5 },
-        { app: "gramatica.html#a1-19", label: "Gramática: Genusregeln", minutes: 5 },
-        { app: "A1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=email", label: "Escritura: E-Mail", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche: Bitte formulieren", minutes: 10 }
+        { app: "A1.html?set=verbos%20separables", label: "Calentamiento SRS: abre «verbos separables», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20tiempo%20libre", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: tiempo libre» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20tiempo%20libre", label: "Palabras nuevas: «tema: tiempo libre» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a1-11", label: "Gramática nueva: Verben mit Vokalwechsel — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-20", label: "Repaso espaciado — 🎯 Practicar en cada una: Verbos separables (ayer) · Die Uhrzeit (hace 3 días) · Modalverben y möchte (hace 1 semana)", minutes: 4 },
+        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche Teil 2: pregunta y responde con las tarjetas sobre tiempo libre y hobbies", minutes: 8 }
       ]
     },
     {
       day: 19, week: 3,
-      focus: "Pronombres interrogativos: wer, wo, welcher y dieser",
+      focus: "Puedo presentar a mi familia: mein Bruder, meine Mutter, unsere Kinder",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a1-02", label: "Gramática: Pronombres personales", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=a1-07", label: "Gramática: W-Fragen", minutes: 5 },
-        { app: "gramatica.html#a1-13", label: "Gramática: Artikel interrogativ und demonstrativ", minutes: 5 },
-        { app: "A1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=sms", label: "Escritura: SMS", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20tiempo%20libre", label: "Calentamiento SRS: abre «tema: tiempo libre», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz A1, 💬 Libre — pídele que te hable de su familia", minutes: 7 },
+        { app: "A1.html?set=sustantivos", label: "Palabras nuevas: «sustantivos» — siguiente bloque de 10, pulsa Leer para oírlas (personas y familia)", minutes: 7 },
+        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: tiempo libre», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "gramatica.html#a1-12", label: "Gramática nueva: Possessivartikel — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-11", label: "Repaso espaciado — 🎯 Practicar en cada una: Verben mit Vokalwechsel (ayer) · Temporale Präpositionen (hace 3 días) · Negación: nicht y kein (hace 1 semana)", minutes: 4 },
+        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche Teil 1: preséntate y presenta también a tu familia (mein Mann, meine Schwester…)", minutes: 8 }
       ]
     },
     {
       day: 20, week: 3,
-      focus: "Repaso libre: preposiciones temporales, compuestos y verbos compuestos",
+      focus: "Puedo unir frases con und, aber, oder, denn (Ich komme nicht, denn ich bin krank)",
       tasks: [
-        { app: "gramatica.html#a1-15", label: "Gramática: Temporale Präpositionen", minutes: 5 },
-        { app: "gramatica.html#a1-17", label: "Gramática: Komposita", minutes: 5 },
-        { app: "gramatica.html#a1-18", label: "Gramática: Zusammengesetzte Verben", minutes: 5 },
-        { app: "A1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=postal", label: "Escritura: Postal", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche: Fragen und Antworten", minutes: 10 }
+        { app: "A1.html?set=sustantivos", label: "Calentamiento SRS: abre «sustantivos», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=A1", label: "Lectura A1 (Leseverstehen): obtén un texto y resuélvelo — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
+        { app: "A1.html?set=tema%3A%20tiempo%20libre", label: "Palabras nuevas: «tema: tiempo libre» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: tiempo libre», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "gramatica.html#a1-16", label: "Gramática nueva: Hauptsätze verbinden: Position 0 — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-12", label: "Repaso espaciado — 🎯 Practicar en cada una: Possessivartikel (ayer) · Verbos separables (hace 3 días) · Plurales (hace 1 semana)", minutes: 4 },
+        { app: "escritura.html?level=A1&tipo=sms&tema=cancelar%20una%20cita%20con%20un%20amigo%20y%20explicar%20por%20qu%C3%A9", label: "Escritura: mensaje corto cancelando una cita (usa denn / aber)", minutes: 8 }
       ]
     },
     {
       day: 21, week: 3,
-      focus: "Repaso general de cierre de semana: artículos, sein/haben y plurales",
+      focus: "🔄 Día de recuperación (sin regla nueva). Kann-Check semana 3: ¿puedo decir la hora, quedar con alguien y contar mi rutina?",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a1-01", label: "Gramática: Artículos definidos", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=a1-03", label: "Gramática: Verbos sein y haben", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=a1-09", label: "Gramática: Plurales", minutes: 5 },
-        { app: "A1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=email", label: "Escritura: E-Mail", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche: Bitte formulieren", minutes: 10 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 15–20 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 8 },
+        { app: "A1.html?set=tema%3A%20hora%20y%20calendario", label: "Repaso SRS grande: abre «tema: hora y calendario», añade «tema: tiempo libre» y «verbos separables», pulsa SRS y repasa todo", minutes: 8 },
+        { app: "gramatica.html#a1-16", label: "Repaso espaciado — 🎯 Practicar en cada una: Hauptsätze verbinden: Position 0 (ayer) · Verben mit Vokalwechsel (hace 3 días)", minutes: 4 },
+        { app: "gramatica.html#a1-17", label: "💡 Consejo opcional: Komposita — cómo se leen las palabras compuestas (no hace falta memorizarlo)", minutes: 3 },
+        { app: "chat-voz.html", label: "🎧 Mini-simulacro Hören (sustituto, aún no hay herramienta Hören): chat de voz A1, 🚉 Estación — escucha horarios y andenes sin leer el texto y anótalos", minutes: 10 }
       ]
     },
-    // Semana 4: repaso final secuencial + simulacro
+    // Semana 4 (días 22-28): vivienda, ciudad, transporte y pasado (Perfekt, war/hatte); 29-30 simulacro Goethe A1
     {
       day: 22, week: 4,
-      focus: "Repaso final: artículos definidos, pronombres personales y acusativo básico",
+      focus: "🎯 Semana 4 — Puedo describir mi casa y mi barrio, preguntar dónde está algo, moverme en transporte, dar instrucciones y contar qué hice. Hoy: Es gibt…",
       tasks: [
-        { app: "gramatica.html#a1-01", label: "Gramática: Artículos definidos", minutes: 5 },
-        { app: "gramatica.html#a1-02", label: "Gramática: Pronombres personales", minutes: 5 },
-        { app: "gramatica.html#a1-03", label: "Gramática: Verbos sein y haben", minutes: 5 },
-        { app: "A1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=sms", label: "Escritura: SMS", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20tiempo%20libre", label: "Calentamiento SRS: abre «tema: tiempo libre», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20vivienda", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: vivienda» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20vivienda", label: "Palabras nuevas: «tema: vivienda» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: vivienda», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "gramatica.html#a1-28", label: "Gramática nueva: es gibt + Akkusativ — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-12", label: "Repaso espaciado — 🎯 Practicar en cada una: Possessivartikel (hace 3 días) · Die Uhrzeit (hace 1 semana)", minutes: 4 },
+        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche Teil 2: pregunta y responde con las tarjetas; usa Gibt es…? / Es gibt…", minutes: 8 }
       ]
     },
     {
       day: 23, week: 4,
-      focus: "Repaso final: presente regular, negación y acusativo básico",
+      focus: "Puedo decir dónde está algo y cómo voy: in der Küche, auf dem Tisch, mit dem Bus. Día de clase",
       tasks: [
-        { app: "gramatica.html#a1-04", label: "Gramática: Presente verbos regulares", minutes: 5 },
-        { app: "gramatica.html#a1-05", label: "Gramática: Negación: nicht y kein", minutes: 5 },
-        { app: "kasus.html?nivel=a1&caso=Akkusativ&relleno=articulo", label: "Gramática: Acusativo básico", minutes: 5 },
-        { app: "A1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=postal", label: "Escritura: Postal", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche: Fragen und Antworten", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20vivienda", label: "Calentamiento SRS: abre «tema: vivienda», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz A1, escenario 🏠 de vivienda — pregunta cómo es la vivienda y escucha la descripción", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20transporte%20y%20viajes", label: "Palabras nuevas: «tema: transporte y viajes» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a1-24", label: "Gramática nueva: Präpositionen mit Dativ — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-28", label: "Repaso espaciado — 🎯 Practicar en cada una: es gibt + Akkusativ (ayer) · Hauptsätze verbinden: Position 0 (hace 3 días) · Temporale Präpositionen (hace 1 semana)", minutes: 4 },
+        { app: "escritura.html?level=A1&tipo=nachricht-formell&tema=escribirle%20al%20due%C3%B1o%20del%20apartamento%3A%20algo%20no%20funciona%20en%20la%20vivienda%20y%20pides%20una%20cita", label: "Escritura: ✉️ mensaje semiformal (Sie) al dueño del apartamento — Sehr geehrte… / Mit freundlichen Grüßen", minutes: 8 }
       ]
     },
     {
       day: 24, week: 4,
-      focus: "Repaso final: W-Fragen, orden de palabras y plurales",
+      focus: "Puedo dar y entender instrucciones: Nehmen Sie den Bus! Komm bitte!",
       tasks: [
-        { app: "gramatica.html#a1-07", label: "Gramática: W-Fragen", minutes: 5 },
-        { app: "gramatica.html#a1-08", label: "Gramática: Orden de palabras", minutes: 5 },
-        { app: "gramatica.html#a1-09", label: "Gramática: Plurales", minutes: 5 },
-        { app: "A1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=email", label: "Escritura: E-Mail", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche: Bitte formulieren", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20transporte%20y%20viajes", label: "Calentamiento SRS: abre «tema: transporte y viajes», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=A1", label: "Lectura A1 (Leseverstehen): obtén un texto y resuélvelo — busca los avisos y carteles; sin ⏱️ Modo examen", minutes: 8 },
+        { app: "A1.html?set=tema%3A%20transporte%20y%20viajes", label: "Palabras nuevas: «tema: transporte y viajes» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a1-21", label: "Gramática nueva: Imperativo — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-24", label: "Repaso espaciado — 🎯 Practicar en cada una: Präpositionen mit Dativ (ayer) · Verbos separables (hace 1 semana)", minutes: 4 },
+        { app: "kasus.html?nivel=a1&caso=Dativ&relleno=articulo", label: "Práctica aplicada: kasus A1, Dativ, artículos (mit dem, in der, bei den…)", minutes: 4 },
+        { app: "chat-voz.html", label: "Roleplay: chat de voz A1, 🚉 Estación — pregunta qué tren o bus tomar y entiende las instrucciones", minutes: 8 }
       ]
     },
     {
       day: 25, week: 4,
-      focus: "Repaso final: artículo indefinido negado, Vokalwechsel y Possessivartikel",
+      focus: "Puedo decir qué hice: Ich habe gearbeitet, ich bin gefahren (Perfekt básico). Día de clase",
       tasks: [
-        { app: "gramatica.html#a1-10", label: "Gramática: Artículo indefinido y su negación", minutes: 5 },
-        { app: "gramatica.html#a1-11", label: "Gramática: Verben mit Vokalwechsel", minutes: 5 },
-        { app: "gramatica.html#a1-12", label: "Gramática: Possessivartikel", minutes: 5 },
-        { app: "A1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=sms", label: "Escritura: SMS", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A1.html?set=tema%3A%20transporte%20y%20viajes", label: "Calentamiento SRS: abre «tema: transporte y viajes», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=A1", label: "Lectura A1 (Leseverstehen): obtén un texto y resuélvelo — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
+        { app: "A1.html?set=verbos", label: "Palabras nuevas: «verbos» — siguiente bloque de 10, pulsa Leer para oírlas (los más frecuentes en Perfekt: machen, arbeiten, fahren, essen…)", minutes: 7 },
+        { app: "gramatica.html#a1-25", label: "Gramática nueva: Perfekt (básico) — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-21", label: "Repaso espaciado — 🎯 Practicar en cada una: Imperativo (ayer) · es gibt + Akkusativ (hace 3 días) · Verben mit Vokalwechsel (hace 1 semana)", minutes: 4 },
+        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche Teil 3: pide cosas y reacciona (Können Sie bitte…? / Ja, gern. / Tut mir leid…)", minutes: 8 }
       ]
     },
     {
       day: 26, week: 4,
-      focus: "Repaso final: artículos interrogativos/demostrativos, Akkusativ und Dativ y preposiciones temporales",
+      focus: "Puedo contar mi fin de semana con 5–6 verbos en Perfekt y uso mich / dich / ihm / ihr",
       tasks: [
-        { app: "gramatica.html#a1-13", label: "Gramática: Artikel interrogativ und demonstrativ", minutes: 5 },
-        { app: "gramatica.html#a1-14", label: "Gramática: Personalpronomen: Akkusativ und Dativ", minutes: 5 },
-        { app: "gramatica.html#a1-15", label: "Gramática: Temporale Präpositionen", minutes: 5 },
-        { app: "A1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=postal", label: "Escritura: Postal", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche: Fragen und Antworten", minutes: 10 }
+        { app: "A1.html?set=verbos", label: "Calentamiento SRS: abre «verbos», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A1&lista=verbos", label: "Lectura con audio: ✨ genera un texto A1 con la lista «verbos» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A1.html?set=verbos", label: "Palabras nuevas: «verbos» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «verbos», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "gramatica.html#a1-14", label: "Gramática nueva: Personalpronomen: Akkusativ und Dativ — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-25", label: "Repaso espaciado — 🎯 Practicar en cada una: Perfekt (básico) (ayer) · Präpositionen mit Dativ (hace 3 días) · Possessivartikel (hace 1 semana)", minutes: 4 },
+        { app: "escritura.html?level=A1&tipo=postal&tema=contar%20un%20fin%20de%20semana%20o%20un%20viaje%20corto", label: "Escritura: postal breve contando tu fin de semana (Ich habe… / Ich bin…)", minutes: 8 }
       ]
     },
     {
       day: 27, week: 4,
-      focus: "Repaso final: Position 0, Komposita y verbos compuestos",
+      focus: "Puedo decir dónde estuve y cómo estaba: Ich war in Caracas, ich hatte keine Zeit",
       tasks: [
-        { app: "gramatica.html#a1-16", label: "Gramática: Hauptsätze verbinden: Position 0", minutes: 5 },
-        { app: "gramatica.html#a1-17", label: "Gramática: Komposita", minutes: 5 },
-        { app: "gramatica.html#a1-18", label: "Gramática: Zusammengesetzte Verben", minutes: 5 },
-        { app: "A1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=email", label: "Escritura: E-Mail", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche: Bitte formulieren", minutes: 10 }
+        { app: "A1.html?set=verbos", label: "Calentamiento SRS: abre «verbos», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20transporte%20y%20viajes", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: transporte y viajes» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A1.html?set=palabras%20funcionales", label: "Palabras nuevas: «palabras funcionales» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a1-26", label: "Gramática nueva: Präteritum: war y hatte — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-14", label: "Repaso espaciado — 🎯 Practicar en cada una: Personalpronomen: Akkusativ und Dativ (ayer) · Imperativo (hace 3 días) · Hauptsätze verbinden: Position 0 (hace 1 semana)", minutes: 4 },
+        { app: "kasus.html?nivel=a1&caso=Todos&relleno=pronombre", label: "Práctica aplicada: kasus A1, pronombres (mich, dir, ihn, ihm…)", minutes: 4 },
+        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche Teil 2: pregunta y responde con las tarjetas; si sale, cuenta algo con war / hatte o Perfekt", minutes: 8 }
       ]
     },
     {
       day: 28, week: 4,
-      focus: "Repaso libre: reglas de género, verbos separables e imperativo",
+      focus: "Puedo preguntar y señalar: Welcher Bus? — Dieser! Ensayo de escritura con tiempo antes del simulacro",
       tasks: [
-        { app: "gramatica.html#a1-19", label: "Gramática: Genusregeln", minutes: 5 },
-        { app: "gramatica.html#a1-20", label: "Gramática: Verbos separables", minutes: 5 },
-        { app: "gramatica.html#a1-21", label: "Gramática: Imperativo", minutes: 5 },
-        { app: "A1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=sms", label: "Escritura: SMS", minutes: 15 },
-        { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A1.html?set=palabras%20funcionales", label: "Repaso SRS grande: abre «palabras funcionales», añade los temas de las 4 semanas, pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "chat-voz.html", label: "Escucha y pregunta: chat de voz A1, 🛒 Supermercado — pregunta «Welcher…? / Welche…?» por los productos", minutes: 7 },
+        { app: "gramatica.html#a1-13", label: "Gramática nueva: Artikel interrogativ und demonstrativ — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
+        { app: "gramatica.html#a1-26", label: "Repaso espaciado — 🎯 Practicar en cada una: Präteritum: war y hatte (ayer) · Perfekt (básico) (hace 3 días)", minutes: 4 },
+        { app: "escritura.html?level=A1&tipo=aleatorio", label: "✍️ Ensayo con tiempo: tarea de escritura A1 aleatoria en 20 min (ponte un cronómetro en timer.html)", minutes: 15 }
       ]
     },
     {
       day: 29, week: 4,
-      focus: "Simulacro final A1 (día 1/2): escritura evaluada + Teil 1 oral",
+      focus: "🎓 Simulacro Goethe A1 (1/2): Hören + Lesen + Schreiben, como en el examen escrito (≈65 min)",
       tasks: [
-        { app: "gramatica.html#a1-06", label: "Repaso: Acusativo básico", minutes: 5 },
-        { app: "escritura.html?level=A1&tipo=aleatorio", label: "📝 Simulacro: tarea de escritura completa evaluada", minutes: 20 },
-        { app: "mundliche.html?level=A1&teil=vorstellung", label: "🎤 Simulacro oral: Teil 1 Sich vorstellen", minutes: 10 }
+        { app: "gramatica.html#a1-13", label: "Repaso espaciado — 🎯 Practicar en cada una: Artikel interrogativ und demonstrativ (ayer) · Personalpronomen: Akkusativ und Dativ (hace 3 días) · es gibt + Akkusativ (hace 1 semana)", minutes: 4 },
+        { app: "chat-voz.html", label: "🎧 Hören (≈20 min, sustituto: aún no hay herramienta Hören A1): chat de voz A1, 🚉 Estación y 🛒 Supermercado — escucha sin leer el texto y anota horas, precios y lugares", minutes: 20 },
+        { app: "lectura veloz.html?level=A1", label: "📖 Lesen (25 min): Comprensión A1 con ⏱️ Modo examen activado — haz los 3 Teile", minutes: 25 },
+        { app: "escritura.html?level=A1&tipo=formular", label: "✍️ Schreiben Teil 1 (≈8 min): 📋 Formular con nota", minutes: 8 },
+        { app: "escritura.html?level=A1&tipo=nachricht-formell", label: "✍️ Schreiben Teil 2 (≈12 min): ✉️ mensaje semiformal con nota (cubre los 3 puntos guía)", minutes: 12 }
       ]
     },
     {
       day: 30, week: 4,
-      focus: "Simulacro final A1 (día 2/2): los 3 Teile orales completos, puntuación 0-100",
+      focus: "🎓 Simulacro Goethe A1 (2/2): Sprechen (3 Teile) + examen mixto de gramática + comparación con el día 1. Kann-Check final: ¿qué puedo hacer hoy que el día 1 no podía?",
       tasks: [
-        { app: "gramatica.html#a1-20", label: "Repaso: Verbos separables", minutes: 5 },
-        { app: "mundliche.html?level=A1&teil=frage-antwort", label: "🎤 Simulacro oral: Teil 2 Fragen und Antworten", minutes: 10 },
-        { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "🎤 Simulacro oral: Teil 3 Bitte formulieren", minutes: 10 }
+        { app: "gramatica.html#a1", label: "📝 Examen mixto A1: pulsa 📝 Examen (incluye war/hatte, Dativ y todo lo visto)", minutes: 10 },
+        { app: "mundliche.html?level=A1", label: "🎤 Sprechen: pulsa 🎓 Simulacro completo (Teil 1 + 2 + 3, con nota)", minutes: 15 },
+        { app: "A1.html?set=esenciales", label: "🧪 Post-test de vocabulario: las mismas 10 palabras de «esenciales» que el día 1 — compara aciertos", minutes: 3 },
+        { app: "timer.html", label: "🎙️ Post-test oral: pon 1 minuto, graba otra vez tu presentación y escúchala junto a la del día 1", minutes: 5 }
       ]
     }
   ],

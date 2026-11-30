@@ -397,6 +397,10 @@
         const objetoTarea = teil.folien
             ? `{"titulo":"título breve en alemán","situacion":"descripción en alemán de la situación/tarjeta/escena (2-4 frases)","puntos":["Folie 1 – Titel: Ich möchte heute über <Thema> sprechen","Folie 2 – Meine persönlichen Erfahrungen mit <Thema>","Folie 3 – Die Situation in meinem Heimatland","Folie 4 – Vor- und Nachteile von <Thema> und meine Meinung","Folie 5 – Schluss: Zusammenfassung und Dank ans Publikum"]}`
             : `{"titulo":"título breve en alemán","situacion":"descripción en alemán de la situación/tarjeta/escena (2-4 frases)","puntos":["punto guía 1 en alemán","punto guía 2 en alemán"]}`;
+        const esA1 = MpState.level === 'A1';
+        const objetoTareaFinal = esA1
+            ? objetoTarea.replace(/\}$/, `,"consigna_es":"traducción al español (variedad venezolana: tú, carro, celular) de la situación y los puntos guía, 2-4 frases cortas","modelo":"${teil.modo === 'dialogo' ? 'ejemplo muy breve en alemán A1 de cómo podría preguntar/pedir y responder el candidato (2-4 frases cortas)' : 'respuesta modelo muy breve en alemán A1 (4-7 frases cortas) que cubre todos los puntos guía'}"}`)
+            : objetoTarea;
         const reglaPuntos = teil.folien
             ? `"puntos" debe ser un array de EXACTAMENTE 5 strings siguiendo esa plantilla de Folien, sustituyendo <Thema> por el tema concreto de la tarea.`
             : `"puntos" debe ser un array de ${puntosCountDesc} en alemán.`;
@@ -420,11 +424,11 @@
 "opciones" debe ser un array de EXACTAMENTE 2 tareas distintas, cada una con su propio "titulo" claramente diferente. La primera opción debe girar en torno al tema "${temas[0]}" y la segunda en torno a "${temas[1]}" (adáptalos si es necesario). ${reglaPuntos}`;
             temaLinea = `Genera DOS temas distintos para que el estudiante elija uno, como en el examen real.`;
         } else if (vortragPrevio) {
-            esquemaPuntos = `${objetoTarea}\n${reglaPuntos}`;
+            esquemaPuntos = `${objetoTareaFinal}\n${reglaPuntos}`;
             temaLinea = `El estudiante acaba de presentar el siguiente Vortrag/Präsentation, y esta Diskussion debe relacionarse con ese tema (un ángulo de debate relacionado, no el mismo texto literal): "${vortragPrevio.tarea.titulo}" — ${vortragPrevio.tarea.situacion}`;
         } else {
             const tema = TEMAS[MpState.level][Math.floor(Math.random() * TEMAS[MpState.level].length)];
-            esquemaPuntos = `${objetoTarea}\n${reglaPuntos}`;
+            esquemaPuntos = `${objetoTareaFinal}\n${reglaPuntos}`;
             temaLinea = `Tema sugerido: "${tema}" (úsalo solo si encaja con el tipo de tarea; si no encaja, elige un tema similar apropiado). Aborda el tema ${contexto}.`;
         }
 
@@ -456,7 +460,7 @@ ${esquemaPuntos}${evitarRepetir}`;
     async function fetchTarea(token) {
         for (let intento = 0; intento < 2; intento++) {
             const p = buildTaskPrompt();
-            const reply = await apiChat(token, p.system, p.userMsg, { json: true, max_tokens: p.teil.eleccion_tema ? 1100 : 700, temperature: 0.9 });
+            const reply = await apiChat(token, p.system, p.userMsg, { json: true, max_tokens: p.teil.eleccion_tema ? 1100 : (MpState.level === 'A1' ? 1000 : 700), temperature: 0.9 });
             try {
                 const parsed = JSON.parse(stripFences(reply));
                 if (p.teil.eleccion_tema) {
@@ -576,6 +580,20 @@ ${esquemaPuntos}${evitarRepetir}`;
             </details>`;
     }
 
+    function a1AyudaHtml(t) {
+        const es = typeof t.consigna_es === 'string' ? t.consigna_es.trim() : '';
+        const modelo = typeof t.modelo === 'string' ? t.modelo.trim() : '';
+        if (!es && !modelo) return '';
+        return `
+            <details class="mp-theory mp-a1-ayuda" open>
+                <summary>🇪🇸 Consigna en español y modelo</summary>
+                <div class="mp-theory-body">
+                    ${es ? `<p>${escHtml(es)}</p>` : ''}
+                    ${modelo ? `<p><strong>Modelo:</strong> ${escHtml(modelo)}</p>` : ''}
+                </div>
+            </details>`;
+    }
+
     function renderEleccionTema(tarea) {
         const area = document.getElementById('mp-task-area');
         area.innerHTML = `
@@ -614,6 +632,7 @@ ${esquemaPuntos}${evitarRepetir}`;
                 <ul class="mp-task-puntos">
                     ${t.puntos.map(p => `<li>${escHtml(p)}</li>`).join('')}
                 </ul>
+                ${(t.level || MpState.level) === 'A1' ? a1AyudaHtml(t) : ''}
                 ${redemittelHtml(t.level || MpState.level, t.teilId || teil.id)}
                 <button class="mp-gen-btn" onclick="startVorbereitung()">Empezar preparación</button>
             </div>`;

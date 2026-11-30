@@ -1,6 +1,8 @@
 // shared-game.js — motor compartido de los quiz de vocabulario A1–C2
 // Define window.APP_CONFIG antes de cargar este script:
 //   { appId, dataFile, limitKey, swFile, syncId, accent }
+// Optional flags (default off, currently only A1 sets them):
+//   srsV2, audioOnAnswer, listenMode, genderColors, strictArticles, plurals
 
 (function () {
   const CFG       = window.APP_CONFIG || {};
@@ -8,6 +10,13 @@
   const DATA_FILE = CFG.dataFile  || 'DataB2.json';
   const LIMIT_KEY = CFG.limitKey  || 'b2_palabras_limite';
   const ESCRITURA_KEY = 'escritura_mode_' + APP;
+  const LISTEN_KEY = 'listen_mode_' + APP;
+  const SRS_V2          = !!CFG.srsV2;
+  const AUDIO_ON_ANSWER = !!CFG.audioOnAnswer;
+  const LISTEN_MODE     = !!CFG.listenMode;
+  const GENDER_COLORS   = !!CFG.genderColors;
+  const STRICT_ARTICLES = !!CFG.strictArticles;
+  const PLURALS         = !!CFG.plurals;
   const SW_FILE   = CFG.swFile    || '/sw.js';
   const SYNC_ID   = CFG.syncId    || ('recordatorio-aleman-' + APP);
   const ACCENT    = CFG.accent    || '#1976D2';
@@ -55,6 +64,7 @@
     roundToken:       0,
     modoSRS:          false,
     modoEscritura:    localStorage.getItem(ESCRITURA_KEY) === '1',
+    modoEscucha:      LISTEN_MODE && localStorage.getItem(LISTEN_KEY) === '1',
     unlocked:         UNLOCK_STEP,
     blockHits:        new Set(),
     recent:           [],
@@ -72,6 +82,56 @@
     return String(s)
       .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+  }
+
+  /* ── Género y plural (flags genderColors / plurals) ── */
+
+  // German word → plural form from the lists' optional `pl` array ("-" = no plural, "Pl." = plural-only noun).
+  const PLURAL_MAP = new Map();
+
+  function buildPluralMap(lists) {
+    for (const l of Object.values(lists || {})) {
+      if (!Array.isArray(l?.pl) || !Array.isArray(l.de)) continue;
+      l.de.forEach((w, i) => { if (l.pl[i]) PLURAL_MAP.set(w, l.pl[i]); });
+    }
+  }
+
+  // word_lists rows seeded before `pl` existed lack it: fall back to the level's JSON file.
+  async function loadPlurals(lists) {
+    buildPluralMap(lists);
+    if (PLURAL_MAP.size) return;
+    try { buildPluralMap(await (await fetch(DATA_FILE)).json()); } catch {}
+  }
+
+  function pluralOf(de) { return PLURALS ? PLURAL_MAP.get(de) || '' : ''; }
+
+  function pluralLabel(pl) {
+    if (pl === '-') return 'sin plural';
+    if (pl === 'Pl.') return 'solo plural';
+    return 'plural: ' + pl;
+  }
+
+  function deHtml(word) {
+    const s = String(word ?? '');
+    const m = GENDER_COLORS && pluralOf(s) !== 'Pl.' ? s.match(/^(der|die|das)(\s+)/) : null;
+    if (!m) return escapeHtml(s);
+    return `<span class="art-${m[1]}">${m[1]}</span>${m[2]}${escapeHtml(s.slice(m[0].length))}`;
+  }
+
+  function setDe(el, word) {
+    if (!el) return;
+    if (GENDER_COLORS) el.innerHTML = deHtml(word);
+    else el.textContent = word ?? '';
+  }
+
+  function injectWordStyles() {
+    if (!(GENDER_COLORS || PLURALS) || $('word-style')) return;
+    const st = document.createElement('style');
+    st.id = 'word-style';
+    st.textContent = '.art-der{color:#1565C0;font-weight:700}.art-die{color:#C62828;font-weight:700}.art-das{color:#2E7D32;font-weight:700}'
+      + 'body.dark .art-der{color:#64B5F6}body.dark .art-die{color:#EF9A9A}body.dark .art-das{color:#81C784}'
+      + '.pl-hint{display:block;font-size:.7em;font-weight:500;opacity:.75;margin-top:4px}';
+    document.head.appendChild(st);
   }
 
   function shuffleUniqueIndexes(length, count, forcedIndex = null) {
@@ -184,7 +244,11 @@
     for (let i = 0; i < Math.min(esArr.length, deArr.length); i++) pairs.push([deArr[i], esArr[i]]);
     pairs.sort((a, b) => String(a[0]).localeCompare(String(b[0])));
     table.innerHTML = `<thead><tr><th>alemán</th><th>español</th></tr></thead>
-      <tbody>${pairs.map(p => `<tr><td>${escapeHtml(p[0])}</td><td>${escapeHtml(p[1])}</td></tr>`).join('')}</tbody>`;
+      <tbody>${pairs.map(p => {
+        const pl = pluralOf(p[0]);
+        const plHtml = pl ? ` <small style="opacity:.7">· ${escapeHtml(pluralLabel(pl))}</small>` : '';
+        return `<tr><td>${deHtml(p[0])}${plHtml}</td><td>${escapeHtml(p[1])}</td></tr>`;
+      }).join('')}</tbody>`;
   }
 
   /* ── Sets ──────────────────────────────────────────── */
@@ -347,24 +411,53 @@
     const idx = pickSelectionIndex(pool);
     State.currentIndex = idx;
     renderUnlockStatus();
-    safeText($('palabra'), State.modoInverso ? State.de[idx] : State.es[idx]);
+    if (State.modoEscucha) {
+      safeText($('palabra'), '🔊 Escucha (toca para repetir)');
+      speakDe(State.de[idx]);
+    } else if (State.modoInverso) setDe($('palabra'), State.de[idx]);
+    else safeText($('palabra'), State.es[idx]);
     if (State.modoEscritura) {
       resetWritingInput();
       return;
     }
+    const germanOptions = !State.modoInverso && !State.modoEscucha;
     State.optionIdxs = shuffleUniqueIndexes(pool, Math.min(4, pool), idx);
     ['op1', 'op2', 'op3', 'op4'].forEach((id, slot) => {
       const el = $(id);
       if (!el) return;
       el.classList.remove('is-correct', 'is-wrong');
       const wi = State.optionIdxs[slot];
-      el.textContent = State.modoInverso ? State.es[wi] : State.de[wi];
+      if (germanOptions) setDe(el, State.de[wi]);
+      else el.textContent = State.es[wi];
       el.dataset.wordIndex = String(wi);
       el.dataset.roundToken = String(State.roundToken);
     });
   }
 
-  const FEEDBACK_MS = 700;
+  const FEEDBACK_MS = AUDIO_ON_ANSWER ? 1400 : 700;
+
+  function speakDe(word) {
+    if (!word || !('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    speakOnce(word, 'de-DE');
+  }
+
+  // Shows the German form (+ plural) once the answer is known and, with audioOnAnswer, says it.
+  function revealAnswer() {
+    const word = State.de[State.currentIndex];
+    if (!word || !(AUDIO_ON_ANSWER || LISTEN_MODE || PLURALS)) return;
+    if (AUDIO_ON_ANSWER || State.modoEscucha) speakDe(word);
+    const pl = pluralOf(word);
+    const hint = pl ? `<span class="pl-hint">${escapeHtml(pluralLabel(pl))}</span>` : '';
+    if (State.modoEscucha || State.modoInverso) {
+      const el = $('palabra');
+      if (el) el.innerHTML = deHtml(word) + hint;
+    } else if (hint && !State.modoEscritura) {
+      const opt = ['op1', 'op2', 'op3', 'op4'].map($)
+        .find(el => el && parseInt(el.dataset.wordIndex, 10) === State.currentIndex);
+      if (opt) opt.insertAdjacentHTML('beforeend', hint);
+    }
+  }
 
   function markOptionResult(chosenWordIndex, correct) {
     ['op1', 'op2', 'op3', 'op4'].forEach(id => {
@@ -378,7 +471,7 @@
 
   // Lógica común de registro de acierto/error (usada por selección múltiple y modo escritura)
   // para que ambos modos alimenten el mismo SRS y las mismas estadísticas.
-  function processAnswer(correct) {
+  function processAnswer(correct, recall = false) {
     const wordDe = State.de[State.currentIndex];
     State.quizTotal++;
     State.quizBatchTotal++;
@@ -392,7 +485,7 @@
       State.quizBatchTotal = 0;
       State.quizBatchCorrect = 0;
     }
-    updateSRSCard(wordDe, correct);
+    updateSRSCard(wordDe, correct, recall);
     if (correct) {
       const acEl = $('aciertos');
       if (acEl) acEl.textContent = String(parseInt(acEl.textContent || '0', 10) + 1);
@@ -476,6 +569,7 @@
     const correct = chosenWordIndex === State.currentIndex;
     processAnswer(correct);
     markOptionResult(chosenWordIndex, correct);
+    revealAnswer();
     const feedbackToken = State.roundToken;
     setTimeout(() => { if (State.roundToken === feedbackToken) renderSelectionNext(); }, FEEDBACK_MS);
   }
@@ -507,7 +601,10 @@
   function resetWritingInput() {
     const input = $('escritura-input');
     const fb = $('escritura-feedback');
-    if (input) { input.disabled = false; input.value = ''; input.style.borderColor = ''; input.focus(); }
+    if (input) {
+      input.disabled = false; input.value = ''; input.style.borderColor = ''; input.focus();
+      if (LISTEN_MODE) input.placeholder = State.modoEscucha ? 'Escribe lo que oyes...' : 'Escribe la traducción...';
+    }
     if (fb) fb.textContent = '';
   }
 
@@ -517,23 +614,68 @@
     if (!input) return;
     const normUser = normalizeAnswer(input.value);
     if (!normUser) return;
-    const correctWord = State.modoInverso ? State.es[State.currentIndex] : State.de[State.currentIndex];
-    const normCorrect = normalizeAnswer(correctWord);
-    let correct = normUser === normCorrect;
-    if (!correct) correct = levenshtein(normUser, normCorrect) <= 1;
+    const correctWord = State.modoInverso && !State.modoEscucha
+      ? State.es[State.currentIndex] : State.de[State.currentIndex];
+    let correct, exact;
+    if (STRICT_ARTICLES) {
+      const user = strictNorm(input.value);
+      const variants = answerVariants(correctWord);
+      exact = variants.includes(user);
+      correct = exact || variants.some(v => strictTypoMatch(user, v));
+    } else {
+      const normCorrect = normalizeAnswer(correctWord);
+      exact = normUser === normCorrect;
+      correct = exact || levenshtein(normUser, normCorrect) <= 1;
+    }
 
     State.selectionLock = true;
     if (!State.timerStarted) startTimer();
-    processAnswer(correct);
+    processAnswer(correct, true);
 
     input.disabled = true;
     input.style.borderColor = correct ? '#43a047' : '#e53935';
     const fb = $('escritura-feedback');
     if (fb) {
+      const pl = pluralOf(State.de[State.currentIndex]);
+      const plText = pl ? ` · ${pluralLabel(pl)}` : '';
       fb.style.color = correct ? '#43a047' : '#e53935';
-      fb.textContent = correct ? '✓ Correcto' : `✗ Correcto: ${correctWord}`;
+      if (!correct) fb.textContent = `✗ Correcto: ${correctWord}${plText}`;
+      else if (STRICT_ARTICLES && !exact) fb.textContent = `✓ Casi: ${correctWord}${plText}`;
+      else fb.textContent = `✓ Correcto${plText}`;
     }
-    setTimeout(renderSelectionNext, correct ? 500 : 1800);
+    revealAnswer();
+    setTimeout(renderSelectionNext, correct ? (AUDIO_ON_ANSWER ? 1400 : 500) : 1800);
+  }
+
+  // strictArticles: an article/determiner must match exactly (der≠den, ein≠eine) and the 1-typo
+  // tolerance only applies to the rest when it is long enough to not turn into another word (er/es, ihr/ich).
+  const STRICT_DETERMINERS = new Set(['der', 'die', 'das', 'den', 'dem', 'des',
+    'ein', 'eine', 'einen', 'einem', 'einer', 'eines', 'kein', 'keine', 'keinen', 'keinem', 'keiner', 'keines']);
+  const STRICT_MIN_TYPO_LEN = 5;
+
+  function strictNorm(s) {
+    return normalizeAnswer(String(s || '').replace(/[?!.,¡¿…]/g, ' '));
+  }
+
+  // Accepts the whole answer, the answer without (notes), or any of its " / " alternatives.
+  function answerVariants(answer) {
+    const out = new Set([strictNorm(answer)]);
+    const noNotes = String(answer || '').replace(/\([^)]*\)/g, ' ');
+    out.add(strictNorm(noNotes));
+    noNotes.split('/').forEach(p => out.add(strictNorm(p)));
+    out.delete('');
+    return [...out];
+  }
+
+  function strictTypoMatch(user, target) {
+    let u = user, t = target;
+    const [ua, ...ur] = u.split(' ');
+    const [ta, ...tr] = t.split(' ');
+    if (STRICT_DETERMINERS.has(ta) || STRICT_DETERMINERS.has(ua)) {
+      if (ua !== ta) return false;
+      u = ur.join(' '); t = tr.join(' ');
+    }
+    return t.length >= STRICT_MIN_TYPO_LEN && levenshtein(u, t) <= 1;
   }
 
   function mountWritingUI() {
@@ -589,6 +731,32 @@
     applyEscrituraVisibility();
   }
 
+  /* ── Modo Escuchar (flag listenMode): se oye la palabra alemana y se elige/escribe ── */
+
+  function mountEscuchaToggle() {
+    if (!LISTEN_MODE || $('btn-escucha')) return;
+    const anchor = $('btn-escritura') || $('btn-inverso');
+    if (!anchor) return;
+    const btn = document.createElement('button');
+    btn.id = 'btn-escucha';
+    btn.title = 'Se oye la palabra en alemán: elige su significado (o escríbela si Escritura está activa)';
+    const sync = () => {
+      btn.textContent = State.modoEscucha ? '🎧 Escuchar: ON' : '🎧 Escuchar: OFF';
+      btn.className = State.modoEscucha ? 'btn btn-secondary' : 'btn';
+    };
+    btn.addEventListener('click', () => {
+      State.modoEscucha = !State.modoEscucha;
+      localStorage.setItem(LISTEN_KEY, State.modoEscucha ? '1' : '0');
+      sync();
+      renderSelectionNext();
+    });
+    anchor.insertAdjacentElement('afterend', btn);
+    sync();
+    $('palabra')?.addEventListener('click', () => {
+      if (State.modoEscucha && State.currentIndex !== null && !State.selectionLock) speakDe(State.de[State.currentIndex]);
+    });
+  }
+
   function bindSelectionEvents() {
     const cont = document.querySelector('#seleccion-multiple .options-grid') || document.querySelector('.options-grid');
     if (!cont || cont.dataset.bound === '1') return;
@@ -642,7 +810,7 @@
     }
     const idx = nextUnseenIndex();
     safeText($('p1'), State.es[idx]);
-    safeText($('p2'), State.de[idx]);
+    setDe($('p2'), State.de[idx]);
   }
 
   async function speakLoop() {
@@ -841,20 +1009,59 @@
     } catch {}
   }
 
-  async function updateSRSCard(word, correct) {
-    const now  = Date.now();
-    const card = _srsCache.get(word) || { word, ease: 2.5, interval: 1, reps: 0, due: now };
-    if (correct) {
-      card.reps++;
+  function localDayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  }
+
+  // srsV2: a correct answer only advances a card that is new or due (repeat hits in the same
+  // session/day don't stack), ease recovers on correct answers, and recognition (multiple choice,
+  // listening) grows the interval less than typed recall. Returns false when the card is unchanged.
+  function scheduleSRSv2(card, correct, recall, now) {
+    if (!correct) {
+      const today = localDayKey();
+      if (card.lapseDay !== today) card.ease = Math.max(1.3, card.ease - 0.2);
+      card.lapseDay = today;
+      card.reps = 0;
+      card.interval = 1;
+      card.due = now + 86_400_000;
+      return true;
+    }
+    if (card.reps > 0 && card.due > now) return false;
+    card.reps++;
+    if (recall) {
       if (card.reps === 1)      card.interval = 1;
       else if (card.reps === 2) card.interval = 6;
       else                      card.interval = Math.round(card.interval * card.ease);
+      card.ease = Math.min(3, card.ease + 0.1);
     } else {
-      card.reps = 0;
-      card.interval = 1;
-      card.ease = Math.max(1.3, card.ease - 0.2);
+      if (card.reps === 1)      card.interval = 1;
+      else if (card.reps === 2) card.interval = 3;
+      else card.interval = Math.max(card.interval + 1, Math.round(card.interval * (1 + (card.ease - 1) / 2)));
+      card.ease = Math.max(card.ease, Math.min(2.5, card.ease + 0.05));
     }
     card.due = now + card.interval * 86_400_000;
+    return true;
+  }
+
+  async function updateSRSCard(word, correct, recall = false) {
+    const now  = Date.now();
+    const card = _srsCache.get(word) || { word, ease: 2.5, interval: 1, reps: 0, due: now };
+    if (SRS_V2) {
+      if (!scheduleSRSv2(card, correct, recall, now)) return;
+    } else {
+      if (correct) {
+        card.reps++;
+        if (card.reps === 1)      card.interval = 1;
+        else if (card.reps === 2) card.interval = 6;
+        else                      card.interval = Math.round(card.interval * card.ease);
+      } else {
+        card.reps = 0;
+        card.interval = 1;
+        card.ease = Math.max(1.3, card.ease - 0.2);
+      }
+      card.due = now + card.interval * 86_400_000;
+    }
     _srsCache.set(word, card);
     try {
       const db = await openSRSDB();
@@ -1466,6 +1673,8 @@
     montarBotonFrases();
     mountWritingUI();
     mountEscrituraToggle();
+    mountEscuchaToggle();
+    injectWordStyles();
 
     const filterInput = document.getElementById('filter-lista');
     if (filterInput) {
@@ -1554,7 +1763,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     loadSystemLists(APP)
-      .then(json => { DATA = json; initUnifiedApp(); })
+      .then(async json => { DATA = json; if (PLURALS) await loadPlurals(json); initUnifiedApp(); })
       .catch(() => { document.body.innerHTML = `<p style="padding:2rem">Error cargando listas de vocabulario</p>`; });
   });
 

@@ -1,11 +1,13 @@
 // Pronunciation rules for aussprache.html. In `palabra`, [brackets] mark the letters the rule is about
 // (highlighted on screen, stripped before TTS). `aproximacion` uses Spanish spelling: doubled vowel = long vowel,
-// accent mark = stressed syllable, "j" = Spanish j (softer in ich/h), "sch" = "sh".
+// accent mark = stressed syllable, "h" = soft aspirated h (air only, not a rasping j), "ç" = Ich-Laut (very soft "sh"),
+// "j" = Spanish j (only for the Ach-Laut), "sch" = "sh".
 window.AUSSPRACHE_CATEGORIAS = [
   { id: 'vocales', label: 'Vocales y diptongos' },
   { id: 'umlaute', label: 'Umlaute' },
   { id: 'consonantes', label: 'Consonantes' },
   { id: 'finales', label: 'Final de palabra' },
+  { id: 'ritmo', label: 'Acento y pausas' },
 ];
 
 window.AUSSPRACHE = [
@@ -34,17 +36,17 @@ window.AUSSPRACHE = [
     id: 'eu', categoria: 'vocales', grafia: 'eu / äu', suenaComo: 'oi',
     explicacion: '«eu» y «äu» suenan igual: «oi», como en «hoy».',
     ejemplos: [
-      { palabra: 'h[eu]te', aproximacion: 'jóite', traduccion: 'hoy' },
+      { palabra: 'h[eu]te', aproximacion: 'hóite', traduccion: 'hoy' },
       { palabra: 'D[eu]tsch', aproximacion: 'doitsch', traduccion: 'alemán' },
       { palabra: 'Fr[eu]nd', aproximacion: 'froint', traduccion: 'amigo' },
-      { palabra: 'H[äu]ser', aproximacion: 'jóiser', traduccion: 'casas' },
+      { palabra: 'H[äu]ser', aproximacion: 'hóiser', traduccion: 'casas' },
     ],
   },
   {
     id: 'au', categoria: 'vocales', grafia: 'au', suenaComo: 'au',
     explicacion: 'Igual que en español: «au», como en «causa».',
     ejemplos: [
-      { palabra: 'H[au]s', aproximacion: 'jaus', traduccion: 'casa' },
+      { palabra: 'H[au]s', aproximacion: 'haus', traduccion: 'casa' },
       { palabra: 'Fr[au]', aproximacion: 'frau', traduccion: 'mujer / señora' },
       { palabra: 'k[au]fen', aproximacion: 'káufen', traduccion: 'comprar' },
     ],
@@ -57,6 +59,17 @@ window.AUSSPRACHE = [
       { palabra: 'S[oh]n', aproximacion: 'soon', traduccion: 'hijo' },
       { palabra: 'f[ah]ren', aproximacion: 'fáaren', traduccion: 'conducir / ir' },
       { palabra: 'T[ee]', aproximacion: 'tee', traduccion: 'té' },
+    ],
+  },
+  {
+    id: 'larga-abierta', categoria: 'vocales', grafia: 'vocal al final de sílaba / ante 1 consonante', suenaComo: 'vocal larga',
+    explicacion: 'Es el caso más frecuente: una vocal al final de una sílaba (sílaba abierta) o seguida de una sola consonante suele ser larga: «Na-me», «le-sen», «Tag», «gut», «Brot». Si hay dos consonantes distintas después («Kind», «Hand», «danke»), la vocal suele ser corta. Excepciones comunes: «mit», «das», «es», «in», «an».',
+    ejemplos: [
+      { palabra: 'N[a]me', aproximacion: 'náame', traduccion: 'nombre' },
+      { palabra: 'l[e]sen', aproximacion: 'léesen', traduccion: 'leer' },
+      { palabra: 'T[a]g', aproximacion: 'taak', traduccion: 'día' },
+      { palabra: 'g[u]t', aproximacion: 'guut', traduccion: 'bueno' },
+      { palabra: 'Br[o]t', aproximacion: 'broot', traduccion: 'pan' },
     ],
   },
   {
@@ -73,9 +86,9 @@ window.AUSSPRACHE = [
   // ── Umlaute ──
   {
     id: 'ae', categoria: 'umlaute', grafia: 'ä', suenaComo: 'e (abierta)',
-    explicacion: '«ä» suena prácticamente como la «e» española, un poco más abierta.',
+    explicacion: '«ä» suena prácticamente como la «e» española, un poco más abierta. Puede ser larga o corta, igual que las demás vocales: en «Mädchen», «Käse» y «Bär» es larga; en «Äpfel» es corta (hay doble consonante cerca).',
     ejemplos: [
-      { palabra: 'M[ä]dchen', aproximacion: 'médjen', traduccion: 'chica' },
+      { palabra: 'M[ä]dchen', aproximacion: 'méetçen', traduccion: 'chica' },
       { palabra: 'K[ä]se', aproximacion: 'kéese', traduccion: 'queso' },
       { palabra: '[Ä]pfel', aproximacion: 'épfel', traduccion: 'manzanas' },
     ],
@@ -85,7 +98,7 @@ window.AUSSPRACHE = [
     explicacion: 'No existe en español. Di «e» y, sin mover la lengua, redondea los labios como para decir «o».',
     ejemplos: [
       { palabra: 'sch[ö]n', aproximacion: 'schöön', traduccion: 'bonito' },
-      { palabra: 'h[ö]ren', aproximacion: 'jöören', traduccion: 'oír' },
+      { palabra: 'h[ö]ren', aproximacion: 'höören', traduccion: 'oír' },
       { palabra: 'K[ö]ln', aproximacion: 'köln', traduccion: 'Colonia' },
     ],
   },
@@ -112,7 +125,7 @@ window.AUSSPRACHE = [
   },
   {
     id: 'sp-st', categoria: 'consonantes', grafia: 'sp- / st- (inicio)', suenaComo: 'schp / scht',
-    explicacion: 'Al inicio de una palabra o de una parte de palabra compuesta, la «s» de «sp» y «st» suena «sch». En medio o al final de la palabra suena «s» normal (Fenster = fénster).',
+    explicacion: 'Al inicio de una palabra o de una parte de palabra compuesta, la «s» de «sp» y «st» suena «sch». En medio o al final de la palabra suena «s» normal (Fenster = fénster). No pongas una «e» delante, como en español («eSport», «eStraße»): se dice «schport», «schtráase».',
     ejemplos: [
       { palabra: '[Sp]ort', aproximacion: 'schport', traduccion: 'deporte' },
       { palabra: '[St]raße', aproximacion: 'schtráase', traduccion: 'calle' },
@@ -121,17 +134,28 @@ window.AUSSPRACHE = [
     ],
   },
   {
-    id: 'ich-laut', categoria: 'consonantes', grafia: 'ch tras e, i, ä, ö, ü, ei, eu o consonante', suenaComo: 'j suave (Ich-Laut)',
-    explicacion: 'Una «j» muy suave y sin rascar la garganta: coloca la lengua como para decir «i» y sopla. Parecido a la «y» de «hierba» susurrada.',
+    id: 'sin-e-protetica', categoria: 'consonantes', grafia: 's + p / t / k / consonante', suenaComo: 'sin «e» delante',
+    explicacion: 'En español no existe «sp-», «st-» ni «sk-» al inicio, así que añadimos una «e» sin darnos cuenta («espagueti», «estrés»). En alemán no: empieza directamente con «sch» + consonante. Practica: no «eschport», sino «schport».',
     ejemplos: [
-      { palabra: 'i[ch]', aproximacion: 'ij', traduccion: 'yo' },
-      { palabra: 'Mil[ch]', aproximacion: 'milj', traduccion: 'leche' },
-      { palabra: 'spre[ch]en', aproximacion: 'schpréjen', traduccion: 'hablar' },
+      { palabra: '[Sp]ort', aproximacion: 'schport (no «eschport»)', traduccion: 'deporte' },
+      { palabra: '[St]udent', aproximacion: 'schtudént (no «eschtudént»)', traduccion: 'estudiante' },
+      { palabra: '[Sp]anisch', aproximacion: 'schpáanisch', traduccion: 'español' },
+      { palabra: '[St]raße', aproximacion: 'schtráase', traduccion: 'calle' },
+    ],
+  },
+  {
+    id: 'ich-laut', categoria: 'consonantes', grafia: 'ch tras e, i, ä, ö, ü, ei, eu o consonante', suenaComo: 'sh muy suave (Ich-Laut, «ç»)',
+    explicacion: 'Un soplo suave y plano, sin rascar la garganta: coloca la lengua como para decir «i» y deja pasar el aire, como un «sh» muy suave y sin redondear los labios. No es «sch» (Tisch), ni «k», ni la «j» raspada. Compara «Kirche» (kírçe) con «Kirsche» (kírsche). Lo escribimos «ç».',
+    ejemplos: [
+      { palabra: 'Kir[ch]e', aproximacion: 'kírçe', traduccion: 'iglesia' },
+      { palabra: 'i[ch]', aproximacion: 'iç', traduccion: 'yo' },
+      { palabra: 'Mil[ch]', aproximacion: 'milç', traduccion: 'leche' },
+      { palabra: 'spre[ch]en', aproximacion: 'schpréçen', traduccion: 'hablar' },
     ],
   },
   {
     id: 'ach-laut', categoria: 'consonantes', grafia: 'ch tras a, o, u, au', suenaComo: 'j (Ach-Laut)',
-    explicacion: 'Después de a, o, u y au la «ch» suena como la «j» española de «jamón», raspando atrás en la garganta.',
+    explicacion: 'Solo aquí la «ch» se parece a la «j» española de «jamón»: se raspa suavemente atrás en la garganta, después de a, o, u y au. Para no confundirla con la «h» (que es solo aire) ni con el Ich-Laut «ç».',
     ejemplos: [
       { palabra: 'Bu[ch]', aproximacion: 'buuj', traduccion: 'libro' },
       { palabra: 'a[ch]t', aproximacion: 'ajt', traduccion: 'ocho' },
@@ -149,11 +173,11 @@ window.AUSSPRACHE = [
     ],
   },
   {
-    id: 'h', categoria: 'consonantes', grafia: 'h', suenaComo: 'j suave / muda',
-    explicacion: 'Al inicio de palabra o sílaba la «h» se aspira: una «j» muy suave, solo aire. Detrás de una vocal no suena; solo alarga esa vocal.',
+    id: 'h', categoria: 'consonantes', grafia: 'h', suenaComo: 'h aspirada suave / muda',
+    explicacion: 'Al inicio de palabra o sílaba la «h» se aspira: solo un soplo de aire, como al empañar un cristal, sin rascar la garganta (más suave que la «j» española). Detrás de una vocal no suena; solo alarga esa vocal. No la omitas: «Hund» no es «und».',
     ejemplos: [
-      { palabra: '[H]und', aproximacion: 'junt', traduccion: 'perro' },
-      { palabra: '[H]err', aproximacion: 'jer', traduccion: 'señor' },
+      { palabra: '[H]und', aproximacion: 'hunt', traduccion: 'perro' },
+      { palabra: '[H]err', aproximacion: 'her', traduccion: 'señor' },
       { palabra: 'ge[h]en', aproximacion: 'guéen', traduccion: 'ir' },
       { palabra: 'Schu[h]', aproximacion: 'schuu', traduccion: 'zapato' },
     ],
@@ -216,7 +240,7 @@ window.AUSSPRACHE = [
     id: 'ss', categoria: 'consonantes', grafia: 'ß / ss', suenaComo: 's (fuerte)',
     explicacion: '«ß» y «ss» suenan como una «s» española, sin vibrar. Se escribe «ß» después de vocal larga o diptongo, y «ss» después de vocal corta.',
     ejemplos: [
-      { palabra: 'hei[ß]en', aproximacion: 'jáisen', traduccion: 'llamarse' },
+      { palabra: 'hei[ß]en', aproximacion: 'háisen', traduccion: 'llamarse' },
       { palabra: 'Fu[ß]', aproximacion: 'fuus', traduccion: 'pie' },
       { palabra: 'Wa[ss]er', aproximacion: 'váser', traduccion: 'agua' },
     ],
@@ -240,16 +264,16 @@ window.AUSSPRACHE = [
   },
   {
     id: 'ng', categoria: 'consonantes', grafia: 'ng', suenaComo: 'n nasal (sin «g»)',
-    explicacion: 'Es un solo sonido nasal, como la «n» de «tengo» pero sin llegar a pronunciar la «g». En «singen» no se dice «sin-guen».',
+    explicacion: 'Es un solo sonido nasal, como la «n» de «tengo» pero sin llegar a pronunciar la «g». En «singen» no se dice «sin-guen»: es «síŋen», con la «n» de «tengo». Lo escribimos «ŋ».',
     ejemplos: [
-      { palabra: 'si[ng]en', aproximacion: 'síng-en', traduccion: 'cantar' },
+      { palabra: 'si[ng]en', aproximacion: 'síŋen', traduccion: 'cantar' },
       { palabra: 'la[ng]', aproximacion: 'lang', traduccion: 'largo' },
       { palabra: 'Zeitu[ng]', aproximacion: 'tsáitung', traduccion: 'periódico' },
     ],
   },
   {
     id: 'r', categoria: 'consonantes', grafia: 'r', suenaComo: 'r gutural',
-    explicacion: 'La «r» alemana se pronuncia atrás, en la garganta, como un carraspeo suave (similar a la «r» francesa). Nunca vibra con la punta de la lengua.',
+    explicacion: 'La «r» alemana se pronuncia atrás, en la garganta, como un carraspeo suave (similar a la «r» francesa). Es lo más habitual; una «r» española simple (no la «rr» múltiple) también se entiende. Lo importante es vocalizar la «r» al final (-er).',
     ejemplos: [
       { palabra: '[R]ot', aproximacion: 'root', traduccion: 'rojo' },
       { palabra: '[R]adio', aproximacion: 'ráadio', traduccion: 'radio' },
@@ -282,35 +306,67 @@ window.AUSSPRACHE = [
       { palabra: 'Lehr[er]', aproximacion: 'léera', traduccion: 'profesor' },
       { palabra: 'Kind[er]', aproximacion: 'kínda', traduccion: 'niños' },
       { palabra: 'ab[er]', aproximacion: 'áaba', traduccion: 'pero' },
-      { palabra: 'hie[r]', aproximacion: 'jíia', traduccion: 'aquí' },
+      { palabra: 'hie[r]', aproximacion: 'híia', traduccion: 'aquí' },
     ],
   },
   {
     id: 'endurecimiento', categoria: 'finales', grafia: 'b / d / g final', suenaComo: 'p / t / k',
     explicacion: 'Al final de una palabra o sílaba, b, d y g se endurecen: suenan p, t y k (Auslautverhärtung).',
     ejemplos: [
-      { palabra: 'Hun[d]', aproximacion: 'junt', traduccion: 'perro' },
+      { palabra: 'Hun[d]', aproximacion: 'hunt', traduccion: 'perro' },
       { palabra: 'Ta[g]', aproximacion: 'taak', traduccion: 'día' },
       { palabra: 'gel[b]', aproximacion: 'guelp', traduccion: 'amarillo' },
       { palabra: 'Aben[d]', aproximacion: 'áabent', traduccion: 'tarde / noche' },
     ],
   },
   {
-    id: 'ig', categoria: 'finales', grafia: '-ig final', suenaComo: 'ij',
-    explicacion: 'La terminación «-ig» suena «ij», con la «j» suave del Ich-Laut. Si le sigue una vocal (richtige), vuelve a sonar «g».',
+    id: 'ig', categoria: 'finales', grafia: '-ig final', suenaComo: 'iç',
+    explicacion: 'La terminación «-ig» suena «iç», con el Ich-Laut suave. Si le sigue una vocal (richtige), vuelve a sonar «g».',
     ejemplos: [
-      { palabra: 'richt[ig]', aproximacion: 'ríjtij', traduccion: 'correcto' },
-      { palabra: 'Kön[ig]', aproximacion: 'köönij', traduccion: 'rey' },
-      { palabra: 'zwanz[ig]', aproximacion: 'tsvántsij', traduccion: 'veinte' },
+      { palabra: 'richt[ig]', aproximacion: 'ríçtiç', traduccion: 'correcto' },
+      { palabra: 'Kön[ig]', aproximacion: 'kööniç', traduccion: 'rey' },
+      { palabra: 'zwanz[ig]', aproximacion: 'tsvántsiç', traduccion: 'veinte' },
+    ],
+  },
+  {
+    id: 'schwa', categoria: 'finales', grafia: '-e final / -el / -em / -er átonas', suenaComo: 'e muy débil (schwa)',
+    explicacion: 'La «e» sin acento al final o en las terminaciones «-e», «-el», «-em» no es la «e» plena española: es una vocal corta, relajada y casi neutra («bítte», no «bíteh» con «e» clara y larga). Tampoco la alargues ni la acentúes.',
+    ejemplos: [
+      { palabra: 'bitt[e]', aproximacion: 'bíte', traduccion: 'por favor' },
+      { palabra: 'Nam[e]', aproximacion: 'náame', traduccion: 'nombre' },
+      { palabra: 'Schlüss[el]', aproximacion: 'schlüsel', traduccion: 'llave' },
+      { palabra: 'Tisch[e]', aproximacion: 'tísche', traduccion: 'mesas' },
     ],
   },
   {
     id: 'en', categoria: 'finales', grafia: '-en átona', suenaComo: 'n (casi sin e)',
     explicacion: 'En la terminación «-en» sin acento la «e» casi desaparece, sobre todo al hablar rápido: «haben» suena «jáabn».',
     ejemplos: [
-      { palabra: 'hab[en]', aproximacion: 'jáabn', traduccion: 'tener' },
+      { palabra: 'hab[en]', aproximacion: 'háabn', traduccion: 'tener' },
       { palabra: 'mach[en]', aproximacion: 'májn', traduccion: 'hacer' },
       { palabra: 'sag[en]', aproximacion: 'sáagn', traduccion: 'decir' },
+    ],
+  },
+  // ── Acento y pausas ──
+  {
+    id: 'acento-palabra', categoria: 'ritmo', grafia: 'acento de palabra', suenaComo: 'primera sílaba fuerte',
+    explicacion: 'En las palabras alemanas el acento suele caer en la primera sílaba: «ARbeit», «WOhnung», «DANke». Los prefijos inseparables (be-, ge-, ver-, er-, zer-, ent-) son átonos y el acento va a la raíz: «beZAHlen», «verSTEhen». El prefijo separable es siempre tónico: «AN-rufen», «AUF-stehen». En palabras de origen extranjero el acento suele ir al final: «UniversiTÄT», «InformaTION», «StuDENT».',
+    ejemplos: [
+      { palabra: '[A]rbeit', aproximacion: 'Árbait', traduccion: 'trabajo' },
+      { palabra: 'be[zah]len', aproximacion: 'betsáalen', traduccion: 'pagar' },
+      { palabra: '[an]rufen', aproximacion: 'ánrufen', traduccion: 'llamar por teléfono' },
+      { palabra: 'Universi[tät]', aproximacion: 'universitéet', traduccion: 'universidad' },
+      { palabra: 'Stu[dent]', aproximacion: 'schtudént', traduccion: 'estudiante' },
+    ],
+  },
+  {
+    id: 'knacklaut', categoria: 'ritmo', grafia: 'golpe glotal (Knacklaut)', suenaComo: 'micropausa antes de vocal',
+    explicacion: 'Cuando una palabra o parte de palabra empieza por vocal, se hace una pequeña pausa (cierre rápido de la garganta) antes de la vocal, para no pegarla a lo anterior. Así no se dice «einapfel» sino «ein | Apfel». En español enlazamos las vocales; en alemán no.',
+    ejemplos: [
+      { palabra: 'ein [A]pfel', aproximacion: 'ain | ápfel', traduccion: 'una manzana' },
+      { palabra: 'Ich [a]rbeite', aproximacion: 'iç | árbaite', traduccion: 'yo trabajo' },
+      { palabra: 'er [i]st', aproximacion: 'eá | ist', traduccion: 'él es' },
+      { palabra: 'Wie [a]lt?', aproximacion: 'vií | alt', traduccion: '¿qué edad?' },
     ],
   },
 ];

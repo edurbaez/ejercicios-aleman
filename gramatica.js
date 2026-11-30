@@ -9,6 +9,7 @@ let reviewIndex = 0;
 // Rules that map directly to a Kasus-Trainer case
 const KASUS_LINKS = {
   'a1-06': 'Akkusativ',
+  'a1-24': 'Dativ',
   'a2-03': 'Dativ',
   'a2-04': 'Akkusativ',
   'a2-05': 'Dativ',

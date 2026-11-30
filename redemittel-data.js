@@ -4,6 +4,26 @@
 // replicar el patrón shim de grammar-data.js. Las claves de Teil deben coincidir con
 // LEVEL_SPECS[level].teile[].id de mundliche.html (en C1, 'feedback-geben' = Stellung nehmen).
 window.REDEMITTEL = window.REDEMITTEL || {
+    A1: {
+        'vorstellung': [
+            { label: 'Name und Herkunft', frases: ['Mein Name ist …', 'Ich heiße …', 'Ich komme aus Venezuela.', 'Ich wohne in …'] },
+            { label: 'Buchstabieren', frases: ['Mein Nachname ist … Das schreibt man: …', 'Das schreibt man: M-U-E-L-L-E-R.'] },
+            { label: 'Alter und Zahlen', frases: ['Ich bin … Jahre alt.', 'Meine Telefonnummer ist …', 'Meine Adresse ist …straße …'] },
+            { label: 'Sprachen, Beruf, Hobby', frases: ['Ich spreche Spanisch und ein bisschen Deutsch.', 'Ich bin Student/Studentin. / Ich arbeite als …', 'Mein Hobby ist …', 'Ich spiele gern Fußball.'] },
+        ],
+        'frage-antwort': [
+            { label: 'W-Fragen', frases: ['Was kaufst du gern?', 'Wo wohnst du?', 'Wann hast du Urlaub?', 'Wie viel kostet das?', 'Wer ist das?'] },
+            { label: 'Ja/Nein-Fragen', frases: ['Hast du ein Auto?', 'Wohnst du in einer Wohnung?', 'Fährst du gern in den Urlaub?'] },
+            { label: 'Antworten', frases: ['Ja, …', 'Nein, …', 'Ich kaufe gern …', 'Ich habe … / Ich habe kein/keine …', 'Ich weiß nicht.'] },
+            { label: 'Nachfragen', frases: ['Und du?', 'Wie bitte?', 'Noch einmal, bitte.'] },
+        ],
+        'bitte-formulieren': [
+            { label: 'Eine Bitte formulieren (du)', frases: ['Kannst du bitte …?', 'Gib mir bitte …', 'Hilfst du mir bitte?', 'Leihst du mir bitte …?'] },
+            { label: 'Eine Bitte formulieren (Sie)', frases: ['Können Sie bitte …?', 'Geben Sie mir bitte …', 'Entschuldigung, können Sie mir helfen?'] },
+            { label: 'Zusagen', frases: ['Ja, gern.', 'Ja, natürlich.', 'Hier, bitte.', 'Kein Problem.'] },
+            { label: 'Absagen mit Grund', frases: ['Tut mir leid, ich habe keine Zeit.', 'Das geht leider nicht.', 'Tut mir leid, ich brauche das selbst.'] },
+        ],
+    },
     B1: {
         'gemeinsam-planen': [
             { label: 'Vorschläge machen', frases: ['Wie wäre es, wenn wir …?', 'Ich schlage vor, dass …', 'Wir könnten doch …', 'Was hältst du davon, wenn …?'] },

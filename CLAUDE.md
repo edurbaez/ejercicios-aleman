@@ -159,7 +159,7 @@ Files in `supabase/migrations/`, run manually in the Supabase SQL editor. Full d
 | `manifest-plan.json` / `sw-plan.js` / `icon-plan.svg` | PWA trio for `plan.html`. Detail: `docs/apps/plan.md` |
 | `manifest-timer.json` / `sw-timer.js` / `icon-timer.svg` / `sounds/*.mp3` | PWA trio (SW scoped to `/timer.html`) + built-in alarm sounds for `timer.html`. Detail: `docs/apps/timer.md` |
 | `index.html` | Landing: visitor pitch (`body.is-guest`, no auto login modal) + app cards, navbar, SEO/OG meta. Detail: `docs/apps/landing.md` |
-| `ofertas.html` | Plans and prices (noindex, not linked yet); orders go to `feedback_reports`, access is granted by hand. Detail: `docs/apps/landing.md` |
+| `ofertas.html` | Plans and prices (noindex); orders go to `feedback_reports`, access is granted by hand. Detail: `docs/apps/landing.md` |
 | `privacidad.html` | Public privacy policy, no `auth.js` on purpose. Detail: `docs/apps/landing.md` |
 | `vercel.json` | Configuración de Vercel: funciones serverless con `maxDuration: 60` e `includeFiles: {grammar-data-*.js,reformulaciones-guias.js}` (para `api/_practice.js` y `api/_reformulaciones.js`) (un solo patrón `api/*.js` — patrones superpuestos rompen el build). Sin rewrites (`/` sirve `index.html` directamente). |
 | `.vercelignore` | Keeps internal files out of the deploy (`*.md`, `supabase/`, `scripts/`, `tests/`, `docs/`, `.mcp.json`…). Keep runtime files out of it. |

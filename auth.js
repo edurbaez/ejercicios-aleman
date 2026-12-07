@@ -562,6 +562,7 @@
       <div style="background:#fff;border-radius:12px;padding:28px;min-width:280px;max-width:360px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.3);text-align:center;">
         <h3 id="access-blocked-title" style="margin:0 0 12px;color:#c62828;">Acceso restringido</h3>
         <p id="access-blocked-msg" style="margin:0 0 18px;color:#444;font-size:14px;line-height:1.5;"></p>
+        <a id="access-blocked-plans" href="/ofertas.html" style="display:block;margin:0 0 14px;padding:9px 16px;background:#B5562B;color:#fff;border-radius:6px;font-size:14px;text-decoration:none;">Ver planes y precios</a>
         <button onclick="window.logout()" style="padding:9px 16px;background:#455a64;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;">Cerrar sesión</button>
       </div>`;
     document.body.appendChild(el);
@@ -572,7 +573,8 @@
     const msgEl = document.getElementById('access-blocked-msg');
     msgEl.textContent = reason === 'blocked'
       ? 'Tu acceso fue restringido por un administrador. Contacta al administrador si crees que es un error.'
-      : 'Tu periodo de acceso terminó' + (expiresAt ? ' el ' + new Date(expiresAt).toLocaleDateString() : '') + '. Contacta al administrador para reactivarlo.';
+      : 'Tu periodo de acceso terminó' + (expiresAt ? ' el ' + new Date(expiresAt).toLocaleDateString() : '') + '. Elige un plan para reactivarlo.';
+    document.getElementById('access-blocked-plans').style.display = reason === 'blocked' ? 'none' : 'block';
     document.getElementById('access-blocked-modal').style.display = 'flex';
   };
 
@@ -691,7 +693,7 @@
         <div style="font-size:12px;color:#888;margin-bottom:4px;">${ICONS[r.tipo] || '💬'} ${new Date(r.created_at).toLocaleDateString()}</div>
         <div style="font-size:14px;color:#333;margin-bottom:${r.respuesta ? '8px' : '0'};">${_fbEsc(r.mensaje)}</div>
         ${r.respuesta
-          ? `<div style="background:#e8f5e9;border-radius:6px;padding:8px 10px;font-size:13px;color:#2e7d32;"><strong>Respuesta:</strong> ${_fbEsc(r.respuesta)}</div>`
+          ? `<div style="background:#e8f5e9;border-radius:6px;padding:8px 10px;font-size:13px;color:#2e7d32;"><strong>Respuesta:</strong><div style="white-space:pre-wrap;">${_fbEsc(r.respuesta)}</div></div>`
           : `<div style="font-size:12px;color:#aaa;">Sin respuesta todavía.</div>`}
       </div>`).join('');
 
@@ -807,6 +809,7 @@
     { href: 'diccionario.html', label: 'Diccionario', bodyId: 'page-dic' },
     { href: 'corrector.html', label: 'Corrector', bodyId: 'page-cor' },
     { href: 'timer.html', label: 'Temporizador', bodyId: 'page-timer' },
+    { href: 'ofertas.html', label: 'Planes y precios', bodyId: 'page-ofertas' },
   ];
 
   function _renderNavMenu() {

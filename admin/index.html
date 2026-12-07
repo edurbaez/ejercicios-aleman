@@ -955,6 +955,34 @@
     renderReportsSection();
   }
 
+  // The saved template holds the admin's bank details: keep it in this browser only.
+  const REPLY_TEMPLATE_KEY = 'ejaleman_admin_reply_template';
+  const DEFAULT_REPLY_TEMPLATE = `¡Hola! Gracias por tu pedido. Para activar tu plan, haz el pago por una de estas vías:
+
+- Bizum: [tu teléfono]
+- Transferencia: [tu IBAN], a nombre de [tu nombre]
+
+Plan e importe: {plan}
+Concepto: Alemán + tu correo de registro
+
+Cuando lo hayas hecho, respóndeme con un mensaje nuevo y activaré tu acceso.`;
+
+  function insertReplyTemplate(id) {
+    const ta = document.getElementById('fb-reply-input-' + id);
+    if (ta.value.trim() && !confirm('¿Reemplazar el texto escrito por la plantilla?')) return;
+    const plan = allReports.find(x => x.id === id)?.contexto?.plan;
+    const template = localStorage.getItem(REPLY_TEMPLATE_KEY) || DEFAULT_REPLY_TEMPLATE;
+    ta.value = plan ? template.replaceAll('{plan}', () => plan) : template;
+  }
+
+  function saveReplyTemplate(id, button) {
+    const texto = document.getElementById('fb-reply-input-' + id).value.trim();
+    if (!texto) return;
+    const plan = allReports.find(x => x.id === id)?.contexto?.plan;
+    localStorage.setItem(REPLY_TEMPLATE_KEY, plan ? texto.replaceAll(plan, '{plan}') : texto);
+    button.textContent = '✓ Plantilla guardada';
+  }
+
   async function sendReply(id) {
     const ta = document.getElementById('fb-reply-input-' + id);
     const texto = ta.value.trim();
@@ -1015,9 +1043,11 @@
             : esc(msgShort));
           const replyRow = replyingId === r.id
             ? `<tr><td colspan="7" style="background:#fafafa;padding:10px 14px;">
-                <textarea id="fb-reply-input-${esc(r.id)}" rows="3" placeholder="Escribí tu respuesta para este usuario..." style="width:100%;max-width:500px;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:13px;box-sizing:border-box;">${esc(r.respuesta || '')}</textarea>
-                <div style="margin-top:6px;display:flex;gap:6px;">
+                <textarea id="fb-reply-input-${esc(r.id)}" rows="10" placeholder="Escribí tu respuesta para este usuario..." style="width:100%;max-width:500px;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:13px;box-sizing:border-box;">${esc(r.respuesta || '')}</textarea>
+                <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
                   <button class="adm-access-btn ok" onclick="sendReply('${esc(r.id)}')">Enviar respuesta</button>
+                  <button class="adm-access-btn" onclick="insertReplyTemplate('${esc(r.id)}')">Usar plantilla</button>
+                  <button class="adm-access-btn" onclick="saveReplyTemplate('${esc(r.id)}', this)">Guardar como plantilla</button>
                   <button class="adm-access-btn" onclick="toggleReplyBox('${esc(r.id)}')">Cancelar</button>
                 </div>
               </td></tr>`

@@ -250,7 +250,7 @@ First-time signed-in users on `index.html` get a guided tour ([onboarding.js](on
 
 ## Legal
 
-[ofertas.html](ofertas.html) — plans and prices (`noindex`, not linked from the app yet). Orders arrive as feedback messages; payment and access activation are manual.
+[ofertas.html](ofertas.html) — plans and prices (`noindex`; linked from the landing, the menu and the expired-access modal). Orders arrive as feedback messages; payment and access activation are manual.
 
 [privacidad.html](privacidad.html) — public privacy policy, linked from `index.html`'s footer. Standalone page, no login/navbar (avoids triggering `auth.js`'s auto login modal for visitors reading it before signing up).
 

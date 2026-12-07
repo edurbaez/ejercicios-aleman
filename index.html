@@ -3,22 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alemán — Inicio</title>
-  <meta name="description" content="Aprende alemán gratis: vocabulario por nivel (A1–C2), gramática, comprensión lectora, escritura y conversación por voz con IA. Herramientas online para hispanohablantes.">
+  <title>Ejercicios de alemán A1–C2 con IA para hispanohablantes</title>
+  <meta name="description" content="Practica alemán de A1 a C2: vocabulario con repaso espaciado, gramática, lectura, escritura tipo Goethe/telc y conversación por voz con IA. Creado por un profesor de alemán. Prueba gratis 15 días.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://ejercicios-aleman.vercel.app/">
+  <link rel="canonical" href="https://ejercicios-aleman-sand.vercel.app/">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ejercicios-aleman.vercel.app/">
-  <meta property="og:title" content="Alemán — Ejercicios y práctica online">
-  <meta property="og:description" content="Aprende alemán gratis: vocabulario por nivel (A1–C2), gramática, comprensión lectora, escritura y conversación por voz con IA.">
-  <meta property="og:image" content="https://ejercicios-aleman.vercel.app/icon.svg">
+  <meta property="og:site_name" content="Ejercicios Alemán">
+  <meta property="og:url" content="https://ejercicios-aleman-sand.vercel.app/">
+  <meta property="og:title" content="Ejercicios de alemán A1–C2 con IA">
+  <meta property="og:description" content="Vocabulario, gramática, lectura, escritura y conversación por voz con IA, para hispanohablantes. Creado por un profesor de alemán. Prueba gratis 15 días.">
+  <meta property="og:image" content="https://ejercicios-aleman-sand.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ejercicios Alemán: practica alemán de A1 a C2 con IA">
   <meta property="og:locale" content="es_ES">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Alemán — Ejercicios y práctica online">
-  <meta name="twitter:description" content="Aprende alemán gratis: vocabulario por nivel (A1–C2), gramática, comprensión lectora, escritura y conversación por voz con IA.">
-  <meta name="twitter:image" content="https://ejercicios-aleman.vercel.app/icon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ejercicios de alemán A1–C2 con IA">
+  <meta name="twitter:description" content="Vocabulario, gramática, lectura, escritura y conversación por voz con IA, para hispanohablantes. Prueba gratis 15 días.">
+  <meta name="twitter:image" content="https://ejercicios-aleman-sand.vercel.app/og-image.png">
 
   <link rel="stylesheet" href="styles.css">
   <script src="config.js"></script>
@@ -43,7 +47,8 @@
     .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
 
     .hero { padding: 40px 0 28px; animation: heroRise .7s var(--ease-out) both; }
-    .hero h1 {
+    .hero h1, .hero .hero-title {
+      font-family: var(--font-display); font-weight: 650;
       font-size: clamp(2rem, 7.5vw, 3.25rem);
       line-height: 1.08;
       margin: 0 0 12px;
@@ -132,6 +137,47 @@
     .lv-b2 { --lv: var(--color-b2); } .lv-c1 { --lv: var(--color-c1); } .lv-c2 { --lv: var(--color-c2); }
     #page-home.dark .lv-c2 { --lv: #607D8B; }
 
+    #page-home.is-guest .member-only,
+    #page-home:not(.is-guest) .guest-only { display: none !important; }
+
+    .eyebrow { margin: 0 0 10px; font-family: var(--font-display); font-style: italic; color: var(--accent-text); font-size: var(--text-md); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+    .hero-note { margin: 12px 0 0; font-size: var(--text-sm); color: var(--ink-muted); }
+
+    .pitch { display: grid; gap: 16px; padding: 12px 0 8px; }
+    @media (min-width: 780px) { .pitch { grid-template-columns: repeat(3, 1fr); } }
+    .pitch-card {
+      background: var(--paper-raised); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 18px 20px;
+    }
+    .pitch-card h3 { margin: 0 0 6px; font-size: var(--text-md); }
+    .pitch-card p { margin: 0; font-size: var(--text-sm); color: var(--ink-muted); line-height: 1.5; }
+
+    .teacher {
+      margin: 28px 0 8px; padding: 22px 24px;
+      border-left: 4px solid var(--accent); background: var(--paper-sunk);
+      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    }
+    .teacher h2 { margin: 0 0 8px; font-size: var(--text-lg); }
+    .teacher p { margin: 0; color: var(--ink-muted); max-width: 62ch; line-height: 1.55; }
+
+    .steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: step; }
+    @media (min-width: 780px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+    .steps li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; font-size: var(--text-sm); line-height: 1.5; }
+    .steps li::before {
+      content: counter(step); flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--accent); color: var(--on-accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+    .steps strong { display: block; font-size: var(--text-base); }
+    .section-title { margin: 36px 0 0; font-size: var(--text-lg); }
+
+    .final-cta { text-align: center; padding: 8px 0 40px; }
+    .final-cta h2 { margin: 0 0 6px; font-size: var(--text-lg); }
+    .final-cta p { margin: 0 0 18px; color: var(--ink-muted); }
+
     .admin-group { padding-bottom: 24px; }
     footer { text-align: center; padding: 24px 20px 40px; font-size: var(--text-sm); color: var(--ink-muted); }
     footer a { text-decoration: underline !important; text-underline-offset: 3px; }
@@ -143,7 +189,8 @@
     @media (prefers-reduced-motion: reduce) { .hero { animation: none; } }
   </style>
 </head>
-<body id="page-home">
+<body id="page-home" data-no-auto-login>
+<script>(function(){var g=true;try{for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){g=false;break;}}}catch(e){}if(g)document.body.classList.add('is-guest');})();</script>
 <script>(function(){var t=null;try{t=localStorage.getItem('ejaleman_theme');}catch(e){}var d=t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.body.classList.toggle('dark',d);})();</script>
 
 <nav id="navbar">
@@ -159,8 +206,50 @@
 <script>document.addEventListener('click',function(e){if(!e.target.closest('.nav-dropdown')){document.querySelectorAll('.nav-dropdown.open').forEach(function(d){d.classList.remove('open');});document.querySelectorAll('.nav-submenu.open').forEach(function(s){s.classList.remove('open');});}else if(!e.target.closest('.nav-submenu')){document.querySelectorAll('.nav-submenu.open').forEach(function(s){s.classList.remove('open');});}});</script>
 
 <main class="wrap">
-  <section class="hero">
-    <h1>Jeden Tag ein bisschen besser.</h1>
+  <section class="hero guest-only" aria-labelledby="guest-title">
+    <p class="eyebrow" lang="de">Jeden Tag ein bisschen besser.</p>
+    <h1 id="guest-title">Alemán de verdad, de A1 a C2.</h1>
+    <p class="hero-sub">Vocabulario, gramática, lectura, escritura y conversación por voz con IA, pensado para hispanohablantes. Lo creó un profesor de alemán para sus propias clases.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary js-signup">Empieza gratis: 15 días</button>
+      <a href="#g-gram" class="btn-link">Ver la gramática por nivel</a>
+    </div>
+    <p class="hero-note">Sin tarjeta y sin descargar nada: entras con tu correo y funciona en el navegador.</p>
+  </section>
+
+  <section class="guest-only" aria-label="Qué te ofrece">
+    <div class="pitch">
+      <div class="pitch-card">
+        <h3>Hablas desde el primer día</h3>
+        <p>Conversación por voz con la IA en escenarios reales y simulacro del examen oral (Mündliche Prüfung) con evaluación.</p>
+      </div>
+      <div class="pitch-card">
+        <h3>Corrección de verdad, no puntos</h3>
+        <p>Escribe o fotografía tu redacción y recibe los errores explicados, por categoría, con una puntuación al estilo Goethe/telc.</p>
+      </div>
+      <div class="pitch-card">
+        <h3>Vocabulario que no se olvida</h3>
+        <p>Quiz con audio y repaso espaciado: cada palabra vuelve justo cuando estás a punto de olvidarla.</p>
+      </div>
+    </div>
+
+    <div class="teacher">
+      <h2>Hecha en el aula</h2>
+      <p>No es una app genérica. La creó un profesor de alemán como complemento de sus clases: sus alumnos la usan entre sesiones, y cada ejercicio se prueba con ellos antes de llegar aquí.</p>
+    </div>
+
+    <h2 class="section-title">Cómo funciona</h2>
+    <ol class="steps">
+      <li><span><strong>Crea tu cuenta</strong>Con tu correo: te llega un código, sin contraseñas.</span></li>
+      <li><span><strong>Elige tu nivel</strong>Y sigue el plan de 30 días, o ve directo a lo que necesites.</span></li>
+      <li><span><strong>Practica 15 minutos al día</strong>Desde el móvil o el ordenador. Puedes instalarla como app desde el menú del navegador.</span></li>
+    </ol>
+
+    <h2 class="section-title">Todo lo que incluye</h2>
+  </section>
+
+  <section class="hero member-only">
+    <h2 class="hero-title">Jeden Tag ein bisschen besser.</h2>
     <p class="hero-sub">Cada día, un poco mejor. Vocabulario, gramática, lectura y conversación para hispanohablantes, en un solo lugar.</p>
 
     <div class="today" id="today">
@@ -245,6 +334,12 @@
     </section>
   </div>
 
+  <section class="final-cta guest-only">
+    <h2>Empieza hoy, en menos de un minuto</h2>
+    <p>15 días con acceso completo, sin tarjeta.</p>
+    <button type="button" class="btn-primary js-signup">Crear mi cuenta gratis</button>
+  </section>
+
   <section class="admin-group" data-admin-only style="display:none" aria-labelledby="g-admin">
     <div class="group-head"><h2 id="g-admin">Otras funciones</h2></div>
     <ul class="rows">
@@ -265,6 +360,11 @@
   }
   document.addEventListener('DOMContentLoaded', function () {
     if (window.ThemePref) ThemePref.apply();
+  });
+  document.querySelectorAll('.js-signup').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (window.openAuthModal) window.openAuthModal();
+    });
   });
 
   (function () {

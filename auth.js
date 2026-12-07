@@ -16,6 +16,7 @@
 (function () {
   window.sb = supabase.createClient(SUPA_URL, SUPA_KEY);
   window.currentUser = null;
+  let _sessionResolved = false;
   let _otpEmail = '';
   let _cachedToken = null;
 
@@ -772,6 +773,7 @@
   window.updateAuthUI = async function () {
     const btn = document.getElementById('auth-btn');
     if (!btn) return;
+    if (_sessionResolved) document.body.classList.toggle('is-guest', !window.currentUser);
     if (window.currentUser) {
       const meta = window.currentUser.user_metadata || {};
       const name = (meta.full_name || meta.name || window.currentUser.email).split(/[\s@]/)[0];
@@ -1269,6 +1271,7 @@
   window.sb.auth.onAuthStateChange(async function (event, session) {
     _cachedToken = session?.access_token || null;
     window.currentUser = session ? session.user : null;
+    _sessionResolved = true;
     window.updateAuthUI();
     _dtSyncStaleDays();
     _asForceTick();
@@ -1284,13 +1287,14 @@
     const session = result.data.session;
     _cachedToken = session?.access_token || null;
     window.currentUser = session ? session.user : null;
+    _sessionResolved = true;
     window.updateAuthUI();
     _dtSyncStaleDays();
     _asForceTick();
     if (window.currentUser && typeof window.onAuthSignedIn === 'function') {
       window.onAuthSignedIn();
     }
-    if (!window.currentUser) {
+    if (!window.currentUser && !document.body.hasAttribute('data-no-auto-login')) {
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', window.openAuthModal);
       } else {

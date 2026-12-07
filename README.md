@@ -242,7 +242,9 @@ Cron endpoint (requires `Authorization: Bearer <CRON_SECRET>`) that keeps vocabu
 
 ## Onboarding
 
-First-time visitors on `index.html` get a guided tour ([onboarding.js](onboarding.js)): a welcome step asks for their CEFR level, then a spotlight overlay walks them through the vocabulary app of their level, the 30-day plan, the Menú dropdown, and account creation. Shown once (`onboarding_done_v1` in localStorage); relaunchable anytime with the fixed **?** button (bottom-left) or `window.startOnboarding()`.
+Signed-out visitors on `index.html` see a landing pitch (value proposition, «Empieza gratis: 15 días» CTA that opens the login modal, «Hecha en el aula», how it works) instead of the auto login modal (`<body data-no-auto-login>`); signed-in users see the «Tu plan de hoy» card. Social preview: `og-image.png`; `sitemap.xml` lists `/`, the six public `gramaticaA1…C2.html` pages and `privacidad.html` on `ejercicios-aleman-sand.vercel.app`.
+
+First-time signed-in users on `index.html` get a guided tour ([onboarding.js](onboarding.js)): a welcome step asks for their CEFR level, then a spotlight overlay walks them through the vocabulary app of their level, the 30-day plan, the Menú dropdown, and account creation. Shown once (`onboarding_done_v1` in localStorage); relaunchable anytime with the fixed **?** button (bottom-left) or `window.startOnboarding()`.
 
 ---
 

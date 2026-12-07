@@ -157,12 +157,13 @@ Files in `supabase/migrations/`, run manually in the Supabase SQL editor. Full d
 | `manifest-{a1,a2,b1,c1,c2}.json` / `sw-{…}.js` / `icon-{…}.svg` | Same trio per quiz level. Detail: `docs/apps/vocab-quiz.md` |
 | `manifest-plan.json` / `sw-plan.js` / `icon-plan.svg` | PWA trio for `plan.html`. Detail: `docs/apps/plan.md` |
 | `manifest-timer.json` / `sw-timer.js` / `icon-timer.svg` / `sounds/*.mp3` | PWA trio (SW scoped to `/timer.html`) + built-in alarm sounds for `timer.html`. Detail: `docs/apps/timer.md` |
-| `index.html` | Landing page (app cards, navbar, SEO meta). Detail: `docs/apps/landing.md` |
+| `index.html` | Landing: visitor pitch (`body.is-guest`, no auto login modal) + app cards, navbar, SEO/OG meta. Detail: `docs/apps/landing.md` |
 | `privacidad.html` | Public privacy policy, no `auth.js` on purpose. Detail: `docs/apps/landing.md` |
 | `vercel.json` | Configuración de Vercel: funciones serverless con `maxDuration: 60` e `includeFiles: {grammar-data-*.js,reformulaciones-guias.js}` (para `api/_practice.js` y `api/_reformulaciones.js`) (un solo patrón `api/*.js` — patrones superpuestos rompen el build). Sin rewrites (`/` sirve `index.html` directamente). |
 | `.vercelignore` | Keeps internal files out of the deploy (`*.md`, `supabase/`, `scripts/`, `tests/`, `docs/`, `.mcp.json`…). Keep runtime files out of it. |
 | `robots.txt` | Permite indexación completa (`Allow: /`) y referencia `sitemap.xml`. |
-| `sitemap.xml` | Sitemap con la landing (`/`) como única URL pública — las apps internas no se listan (requieren login/uso). |
+| `sitemap.xml` | Sitemap: landing, `gramaticaA1…C2.html` (públicas) y `privacidad.html`, en el dominio real `ejercicios-aleman-sand.vercel.app`. Detail: `docs/apps/landing.md` |
+| `og-image.png` | 1200×630 social preview (`og:image`/`twitter:image`) of `index.html`. Detail: `docs/apps/landing.md` |
 | `package.json` | Node.js package declaration — forces Vercel to treat the project as Node. Dependencies: `@vercel/kv`, `web-push` (used by `api/push-notify.js`). |
 | `.env.local` | Local env vars (not committed). Must define `OPENAI_API_KEY` for local dev. |
 

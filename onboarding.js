@@ -200,7 +200,8 @@
 
   function init() {
     mountHelpButton();
-    if (!localStorage.getItem(DONE_KEY)) setTimeout(startOnboarding, 600);
+    // Guests see the landing's own pitch first; the tour starts on their first signed-in visit.
+    if (!localStorage.getItem(DONE_KEY) && !document.body.classList.contains('is-guest')) setTimeout(startOnboarding, 600);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

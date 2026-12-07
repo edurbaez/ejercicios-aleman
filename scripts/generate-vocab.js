@@ -18,7 +18,7 @@ if (fs.existsSync(envPath)) {
 const API_KEY = process.env.OPENAI_API_KEY;
 if (!API_KEY) { console.error('Missing OPENAI_API_KEY in .env.local'); process.exit(1); }
 
-const MODEL = 'gpt-4o';
+const MODEL = 'gpt-6-luna';
 const ROOT  = path.join(__dirname, '..');
 const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
 const FILES  = {
@@ -63,7 +63,8 @@ async function callGPT(prompt, attempt = 0) {
     body: JSON.stringify({
       model: MODEL,
       temperature: 0.2,
-      max_tokens: 8192,
+      reasoning_effort: 'none',
+      max_completion_tokens: 8192,
       response_format: { type: 'json_object' },
       messages: [
         { role: 'system', content: 'You are a certified German language teacher. Return ONLY valid JSON. No markdown. No commentary.' },

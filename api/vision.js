@@ -119,8 +119,9 @@ export default async function handler(req, res) {
 
     try {
         const body = {
-            model: 'gpt-4o',
-            max_tokens: 2500,
+            model: 'gpt-6-luna',
+            max_completion_tokens: 6000,
+            reasoning_effort: 'low',
             response_format: { type: 'json_object' },
             messages: [
                 { role: 'system', content: systemPrompt },

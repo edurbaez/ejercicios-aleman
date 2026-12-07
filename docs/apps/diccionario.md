@@ -6,7 +6,7 @@ Detail doc split out of the root `CLAUDE.md` (which keeps a one-line index entry
 
 | File | Purpose |
 |------|---------|
-| `diccionario.html` | German dictionary: searches a word via the serverless API (GPT-4o-mini) and caches results in Supabase + IndexedDB. |
+| `diccionario.html` | German dictionary: searches a word via the serverless API (`gpt-6-luna`) and caches results in Supabase + IndexedDB. |
 | `diccionario.js` | All JS logic for `diccionario.html`: uses `window.sb` from `auth.js` (no Supabase client propio), IndexedDB cache, autocomplete suggestions, API fetch (robust `text()` → `JSON.parse` pattern), and result rendering. |
 
 ## diccionario.html — Implementation Notes
@@ -18,7 +18,7 @@ Looks up a German word and returns: translation (ES), CEFR level badge, definiti
 1. User types a word → `buscar()` fires.
 2. Check **IndexedDB** cache first (`cacheGet()`).
 3. If miss, check **Supabase** table (`supaGet()`).
-4. If still miss, call `POST /api/chat` with `{ action: "lookup-word", palabra }` → the server builds the prompt, sanitizes the GPT-4o-mini JSON and writes `diccionario_cache` with the service role (clients only SELECT it, migration 025).
+4. If still miss, call `POST /api/chat` with `{ action: "lookup-word", palabra }` → the server builds the prompt, sanitizes the `gpt-6-luna` JSON and writes `diccionario_cache` with the service role (clients only SELECT it, migration 025).
 5. The returned `entry` is stored in IndexedDB (`cacheSet()`); all user-facing values are escaped (`escHtml()`) before `innerHTML`.
 
 ### API fetch pattern

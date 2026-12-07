@@ -6,9 +6,8 @@ import { levelRules, cleanSentence } from './_practice.js';
 export const SENTENCE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 // Two model calls per batch (generation + correction) must fit in maxDuration 60 s.
 export const MAX_WORDS_PER_CALL = 15;
-// gpt-4o-mini ignored the assigned rule in ~half the sentences (measured 2026-11-23).
-export const SENTENCES_MODEL = 'gpt-4.1-mini';
-export const SENTENCES_REVIEW_MODEL = 'gpt-4.1';
+export const SENTENCES_MODEL = 'gpt-6-luna';
+export const SENTENCES_REVIEW_MODEL = 'gpt-6-luna';
 const MAX_WORD_LEN = 60;
 const MAX_TEMA_LEN = 80;
 

@@ -994,7 +994,12 @@
               ? `<button class="adm-access-btn ok" onclick="toggleReportedSet('${esc(r.id)}', false)">Mostrar set</button>`
               : `<button class="adm-access-btn danger" onclick="toggleReportedSet('${esc(r.id)}', true)">Ocultar set</button>`);
           }
-          const ctx = r.contexto?.frase
+          const ctx = r.contexto?.clase === 'oferta'
+            ? `<div><strong>Pide plan:</strong> ${esc(r.contexto.plan || '')}</div>`
+            : r.contexto?.clase === 'testimonio'
+            ? `<div style="margin-bottom:6px;padding:6px 8px;background:#f5f5f5;border-left:3px solid #2E7D32;border-radius:5px;font-size:12px;color:#333;">
+                <strong>Testimonio</strong> · ${esc(r.contexto.app || '')} ${esc(r.contexto.nivel || '')} · ${r.contexto.permiso ? 'con permiso para publicar' : '<strong>sin permiso para publicar</strong>'}</div>`
+            : r.contexto?.frase
             ? `<div style="margin-bottom:6px;padding:6px 8px;background:#f5f5f5;border-left:3px solid #1976D2;border-radius:5px;font-size:12px;color:#333;">
                 <strong>${esc(r.contexto.app || '')}</strong> · ${esc(r.contexto.rule_id || '')}${reportedSetOculto.get(r.contexto.set_id) ? ' · <em>set oculto</em>' : ''}<br>
                 ${esc(r.contexto.frase)} → <strong>${esc(r.contexto.respuesta || '')}</strong> <em>(${esc(r.contexto.pista || '')})</em></div>`

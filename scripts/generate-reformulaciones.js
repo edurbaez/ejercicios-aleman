@@ -21,7 +21,7 @@ if (fs.existsSync(envPath)) {
 
 const API_KEY = process.env.OPENAI_API_KEY;
 
-const MODEL = 'gpt-4o';
+const MODEL = 'gpt-6-luna';
 const ROOT  = path.join(__dirname, '..');
 const OUT   = path.join(ROOT, 'reformulaciones-data.json');
 const EXERCISES_PER_RULE = 20;
@@ -47,7 +47,8 @@ async function callGPT(prompt, attempt = 0) {
     body: JSON.stringify({
       model: MODEL,
       temperature: 0.4,
-      max_tokens: 8192,
+      reasoning_effort: 'none',
+      max_completion_tokens: 8192,
       response_format: { type: 'json_object' },
       messages: [
         { role: 'system', content: GENERATION_SYSTEM },

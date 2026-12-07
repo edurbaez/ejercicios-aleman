@@ -39,7 +39,7 @@ Per-file detail is split out of this file. Subdir `CLAUDE.md` files load automat
 | `A1.html` / `A2.html` / `B1.html` / `B2.html` / `C1.html` / `C2.html` | Vocabulary quiz per CEFR level, engine in `shared-game.js` via `window.APP_CONFIG`; PWA with offline support. Detail: `docs/apps/vocab-quiz.md` |
 | `lectura veloz.html` | "Entrenamiento de lectura": ⚡ Sprint de vocabulario, 📚 Lectura veloz (RSVP), 📖 Comprensión (Modo A/B, Leseverstehen by Teile). Detail: `docs/apps/lectura-veloz.md` |
 | `diccionario.html` | German dictionary via `/api/chat`, cached in Supabase + IndexedDB. Detail: `docs/apps/diccionario.md` |
-| `chat-voz.html` | Voice chat (Whisper → GPT-4o-mini → TTS), A1–C2, roleplay scenarios, vocab summary. Detail: `docs/apps/chat-voz.md` |
+| `chat-voz.html` | Voice chat (STT → `gpt-6-luna` → TTS), A1–C2, roleplay scenarios, vocab summary. Detail: `docs/apps/chat-voz.md` |
 | `chatvoz2/index.html` | Admin-only second voice chat via `/api/deepseek-chat` (kept separate from `chat-voz.html`; check parity on every change), scenarios with missions, multi-language, grammar focus. Detail: `chatvoz2/CLAUDE.md` |
 | `corrector.html` | Grammar correction of photos (`/api/vision`) or pasted text (`/api/chat`). Detail: `docs/apps/corrector.md` |
 | `escritura.html` | Goethe/telc-style writing tasks + AI evaluation (text or handwritten photo). Detail: `docs/apps/escritura.md` |
@@ -63,17 +63,17 @@ Files in `api/`. All require Supabase JWT auth (except cron ones) and are rate l
 
 | File | Purpose |
 |------|---------|
-| `chat.js` | OpenAI `gpt-4o-mini` proxy + actions `generate-reading`, `generate-practice`, `generate-reformulaciones`, `generate-kasus`, `generate-mitexto`, `generate-sentences`, `lookup-word`, `evaluate-writing`. |
+| `chat.js` | OpenAI `gpt-6-luna` proxy + actions `generate-reading`, `generate-practice`, `generate-reformulaciones`, `generate-kasus`, `generate-mitexto`, `generate-sentences`, `lookup-word`, `evaluate-writing`. |
 | `_kasus.js` | Level config + server-side prompt/validator for `generate-kasus` (`kasus.html`); not a function (`_` prefix). |
 | `_writing.js` | Shared escritura grading: task normalization, server-side weighted score, prompt, `writing_submissions` insert (service role); not a function. |
 | `_reformulaciones.js` | Guided Umformung prompts + review/filter helpers for `generate-reformulaciones` and `scripts/generate-reformulaciones.js`; not a function. |
 | `_sentences.js` | Server-side prompts (generation + correction pass) and validators for `generate-sentences` (`oraciones.html`); not a function. |
 | `_practice.js` | Server-side prompt + `ruleId` whitelist for `generate-practice` (loads `grammar-data-*.js`); not a function (`_` prefix). |
 | `_reading-topics.js` | Shared data for `generate-reading` (`TEMAS`, `READING_SPECS`, `READING_TEILE_SPECS`…); not a function (`_` prefix). |
-| `whisper.js` | Audio transcription, model forced server-side to `gpt-4o-mini-transcribe`; enforces voice-STT daily cap. |
-| `vision.js` | GPT-4o vision: `tarea`/`carta`/`frases`/`escritura`/`style-analysis`. |
-| `tts.js` | OpenAI `tts-1` → audio/mpeg. |
-| `image.js` | OpenAI Images (`gpt-image-2`), admin-only (fails closed). |
+| `whisper.js` | Audio transcription, model forced server-side to `gpt-transcribe`; enforces voice-STT daily cap. |
+| `vision.js` | `gpt-6-luna` vision: `tarea`/`carta`/`frases`/`escritura`/`style-analysis`. |
+| `tts.js` | OpenAI `gpt-realtime-2.1-mini` over WebSocket → audio/wav. |
+| `image.js` | OpenAI Images (`gpt-image-2.6-flare`), admin-only (fails closed). |
 | `admin.js` | Admin actions `invite` / `set-status`. |
 | `push-subscribe.js` | Web Push subscription CRUD + `notify-admins` action. |
 | `push-notify.js` | Hourly cron sender of push reminders (`CRON_SECRET`). |
@@ -146,6 +146,7 @@ Files in `supabase/migrations/`, run manually in the Supabase SQL editor. Full d
 | `031_push_notify_cron.sql` | pg_cron job `push-notify-hourly` → `/api/push-notify` via pg_net, `CRON_SECRET` from Vault (replaces cron-job.org). |
 | `032_push_interval_minutes.sql` | `push_subscriptions.interval_minutes` (allows 30 min) + replaces the hourly job with `push-notify-30min` (`*/30`). |
 | `033_reformulaciones_exercises.sql` | `reformulaciones_exercises` (one row per Umformung exercise, all levels) + `user_reformulaciones_done` (✅ answers only). |
+| `034_marketing_attribution_nps.sql` | `signup_attribution` (UTM per signup), `nps_responses`, `marketing_trial_funnel` view, `linkedin` piece kind. |
 | `legacy/add_user_status.sql` | Pre-numbering: `profiles.status` + first `handle_new_user()` (superseded by 009/020/026). Reference only, already applied. |
 | `legacy/finance_schema.sql` | Schema of the finance tables (`finance/finanzas-dashboard.html`). Reference only. |
 
@@ -158,6 +159,7 @@ Files in `supabase/migrations/`, run manually in the Supabase SQL editor. Full d
 | `manifest-plan.json` / `sw-plan.js` / `icon-plan.svg` | PWA trio for `plan.html`. Detail: `docs/apps/plan.md` |
 | `manifest-timer.json` / `sw-timer.js` / `icon-timer.svg` / `sounds/*.mp3` | PWA trio (SW scoped to `/timer.html`) + built-in alarm sounds for `timer.html`. Detail: `docs/apps/timer.md` |
 | `index.html` | Landing: visitor pitch (`body.is-guest`, no auto login modal) + app cards, navbar, SEO/OG meta. Detail: `docs/apps/landing.md` |
+| `ofertas.html` | Plans and prices (noindex, not linked yet); orders go to `feedback_reports`, access is granted by hand. Detail: `docs/apps/landing.md` |
 | `privacidad.html` | Public privacy policy, no `auth.js` on purpose. Detail: `docs/apps/landing.md` |
 | `vercel.json` | Configuración de Vercel: funciones serverless con `maxDuration: 60` e `includeFiles: {grammar-data-*.js,reformulaciones-guias.js}` (para `api/_practice.js` y `api/_reformulaciones.js`) (un solo patrón `api/*.js` — patrones superpuestos rompen el build). Sin rewrites (`/` sirve `index.html` directamente). |
 | `.vercelignore` | Keeps internal files out of the deploy (`*.md`, `supabase/`, `scripts/`, `tests/`, `docs/`, `.mcp.json`…). Keep runtime files out of it. |

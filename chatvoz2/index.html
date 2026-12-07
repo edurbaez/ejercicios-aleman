@@ -1157,7 +1157,7 @@ ${korrLines}
 
         const formData = new FormData();
         formData.append('file', audioBlob, audioFileName(audioBlob));
-        formData.append('model', 'gpt-4o-mini-transcribe');
+        formData.append('model', 'gpt-transcribe');
         formData.append('language', State.lang);
         formData.append('duration_ms', String(Math.round(audioDurationMs)));
         formData.append('prompt', whisperPrompt());
@@ -1867,7 +1867,7 @@ Responde SOLO JSON, sin markdown:
         }
         const formData = new FormData();
         formData.append('file', audioBlob, audioFileName(audioBlob));
-        formData.append('model', 'gpt-4o-mini-transcribe');
+        formData.append('model', 'gpt-transcribe');
         formData.append('language', State.lang);
         formData.append('duration_ms', String(Math.round(durationMs)));
         formData.append('prompt', whisperPrompt());

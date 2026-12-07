@@ -25,8 +25,8 @@ Preferences (tab, last list, level, count, player settings) persist in `localSto
 
 - `normalizeSentenceRequest()`: level in whitelist, `tema` ≤80 chars, words ≤60 chars, ≤15 per call, `<>`/newlines stripped. The client never sends prompt text.
 - `assignRules(level, n)`: rotates through a shuffled copy of `GRAMMAR_DATA[level]` (loaded with `levelRules()` from `_practice.js`) so each batch covers as many distinct rules as possible. The prompt gives each word its rule `titulo` + `regla_base`.
-- Generation with `SENTENCES_MODEL` (`gpt-4.1-mini`, temp 0.8, JSON): `{ i, de, es, uso }`. `gpt-4o-mini` was tried first and ignored the assigned rule in about half the sentences (2026-11-23).
-- Correction pass with `SENTENCES_REVIEW_MODEL` (`gpt-4.1`, temp 0): returns the corrected version of each sentence (correcting beats judging, same finding as `kasus`); forcing a rule onto a word otherwise produced ungrammatical sentences at A2. Best-effort: if it fails, unreviewed sentences are returned.
+- Generation with `SENTENCES_MODEL` (`gpt-6-luna`, temp 0.8, JSON): `{ i, de, es, uso }`. `gpt-4o-mini` was tried first and ignored the assigned rule in about half the sentences (2026-11-23).
+- Correction pass with `SENTENCES_REVIEW_MODEL` (`gpt-6-luna`, low reasoning): returns the corrected version of each sentence (correcting beats judging, same finding as `kasus`); forcing a rule onto a word otherwise produced ungrammatical sentences at A2. Best-effort: if it fails, unreviewed sentences are returned.
 - `validateSentences()` / `applySentenceReview()`: one item per word, `cleanSentence()` on all text, `uso` kept only if it is a literal substring of `de`, `aviso` from `wordAppears()` (stem match, also separable-verb prefixes; strong-verb vowel changes still produce false warnings, hence a warning and not a rejection).
 - Measured 2026-11-23: 15 words ≈ 15–20 s per batch (both calls), well under `maxDuration` 60.
 - Rate limit: 6/min, 60/day (`rl:sentences`). Nothing stored server-side.

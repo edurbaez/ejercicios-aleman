@@ -81,8 +81,9 @@ export default async function handler(req, res) {
 
     try {
         const body = {
-            model: 'gpt-4o-mini',
-            max_tokens: resolvedMaxTokens,
+            model: 'gpt-6-luna',
+            max_completion_tokens: resolvedMaxTokens,
+            reasoning_effort: 'none',
             messages: system
                 ? [{ role: 'system', content: String(system) }, ...messages]
                 : messages,
@@ -125,7 +126,7 @@ async function evaluateWriting(req, res, jwtSub) {
     let ev = null;
     for (let intento = 0; intento < 2 && !ev; intento++) {
         try {
-            const parsed = await openaiJson('gpt-4o-mini', writingEvalSystem(task.level), writingEvalUser(task, texto), 4000);
+            const parsed = await openaiJson('gpt-6-luna', writingEvalSystem(task.level), writingEvalUser(task, texto), 4000);
             if (Array.isArray(parsed.errores) && weightedScore(parsed) !== null) ev = parsed;
         } catch { /* retry once */ }
     }
@@ -191,7 +192,7 @@ async function lookupWord(req, res) {
 
         let entry;
         if (mode === 'full') {
-            const info = await openaiJson('gpt-4o-mini', LOOKUP_SYSTEM_FULL, palabra, 400);
+            const info = await openaiJson('gpt-6-luna', LOOKUP_SYSTEM_FULL, palabra, 400);
             const nivel = String(info.nivel || '').toUpperCase();
             entry = {
                 id, palabra,
@@ -208,8 +209,9 @@ async function lookupWord(req, res) {
                 method: 'POST',
                 headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    model: 'gpt-4o-mini',
-                    max_tokens: 30,
+                    model: 'gpt-6-luna',
+                    max_completion_tokens: 30,
+                    reasoning_effort: 'none',
                     messages: [{ role: 'system', content: LOOKUP_SYSTEM_TRANSLATE }, { role: 'user', content: palabra }],
                 }),
             });
@@ -286,8 +288,9 @@ Luego genera 4 preguntas de comprensión de selección múltiple. Responde SOLO 
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                model: 'gpt-4o-mini',
-                max_tokens: 1500,
+                model: 'gpt-6-luna',
+                max_completion_tokens: 1500,
+                reasoning_effort: 'none',
                 response_format: { type: 'json_object' },
                 messages: [{ role: 'user', content: prompt }],
             }),
@@ -379,8 +382,9 @@ async function generatePractice(req, res) {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                model: 'gpt-4o-mini',
-                max_tokens: 1500,
+                model: 'gpt-6-luna',
+                max_completion_tokens: 1500,
+                reasoning_effort: 'none',
                 messages: [
                     { role: 'system', content: PRACTICE_SYSTEM_PROMPT },
                     { role: 'user', content: buildPracticePrompt(rule, level, extraUsed) },
@@ -448,16 +452,18 @@ async function generatePractice(req, res) {
 // Called by chat-reformulaciones.html when the user has answered every exercise of a
 // rule with ✅. Only levels with a teacher guide in reformulaciones-guias.js generate.
 // If the user still has pending exercises, those are returned instead of paying for new ones.
-const REFORMULACIONES_MODEL = 'gpt-4o';
+const REFORMULACIONES_MODEL = 'gpt-6-luna';
 
-async function callReformulacionesGPT(prompt) {
+// Reasoning models only accept a custom temperature with reasoning_effort 'none'.
+async function callReformulacionesGPT(prompt, effort = 'none') {
     const aiRes = await fetchWithRetry('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
             model: REFORMULACIONES_MODEL,
-            temperature: 0.4,
-            max_tokens: 6000,
+            ...(effort === 'none' ? { temperature: 0.4 } : {}),
+            reasoning_effort: effort,
+            max_completion_tokens: effort === 'none' ? 6000 : 10000,
             response_format: { type: 'json_object' },
             messages: [
                 { role: 'system', content: REFORMULACIONES_SYSTEM },
@@ -520,7 +526,7 @@ async function generateReformulaciones(req, res, userId) {
         const candidates = filterCandidates(data.exercises, cfg, usedSources);
         if (!candidates.length) return res.status(502).json({ error: 'La IA no generó ejercicios válidos' });
 
-        const { reviews } = await callReformulacionesGPT(buildReviewPrompt(rule, level, cfg, candidates));
+        const { reviews } = await callReformulacionesGPT(buildReviewPrompt(rule, level, cfg, candidates), 'low');
         if (!Array.isArray(reviews)) return res.status(502).json({ error: 'La revisión devolvió un formato inesperado' });
         const { kept } = applyReview(candidates, reviews, cfg);
         const rows = kept.map(e => ({
@@ -553,13 +559,12 @@ async function generateReformulaciones(req, res, userId) {
 // (rule_id "kasus:…") so later students reuse the set instead of paying for new calls.
 
 const KASUS_SET_SIZE = 6;
-// gpt-4o-mini produced wrong cases/hints that its own verifier accepted; the verifier also corrects
-// unnatural sentences, which gpt-4.1-mini let through, so it gets the full model (one call per banked set).
-const KASUS_MODEL = 'gpt-4.1-mini';
-const KASUS_VERIFY_MODEL = 'gpt-4.1';
+// The verifier also corrects unnatural sentences, so it gets reasoning (one call per banked set).
+const KASUS_MODEL = 'gpt-6-luna';
+const KASUS_VERIFY_MODEL = 'gpt-6-luna';
 const KASUS_MIN_VALID = 3;
 
-async function openaiJson(model, system, user, maxTokens) {
+async function openaiJson(model, system, user, maxTokens, effort = 'none') {
     const aiRes = await fetchWithRetry('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: {
@@ -568,7 +573,8 @@ async function openaiJson(model, system, user, maxTokens) {
         },
         body: JSON.stringify({
             model,
-            max_tokens: maxTokens,
+            max_completion_tokens: maxTokens,
+            reasoning_effort: effort,
             response_format: { type: 'json_object' },
             messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
         }),
@@ -608,7 +614,7 @@ async function generateKasus(req, res) {
 
             const listado = items.map((ej, i) => `${i + 1}. ${ej.frase} (pista: ${ej.pista}) — opciones: ${ej.opciones.join(' | ')}`).join('\n');
             let ver;
-            try { ver = await openaiJson(KASUS_VERIFY_MODEL, KASUS_VERIFY_SYSTEM, listado, 1500); } catch { continue; }
+            try { ver = await openaiJson(KASUS_VERIFY_MODEL, KASUS_VERIFY_SYSTEM, listado, 5000, 'low'); } catch { continue; }
             const respuestas = Array.isArray(ver.respuestas) ? ver.respuestas : [];
             verified.push(...items.filter((ej, i) => kasusVerified(ej, respuestas[i], caso)));
         }
@@ -655,7 +661,7 @@ async function generateSentences(req, res) {
         if (!parsed) return res.status(502).json({ error: 'No se pudieron generar las oraciones' });
         let oraciones = validateSentences(parsed, words, assigned);
         // Best-effort: if the correction pass fails, the unreviewed sentences are still returned.
-        const reviewed = await sentencesCall(SENTENCES_REVIEW_MODEL, 0, SENTENCES_REVIEW_SYSTEM, buildSentencesReviewPrompt(oraciones));
+        const reviewed = await sentencesCall(SENTENCES_REVIEW_MODEL, null, SENTENCES_REVIEW_SYSTEM, buildSentencesReviewPrompt(oraciones));
         if (reviewed) oraciones = applySentenceReview(oraciones, reviewed);
         return res.status(200).json({ level, tema, oraciones });
     } catch {
@@ -672,8 +678,9 @@ async function sentencesCall(model, temperature, system, user) {
         },
         body: JSON.stringify({
             model,
-            max_tokens: 3000,
-            temperature,
+            ...(temperature === null
+                ? { reasoning_effort: 'low', max_completion_tokens: 8000 }
+                : { reasoning_effort: 'none', max_completion_tokens: 3000, temperature }),
             response_format: { type: 'json_object' },
             messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
         }),
@@ -708,8 +715,9 @@ async function listaParaTema(tema, listas) {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                model: 'gpt-4o-mini',
-                max_tokens: 40,
+                model: 'gpt-6-luna',
+                max_completion_tokens: 40,
+                reasoning_effort: 'none',
                 temperature: 0,
                 messages: [{ role: 'user', content: `Tema de un texto: "${tema}". ¿Cuál de estas listas de vocabulario encaja mejor con ese tema? Responde SOLO con el nombre exacto de la lista, o "ninguna" si ninguna tiene relación clara.\n${candidatas.map(l => l.name).join('\n')}` }],
             }),
@@ -790,8 +798,9 @@ Responde SOLO con JSON válido: {"titulo": "...", "contenido": "..."} — títul
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    model: 'gpt-4o-mini',
-                    max_tokens: 3000,
+                    model: 'gpt-6-luna',
+                    max_completion_tokens: 3000,
+                    reasoning_effort: 'none',
                     response_format: { type: 'json_object' },
                     messages: [{ role: 'user', content: prompt }],
                 }),
@@ -976,8 +985,9 @@ async function generateOneTeilAttempt(level, tema, expected, noRepeat) {
             'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-            model: expected.model || 'gpt-4o-mini',
-            max_tokens: expected.maxTokens || 2000,
+            model: 'gpt-6-luna',
+            max_completion_tokens: expected.maxTokens || 2000,
+            reasoning_effort: 'none',
             response_format: { type: 'json_object' },
             messages: [{ role: 'user', content: buildSingleTeilPrompt(level, tema, expected, noRepeat) }],
         }),
@@ -1000,7 +1010,7 @@ async function generateOneTeilAttempt(level, tema, expected, noRepeat) {
     return expected.barajar ? barajarTeil(parsed) : parsed;
 }
 
-async function generateOneTeil(level, tema, expected, noRepeat, maxAttempts = 2) {
+async function generateOneTeil(level, tema, expected, noRepeat, maxAttempts = 3) {
     let lastErr;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         try {

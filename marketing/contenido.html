@@ -325,7 +325,7 @@
           <label>Fondo de las slides</label>
           <div class="pills" id="modo-pills">
             <button class="pill active" data-modo="plantilla">🎨 Plantilla (gratis)</button>
-            <button class="pill" data-modo="ia">🖼️ Imagen IA (gpt-image-1-mini, ~$0.01)</button>
+            <button class="pill" data-modo="ia">🖼️ Imagen IA (gpt-image-2.6)</button>
             <button class="pill" data-modo="subir">📤 Subir imagen</button>
           </div>
         </div>
@@ -476,6 +476,16 @@
     </div><!-- /view-testimonios -->
 
     <div id="view-historial" style="display:none">
+      <div class="panel" id="linkedin-panel" style="display:none">
+        <h2>💼 Post de LinkedIn</h2>
+        <textarea id="linkedin-text" rows="14" style="width:100%"></textarea>
+        <div class="hint" id="linkedin-count"></div>
+        <div class="actions-row">
+          <button class="btn-primary" id="btn-copy-linkedin">📋 Copiar post</button>
+          <button class="btn-secondary" id="btn-close-linkedin">✖ Cerrar</button>
+        </div>
+        <div class="hint" id="linkedin-status" style="margin-top:10px"></div>
+      </div>
       <div class="panel">
         <h2>📚 Historial de piezas</h2>
         <div class="hist-filters">
@@ -498,6 +508,7 @@
               <option value="infografia">🖼️ Infografía</option>
               <option value="curso_ad">🎓 Curso</option>
               <option value="email">✉️ Email</option>
+              <option value="linkedin">💼 LinkedIn</option>
             </select>
           </div>
           <div class="field">
@@ -995,10 +1006,10 @@ function renderReelPreview() {
   $('result-reel').scrollIntoView({ behavior: 'smooth' });
 }
 
-function buildReelScript() {
-  const lines = [`🪝 HOOK: ${currentReel.hook || ''}`, ''];
+function buildReelScript(reel = currentReel) {
+  const lines = [`🪝 HOOK: ${reel.hook || ''}`, ''];
   let t = 0;
-  currentReel.escenas.forEach((esc, i) => {
+  reel.escenas.forEach((esc, i) => {
     const secs = parseInt(esc.segundos) || 0;
     lines.push(`ESCENA ${i + 1} (${t}–${t + secs} s)`);
     if (esc.visual) lines.push(`Visual: ${esc.visual}`);
@@ -1006,16 +1017,19 @@ function buildReelScript() {
     lines.push(`Hablado: ${esc.texto_hablado || ''}`, '');
     t += secs;
   });
-  lines.push(`📣 CTA: ${currentReel.cta || ''}`);
+  lines.push(`📣 CTA: ${reel.cta || ''}`);
   return lines.join('\n');
+}
+
+function reelSpokenParts(reel) {
+  return [reel.hook, ...reel.escenas.map(e => e.texto_hablado), reel.cta].filter(Boolean);
 }
 
 // ─── Teleprompter ───
 let tpPlaying = false, tpLastTs = 0;
 
 function openTeleprompter() {
-  const parts = [currentReel.hook, ...currentReel.escenas.map(e => e.texto_hablado), currentReel.cta];
-  $('tp-text').textContent = parts.filter(Boolean).join('\n\n');
+  $('tp-text').textContent = reelSpokenParts(currentReel).join('\n\n');
   $('teleprompter').style.display = 'flex';
   $('tp-scroll').scrollTop = 0;
   tpSetPlaying(false);
@@ -1241,8 +1255,10 @@ async function savePost(post) {
   try {
     const { error } = await sb.from('marketing_posts').insert(post);
     if (error) throw error;
+    return true;
   } catch (e) {
     console.warn('No se pudo guardar en marketing_posts:', e.message);
+    return false;
   }
 }
 
@@ -1539,7 +1555,7 @@ async function histReexportInfo(post) {
 // ─── Historial ───
 let histPosts = [];
 
-const KIND_LABELS = { carrusel: '🎠 Carrusel', reel: '🎬 Reel', testimonio: '💬 Testimonio', infografia: '🖼️ Infografía', curso_ad: '🎓 Curso', email: '✉️ Email' };
+const KIND_LABELS = { carrusel: '🎠 Carrusel', reel: '🎬 Reel', testimonio: '💬 Testimonio', infografia: '🖼️ Infografía', curso_ad: '🎓 Curso', email: '✉️ Email', linkedin: '💼 LinkedIn' };
 const ESTADO_LABELS = { idea: '💡 Idea', generado: '✅ Generado', publicado: '📣 Publicado' };
 
 function switchView(view) {
@@ -1615,6 +1631,7 @@ function renderHistorial() {
     const hasTesti = post.kind === 'testimonio' && !!post.contenido?.design;
     const hasInfo = post.kind === 'infografia' && Array.isArray(post.contenido?.puntos) && post.contenido.puntos.length;
     const hasCursoAd = post.kind === 'curso_ad' && !!post.contenido?.nombreCurso;
+    const hasLinkedin = post.kind === 'linkedin' && !!post.contenido?.texto;
 
     const mkBtn = (label, fn, danger) => {
       const b = document.createElement('button');
@@ -1623,7 +1640,7 @@ function renderHistorial() {
       b.onclick = () => fn(post, b);
       return b;
     };
-    actions.appendChild(mkBtn(hasSlides || hasEscenas || hasTesti || hasInfo || hasCursoAd ? '🔄 Recargar' : '🔄 Usar como tema', histLoad));
+    actions.appendChild(mkBtn(hasSlides || hasEscenas || hasTesti || hasInfo || hasCursoAd || hasLinkedin ? '🔄 Recargar' : '🔄 Usar como tema', histLoad));
     if (hasSlides) actions.appendChild(mkBtn('⬇️ Re-exportar PNGs', histReexport));
     if (hasTesti) actions.appendChild(mkBtn('⬇️ Re-exportar PNG', histReexportTesti));
     if (hasInfo) actions.appendChild(mkBtn('⬇️ Re-exportar PNG', histReexportInfo));
@@ -1637,6 +1654,19 @@ function renderHistorial() {
     actions.appendChild(sel);
 
     item.append(top, tema, actions);
+
+    if (post.kind === 'reel' || post.kind === 'carrusel') {
+      const reuse = document.createElement('div');
+      reuse.className = 'hist-actions';
+      reuse.style.display = 'none';
+      if (post.kind === 'reel') reuse.appendChild(mkBtn('🎠 Carrusel', reuseAsCarousel));
+      reuse.appendChild(mkBtn('💼 Post de LinkedIn', reuseAsLinkedin));
+      reuse.appendChild(mkBtn('✉️ Resumen semanal', reuseAsEmail));
+      actions.insertBefore(mkBtn('♻️ Reutilizar', () => {
+        reuse.style.display = reuse.style.display === 'none' ? '' : 'none';
+      }), sel);
+      item.appendChild(reuse);
+    }
     list.appendChild(item);
   });
 }
@@ -1672,10 +1702,7 @@ async function histDuplicate(post, btn) {
   }
 }
 
-function histLoad(post) {
-  if (post.kind === 'testimonio') { histLoadTesti(post); return; }
-  if (post.kind === 'infografia') { histLoadInfo(post); return; }
-  if (post.kind === 'curso_ad') { histLoadCursoAd(post); return; }
+function loadIntoGenerator(post, formato) {
   const c = post.contenido || {};
   if (c.niche && NICHES[c.niche]) {
     document.querySelectorAll('#nicho-pills .pill').forEach(p =>
@@ -1692,12 +1719,21 @@ function histLoad(post) {
   updateFuenteUI();
   $('tema-libre').value = post.tema || '';
 
-  const formato = post.kind === 'reel' ? 'reel' : 'carrusel';
   document.querySelectorAll('#formato-pills .pill').forEach(p =>
     p.classList.toggle('active', p.dataset.formato === formato));
   updateFormatoUI();
 
   switchView('generador');
+}
+
+function histLoad(post) {
+  if (post.kind === 'testimonio') { histLoadTesti(post); return; }
+  if (post.kind === 'infografia') { histLoadInfo(post); return; }
+  if (post.kind === 'curso_ad') { histLoadCursoAd(post); return; }
+  if (post.kind === 'linkedin') { showLinkedin(post.contenido?.texto || post.caption || ''); return; }
+  const c = post.contenido || {};
+  const formato = post.kind === 'reel' ? 'reel' : 'carrusel';
+  loadIntoGenerator(post, formato);
 
   if (formato === 'reel' && Array.isArray(c.escenas) && c.escenas.length) {
     let cap = post.caption || '';
@@ -1736,6 +1772,106 @@ async function histReexport(post) {
 async function histReexportTesti(post) {
   histLoadTesti(post);
   await downloadTesti();
+}
+
+// ─── Reutilizar ───
+const LINKEDIN_MAX_CHARS = 1300;
+const LINKEDIN_LINK = 'https://ejercicios-aleman-sand.vercel.app/?utm_source=linkedin&utm_medium=social&utm_campaign=reuse';
+const LINKEDIN_SYSTEM =
+  'Eres profesor de alemán de hispanohablantes y escribes en LinkedIn, en español y en primera persona. ' +
+  'Tu audiencia son otros profesores de alemán hispanohablantes. ' +
+  'A partir de una pieza de contenido que te dan, escribe un post con esta estructura: ' +
+  '1) primera línea gancho; 2) párrafos cortos separados por una línea en blanco; ' +
+  '3) UN aprendizaje concreto sacado de la pieza, aplicable en clase; 4) una pregunta final a otros profesores; ' +
+  '5) de 3 a 5 hashtags. ' +
+  `Máximo ${LINKEDIN_MAX_CHARS} caracteres en total, contando espacios y hashtags. ` +
+  'PROHIBIDO inventar cifras, estadísticas, resultados de alumnos, anécdotas o testimonios: usa solo lo que está en la pieza. ' +
+  `El enlace es opcional; si lo incluyes, usa exactamente: ${LINKEDIN_LINK} ` +
+  'Responde SOLO con el texto del post, sin markdown, sin comillas y sin introducción.';
+
+let linkedinBusy = false;
+
+function reuseAsCarousel(post) {
+  const c = post.contenido || {};
+  currentCarousel = null;
+  loadIntoGenerator(post, 'carrusel');
+  // buildSourceText() adds its own prefix again; the field is single-line, so no newlines
+  const topic = (post.tema || '').replace(/^Tema[^:]*:\s*/, '');
+  const script = Array.isArray(c.escenas) && c.escenas.length ? reelSpokenParts(c).join(' ') : '';
+  $('tema-libre').value = script
+    ? `${topic} — Adapta a carrusel este guion de Reel: ${script}`.replace(/\s+/g, ' ')
+    : topic;
+  setStatus('♻️ Reel cargado como material de partida — pulsa «Generar carrusel»');
+  $('tema-libre').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function buildPieceMaterial(post) {
+  const c = post.contenido || {};
+  let body = post.caption || '';
+  if (post.kind === 'reel' && Array.isArray(c.escenas) && c.escenas.length) {
+    body = buildReelScript(c);
+  } else if (Array.isArray(c.slides) && c.slides.length) {
+    body = c.slides.map((s, i) => [`Slide ${i + 1}: ${s.titulo || ''}`, s.texto, s.ejemplo].filter(Boolean).join('\n')).join('\n\n');
+  }
+  return `Tema: ${post.tema}${post.nivel ? `\nNivel: ${post.nivel}` : ''}\n\n${body}`.trim();
+}
+
+function updateLinkedinCount() {
+  const len = $('linkedin-text').value.length;
+  const el = $('linkedin-count');
+  el.textContent = `${len} / ${LINKEDIN_MAX_CHARS} caracteres`;
+  el.style.color = len > LINKEDIN_MAX_CHARS ? 'var(--red)' : '';
+}
+
+function showLinkedin(texto, status = '') {
+  $('linkedin-panel').style.display = '';
+  $('linkedin-text').value = texto;
+  $('linkedin-status').textContent = status;
+  updateLinkedinCount();
+  $('linkedin-panel').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function reuseAsLinkedin(post, btn) {
+  if (linkedinBusy) return;
+  linkedinBusy = true;
+  btn.disabled = true;
+  showLinkedin('', '✍️ Generando post con DeepSeek…');
+  try {
+    const messages = [{ role: 'user', content: `Pieza de partida:\n${buildPieceMaterial(post)}` }];
+    let texto = (await deepseek(LINKEDIN_SYSTEM, messages, 900)).trim();
+    if (texto.length > LINKEDIN_MAX_CHARS) {
+      try {
+        texto = (await deepseek(LINKEDIN_SYSTEM, [...messages,
+          { role: 'assistant', content: texto },
+          { role: 'user', content: `Tiene ${texto.length} caracteres. Acórtalo a máximo ${LINKEDIN_MAX_CHARS}.` },
+        ], 900)).trim();
+      } catch (e) { /* keep the long version; the counter will warn */ }
+    }
+    // Force the exact UTM link in case the model altered it
+    texto = texto.replace(/(?:https?:\/\/)?ejercicios-aleman-sand\.vercel\.app(?:\/[\w\-\/?=&.]*[\w\/=])?/g, LINKEDIN_LINK);
+    showLinkedin(texto, 'Guardando…');
+    const saved = await savePost({
+      kind: 'linkedin',
+      tema: post.tema,
+      nivel: post.nivel,
+      contenido: { texto, source_id: post.id },
+      caption: texto,
+      estado: 'generado',
+    });
+    $('linkedin-status').textContent = saved
+      ? '✅ Post generado y guardado en el historial (los cambios que hagas aquí no se guardan)'
+      : '⚠️ Post generado, pero NO se guardó en el historial (¿falta aplicar la migración 034?). Cópialo antes de salir.';
+    if (saved) await loadHistorial();
+  } catch (e) {
+    $('linkedin-status').textContent = '❌ ' + e.message;
+  } finally {
+    linkedinBusy = false;
+    btn.disabled = false;
+  }
+}
+
+function reuseAsEmail(post) {
+  location.href = `/marketing/emails.html?tipo=resumen&nivel=${encodeURIComponent(post.nivel || '')}&tema=${encodeURIComponent(post.tema || '')}`;
 }
 
 // ─── Testimonios ───
@@ -2375,6 +2511,12 @@ async function generar() {
 
   $('btn-hist-refresh').onclick = loadHistorial;
   ['hist-estado', 'hist-kind', 'hist-nivel'].forEach(id => $(id).onchange = renderHistorial);
+  $('linkedin-text').addEventListener('input', updateLinkedinCount);
+  $('btn-copy-linkedin').onclick = async () => {
+    await navigator.clipboard.writeText($('linkedin-text').value);
+    $('linkedin-status').textContent = '📋 Post copiado';
+  };
+  $('btn-close-linkedin').onclick = () => { $('linkedin-panel').style.display = 'none'; };
 
   $('btn-generar').onclick = generar;
   $('btn-ideas').onclick = sugerirIdeas;

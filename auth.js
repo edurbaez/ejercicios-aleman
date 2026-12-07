@@ -20,6 +20,117 @@
   let _otpEmail = '';
   let _cachedToken = null;
 
+  // --- Signup attribution (first tracked touch) ---
+  // Kept in localStorage until the visitor has an account, then stored server-side by
+  // claim_signup_attribution() (migration 034), which ignores accounts older than 2 days.
+  const ATTR_KEY = 'ejaleman_attribution';
+  const ATTR_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+  function _readAttribution() {
+    try {
+      const a = JSON.parse(localStorage.getItem(ATTR_KEY));
+      return a && Date.now() - Date.parse(a.firstSeen) < ATTR_TTL_MS ? a : null;
+    } catch { return null; }
+  }
+
+  function _captureAttribution() {
+    if (_readAttribution()) return;
+    const q = new URLSearchParams(location.search);
+    let referrer = null;
+    try {
+      const host = new URL(document.referrer).hostname;
+      // OAuth round-trips set a referrer too and are not a traffic source.
+      if (host !== location.hostname && !/(^|\.)supabase\.co$|^accounts\.google\./.test(host)) referrer = host;
+    } catch {}
+    const source = q.get('utm_source');
+    if (!source && !referrer) return;
+    try {
+      localStorage.setItem(ATTR_KEY, JSON.stringify({
+        source, medium: q.get('utm_medium'), campaign: q.get('utm_campaign'),
+        referrer, firstSeen: new Date().toISOString(),
+      }));
+    } catch {}
+  }
+
+  async function _claimAttribution() {
+    const a = _readAttribution();
+    if (!a || !window.currentUser) return;
+    const { error } = await window.sb.rpc('claim_signup_attribution', {
+      p_source: a.source, p_medium: a.medium, p_campaign: a.campaign,
+      p_referrer: a.referrer, p_first_seen: a.firstSeen,
+    });
+    if (!error) localStorage.removeItem(ATTR_KEY);
+  }
+
+  _captureAttribution();
+
+  // --- NPS: one question above the feedback button, after 7 days with the account ---
+  const NPS_PAGES = ['page-home', 'page-plan'];
+  const NPS_MIN_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+  const NPS_REPEAT_MS = 90 * 24 * 60 * 60 * 1000;
+  const NPS_SNOOZE_MS = 30 * 24 * 60 * 60 * 1000;
+  let _npsChecked = false;
+
+  async function _maybeShowNps(profile) {
+    if (_npsChecked || !profile || profile.role === 'admin' || !_isAccessValid(profile)) return;
+    if (!NPS_PAGES.includes(document.body.id)) return;
+    const user = window.currentUser;
+    if (Date.now() - Date.parse(user.created_at) < NPS_MIN_AGE_MS) return;
+    _npsChecked = true;
+    const snoozeKey = 'ejaleman_nps_snooze:' + user.id;
+    if (Number(localStorage.getItem(snoozeKey)) > Date.now()) return;
+    const { data, error } = await window.sb.from('nps_responses').select('id')
+      .eq('user_id', user.id)
+      .gte('created_at', new Date(Date.now() - NPS_REPEAT_MS).toISOString())
+      .limit(1);
+    if (error || data.length) return;
+    _showNpsCard(snoozeKey);
+  }
+
+  function _showNpsCard(snoozeKey) {
+    const card = document.createElement('div');
+    card.id = 'nps-card';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', 'Encuesta de una pregunta');
+    card.style.cssText = 'position:fixed;right:20px;bottom:80px;width:300px;max-width:calc(100vw - 40px);box-sizing:border-box;background:#fff;color:#222;border-radius:12px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.25);z-index:9997;font-size:13px;line-height:1.45;';
+    const scores = Array.from({ length: 11 }, (_, n) =>
+      `<button type="button" data-score="${n}" style="padding:7px 0;border:1px solid #ccc;border-radius:6px;background:#fff;color:#222;cursor:pointer;font-size:13px;">${n}</button>`).join('');
+    card.innerHTML = `
+      <button type="button" data-close aria-label="Cerrar" style="position:absolute;top:8px;right:10px;background:none;border:none;cursor:pointer;color:#666;font-size:16px;">✕</button>
+      <div style="font-weight:600;margin:0 20px 10px 0;">Del 0 al 10, ¿recomendarías esta plataforma a otra persona que aprende alemán?</div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;">${scores}</div>
+      <div data-step style="display:none;margin-top:10px;">
+        <textarea rows="2" maxlength="1000" placeholder="¿Por qué? (opcional)" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:13px;resize:vertical;"></textarea>
+        <button type="button" data-send style="width:100%;margin-top:8px;padding:8px;background:#1976D2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;">Enviar</button>
+      </div>`;
+    let score = null;
+    const snooze = ms => localStorage.setItem(snoozeKey, String(Date.now() + ms));
+    card.addEventListener('click', async e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.hasAttribute('data-close')) { snooze(NPS_SNOOZE_MS); card.remove(); return; }
+      if (btn.dataset.score !== undefined) {
+        score = Number(btn.dataset.score);
+        card.querySelectorAll('[data-score]').forEach(b => {
+          const on = b === btn;
+          b.style.background = on ? '#1976D2' : '#fff';
+          b.style.color = on ? '#fff' : '#222';
+        });
+        card.querySelector('[data-step]').style.display = 'block';
+        return;
+      }
+      btn.disabled = true;
+      const comment = card.querySelector('textarea').value.trim() || null;
+      const { error } = await window.sb.from('nps_responses')
+        .insert({ user_id: window.currentUser.id, score, comment });
+      if (error) { btn.disabled = false; btn.textContent = 'No se pudo enviar. Reintentar'; return; }
+      snooze(NPS_REPEAT_MS);
+      card.textContent = '¡Gracias por tu respuesta!';
+      setTimeout(() => card.remove(), 2500);
+    });
+    document.body.appendChild(card);
+  }
+
   // --- Push notifications helpers ---
   function _urlBase64ToUint8Array(b64) {
     const pad = '='.repeat((4 - b64.length % 4) % 4);
@@ -534,6 +645,7 @@
             <option value="sugerencia">💡 Sugerencia</option>
           </select>
           <textarea id="fb-mensaje" rows="4" placeholder="Escribí tu mensaje, duda, problema o sugerencia..." style="width:100%;padding:9px 10px;border:1px solid #ccc;border-radius:6px;margin-bottom:12px;box-sizing:border-box;font-size:14px;resize:vertical;"></textarea>
+          <label id="fb-consent" style="display:none;gap:8px;align-items:flex-start;font-size:13px;color:#333;margin-bottom:12px;cursor:pointer;"><input type="checkbox" id="fb-consent-check" style="margin-top:2px;"><span id="fb-consent-text"></span></label>
           <p id="fb-error" style="display:none;color:#c62828;font-size:13px;margin:0 0 10px;"></p>
           <div style="display:flex;gap:8px;">
             <button id="fb-send-btn" onclick="window.submitFeedback()" style="flex:1;padding:9px;background:#1976D2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;">Enviar</button>
@@ -590,7 +702,9 @@
     }
   }
 
-  // opts (optional, from an app's "report this item" button): { tipo, contexto, resumen, placeholder }.
+  // opts (optional, from an app's "report this item" button):
+  // { tipo, contexto, resumen, resumenTitulo, placeholder, consentimiento }.
+  // `consentimiento` shows an unchecked opt-in whose value is saved as contexto.permiso.
   // `contexto` is stored in feedback_reports.contexto so the admin can locate/hide the exact item.
   // The FAB passes its click event here, hence the Event check.
   window.openFeedbackModal = function (opts) {
@@ -600,7 +714,10 @@
     window._fbContexto = o.contexto || null;
     const ctxEl = document.getElementById('fb-contexto');
     ctxEl.style.display = o.resumen ? 'block' : 'none';
-    ctxEl.innerHTML = o.resumen ? `<strong>Ejercicio reportado:</strong><br>${_fbEsc(o.resumen)}` : '';
+    ctxEl.innerHTML = o.resumen ? `<strong>${_fbEsc(o.resumenTitulo || 'Ejercicio reportado:')}</strong><br>${_fbEsc(o.resumen)}` : '';
+    document.getElementById('fb-consent').style.display = o.consentimiento ? 'flex' : 'none';
+    document.getElementById('fb-consent-check').checked = false;
+    document.getElementById('fb-consent-text').textContent = o.consentimiento || '';
     document.getElementById('fb-tipo').value = o.tipo || 'mensaje';
     const msg = document.getElementById('fb-mensaje');
     msg.value = '';
@@ -628,6 +745,9 @@
     try {
       const row = { user_id: window.currentUser.id, tipo, mensaje, pagina: window.location.pathname };
       const contexto = window._fbContexto;
+      if (contexto && document.getElementById('fb-consent').style.display !== 'none') {
+        contexto.permiso = document.getElementById('fb-consent-check').checked;
+      }
       let { data, error } = await window.sb.from('feedback_reports')
         .insert(contexto ? { ...row, contexto } : row).select('id').single();
       // Before migration 023 the column doesn't exist: keep the report, with the context as text.
@@ -795,6 +915,8 @@
         window.hideAccessBlockedModal();
       }
       _checkUnreadFeedbackReplies();
+      _claimAttribution();
+      _maybeShowNps(profile);
     } else {
       btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
       btn.title = 'Iniciar sesión';
@@ -802,6 +924,8 @@
       _removeDashboardLink();
       window.hideAccessBlockedModal();
       _setFeedbackFabState(false);
+      document.getElementById('nps-card')?.remove();
+      _npsChecked = false;
     }
   };
 

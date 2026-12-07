@@ -69,9 +69,10 @@ Return ONLY this JSON:
             Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
         },
         body: JSON.stringify({
-            model: 'gpt-4o-mini',
+            model: 'gpt-6-luna',
+            reasoning_effort: 'none',
             temperature: 0.7,
-            max_tokens: 2048,
+            max_completion_tokens: 2048,
             response_format: { type: 'json_object' },
             messages: [
                 { role: 'system', content: 'You are a German teacher living in Germany, up to date with how the language is actually used today. Return ONLY valid JSON.' },

@@ -200,6 +200,9 @@ let selectedAsunto = 0;
 let weeklyVocab = [];         // [{ de, es }] for the resumen semanal
 
 const SITE_URL = 'https://ejercicios-aleman-sand.vercel.app';
+let reuseTema = null;
+const trackedUrl = () =>
+  `${SITE_URL}/?utm_source=email&utm_medium=email&utm_campaign=${getPill('tipo-pills', 'tipo')}`;
 
 const IDENTITY =
   'Eres Edward, profesor de alemán para hispanohablantes y creador de la plataforma "Ejercicios Alemán" ' +
@@ -215,6 +218,13 @@ const IDENTITY =
 
 // Pricing/módulos from the capacitación table in /marketing/ (strategy page)
 const SEGMENTOS = {
+  profesor: {
+    label: 'Profesor de alemán (colega)',
+    modulos: 'Vocabulario por nivel, Kasus-Trainer, Reformulaciones, Escritura, Plan 30 días',
+    duracion: 'piloto de 15 días',
+    precio: 'a convenir según el número de alumnos',
+    angulo: 'de profesor a profesor: la uso en mis propias clases para la práctica entre sesiones; invítale a probarla con su cuenta. No prometas un panel para que vea la actividad de sus alumnos',
+  },
   academia: {
     label: 'Academia de idiomas (grupos)',
     modulos: 'Vocabulario por nivel, Kasus-Trainer, Reformulaciones, Plan 30 días',
@@ -240,7 +250,7 @@ const SEGMENTOS = {
     label: 'Migrante laboral (individual)',
     modulos: 'Vocabulario A1–B1, Chat de Voz, Diccionario, Plan 30 días',
     duracion: '6 meses',
-    precio: 'gratis para empezar / €9 al mes con funciones de IA',
+    precio: 'prueba gratis de 15 días; después, a convenir',
     angulo: 'alemán práctico para la vida y el trabajo en Alemania, a su ritmo y desde el móvil',
   },
   colegio: {
@@ -408,11 +418,11 @@ function buildEmailHtml(cuerpo) {
       </td></tr>
       <tr><td style="padding:30px 32px 8px;">${paras}</td></tr>
       <tr><td style="padding:4px 32px 30px;">
-        <a href="${SITE_URL}" style="display:inline-block;background:#1565C0;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 26px;border-radius:8px;">Ir a la plataforma →</a>
+        <a href="${trackedUrl()}" style="display:inline-block;background:#1565C0;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 26px;border-radius:8px;">Ir a la plataforma →</a>
       </td></tr>
       <tr><td style="background:#f7f9fc;padding:16px 32px;border-top:1px solid #e5e9f2;">
         <p style="margin:0;font-size:12px;color:#64748b;line-height:1.6;">Edward — Ejercicios Alemán · Profesor de alemán para hispanohablantes<br>
-        <a href="${SITE_URL}" style="color:#1565C0;">ejercicios-aleman-sand.vercel.app</a></p>
+        <a href="${trackedUrl()}" style="color:#1565C0;">ejercicios-aleman-sand.vercel.app</a></p>
       </td></tr>
     </table>
   </td></tr>
@@ -442,6 +452,16 @@ async function copyHtml() {
 }
 
 // ─── Pipeline (marketing_posts) ───
+// Opened from contenido.html's "Reutilizar": preselects the weekly summary for that piece.
+function applyReuseParams() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('tipo') !== 'resumen') return;
+  document.querySelector('#tipo-pills [data-tipo="resumen"]')?.click();
+  document.querySelector(`#nivel-pills [data-nivel="${CSS.escape(q.get('nivel') || '')}"]`)?.click();
+  reuseTema = q.get('tema')?.replace(/^[^:]*\(nivel [ABC][12]\):\s*/, '');
+  if (reuseTema) setStatus(`♻️ El resumen mencionará la pieza: ${reuseTema}`);
+}
+
 function buildTema() {
   const tipo = getPill('tipo-pills', 'tipo');
   if (tipo === 'bienvenida') {
@@ -501,6 +521,9 @@ async function generar() {
   try {
     const tipo = getPill('tipo-pills', 'tipo');
     let brief = buildBrief();
+    if (tipo === 'resumen' && reuseTema) {
+      brief += `\n\nMenciona en una o dos frases la publicación de esta semana sobre: "${reuseTema}". No inventes datos sobre ella.`;
+    }
     setStatus('✍️ Generando email con DeepSeek…');
     const usados = await fetchUsedAsuntos(tipo);
     if (usados.length) {
@@ -580,6 +603,7 @@ async function copyText(text, msg) {
   $('btn-copy-todo').onclick = () =>
     copyText(`Asunto: ${currentEmail.asuntos[selectedAsunto]}\n\n${currentEmail.cuerpo}`, '📋 Email completo copiado');
   $('btn-copy-html').onclick = copyHtml;
+  applyReuseParams();
 
   document.getElementById('loading').style.display = 'none';
   document.getElementById('app').style.display = '';

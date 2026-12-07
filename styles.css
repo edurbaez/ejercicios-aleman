@@ -5343,7 +5343,8 @@ body.dark .cr-results-title { color: #ce93d8; }
     margin-bottom: 20px;
 }
 
-.plan-level-btn {
+.plan-level-btn,
+#plan-testimonial-btn {
     padding: 7px 18px;
     border: 2px solid var(--plan-accent);
     border-radius: var(--radius-lg);
@@ -5355,7 +5356,8 @@ body.dark .cr-results-title { color: #ce93d8; }
     transition: background 0.18s, color 0.18s;
 }
 
-.plan-level-btn:hover {
+.plan-level-btn:hover,
+#plan-testimonial-btn:hover {
     background: var(--plan-accent);
     color: #fff;
 }
@@ -7306,7 +7308,7 @@ body.tm-running #navbar { display: none; }
 
 :is(#page-a1, #page-a2, #page-b1, #page-b2, #page-c1, #page-c2, #page-home,
     #page-lv, #page-cv, #page-cv2, #page-dic, #page-kas, #page-cor,
-    #page-gram, #page-cr, #page-plan, #page-esc, #page-mp, #page-timer, #page-aus, #page-ora) {
+    #page-gram, #page-cr, #page-plan, #page-esc, #page-mp, #page-timer, #page-aus, #page-ora, #page-ofertas) {
     --bg: var(--paper);
     --card-bg: var(--paper-raised);
     --card: var(--paper-raised);
@@ -7326,7 +7328,7 @@ body.tm-running #navbar { display: none; }
 
 :is(#page-a1, #page-a2, #page-b1, #page-b2, #page-c1, #page-c2, #page-home,
     #page-lv, #page-cv, #page-cv2, #page-dic, #page-kas, #page-cor,
-    #page-gram, #page-cr, #page-plan, #page-esc, #page-mp, #page-timer, #page-aus, #page-ora).dark {
+    #page-gram, #page-cr, #page-plan, #page-esc, #page-mp, #page-timer, #page-aus, #page-ora, #page-ofertas).dark {
     --paper:        #1a1613;
     --paper-raised: #24201b;
     --paper-sunk:   #2e2822;
@@ -7348,7 +7350,7 @@ body.tm-running #navbar { display: none; }
 
 :is(#page-a1, #page-a2, #page-b1, #page-b2, #page-c1, #page-c2, #page-home,
     #page-lv, #page-cv, #page-cv2, #page-dic, #page-kas, #page-cor,
-    #page-gram, #page-cr, #page-plan, #page-esc, #page-mp, #page-timer, #page-aus, #page-ora) :is(h1, h2, h3) {
+    #page-gram, #page-cr, #page-plan, #page-esc, #page-mp, #page-timer, #page-aus, #page-ora, #page-ofertas) :is(h1, h2, h3) {
     font-family: var(--font-display);
     font-weight: 650;
     letter-spacing: -0.01em;
@@ -7357,7 +7359,7 @@ body.tm-running #navbar { display: none; }
 
 :is(#page-a1, #page-a2, #page-b1, #page-b2, #page-c1, #page-c2, #page-home,
     #page-lv, #page-cv, #page-cv2, #page-dic, #page-kas, #page-cor,
-    #page-gram, #page-cr, #page-plan, #page-esc, #page-mp, #page-timer, #page-aus, #page-ora) #navbar {
+    #page-gram, #page-cr, #page-plan, #page-esc, #page-mp, #page-timer, #page-aus, #page-ora, #page-ofertas) #navbar {
     background: color-mix(in srgb, var(--paper-raised) 88%, transparent);
     -webkit-backdrop-filter: saturate(1.4) blur(10px);
     backdrop-filter: saturate(1.4) blur(10px);

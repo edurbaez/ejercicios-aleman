@@ -115,6 +115,26 @@
     </div>
 
     <div class="panel">
+      <h2>🪜 Embudo de la prueba de 15 días</h2>
+      <div class="hint" style="margin-bottom:12px">Registros de los últimos 90 días: la actividad anterior se borra de la base de datos.</div>
+      <div class="hint" id="funnel-missing" style="display:none">Falta aplicar la migración <code>034_marketing_attribution_nps.sql</code> en Supabase.</div>
+      <div id="funnel-body">
+        <div id="chart-funnel"></div>
+        <div class="hint" id="funnel-note" style="margin-top:10px"></div>
+        <h2 style="margin-top:22px">🧭 De dónde vienen los registros</h2>
+        <table class="pub-table">
+          <thead><tr><th>Origen / campaña</th><th>Registros</th><th>Activos ≥3 días</th><th>Autorizados</th></tr></thead>
+          <tbody id="source-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>⭐ NPS</h2>
+      <div id="nps-body" class="hint">Sin respuestas todavía.</div>
+    </div>
+
+    <div class="panel">
       <h2>📣 Publicaciones → registros</h2>
       <div class="hint" style="margin-bottom:12px">Piezas publicadas (del <a href="/marketing/calendario.html">calendario editorial</a>) y registros de usuarios en los <b>3 días siguientes</b> a cada publicación. En los gráficos semanales, 📣 marca las semanas con publicaciones.</div>
       <table class="pub-table" id="pub-table">
@@ -131,8 +151,13 @@
 let sb;
 let weeklySignups = [], weeklyActive = [], appUsage = [], summary = null;
 let published = [], signupDates = [], pubsByWeek = new Map();
+let funnelRows = null, npsRows = null;
+const TRIAL_DAYS = 15;
+// purge_old_events() (daily pg_cron job) deletes older usage_events.
+const EVENT_RETENTION_DAYS = 90;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
-const KIND_LABELS = { carrusel: '🎠 Carrusel', reel: '🎬 Reel', testimonio: '💬 Testimonio', email: '✉️ Email' };
+const KIND_LABELS = { carrusel: '🎠 Carrusel', reel: '🎬 Reel', testimonio: '💬 Testimonio', email: '✉️ Email', infografia: '🖼️ Infografía', curso_ad: '🎓 Curso', linkedin: '💼 LinkedIn' };
 
 const $ = id => document.getElementById(id);
 
@@ -274,6 +299,85 @@ function renderCharts() {
   });
 }
 
+const pct = (n, total) => total ? Math.round(n / total * 100) + '%' : '—';
+
+function addRow(tbody, cells) {
+  const tr = document.createElement('tr');
+  cells.forEach((text, i) => {
+    const td = document.createElement('td');
+    if (i) td.className = 'num';
+    td.textContent = text;
+    tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
+}
+
+function renderFunnel() {
+  $('funnel-missing').style.display = funnelRows ? 'none' : '';
+  $('funnel-body').style.display = funnelRows ? '' : 'none';
+  if (!funnelRows) return;
+
+  const age = r => (Date.now() - new Date(r.created_at)) / DAY_MS;
+  const rows = funnelRows.filter(r => age(r) <= EVENT_RETENTION_DAYS);
+  // Later steps only count signups whose trial window has already closed.
+  const done = rows.filter(r => age(r) >= TRIAL_DAYS);
+  const steps = [
+    { label: 'Registros', n: done.length },
+    { label: 'Usaron algo', n: done.filter(r => r.trial_active_days >= 1).length },
+    { label: 'Activos ≥3 días', n: done.filter(r => r.trial_active_days >= 3).length },
+    { label: 'Autorizados', n: done.filter(r => r.status === 'approved').length },
+  ];
+  renderBars('chart-funnel', steps, {
+    label: s => s.label,
+    value: s => s.n,
+    count: s => `${s.n} · ${pct(s.n, done.length)}`,
+  });
+
+  const d7Base = rows.filter(r => age(r) >= 14);
+  const d7 = d7Base.filter(r => r.active_d7).length;
+  $('funnel-note').textContent =
+    `Solo cuenta pruebas ya terminadas (${rows.length - done.length} aún en curso). ` +
+    `Retención D7 (actividad entre el día 7 y el 13): ${pct(d7, d7Base.length)} (${d7} de ${d7Base.length}).`;
+
+  const bySource = new Map();
+  rows.forEach(r => {
+    const key = r.utm_source
+      ? [r.utm_source, r.utm_campaign].filter(Boolean).join(' · ')
+      : r.referrer || 'Directo / sin dato';
+    if (!bySource.has(key)) bySource.set(key, []);
+    bySource.get(key).push(r);
+  });
+  const tbody = $('source-rows');
+  tbody.innerHTML = '';
+  [...bySource].sort((a, b) => b[1].length - a[1].length).forEach(([key, list]) => {
+    addRow(tbody, [key, list.length,
+      list.filter(r => r.trial_active_days >= 3).length,
+      list.filter(r => r.status === 'approved').length]);
+  });
+}
+
+function renderNps() {
+  const el = $('nps-body');
+  if (!npsRows) { el.textContent = 'Falta aplicar la migración 034 en Supabase.'; return; }
+  // Rows arrive newest first: keep each user's latest answer.
+  const latest = [...new Map([...npsRows].reverse().map(r => [r.user_id, r])).values()];
+  if (!latest.length) return;
+  const promoters = latest.filter(r => r.score >= 9).length;
+  const detractors = latest.filter(r => r.score <= 6).length;
+  const nps = Math.round((promoters - detractors) / latest.length * 100);
+  el.textContent = '';
+  const head = document.createElement('div');
+  head.textContent = `NPS ${nps} · ${latest.length} personas · ${promoters} promotores, ` +
+    `${latest.length - promoters - detractors} pasivos, ${detractors} detractores`;
+  el.appendChild(head);
+  npsRows.filter(r => r.comment).slice(0, 10).forEach(r => {
+    const line = document.createElement('div');
+    line.style.marginTop = '6px';
+    line.textContent = `${r.score}/10 — ${r.comment}`;
+    el.appendChild(line);
+  });
+}
+
 // ─── Init ───
 (async () => {
   sb = window.supabase.createClient(window.SUPA_URL, window.SUPA_KEY);
@@ -282,7 +386,7 @@ function renderCharts() {
   const { data: profile } = await sb.from('profiles').select('role').eq('id', session.user.id).single();
   if (!profile || profile.role !== 'admin') { location.href = '/'; return; }
 
-  const [sig, act, apps, sum, pubs, profs] = await Promise.all([
+  const [sig, act, apps, sum, pubs, profs, funnel, nps] = await Promise.all([
     sb.from('marketing_weekly_signups').select('*'),
     sb.from('marketing_weekly_active').select('*'),
     sb.from('marketing_app_usage').select('*'),
@@ -291,6 +395,8 @@ function renderCharts() {
       .eq('estado', 'publicado').not('publish_date', 'is', null)
       .order('publish_date', { ascending: false }),
     sb.from('profiles').select('created_at'),
+    sb.from('marketing_trial_funnel').select('*').order('created_at', { ascending: false }),
+    sb.from('nps_responses').select('user_id, score, comment').order('created_at', { ascending: false }),
   ]);
   const err = sig.error || act.error || apps.error || sum.error || pubs.error || profs.error;
   if (err) alert('Error cargando KPIs: ' + err.message);
@@ -299,6 +405,8 @@ function renderCharts() {
   appUsage = apps.data || [];
   summary = sum.data;
   published = pubs.data || [];
+  funnelRows = funnel.error ? null : funnel.data;
+  npsRows = nps.error ? null : nps.data;
   signupDates = (profs.data || []).map(p => new Date(p.created_at));
   pubsByWeek = new Map();
   published.forEach(p => {
@@ -311,6 +419,8 @@ function renderCharts() {
   renderCards();
   renderCharts();
   renderPubTable();
+  renderFunnel();
+  renderNps();
 
   $('loading').style.display = 'none';
   $('app').style.display = '';

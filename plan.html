@@ -45,6 +45,11 @@
             <button id="plan-reset-btn" type="button" title="Borra el progreso del nivel actual">🗑️ Reiniciar progreso</button>
         </div>
 
+        <div id="plan-testimonial" hidden style="margin:0 0 16px;text-align:center;">
+            <p style="margin:0 0 8px;">🎉 Completaste los 30 días. ¿Nos cuentas cómo te fue?</p>
+            <button id="plan-testimonial-btn" type="button">💬 Dejar mi opinión</button>
+        </div>
+
         <div id="plan-content">
             <aside id="plan-detail">
                 <h2 id="plan-detail-day">Día 1</h2>
@@ -265,6 +270,7 @@
             const done = progress.filter(Boolean).length;
             document.getElementById('plan-progress-label').textContent = done + ' / 30 días completados';
             document.getElementById('plan-progress-fill').style.width = ((done / 30) * 100) + '%';
+            document.getElementById('plan-testimonial').hidden = done < 30;
         }
 
         function renderCalendar(level, progress) {
@@ -423,6 +429,16 @@
 
         document.getElementById('plan-complete-btn').addEventListener('click', markComplete);
         document.getElementById('plan-reset-btn').addEventListener('click', resetProgress);
+        document.getElementById('plan-testimonial-btn').addEventListener('click', function() {
+            const level = activeLevel.toUpperCase();
+            window.openFeedbackModal({
+                contexto: { app: 'plan', clase: 'testimonio', nivel: level },
+                resumenTitulo: 'Tu opinión',
+                resumen: 'Plan de 30 días ' + level + ' completado',
+                placeholder: '¿Qué has mejorado? ¿Qué te ayudó más?',
+                consentimiento: 'Doy permiso para publicar mi opinión con mi nombre de pila (opcional).'
+            });
+        });
 
         function toggleDarkMode() {
             document.body.classList.toggle('dark');

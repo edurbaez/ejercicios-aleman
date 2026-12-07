@@ -10,9 +10,9 @@ const TRIAL_DAILY_LIMIT_MS = 10 * 60 * 1000; // accounts still on the automatic 
 const VOICE_STT_APPS = ['mundliche', 'chat-voz', 'chatvoz2', 'chat-reformulaciones'];
 
 // The client picks nothing: the model is forced here so a hand-rolled request can't
-// ask for the pricier gpt-4o-transcribe. Keep in sync with the apps' FormData, which
+// ask for a pricier model. Keep in sync with the apps' FormData, which
 // still sends a model field for readability — it gets replaced below either way.
-const STT_MODEL = 'gpt-4o-mini-transcribe';
+const STT_MODEL = 'gpt-transcribe';
 const MAX_AUDIO_BYTES = 25 * 1024 * 1024; // OpenAI's own per-file limit
 
 // duration_ms (form field) is client-reported, so it can be under-reported (or sent

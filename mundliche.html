@@ -1002,7 +1002,7 @@ Antworte IMMER mit einem JSON-Objekt: {"antwort":"deine kurze Antwort/Frage auf 
     async function transcribeBlob(audioBlob) {
         const formData = new FormData();
         formData.append('file', audioBlob, audioFileName(audioBlob));
-        formData.append('model', 'gpt-4o-mini-transcribe');
+        formData.append('model', 'gpt-transcribe');
         formData.append('language', 'de');
         formData.append('duration_ms', String(MpState.recSeconds * 1000));
         try {
@@ -1072,7 +1072,7 @@ Antworte IMMER mit einem JSON-Objekt: {"antwort":"deine kurze Antwort/Frage auf 
                     const resp = await fetch('/api/tts', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-                        body: JSON.stringify({ text, voice: 'onyx' }),
+                        body: JSON.stringify({ text, voice: 'cedar' }),
                     });
                     if (resp.ok) {
                         const blob = await resp.blob();

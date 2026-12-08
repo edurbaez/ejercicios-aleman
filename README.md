@@ -189,6 +189,10 @@ Admin-only email draft generator for the direct teacher-student channel. Three e
 
 Admin-only editorial calendar for the `marketing_posts` pipeline. Month view (Monday-first) with each scheduled piece as a chip colored by estado (idea / generado / publicado); a **"Esta semana"** panel lists this week's pieces plus overdue ones (past `publish_date` and not yet published, highlighted in red) with a one-click "✅ Publicado" button; a **"Sin programar"** panel assigns dates in two steps (📌 Programar → click a calendar day). Clicking a chip opens a detail box to mark as published, move to another date, or remove from the calendar. Talks to Supabase directly (admin RLS) — no serverless function.
 
+### Instructivo flotante ([marketing/ayuda.js](marketing/ayuda.js))
+
+Every marketing page has a **❓ Instructivo** button that opens a draggable window with the steps of the current tool (or tab, in the generator).
+
 ### Resultados / KPIs ([marketing/resultados.html](marketing/resultados.html))
 
 Admin-only KPI dashboard fed by four SQL views ([supabase/migrations/005_marketing_views.sql](supabase/migrations/005_marketing_views.sql), all `security_invoker` so admin RLS applies): summary cards (total users, active last 7/30 days, simple retention — users active in ≥2 distinct weeks of the last 8), weekly signups and weekly active-users bar charts with a 8/12/26/52-week range selector (missing weeks shown as zero), and per-app usage (events + distinct users) with a 30-days/all-time toggle. It also correlates marketing with growth: weeks with published `marketing_posts` pieces get a 📣 marker on the weekly charts, and a "Publicaciones → registros" table shows how many users signed up within 3 days after each published piece. Pure-CSS bar charts, no external library. With migration [034](supabase/migrations/034_marketing_attribution_nps.sql) it also shows the 15-day trial funnel (with D7 retention), signups by UTM source and NPS.
@@ -243,6 +247,8 @@ Cron endpoint (requires `Authorization: Bearer <CRON_SECRET>`) that keeps vocabu
 ## Onboarding
 
 Signed-out visitors on `index.html` see a landing pitch (value proposition, «Empieza gratis: 15 días» CTA that opens the login modal, «Hecha en el aula», how it works) instead of the auto login modal (`<body data-no-auto-login>`); signed-in users see the «Tu plan de hoy» card. Social preview: `og-image.png`; `sitemap.xml` lists `/`, the six public `gramaticaA1…C2.html` pages and `privacidad.html` on `ejercicios-aleman-sand.vercel.app`.
+
+Student testimonials are collected with a short questionnaire ([testimonial.js](testimonial.js)), opened from the landing, the finished 30-day plan or the link `/?opinion=1`; answers with publish consent can be loaded into the testimonial generator in `marketing/contenido.html`.
 
 First-time signed-in users on `index.html` get a guided tour ([onboarding.js](onboarding.js)): a welcome step asks for their CEFR level, then a spotlight overlay walks them through the vocabulary app of their level, the 30-day plan, the Menú dropdown, and account creation. Shown once (`onboarding_done_v1` in localStorage); relaunchable anytime with the fixed **?** button (bottom-left) or `window.startOnboarding()`.
 

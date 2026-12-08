@@ -1,4 +1,4 @@
-const CACHE = "plan30-v2";
+const CACHE = "plan30-v3";
 const ASSETS = [
   "/plan.html",
   "/styles.css",
@@ -7,6 +7,7 @@ const ASSETS = [
   "/plan.js",
   "/config.js",
   "/auth.js",
+  "/testimonial.js",
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
 ];
 

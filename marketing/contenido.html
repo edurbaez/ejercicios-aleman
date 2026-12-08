@@ -388,6 +388,21 @@
 
     <div id="view-testimonios" style="display:none">
       <div class="panel">
+        <h2>📝 Respuestas del cuestionario</h2>
+        <div class="hint" style="margin-bottom:12px">Envía el enlace a tus alumnos. Aquí aparecen solo las respuestas con permiso para publicar.</div>
+        <div class="field-row">
+          <div class="field" style="flex:1">
+            <label>Respuesta</label>
+            <select id="testi-resp-select"></select>
+          </div>
+        </div>
+        <div class="actions-row" style="margin-top:0">
+          <button class="btn-secondary" id="btn-testi-link">🔗 Copiar enlace del cuestionario</button>
+          <button class="btn-secondary" id="btn-testi-resp-refresh">🔄 Actualizar</button>
+        </div>
+        <div class="hint" id="testi-resp-status"></div>
+      </div>
+      <div class="panel">
         <h2>💬 Testimonio de alumno</h2>
         <div class="hint" style="margin-bottom:16px">Prueba social sin coste de IA: rellena los datos y descarga la slide lista para publicar. Al descargar se guarda automáticamente en el <b>Historial</b> (kind «testimonio») para regenerarla luego en otro diseño o formato.</div>
         <div class="field-row">
@@ -2046,6 +2061,47 @@ function histLoadTesti(post) {
   setTestiStatus('📚 Testimonio cargado — cambia diseño/formato/color y vuelve a descargar');
 }
 
+// ─── Questionnaire answers (testimonial.js → feedback_reports) ───
+const SURVEY_URL = 'https://ejercicios-aleman-sand.vercel.app/?opinion=1&utm_source=whatsapp&utm_medium=referral&utm_campaign=opinion';
+let testiResponses = [];
+
+async function loadTestiResponses() {
+  const select = $('testi-resp-select');
+  const status = $('testi-resp-status');
+  status.textContent = 'Cargando…';
+  const { data, error } = await sb.from('feedback_reports')
+    .select('id, mensaje, contexto, created_at')
+    .eq('contexto->>clase', 'testimonio')
+    .order('created_at', { ascending: false })
+    .limit(100);
+  if (error) {
+    status.textContent = `❌ ${error.message}`;
+    return;
+  }
+  testiResponses = data.filter(r => r.contexto.permiso);
+  select.innerHTML = '';
+  select.add(new Option(testiResponses.length ? 'Elige una respuesta…' : 'Sin respuestas todavía', ''));
+  testiResponses.forEach(r => {
+    const c = r.contexto;
+    const date = new Date(r.created_at).toLocaleDateString('es-ES');
+    select.add(new Option(`${date} · ${c.nombre || 'Alumno/a'} ${c.nivel || ''} · ${r.mensaje.slice(0, 50)}`, r.id));
+  });
+  const hidden = data.length - testiResponses.length;
+  status.textContent = hidden ? `${hidden} sin permiso para publicar (se ven en Dashboard → Reportes).` : '';
+}
+
+function useTestiResponse() {
+  const r = testiResponses.find(x => x.id === $('testi-resp-select').value);
+  if (!r) return;
+  const c = r.contexto;
+  histLoadTesti({
+    id: null,
+    nivel: c.nivel,
+    contenido: { design: 'cita', cita: r.mensaje, nombre: c.nombre, nivel: c.nivel, logro: c.logro, antes: c.antes, despues: c.despues },
+  });
+  setTestiStatus('📝 Respuesta cargada: revisa el texto antes de descargar');
+}
+
 // ─── Publicidad de curso ───
 function setCursoStatus(msg, isErr) {
   const el = $('curso-status');
@@ -2460,7 +2516,7 @@ async function generar() {
   updateFormatoUI();
 
   $('tab-generador').onclick = () => switchView('generador');
-  $('tab-testimonios').onclick = () => switchView('testimonios');
+  $('tab-testimonios').onclick = () => { switchView('testimonios'); loadTestiResponses(); };
   $('tab-infografia').onclick = () => switchView('infografia');
   $('tab-curso').onclick = () => switchView('curso');
   $('tab-historial').onclick = () => switchView('historial');
@@ -2489,6 +2545,12 @@ async function generar() {
     .forEach(id => $(id).addEventListener('input', renderTestiPreview));
   $('btn-testi-dl').onclick = downloadTesti;
   $('btn-testi-nuevo').onclick = resetTesti;
+  $('testi-resp-select').onchange = useTestiResponse;
+  $('btn-testi-resp-refresh').onclick = loadTestiResponses;
+  $('btn-testi-link').onclick = async () => {
+    await navigator.clipboard.writeText(SURVEY_URL);
+    $('testi-resp-status').textContent = '📋 Enlace copiado';
+  };
   updateTestiUI();
   renderTestiPreview();
 
@@ -2552,5 +2614,6 @@ async function generar() {
 })();
 </script>
 
+<script src="/marketing/ayuda.js"></script>
 </body>
 </html>

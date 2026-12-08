@@ -64,6 +64,7 @@
     </main>
 
     <script src="plan.js"></script>
+    <script src="testimonial.js"></script>
     <script>
         const ACCENT = '#1565C0';
         let activeLevel = 'a1';
@@ -431,13 +432,7 @@
         document.getElementById('plan-reset-btn').addEventListener('click', resetProgress);
         document.getElementById('plan-testimonial-btn').addEventListener('click', function() {
             const level = activeLevel.toUpperCase();
-            window.openFeedbackModal({
-                contexto: { app: 'plan', clase: 'testimonio', nivel: level },
-                resumenTitulo: 'Tu opinión',
-                resumen: 'Plan de 30 días ' + level + ' completado',
-                placeholder: '¿Qué has mejorado? ¿Qué te ayudó más?',
-                consentimiento: 'Doy permiso para publicar mi opinión con mi nombre de pila (opcional).'
-            });
+            window.openTestimonialSurvey({ app: 'plan', nivel: level });
         });
 
         function toggleDarkMode() {

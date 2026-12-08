@@ -29,6 +29,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="auth.js" defer></script>
   <script src="onboarding.js" defer></script>
+  <script src="testimonial.js" defer></script>
   <style>
     #page-home {
       --accent: #B5562B;
@@ -239,6 +240,10 @@
       <p>No es una app genérica. La creó un profesor de alemán como complemento de sus clases: sus alumnos la usan entre sesiones, y cada ejercicio se prueba con ellos antes de llegar aquí.</p>
     </div>
 
+    <h2 class="section-title">Opiniones de alumnos</h2>
+    <p class="hero-note">Estamos recogiendo las primeras opiniones de quienes practican aquí. Las publicaremos solo con su permiso.</p>
+    <button type="button" class="btn-link js-opinion" style="background:none;border:0;cursor:pointer;font:inherit;font-weight:600">¿Ya practicas aquí? Cuenta tu experiencia</button>
+
     <h2 class="section-title">Cómo funciona</h2>
     <ol class="steps">
       <li><span><strong>Crea tu cuenta</strong>Con tu correo: te llega un código, sin contraseñas.</span></li>
@@ -352,7 +357,7 @@
 </main>
 
 <footer>
-  <a href="/ofertas.html">Planes y precios</a> · <a href="/privacidad.html">Política de Privacidad</a>
+  <a href="/ofertas.html">Planes y precios</a> · <a href="/privacidad.html">Política de Privacidad</a> · <a href="/?opinion=1" class="js-opinion">Dejar mi opinión</a>
 </footer>
 
 <script>
@@ -366,6 +371,14 @@
   document.querySelectorAll('.js-signup').forEach(function (b) {
     b.addEventListener('click', function () {
       if (window.openAuthModal) window.openAuthModal();
+    });
+  });
+
+  document.querySelectorAll('.js-opinion').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      if (!window.openTestimonialSurvey) return;
+      e.preventDefault();
+      window.openTestimonialSurvey();
     });
   });
 

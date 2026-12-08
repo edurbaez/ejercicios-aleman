@@ -55,7 +55,7 @@ Per-file detail is split out of this file. Subdir `CLAUDE.md` files load automat
 | `admin/index.html` | Admin-only dashboard (stats, users, access control, reports). Detail: `admin/CLAUDE.md` |
 | `teacher/index.html` | Admin/teacher class planner per level (martes/jueves classes vs `GRAMMAR_DATA`). Detail: `teacher/CLAUDE.md` |
 | `teacher/tareas.html` | Admin/teacher worksheet generator: Lesen + Kasus + Reformulaciones from the banks → student/teacher PDF. Detail: `teacher/CLAUDE.md` |
-| `marketing/index.html` / `contenido.html` / `emails.html` / `calendario.html` / `resultados.html` | Admin-only marketing: strategy, content generator, emails, editorial calendar, KPIs. Detail: `marketing/CLAUDE.md` |
+| `marketing/index.html` / `contenido.html` / `emails.html` / `calendario.html` / `resultados.html` | Admin-only marketing: strategy, content generator, emails, editorial calendar, KPIs; floating how-to via `ayuda.js`. Detail: `marketing/CLAUDE.md` |
 
 ### API
 
@@ -187,6 +187,7 @@ Files in `supabase/migrations/`, run manually in the Supabase SQL editor. Full d
 | `oraciones.js` | All JS for `oraciones.html` (batched generation, IndexedDB `oraciones-db`, own TTS repetition player). Detail: `docs/apps/oraciones.md` |
 | `aussprache.js` | All JS for `aussprache.html` (render, category filter, `speechSynthesis` de-DE). Detail: `docs/apps/aussprache.md` |
 | `onboarding.js` | First-visit guided tour on `index.html`. Detail: `docs/apps/auth.md` |
+| `testimonial.js` | `window.openTestimonialSurvey()`: student testimonial questionnaire (`index.html`, `plan.html`, link `/?opinion=1`). Detail: `docs/apps/landing.md` |
 
 ### Shared styles
 

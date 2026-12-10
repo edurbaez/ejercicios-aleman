@@ -14,5 +14,5 @@ Detail doc split out of the root `CLAUDE.md` (which keeps a one-line index entry
 | File | Purpose |
 |------|---------|
 | `manifest-plan.json` | PWA manifest for `plan.html`. Blue theme (`#1565C0`), matches its accent. |
-| `sw-plan.js` | Service Worker for `plan.html` — caches `plan.html`, `styles.css`, `manifest-plan.json`, `icon-plan.svg`, `plan.js`, `config.js`, `auth.js`. Same install/activate/periodicsync/push/notificationclick/fetch pattern as `sw.js`/`sw-b1.js` etc.; registered inline in `plan.html` (no `shared-game.js`, so registration + periodic sync opt-in live directly in the page's script). |
+| `sw-plan.js` | Service Worker for `plan.html` (scope `/`). On install it precaches `CORE` (plan files, must succeed) plus `APPS` (every learning app's HTML/JS, best-effort via `allSettled`) so apps opened from the installed plan (e.g. `chat-voz.html`) load instantly. Fetch is stale-while-revalidate for those files, other same-origin `.html/.js/.css/.svg` and the CDN libs; never touches `/api/*`, Supabase, `sw-*.js`, `Data*.json` (quiz SWs), `admin/`/`teacher/`/`marketing/` or `timer*`. Bump `CACHE` (`plan30-vN`) when adding files to the lists. Same periodicsync/push/notificationclick handlers as `sw.js`; registered inline in `plan.html`. |
 | `icon-plan.svg` | PWA icon for `plan.html`: blue rounded square with "30" in white. |

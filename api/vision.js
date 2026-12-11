@@ -2,6 +2,7 @@ import { verifyJWT, createRateLimiter, checkAccess, fetchWithRetry } from './_li
 import { normalizeTask, weightedScore, saveSubmission } from './_writing.js';
 
 const isRateLimited = createRateLimiter(5, 60_000, 'rl:vision');
+const isDayLimited = createRateLimiter(60, 86_400_000, 'rl:vision:day');
 
 const PROMPTS = {
     tarea: 'Eres un profesor de alemán experto. Analiza la imagen adjunta, que contiene una tarea escrita en alemán. Identifica todos los errores gramaticales, ortográficos y de estilo.',
@@ -88,6 +89,9 @@ export default async function handler(req, res) {
 
     if (await isRateLimited(jwtPayload.sub)) {
         return res.status(429).json({ error: 'Demasiadas peticiones. Máximo 5 revisiones por minuto.' });
+    }
+    if (await isDayLimited(jwtPayload.sub)) {
+        return res.status(429).json({ error: 'Has alcanzado el límite diario de revisiones. Vuelve mañana.' });
     }
 
     const { image_base64, mime_type, type } = req.body || {};

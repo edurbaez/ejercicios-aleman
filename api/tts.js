@@ -1,6 +1,7 @@
 import { verifyJWT, createRateLimiter, checkAccess } from './_lib.js';
 
 const isRateLimited = createRateLimiter(30, 60_000, 'rl:tts');
+const isDayLimited = createRateLimiter(500, 86_400_000, 'rl:tts:day');
 
 const TTS_MODEL = 'gpt-realtime-2.1-mini';
 const TTS_TIMEOUT_MS = 20_000;
@@ -84,6 +85,9 @@ export default async function handler(req, res) {
 
     if (await isRateLimited(jwtPayload.sub)) {
         return res.status(429).json({ error: 'Demasiadas peticiones. Espera un momento.' });
+    }
+    if (await isDayLimited(jwtPayload.sub)) {
+        return res.status(429).json({ error: 'Has alcanzado el límite diario de voz. Vuelve mañana.' });
     }
 
     const { text, voice: requested = 'cedar' } = req.body || {};

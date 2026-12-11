@@ -1,6 +1,7 @@
 import { verifyJWT, createRateLimiter, checkAccess, fetchWithRetry, validateProxyMessages } from './_lib.js';
 
 const isRateLimited = createRateLimiter(20, 60_000, 'rl:deepseek-chat');
+const isDayLimited = createRateLimiter(300, 86_400_000, 'rl:deepseek-chat:day');
 
 export default async function handler(req, res) {
     if (req.method !== 'POST') {
@@ -24,6 +25,9 @@ export default async function handler(req, res) {
 
     if (await isRateLimited(jwtPayload.sub)) {
         return res.status(429).json({ error: 'Demasiadas peticiones. Espera un momento.' });
+    }
+    if (await isDayLimited(jwtPayload.sub)) {
+        return res.status(429).json({ error: 'Has alcanzado el límite diario. Vuelve mañana.' });
     }
 
     const { messages, system, max_tokens, json } = req.body || {};

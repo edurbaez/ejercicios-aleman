@@ -11,6 +11,7 @@ const isRateLimited = createRateLimiter(20, 60_000, 'rl:chat');
 // Generation actions cost several (or pricier) OpenAI calls each, so they get their own
 // per-minute window plus a daily cap instead of sharing the chat limit.
 const DAY_MS = 86_400_000;
+const isChatDayLimited = createRateLimiter(300, DAY_MS, 'rl:chat:day');
 const ACTIONS = {
     'generate-reading':  { run: (req, res) => generateReading(req, res),  perMin: createRateLimiter(3, 60_000, 'rl:reading'),  perDay: createRateLimiter(20, DAY_MS, 'rl:reading:day') },
     'generate-practice': { run: (req, res) => generatePractice(req, res), perMin: createRateLimiter(6, 60_000, 'rl:practice'), perDay: createRateLimiter(60, DAY_MS, 'rl:practice:day') },
@@ -63,6 +64,9 @@ export default async function handler(req, res) {
 
     if (await isRateLimited(jwtPayload.sub)) {
         return res.status(429).json({ error: 'Demasiadas peticiones. Espera un momento.' });
+    }
+    if (await isChatDayLimited(jwtPayload.sub)) {
+        return res.status(429).json({ error: 'Has alcanzado el límite diario. Vuelve mañana.' });
     }
 
     const invalid = validateProxyMessages(messages, system);

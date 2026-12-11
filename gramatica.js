@@ -662,7 +662,8 @@ function renderQuizQuestion() {
     bodyHtml = '<div class="gram-quiz-question"><small>' + (q.prompt || 'Completa con el artículo correcto:') + '</small>' + esc(q.sentence) + '</div>' +
       '<div class="gram-quiz-options gram-quiz-opts-4">' + opts + '</div>';
   } else if (q.type === 'escribir_hueco') {
-    bodyHtml = '<div class="gram-quiz-question"><small>Escribe la forma correcta en el hueco:</small>' + esc(q.sentence) + '</div>' +
+    bodyHtml = '<div class="gram-quiz-question"><small>Escribe la forma correcta en el hueco:</small>' + esc(q.sentence) +
+      (q.example.es ? '<small class="gram-quiz-q-hint">' + esc(q.example.es) + '</small>' : '') + '</div>' +
       '<div class="gram-quiz-input-wrap">' +
         '<input id="quiz-input" class="gram-quiz-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí…" onkeydown="if(event.key===&quot;Enter&quot;)submitQuizInput()">' +
         '<button class="gram-quiz-btn primary" id="submit-escribir" onclick="submitQuizInput()">Comprobar</button>' +
@@ -991,6 +992,9 @@ const EXAM_SYSTEM_PROMPT =
   '  instruccion: frase corta en español que indica qué escribir.\n' +
   '    Ejemplos: "Escribe el artículo en Akkusativ." / "Conjuga el verbo en Präsens (ich)."\n' +
   '  enunciado: frase alemana con UN solo hueco marcado como ___\n' +
+  '    Si el hueco es un verbo, adjetivo, pronombre, sustantivo o cualquier palabra que haya que conjugar/declinar, pon SIEMPRE su forma base entre paréntesis justo detrás del hueco, o el alumno no sabe qué palabra usar.\n' +
+  '    Ejemplos: "Ich ___ (gehen) jeden Tag ins Büro." / "Das ist ein ___ (schön) Haus." / "Ich helfe ___ (er)."\n' +
+  '    Solo se omite el paréntesis cuando lo que falta es un artículo o una preposición.\n' +
   '  respuesta_correcta: la única forma correcta del hueco (minúscula si no es nombre propio)\n\n' +
   'TIPO "elegir":\n' +
   '  instruccion: frase corta en español sobre lo que se evalúa.\n' +
@@ -1519,7 +1523,7 @@ async function verifyExamBatch(batch) {
   } catch (e) { /* la verificación es best-effort: nunca debe tumbar el examen */ }
 }
 
-async function fetchRuleQuestions(rule) {
+async function fetchRuleQuestions(rule, isRetry) {
   const token = typeof window.getAuthToken === 'function' ? await window.getAuthToken() : null;
   if (!token) throw new Error('no_auth');
 
@@ -1560,7 +1564,16 @@ async function fetchRuleQuestions(rule) {
   }
 
   if (!Array.isArray(questions) || questions.length === 0) throw new Error('empty_response');
+  if (!isRetry && questions.some(missingBaseWord)) return fetchRuleQuestions(rule, true);
   return questions;
+}
+
+// "Conjuga el verbo" sobre "Ich ___ jeden Tag." es irresoluble: sin la forma base
+// entre paréntesis el alumno no sabe qué palabra se pide.
+function missingBaseWord(q) {
+  if (!q || q.tipo !== 'completar' || typeof q.enunciado !== 'string') return false;
+  if (/\(\s*[^)\s][^)]*\)/.test(q.enunciado)) return false;
+  return /conjug|verbo|declin|adjetiv|pronombre|sustantivo|plural|particip|comparativ|superlativ|forma/i.test(q.instruccion || '');
 }
 
 // ─── Flashcard mode ──────────────────────────────────────────────────────────

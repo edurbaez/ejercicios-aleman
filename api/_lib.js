@@ -46,6 +46,9 @@ export async function verifyJWT(token) {
             return null;
         }
 
+        // Reject the public anon/service keys (signed by the same project but with no user).
+        if (decoded.role !== 'authenticated' || !/^[0-9a-f-]{36}$/i.test(decoded.sub || '')) return null;
+
         return decoded;
     } catch {
         return null;

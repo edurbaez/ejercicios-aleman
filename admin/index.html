@@ -1746,7 +1746,7 @@ Cuando lo hayas hecho, respóndeme con un mensaje nuevo y activaré tu acceso.`;
   // Same aggregation as auth.js openStatsPanel(), but reads eventsByUser
   // (already loaded for all users) instead of fetching per-user.
   const STREAK_EVENT_TYPES = new Set(['quiz_session_end', 'text_evaluated', 'photo_evaluated',
-    'kasus_answered', 'revision', 'audio_sent', 'sprint_end', 'comp_completed', 'auto_session_end', 'quiz_completed']);
+    'kasus_answered', 'revision', 'audio_sent', 'sprint_end', 'comp_completed', 'auto_session_end', 'quiz_completed', 'exam_completed']);
 
   const VOICE_APPS = new Set(['chat-voz', 'chatvoz2', 'mundliche', 'chat-reformulaciones']);
 
@@ -1789,6 +1789,8 @@ Cuando lo hayas hecho, respóndeme con un mensaje nuevo y activaré tu acceso.`;
     if (app === 'gramatica') {
       const n = count('quiz_completed'), total = sum('quiz_completed', 'total');
       if (n) parts.push(`${plural(n, 'quiz', 'quizzes')}${total ? ` · ${Math.round(sum('quiz_completed', 'correct') / total * 100)}% acierto` : ''}`);
+      const ex = count('exam_completed'), exTotal = sum('exam_completed', 'total');
+      if (ex) parts.push(`${plural(ex, 'examen', 'exámenes')}${exTotal ? ` · ${Math.round(sum('exam_completed', 'correct') / exTotal * 100)}% acierto` : ''}`);
     }
     if (app === 'escritura') {
       const gen = count('task_generated');

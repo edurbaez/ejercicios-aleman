@@ -1021,7 +1021,7 @@
       [data, recentEvents] = await Promise.all([
         fetchAll(() => window.sb.from('usage_events').select('event_type,app,payload,created_at')
           .eq('user_id', window.currentUser.id)
-          .in('event_type', ['quiz_session_end', 'auto_session_end', 'audio_sent', 'text_evaluated', 'photo_evaluated', 'kasus_answered', 'revision', 'sprint_end', 'comp_completed', 'quiz_completed'])
+          .in('event_type', ['quiz_session_end', 'auto_session_end', 'audio_sent', 'text_evaluated', 'photo_evaluated', 'kasus_answered', 'revision', 'sprint_end', 'comp_completed', 'quiz_completed', 'exam_completed'])
           .order('created_at', { ascending: true })),
         fetchAll(() => window.sb.from('usage_events').select('app,event_type,payload,created_at')
           .eq('user_id', window.currentUser.id)
@@ -1101,7 +1101,7 @@
       const day = localDay(e);
       if (activityByDay[day] !== undefined) activityByDay[day]++;
     });
-    data.filter(e => e.event_type === 'quiz_completed').forEach(e => {
+    data.filter(e => e.event_type === 'quiz_completed' || e.event_type === 'exam_completed').forEach(e => {
       const day = localDay(e);
       if (activityByDay[day] !== undefined) activityByDay[day]++;
     });

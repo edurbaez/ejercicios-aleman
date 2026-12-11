@@ -1418,6 +1418,8 @@ function showExamResults() {
   document.getElementById('exam-show-failed-btn').style.display = failedCount > 0 ? '' : 'none';
   document.getElementById('exam-results-overlay').style.display = 'flex';
 
+  if (window.logEvent) window.logEvent('gramatica', 'exam_completed', { level: examIsMixed ? 'MIXED' : currentLevel, correct: correct, total: total });
+
   if (window.sb && window.currentUser) {
     window.sb.from('exam_results').insert({
       user_id: window.currentUser.id,

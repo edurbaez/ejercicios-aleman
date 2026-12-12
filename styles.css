@@ -125,6 +125,10 @@ body {
     padding: 4px 0;
     z-index: 300;
     flex-direction: column;
+    max-height: 80vh;
+    max-height: 80dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .nav-dropdown.open .nav-dropdown-menu {
@@ -203,13 +207,7 @@ body {
     font-weight: bold;
 }
 
-@media (max-width: 600px), (max-height: 720px) {
-    .nav-dropdown-menu {
-        max-height: calc(100vh - 70px);
-        max-height: calc(100dvh - 70px);
-        overflow-y: auto;
-        overscroll-behavior: contain;
-    }
+@media all {
     .nav-submenu-menu {
         position: static;
         left: auto;

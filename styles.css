@@ -140,6 +140,18 @@ body {
     transition: background-color 0.2s;
 }
 
+.nav-group-label {
+    padding: 8px 16px 3px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    border-top: 1px solid var(--border, #ccc);
+    margin-top: 4px;
+    pointer-events: none;
+}
+
 .nav-submenu {
     position: relative;
 }

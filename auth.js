@@ -790,26 +790,34 @@
 
   const NAV_ITEMS = [
     { href: 'plan.html', label: 'Plan 30 días', bodyId: 'page-plan' },
-    { type: 'submenu', label: 'Vocabulario ▸', items: [
-        { href: 'A1.html', label: 'A1', bodyId: 'page-a1' },
-        { href: 'A2.html', label: 'A2', bodyId: 'page-a2' },
-        { href: 'B1.html', label: 'B1', bodyId: 'page-b1' },
-        { href: 'B2.html', label: 'B2', bodyId: 'page-b2' },
-        { href: 'C1.html', label: 'C1', bodyId: 'page-c1' },
-        { href: 'C2.html', label: 'C2', bodyId: 'page-c2' },
+    { type: 'group', label: 'Vocabulario', items: [
+        { type: 'submenu', label: 'Quiz por nivel ▸', items: [
+            { href: 'A1.html', label: 'A1', bodyId: 'page-a1' },
+            { href: 'A2.html', label: 'A2', bodyId: 'page-a2' },
+            { href: 'B1.html', label: 'B1', bodyId: 'page-b1' },
+            { href: 'B2.html', label: 'B2', bodyId: 'page-b2' },
+            { href: 'C1.html', label: 'C1', bodyId: 'page-c1' },
+            { href: 'C2.html', label: 'C2', bodyId: 'page-c2' },
+        ] },
+        { href: 'oraciones.html', label: 'Oraciones', bodyId: 'page-ora' },
+        { href: 'diccionario.html', label: 'Diccionario', bodyId: 'page-dic' },
     ] },
-    { href: 'oraciones.html', label: 'Oraciones', bodyId: 'page-ora' },
-    { href: 'gramatica.html', label: 'Gramática', bodyId: 'page-gram' },
-    { href: 'lectura veloz.html', label: 'Entrenamiento de lectura', bodyId: 'page-lv' },
-    { href: 'escritura.html', label: 'Escritura', bodyId: 'page-esc' },
-    { href: 'chat-reformulaciones.html', label: 'Reformulaciones', bodyId: 'page-cr' },
-    { href: 'kasus.html', label: 'Kasus-Trainer', bodyId: 'page-kas' },
-    { href: 'aussprache.html', label: 'Pronunciación', bodyId: 'page-aus' },
-    { href: 'chat-voz.html', label: 'Chat de Voz', bodyId: 'page-cv' },
-    { href: 'mundliche.html', label: 'Mündliche Prüfung', bodyId: 'page-mp' },
-    { href: 'diccionario.html', label: 'Diccionario', bodyId: 'page-dic' },
-    { href: 'corrector.html', label: 'Corrector', bodyId: 'page-cor' },
-    { href: 'timer.html', label: 'Temporizador', bodyId: 'page-timer' },
+    { type: 'group', label: 'Hablar', items: [
+        { href: 'chat-voz.html', label: 'Chat de Voz', bodyId: 'page-cv' },
+        { href: 'mundliche.html', label: 'Mündliche Prüfung', bodyId: 'page-mp' },
+        { href: 'aussprache.html', label: 'Pronunciación', bodyId: 'page-aus' },
+    ] },
+    { type: 'group', label: 'Escribir', items: [
+        { href: 'escritura.html', label: 'Escritura', bodyId: 'page-esc' },
+        { href: 'corrector.html', label: 'Corrector', bodyId: 'page-cor' },
+        { href: 'kasus.html', label: 'Kasus-Trainer', bodyId: 'page-kas' },
+        { href: 'chat-reformulaciones.html', label: 'Reformulaciones', bodyId: 'page-cr' },
+    ] },
+    { type: 'group', label: 'Estudio', items: [
+        { href: 'gramatica.html', label: 'Gramática', bodyId: 'page-gram' },
+        { href: 'lectura veloz.html', label: 'Entrenamiento de lectura', bodyId: 'page-lv' },
+        { href: 'timer.html', label: 'Temporizador', bodyId: 'page-timer' },
+    ] },
     { href: 'ofertas.html', label: 'Planes y precios', bodyId: 'page-ofertas' },
   ];
 
@@ -819,8 +827,14 @@
     const bodyId = document.body.id;
     let anyActive = false;
 
-    NAV_ITEMS.forEach(function (item) {
-      if (item.type === 'submenu') {
+    function renderItem(item, parent) {
+      if (item.type === 'group') {
+        const h = document.createElement('div');
+        h.className = 'nav-group-label';
+        h.textContent = item.label;
+        parent.appendChild(h);
+        item.items.forEach(function (it) { renderItem(it, parent); });
+      } else if (item.type === 'submenu') {
         const wrap = document.createElement('div');
         wrap.className = 'nav-submenu';
         const btn = document.createElement('button');
@@ -846,7 +860,7 @@
         });
         wrap.appendChild(btn);
         wrap.appendChild(sub);
-        menu.appendChild(wrap);
+        parent.appendChild(wrap);
       } else {
         const a = document.createElement('a');
         a.href = item.href;
@@ -855,9 +869,11 @@
           a.classList.add('active');
           anyActive = true;
         }
-        menu.appendChild(a);
+        parent.appendChild(a);
       }
-    });
+    }
+
+    NAV_ITEMS.forEach(function (item) { renderItem(item, menu); });
 
     if (anyActive) {
       const menuBtn = document.querySelector('.nav-menu-btn');

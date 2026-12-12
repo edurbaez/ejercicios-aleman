@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agente — Preparar clase</title>
+  <title>Agente</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="/config.js"></script>
   <script src="../grammar-data.js"></script>
@@ -62,6 +62,25 @@
     body.dark .plan .sol { color: #4db6ac; }
     .plan-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
     .retry-row { margin-top: 10px; display: none; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab { padding: 8px 18px; border: 2px solid #00695C; border-radius: 8px; background: transparent; color: #00695C; font-size: 13px; font-weight: 700; cursor: pointer; }
+    body.dark .tab { color: #4db6ac; border-color: #4db6ac; }
+    .tab.active { background: #00695C; color: #fff; }
+    body.dark .tab.active { background: #00695C; color: #fff; border-color: #00695C; }
+    .tab:disabled { opacity: .5; cursor: not-allowed; }
+
+    #chat-log { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; margin-bottom: 12px; }
+    .msg { font-size: 13px; line-height: 1.5; padding: 9px 12px; border-radius: 10px; white-space: pre-wrap; word-break: break-word; max-width: 92%; }
+    .msg-user { align-self: flex-end; background: #00695C; color: #fff; }
+    .msg-answer { align-self: flex-start; background: #f5f6fa; border-left: 3px solid #00695C; }
+    body.dark .msg-answer { background: #252842; }
+    details.tool-row { font-size: 11px; color: #667; background: #f5f6fa; border-radius: 6px; padding: 4px 8px; border-left: 3px solid #b0bec5; }
+    body.dark details.tool-row { background: #252842; color: #9aa; }
+    details.tool-row summary { cursor: pointer; word-break: break-all; }
+    details.tool-row pre { margin: 6px 0 2px; white-space: pre-wrap; word-break: break-word; font-family: inherit; max-height: 220px; overflow-y: auto; }
+    textarea#chat-input { width: 100%; padding: 8px 10px; border: 1px solid #cfd4e2; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; color: inherit; resize: vertical; margin-bottom: 10px; }
+    body.dark textarea#chat-input { background: #13141f; border-color: #2a2d45; }
   </style>
 </head>
 <body>
@@ -73,7 +92,7 @@
     <div class="adm-header-left">
       <a href="/" class="adm-btn">‹ Inicio</a>
       <div class="adm-sep"></div>
-      <span class="adm-logo">Agente — Preparar clase</span>
+      <span class="adm-logo">Agente</span>
     </div>
     <div class="adm-header-actions">
       <a class="adm-btn" href="/teacher/">Clases</a>
@@ -83,6 +102,12 @@
   </div>
 
   <div class="adm-main">
+    <div class="tabs">
+      <button class="tab active" id="tab-clase" onclick="setMode('clase')">Preparar clase</button>
+      <button class="tab" id="tab-chat" onclick="setMode('chat')">Chat</button>
+    </div>
+
+    <div id="view-clase">
     <div class="card">
       <h2>Regla gramatical</h2>
       <div class="controls">
@@ -105,6 +130,22 @@
       <div class="plan-actions">
         <button class="btn" onclick="downloadPdf()">Descargar PDF</button>
         <button class="btn secondary" onclick="copyPlan()">Copiar (markdown)</button>
+      </div>
+    </div>
+    </div>
+
+    <div id="view-chat" style="display:none">
+      <div class="card">
+        <h2>Chat con el agente</h2>
+        <div id="chat-log"></div>
+        <div class="retry-row" id="chat-retry-row"><button class="btn" onclick="retryRun()">Reintentar</button></div>
+        <textarea id="chat-input" rows="2" placeholder="Pregunta sobre tus alumnos o reglas (p. ej. ¿qué reglas fallan más mis alumnos de B1?). Enter envía, Shift+Enter nueva línea."></textarea>
+        <div class="controls">
+          <button class="btn" id="chat-send-btn" onclick="sendChat()">Enviar</button>
+          <button class="btn secondary" id="chat-stop-btn" onclick="stopRun()" disabled>Detener</button>
+          <button class="btn secondary" id="chat-new-btn" onclick="newChat()">Nueva conversación</button>
+          <span id="chat-step"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -134,13 +175,28 @@
     'Adapta el énfasis a los datos reales de los alumnos. Los alumnos son anónimos; no inventes datos: si no hay datos, dilo en notas_profesor.'
   ].join('\n');
 
+  const CHAT_SYSTEM_PROMPT = [
+    'Eres un asistente para un profesor de alemán (alumnos hispanohablantes). Respondes en español a sus preguntas libres usando datos reales de sus alumnos.',
+    'Respondes SOLO con un objeto JSON, sin texto extra. Dos formas:',
+    '1) Llamar una herramienta: {"accion":"get_student_progress","args":{"rule_id":"b1-01"}}',
+    '2) Respuesta final: {"respuesta":"texto en español, claro y breve; puedes usar listas con guiones"}',
+    'Herramientas (rule_id tiene forma "b1-01"; el primer mensaje trae un índice de reglas):',
+    '- get_rule(rule_id): contenido de la regla.',
+    '- get_student_progress(rule_id): alumnos con progreso SRS del nivel de esa regla, estado en esa regla y las 3 reglas más débiles del nivel. Para ver un nivel entero usa cualquier regla de ese nivel.',
+    '- get_student_errors(rule_id): errores frecuentes en textos corregidos del nivel de la regla.',
+    'Una herramienta por turno; no repitas la misma llamada. Máx. 6 por pregunta. Usa herramientas solo si la pregunta lo necesita; si basta con la conversación, responde ya.',
+    'Los alumnos son anónimos (Alumno 1..n): no inventes nombres ni datos. Si no hay datos, dilo. Solo lectura: no puedes modificar nada.'
+  ].join('\n');
+
   const TOOLS = {
     get_rule: toolGetRule,
     get_student_progress: toolGetStudentProgress,
     get_student_errors: toolGetStudentErrors
   };
 
-  const S = { running: false, abort: null, messages: [], step: 0, invalid: 0, used: [], ruleId: null, plan: null, rule: null };
+  const S = { running: false, abort: null, messages: [], step: 0, invalid: 0, used: [], ruleId: null, plan: null, rule: null, mode: 'clase', claseMsgs: [] };
+  const C = { messages: [], view: [] };
+  const CHAT_STORE_KEY = 'agente_chat';
 
   function toggleDark() {
     const dark = document.body.classList.toggle('dark');
@@ -388,6 +444,7 @@
   // ----- Log UI -----
 
   function logStep(kind, tag, text) {
+    if (S.mode === 'chat') { addChatItem({ kind: kind, tag: tag, text: text }); return; }
     const log = document.getElementById('log');
     const empty = log.querySelector('.log-empty');
     if (empty) empty.remove();
@@ -399,20 +456,31 @@
   }
 
   function setCounter() {
-    document.getElementById('step-counter').textContent = S.step ? 'Paso ' + S.step + ' / ' + MAX_STEPS : '';
+    const id = S.mode === 'chat' ? 'chat-step' : 'step-counter';
+    document.getElementById(id).textContent = S.step ? 'Paso ' + S.step + ' / ' + MAX_STEPS : '';
   }
 
   function setRunning(on) {
     S.running = on;
     document.getElementById('run-btn').disabled = on;
     document.getElementById('rule-select').disabled = on;
-    document.getElementById('stop-btn').disabled = !on;
-    if (on) document.getElementById('retry-row').style.display = 'none';
+    document.getElementById('stop-btn').disabled = !on || S.mode !== 'clase';
+    document.getElementById('chat-send-btn').disabled = on;
+    document.getElementById('chat-input').disabled = on;
+    document.getElementById('chat-new-btn').disabled = on;
+    document.getElementById('chat-stop-btn').disabled = !on || S.mode !== 'chat';
+    document.getElementById('tab-clase').disabled = on;
+    document.getElementById('tab-chat').disabled = on;
+    if (on) {
+      document.getElementById('retry-row').style.display = 'none';
+      document.getElementById('chat-retry-row').style.display = 'none';
+    }
+    if (!on && S.mode === 'chat') document.getElementById('chat-input').focus();
   }
 
   function showError(msg) {
     logStep('error', 'Error', msg);
-    document.getElementById('retry-row').style.display = 'block';
+    document.getElementById(S.mode === 'chat' ? 'chat-retry-row' : 'retry-row').style.display = 'block';
   }
 
   // ----- Model call -----
@@ -432,7 +500,7 @@
     const res = await fetch(CHAT_API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session.access_token },
-      body: JSON.stringify({ messages: S.messages, system: SYSTEM_PROMPT.slice(0, MAX_SYSTEM_PROMPT_CHARS), max_tokens: 4096, json: true }),
+      body: JSON.stringify({ messages: S.messages, system: (S.mode === 'chat' ? CHAT_SYSTEM_PROMPT : SYSTEM_PROMPT).slice(0, MAX_SYSTEM_PROMPT_CHARS), max_tokens: 4096, json: true }),
       signal: S.abort.signal
     });
     const text = await res.text();
@@ -484,7 +552,9 @@
         S.step++;
         setCounter();
         if (S.step === MAX_STEPS) {
-          S.messages[S.messages.length - 1].content += '\n\nÚLTIMO PASO: entrega ya el plan final con {"final":{...}}.';
+          S.messages[S.messages.length - 1].content += S.mode === 'chat'
+            ? '\n\nÚLTIMO PASO: responde ya con {"respuesta":"..."} usando lo que tengas.'
+            : '\n\nÚLTIMO PASO: entrega ya el plan final con {"final":{...}}.';
         }
         const raw = await callModel();
         const msg = parseModelJson(raw);
@@ -494,8 +564,23 @@
           logStep('error', 'JSON inválido', clip(raw, 200));
           if (S.invalid >= MAX_INVALID) { showError('El modelo devolvió JSON inválido ' + MAX_INVALID + ' veces. Abortado.'); return; }
           S.messages.push({ role: 'assistant', content: clip(raw, 400) || '(vacío)' });
-          S.messages.push({ role: 'user', content: 'Respuesta inválida. Responde SOLO con un objeto JSON válido ({"accion":...} o {"final":{...}}).' });
+          S.messages.push({ role: 'user', content: 'Respuesta inválida. Responde SOLO con un objeto JSON válido ({"accion":...} o ' + (S.mode === 'chat' ? '{"respuesta":"..."}).' : '{"final":{...}}).') });
           continue;
+        }
+
+        if (S.mode === 'chat' && !msg.accion) {
+          const answer = typeof msg.respuesta === 'string' ? msg.respuesta.trim() : '';
+          if (!answer) {
+            S.invalid++;
+            logStep('error', 'Respuesta vacía', 'Falta "respuesta" de texto.');
+            if (S.invalid >= MAX_INVALID) { showError('El modelo no devolvió una respuesta válida ' + MAX_INVALID + ' veces. Abortado.'); return; }
+            S.messages.push({ role: 'assistant', content: clip(raw, 400) || '(vacío)' });
+            S.messages.push({ role: 'user', content: 'Respuesta inválida. Responde con {"respuesta":"texto"} o llama una herramienta con {"accion":...}.' });
+            continue;
+          }
+          S.messages.push({ role: 'assistant', content: JSON.stringify({ respuesta: answer.slice(0, 2000) }) });
+          addChatItem({ kind: 'answer', text: answer });
+          return;
         }
 
         if (msg.final) {
@@ -522,11 +607,12 @@
           S.invalid++;
           logStep('error', 'Herramienta desconocida', name || '(vacía)');
           if (S.invalid >= MAX_INVALID) { showError('El modelo pidió herramientas inexistentes. Abortado.'); return; }
-          S.messages.push({ role: 'user', content: 'Herramienta no válida. Usa: ' + Object.keys(TOOLS).join(', ') + ', o entrega {"final":{...}}.' });
+          S.messages.push({ role: 'user', content: 'Herramienta no válida. Usa: ' + Object.keys(TOOLS).join(', ') + ', o entrega ' + (S.mode === 'chat' ? '{"respuesta":"..."}.' : '{"final":{...}}.') });
           continue;
         }
 
-        logStep('tool', 'Herramienta', name + '(' + JSON.stringify(args) + ')');
+        const callLabel = name + '(' + JSON.stringify(args) + ')';
+        if (S.mode !== 'chat') logStep('tool', 'Herramienta', callLabel);
         let result;
         try {
           result = await TOOLS[name](args);
@@ -536,10 +622,11 @@
         result = String(result);
         if (result.length > MAX_TOOL_RESULT_CHARS) result = result.slice(0, MAX_TOOL_RESULT_CHARS - 1) + '…';
         S.used.push(name);
-        logStep('result', 'Resultado', clip(result, 400));
+        if (S.mode === 'chat') addChatItem({ kind: 'toolrow', tag: callLabel, text: result });
+        else logStep('result', 'Resultado', clip(result, 400));
         S.messages.push({ role: 'user', content: 'RESULTADO ' + name + ':\n' + result });
       }
-      showError('Se alcanzó el máximo de ' + MAX_STEPS + ' pasos sin plan final.');
+      showError('Se alcanzó el máximo de ' + MAX_STEPS + ' pasos sin ' + (S.mode === 'chat' ? 'respuesta final.' : 'plan final.'));
     } catch (e) {
       if (e && e.name === 'AbortError') logStep('info', 'Detenido', 'Ejecución cancelada.');
       else showError(e && e.message ? e.message : String(e));
@@ -547,6 +634,116 @@
       setRunning(false);
     }
   }
+
+  // ----- Chat mode -----
+
+  function renderChatItem(it) {
+    const log = document.getElementById('chat-log');
+    let el;
+    if (it.kind === 'user' || it.kind === 'answer') {
+      el = document.createElement('div');
+      el.className = 'msg ' + (it.kind === 'user' ? 'msg-user' : 'msg-answer');
+      el.textContent = it.text;
+    } else if (it.kind === 'toolrow') {
+      el = document.createElement('details');
+      el.className = 'tool-row';
+      const sum = document.createElement('summary');
+      sum.textContent = 'Herramienta: ' + it.tag;
+      const pre = document.createElement('pre');
+      pre.textContent = it.text;
+      el.appendChild(sum);
+      el.appendChild(pre);
+    } else {
+      el = document.createElement('div');
+      el.className = 'log-item ' + it.kind;
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = it.tag;
+      el.appendChild(tag);
+      el.appendChild(document.createTextNode(it.text));
+    }
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function saveChat() {
+    try { sessionStorage.setItem(CHAT_STORE_KEY, JSON.stringify({ messages: C.messages, view: C.view })); } catch (e) { }
+  }
+
+  function addChatItem(it) {
+    C.view.push(it);
+    renderChatItem(it);
+    saveChat();
+  }
+
+  function loadChat() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(CHAT_STORE_KEY) || 'null');
+      if (!saved || !Array.isArray(saved.messages) || !Array.isArray(saved.view)) return;
+      C.messages.push.apply(C.messages, saved.messages.filter(function (m) { return m && typeof m.content === 'string' && (m.role === 'user' || m.role === 'assistant'); }));
+      saved.view.forEach(function (it) {
+        if (it && typeof it.kind === 'string') { C.view.push(it); renderChatItem({ kind: it.kind, tag: String(it.tag || ''), text: String(it.text || '') }); }
+      });
+    } catch (e) { }
+  }
+
+  function setMode(mode) {
+    if (S.running || mode === S.mode) return;
+    if (S.mode === 'clase') S.claseMsgs = S.messages;
+    S.mode = mode;
+    S.messages = mode === 'chat' ? C.messages : S.claseMsgs;
+    document.getElementById('view-clase').style.display = mode === 'clase' ? 'block' : 'none';
+    document.getElementById('view-chat').style.display = mode === 'chat' ? 'block' : 'none';
+    document.getElementById('tab-clase').classList.toggle('active', mode === 'clase');
+    document.getElementById('tab-chat').classList.toggle('active', mode === 'chat');
+    S.step = 0;
+    setCounter();
+    if (mode === 'chat') {
+      const log = document.getElementById('chat-log');
+      log.scrollTop = log.scrollHeight;
+      document.getElementById('chat-input').focus();
+    }
+  }
+
+  function newChat() {
+    if (S.running) return;
+    C.messages.length = 0;
+    C.view = [];
+    document.getElementById('chat-log').innerHTML = '';
+    document.getElementById('chat-retry-row').style.display = 'none';
+    S.step = 0;
+    setCounter();
+    saveChat();
+  }
+
+  function ruleIndex() {
+    const text = allRules().map(function (x) { return x.rule.id + ' ' + clip(x.rule.titulo, 32); }).join('; ');
+    return clip(text, 6000);
+  }
+
+  function sendChat() {
+    if (S.running) return;
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    S.step = 0;
+    S.invalid = 0;
+    const last = C.messages[C.messages.length - 1];
+    let content = clip(text, 1500);
+    if (!C.messages.length) content += '\n\nÍndice de reglas (id título): ' + ruleIndex();
+    if (last && last.role === 'user') last.content += '\n\n' + content;
+    else C.messages.push({ role: 'user', content: content });
+    addChatItem({ kind: 'user', text: text });
+    runLoop();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target && e.target.id === 'chat-input' && e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendChat();
+    }
+  });
 
   // ----- Plan output -----
 
@@ -632,6 +829,7 @@
     document.getElementById('loading-overlay').style.display = 'none';
     document.getElementById('agent-app').style.display = 'block';
     renderRuleSelect();
+    loadChat();
   }
 
   init();

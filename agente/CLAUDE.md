@@ -6,7 +6,7 @@ Loaded automatically by Claude Code when files in this directory are read. Keep 
 
 | File | Purpose |
 |------|---------|
-| `agente/index.html` | Admin-only agentic-loop harness at `/agente/` (linked from the admin menu in `auth.js` `ADMIN_LINKS`). Same admin gate as `teacher/index.html` (`profiles.role = 'admin'` on load, else redirect to `/`) and teal theme; self-contained styles (no `styles.css`). First use case: **Preparar una clase** for one grammar rule. |
+| `agente/index.html` | Admin-only agentic-loop harness at `/agente/` (linked from the admin menu in `auth.js` `ADMIN_LINKS`). Same admin gate as `teacher/index.html` (`profiles.role = 'admin'` on load, else redirect to `/`) and teal theme; self-contained styles (no `styles.css`). Two tabs: **Preparar clase** (one grammar rule → plan) and free-form **Chat** over the same read-only tools. |
 
 ## Architecture
 
@@ -15,6 +15,7 @@ Loaded automatically by Claude Code when files in this directory are read. Keep 
 - Request: `POST /api/deepseek-chat` with `Authorization: Bearer <access_token>`, body `{ messages, system, max_tokens: 4096, json: true }`, read via `res.text()` → `JSON.parse`. `SYSTEM_PROMPT` is capped at 1950 chars (API limit 2000); the rule content travels in the first user message. `fitMessages()` shrinks old messages when the total passes 28000 chars (API limit 30000).
 - Caps: `MAX_STEPS = 8` (the last step appends a "deliver the final plan" notice), abort after `MAX_INVALID = 2` invalid JSON / unknown tool / incomplete plan. API limits are 20 req/min and 300/day; a 429 surfaces as an error row with a "Reintentar" button that resumes from the current message state (resets the invalid counter). "Detener" aborts the fetch via `AbortController`.
 - Final plan schema: `{ objetivo, duracion_min, explicacion_breve, ejemplos[{de,es}], ejercicios[{tipo,enunciado,solucion}], preguntas_orales[], errores_tipicos_alumnos[], notas_profesor }`, normalized by `normalizePlan()` (needs `objetivo` plus at least one example or exercise). Rendered in the page, exported with `PdfWorksheet` (`downloadPdf()`) or copied as markdown (`copyPlan()`).
+- **Chat tab** (`S.mode = 'chat'`): reuses `runLoop()`/`callModel()`/`parseModelJson()`/`TOOLS`/`fitMessages()` with `CHAT_SYSTEM_PROMPT` and the final shape `{"respuesta":"<text>"}`. Per question: `MAX_STEPS` / `MAX_INVALID` apply and reset; 429 -> "Reintentar", "Detener" aborts. History lives in `C.messages` (swapped into `S.messages` by `setMode()`), the rendered view in `C.view`; both persisted in `sessionStorage` (`agente_chat`). The first question carries a compact rule index (id + title, ≤6000 chars) so the model can pick rule ids. Tool calls render as collapsed `<details>` rows; all text is inserted with `textContent` (no raw `innerHTML`). "Nueva conversación" clears history.
 
 ## Tools (all read-only)
 
@@ -34,3 +35,9 @@ Data goes to an external LLM: tools never return `user_id`, emails or names; stu
 2. Register it in `TOOLS`.
 3. Document its signature in `SYSTEM_PROMPT` (stay ≤1950 chars) and in the table above.
 Out of scope for v1: Kasus / Reformulaciones data, any write action.
+
+## Pending
+
+- Marketing read-only tools for the chat: `get_marketing_posts` (`marketing_posts`: status/kind/channel, recent pieces) and `get_marketing_kpis` (`marketing_*` views). Same admin RLS as the other tools; aggregates only, no PII. Add them to `TOOLS`, `CHAT_SYSTEM_PROMPT` (≤1950 chars) and the tools table above.
+- Later, separately: `signup_attribution` / `nps_responses` / `marketing_trial_funnel`. These can carry emails or names, so anonymize before sending to DeepSeek.
+- Known limits of the chat: `fitMessages` only trims user messages (never assistant ones), and the "ÚLTIMO PASO" notice stays in the chat history.

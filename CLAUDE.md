@@ -55,6 +55,7 @@ Per-file detail is split out of this file. Subdir `CLAUDE.md` files load automat
 | `admin/index.html` | Admin-only dashboard (stats, users, access control, reports). Detail: `admin/CLAUDE.md` |
 | `teacher/index.html` | Admin/teacher class planner per level (martes/jueves classes vs `GRAMMAR_DATA`). Detail: `teacher/CLAUDE.md` |
 | `teacher/tareas.html` | Admin/teacher worksheet generator: Lesen + Kasus + Reformulaciones from the banks → student/teacher PDF. Detail: `teacher/CLAUDE.md` |
+| `agente/index.html` | Admin-only agentic-loop harness (browser-side loop over `/api/deepseek-chat`, read-only Supabase tools); first use: "Preparar una clase" for a grammar rule → plan + PDF. Detail: `agente/CLAUDE.md` |
 | `marketing/index.html` / `contenido.html` / `emails.html` / `calendario.html` / `resultados.html` | Admin-only marketing: strategy, content generator, emails, editorial calendar, KPIs; floating how-to via `ayuda.js`. Detail: `marketing/CLAUDE.md` |
 
 ### API

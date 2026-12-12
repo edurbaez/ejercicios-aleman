@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agente — Preparar clase</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="/config.js"></script>
+  <script src="../grammar-data.js"></script>
+  <script src="../pdf-worksheet.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f7; color: #222; margin: 0; min-height: 100vh; }
+    body.dark { background: #13141f; color: #dde1ec; }
+
+    #loading-overlay { position: fixed; inset: 0; background: #fff; display: flex; align-items: center; justify-content: center; z-index: 9999; font-size: 15px; color: #888; }
+    body.dark #loading-overlay { background: #13141f; }
+
+    .adm-header { background: #00695C; color: #fff; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,.25); height: 52px; }
+    .adm-header-left { display: flex; align-items: center; gap: 14px; }
+    .adm-logo { font-size: 16px; font-weight: 700; white-space: nowrap; }
+    .adm-sep { width: 1px; height: 20px; background: rgba(255,255,255,.25); }
+    .adm-header-actions { display: flex; gap: 8px; align-items: center; }
+    .adm-btn { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; white-space: nowrap; }
+    .adm-btn:hover { background: rgba(255,255,255,.24); }
+
+    .adm-main { padding: 20px 24px 32px; max-width: 900px; margin: 0 auto; }
+    @media (max-width: 600px) { .adm-main { padding: 12px 10px 24px; } }
+
+    .card { background: #fff; border-radius: 12px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.06); margin-bottom: 16px; }
+    body.dark .card { background: #1e2035; }
+    .card h2 { font-size: 13px; font-weight: 700; color: #00695C; text-transform: uppercase; letter-spacing: .5px; margin: 0 0 12px; }
+    body.dark .card h2 { color: #4db6ac; }
+
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    select { flex: 1 1 280px; min-width: 0; padding: 8px 10px; border: 1px solid #cfd4e2; border-radius: 8px; font-size: 14px; background: #fff; color: inherit; }
+    body.dark select { background: #13141f; border-color: #2a2d45; }
+    .btn { padding: 8px 16px; border: 2px solid #00695C; border-radius: 8px; background: #00695C; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn:hover { opacity: .9; }
+    .btn.secondary { background: transparent; color: #00695C; }
+    body.dark .btn.secondary { color: #4db6ac; border-color: #4db6ac; }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+    #step-counter { font-size: 12px; color: #888; margin-left: auto; }
+
+    #log { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; }
+    .log-item { font-size: 12px; line-height: 1.45; padding: 8px 10px; border-radius: 8px; border-left: 3px solid #b0bec5; background: #f5f6fa; white-space: pre-wrap; word-break: break-word; }
+    body.dark .log-item { background: #252842; }
+    .log-item.tool { border-left-color: #00695C; }
+    .log-item.result { border-left-color: #1976D2; }
+    .log-item.error { border-left-color: #c0392b; background: #fdecea; color: #922; }
+    body.dark .log-item.error { background: #3a1d1d; color: #f2a0a0; }
+    .log-item .tag { font-weight: 700; margin-right: 6px; }
+    .log-empty { font-size: 12px; color: #888; }
+
+    .plan h3 { font-size: 14px; color: #00695C; margin: 16px 0 6px; }
+    body.dark .plan h3 { color: #4db6ac; }
+    .plan h3:first-child { margin-top: 0; }
+    .plan p, .plan li { font-size: 13px; line-height: 1.5; margin: 0 0 4px; }
+    .plan ul, .plan ol { margin: 0 0 4px; padding-left: 20px; }
+    .plan .de { font-weight: 600; }
+    .plan .sol { color: #00695C; font-size: 12px; }
+    body.dark .plan .sol { color: #4db6ac; }
+    .plan-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .retry-row { margin-top: 10px; display: none; }
+  </style>
+</head>
+<body>
+
+<div id="loading-overlay">Verificando acceso…</div>
+
+<div id="agent-app" style="display:none">
+  <div class="adm-header">
+    <div class="adm-header-left">
+      <a href="/" class="adm-btn">‹ Inicio</a>
+      <div class="adm-sep"></div>
+      <span class="adm-logo">Agente — Preparar clase</span>
+    </div>
+    <div class="adm-header-actions">
+      <a class="adm-btn" href="/teacher/">Clases</a>
+      <button class="adm-btn" onclick="toggleDark()">Oscuro</button>
+      <button class="adm-btn" onclick="signOut()">Salir</button>
+    </div>
+  </div>
+
+  <div class="adm-main">
+    <div class="card">
+      <h2>Regla gramatical</h2>
+      <div class="controls">
+        <select id="rule-select"></select>
+        <button class="btn" id="run-btn" onclick="startRun()">Preparar clase</button>
+        <button class="btn secondary" id="stop-btn" onclick="stopRun()" disabled>Detener</button>
+        <span id="step-counter"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Pasos del agente</h2>
+      <div id="log"><div class="log-empty">Elige una regla y pulsa "Preparar clase".</div></div>
+      <div class="retry-row" id="retry-row"><button class="btn" onclick="retryRun()">Reintentar</button></div>
+    </div>
+
+    <div class="card" id="plan-card" style="display:none">
+      <h2>Plan de clase</h2>
+      <div class="plan" id="plan"></div>
+      <div class="plan-actions">
+        <button class="btn" onclick="downloadPdf()">Descargar PDF</button>
+        <button class="btn secondary" onclick="copyPlan()">Copiar (markdown)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+
+  const CHAT_API = '/api/deepseek-chat';
+  const MAX_STEPS = 8;
+  const MAX_INVALID = 2;
+  const MAX_SYSTEM_PROMPT_CHARS = 1950;
+  const MAX_TOTAL_MESSAGE_CHARS = 28000;
+  const MAX_TOOL_RESULT_CHARS = 3000;
+  const PAGE_SIZE = 1000;
+  const MAX_ROWS = 5000;
+  const MASTERED_INTERVAL_DAYS = 21;
+  const LOW_EASE = 2.0;
+
+  const SYSTEM_PROMPT = [
+    'Eres un asistente para un profesor de alemán (alumnos hispanohablantes). Preparas el plan de una clase sobre una regla gramatical.',
+    'Respondes SOLO con un objeto JSON, sin texto extra ni markdown. Dos formas posibles:',
+    '1) Llamar una herramienta: {"accion":"get_student_progress","args":{"rule_id":"b1-01"}}',
+    'Herramientas: get_rule(rule_id), get_student_progress(rule_id), get_student_errors(rule_id). Una por turno; no repitas una ya usada.',
+    '2) Plan final: {"final":{"objetivo":"","duracion_min":60,"explicacion_breve":"","ejemplos":[{"de":"","es":""}],"ejercicios":[{"tipo":"","enunciado":"","solucion":""}],"preguntas_orales":[""],"errores_tipicos_alumnos":[""],"notas_profesor":""}}',
+    'Reglas: consulta progreso y errores de los alumnos antes del plan (máx. 3 herramientas). Escribe en español para el profesor; los ejemplos en alemán correcto y adecuado al nivel. Incluye 4-6 ejemplos, 5-8 ejercicios variados (huecos, transformación, traducción, corregir errores) con solución, 4-5 preguntas orales. La clase dura 60 min salvo indicación; reparte el tiempo en explicacion_breve o notas_profesor.',
+    'Adapta el énfasis a los datos reales de los alumnos. Los alumnos son anónimos; no inventes datos: si no hay datos, dilo en notas_profesor.'
+  ].join('\n');
+
+  const TOOLS = {
+    get_rule: toolGetRule,
+    get_student_progress: toolGetStudentProgress,
+    get_student_errors: toolGetStudentErrors
+  };
+
+  const S = { running: false, abort: null, messages: [], step: 0, invalid: 0, used: [], ruleId: null, plan: null, rule: null };
+
+  function toggleDark() {
+    const dark = document.body.classList.toggle('dark');
+    localStorage.setItem('darkMode_agente', dark ? '1' : '0');
+  }
+  if (localStorage.getItem('darkMode_agente') === '1') document.body.classList.add('dark');
+
+  async function signOut() {
+    await sb.auth.signOut();
+    location.href = '/';
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function clip(s, n) {
+    s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+
+  function allRules() {
+    const out = [];
+    ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].forEach(function (lvl) {
+      (window.GRAMMAR_DATA[lvl] || []).forEach(function (r) { out.push({ level: lvl, rule: r }); });
+    });
+    return out;
+  }
+
+  function findRule(id) {
+    const hit = allRules().find(function (x) { return x.rule.id === id; });
+    return hit || null;
+  }
+
+  function ruleText(rule, maxChars) {
+    const parts = [];
+    parts.push(rule.id + ' · ' + rule.titulo + (rule.subtitulo ? ' (' + rule.subtitulo + ')' : ''));
+    if (rule.regla_base) parts.push('Regla: ' + rule.regla_base);
+    if (rule.tabla && rule.tabla.headers) {
+      const rows = (rule.tabla.rows || []).map(function (r) { return r.join(' | '); });
+      parts.push('Tabla: ' + rule.tabla.headers.join(' | ') + '\n' + rows.join('\n'));
+    }
+    if (rule.excepciones) parts.push('Excepciones: ' + rule.excepciones);
+    if (rule.explicacion) parts.push('Explicación: ' + clip(rule.explicacion, 700));
+    if (rule.ejemplos && rule.ejemplos.length) {
+      parts.push('Ejemplos:\n' + rule.ejemplos.slice(0, 6).map(function (e) { return '- ' + e.de + ' = ' + e.es; }).join('\n'));
+    }
+    const text = parts.join('\n');
+    return text.length > maxChars ? text.slice(0, maxChars - 1) + '…' : text;
+  }
+
+  function renderRuleSelect() {
+    const sel = document.getElementById('rule-select');
+    let html = '';
+    ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].forEach(function (lvl) {
+      const rules = window.GRAMMAR_DATA[lvl] || [];
+      if (!rules.length) return;
+      html += '<optgroup label="' + lvl + '">' + rules.map(function (r) {
+        return '<option value="' + esc(r.id) + '">' + esc(r.id + ' — ' + r.titulo + (r.subtitulo ? ' · ' + r.subtitulo : '')) + '</option>';
+      }).join('') + '</optgroup>';
+    });
+    sel.innerHTML = html;
+    const saved = localStorage.getItem('agente_rule');
+    if (saved && findRule(saved)) sel.value = saved;
+  }
+
+  // ----- Tools -----
+
+  function toolGetRule(args) {
+    const hit = findRule(String(args.rule_id || ''));
+    if (!hit) return 'Regla no encontrada.';
+    return 'Nivel ' + hit.level + '. ' + ruleText(hit.rule, MAX_TOOL_RESULT_CHARS - 40);
+  }
+
+  async function fetchAll(buildQuery) {
+    const rows = [];
+    for (let from = 0; from < MAX_ROWS; from += PAGE_SIZE) {
+      const { data, error } = await buildQuery().range(from, from + PAGE_SIZE - 1);
+      if (error) throw new Error(error.message);
+      rows.push.apply(rows, data || []);
+      if (!data || data.length < PAGE_SIZE) break;
+    }
+    return rows;
+  }
+
+  // Rows carry no level column; the id prefix ("b1-") is the level. Ids are post-migration-010 remap.
+  async function toolGetStudentProgress(args) {
+    const hit = findRule(String(args.rule_id || ''));
+    if (!hit) return 'Regla no encontrada.';
+    const prefix = hit.level.toLowerCase() + '-';
+    const rows = await fetchAll(function () {
+      return sb.from('grammar_rule_progress')
+        .select('user_id, rule_id, ease, interval, reps, due')
+        .like('rule_id', prefix + '%')
+        .order('user_id').order('rule_id');
+    });
+    const cohort = new Set(rows.map(function (r) { return r.user_id; }));
+    const mine = rows.filter(function (r) { return r.rule_id === hit.rule.id; });
+    if (!cohort.size) return 'Sin datos: ningún alumno tiene progreso SRS en reglas de ' + hit.level + '.';
+
+    const now = Date.now();
+    const label = new Map();
+    mine.forEach(function (r) { if (!label.has(r.user_id)) label.set(r.user_id, 'Alumno ' + (label.size + 1)); });
+
+    const mastered = mine.filter(function (r) { return r.reps >= 3 && r.interval >= MASTERED_INTERVAL_DAYS; }).length;
+    const failing = mine.filter(function (r) { return r.reps === 0; }).length;
+    const lowEase = mine.filter(function (r) { return Number(r.ease) < LOW_EASE; }).length;
+    const overdue = mine.filter(function (r) { return Number(r.due) < now; }).length;
+    const avgEase = mine.length ? mine.reduce(function (a, r) { return a + Number(r.ease); }, 0) / mine.length : null;
+
+    const lines = [];
+    lines.push('Regla ' + hit.rule.id + ' (' + hit.level + '). Alumnos con progreso en reglas ' + hit.level + ': ' + cohort.size + '.');
+    lines.push('En esta regla: ' + mine.length + ' la han practicado; dominada (>=3 aciertos seguidos e intervalo >=' + MASTERED_INTERVAL_DAYS + 'd): ' + mastered + '; fallando (0 aciertos seguidos): ' + failing + '; facilidad baja (<' + LOW_EASE + '): ' + lowEase + '; repaso vencido: ' + overdue + '.');
+    if (avgEase != null) lines.push('Facilidad media: ' + avgEase.toFixed(2) + ' (2.5 = inicial, mínimo 1.3).');
+    if (mine.length) {
+      lines.push('Detalle (máx. 10):');
+      mine.slice(0, 10).forEach(function (r) {
+        lines.push('- ' + label.get(r.user_id) + ': facilidad ' + Number(r.ease).toFixed(2) + ', aciertos seguidos ' + r.reps + ', intervalo ' + r.interval + 'd');
+      });
+    }
+
+    const byRule = new Map();
+    rows.forEach(function (r) {
+      const a = byRule.get(r.rule_id) || { sum: 0, n: 0 };
+      a.sum += Number(r.ease); a.n++;
+      byRule.set(r.rule_id, a);
+    });
+    const weakest = Array.from(byRule.entries())
+      .filter(function (e) { return e[1].n >= 2; })
+      .map(function (e) { return { id: e[0], ease: e[1].sum / e[1].n, n: e[1].n }; })
+      .sort(function (a, b) { return a.ease - b.ease; })
+      .slice(0, 3);
+    if (weakest.length) {
+      lines.push('Reglas más débiles del nivel (facilidad media): ' + weakest.map(function (w) {
+        const f = findRule(w.id);
+        return w.id + (f ? ' ' + f.rule.titulo : '') + ' ' + w.ease.toFixed(2) + ' (' + w.n + ' alumnos)';
+      }).join('; ') + '.');
+    }
+    return lines.join('\n');
+  }
+
+  async function toolGetStudentErrors(args) {
+    const hit = findRule(String(args.rule_id || ''));
+    if (!hit) return 'Regla no encontrada.';
+    const { data, error } = await sb.from('writing_submissions')
+      .select('user_id, level, evaluacion, created_at')
+      .eq('level', hit.level)
+      .order('created_at', { ascending: false })
+      .limit(200);
+    if (error) throw new Error(error.message);
+    const subs = (data || []).filter(function (s) { return s.evaluacion && Array.isArray(s.evaluacion.errores); });
+    if (!subs.length) return 'Sin datos: no hay textos corregidos de alumnos de nivel ' + hit.level + '.';
+
+    const label = new Map();
+    const keywords = (hit.rule.titulo + ' ' + (hit.rule.subtitulo || '')).toLowerCase().split(/[^a-zäöüßáéíóúñ]+/).filter(function (w) { return w.length >= 4; });
+    const cats = {};
+    const groups = new Map();
+    let total = 0;
+    subs.forEach(function (s) {
+      if (!label.has(s.user_id)) label.set(s.user_id, 'Alumno ' + (label.size + 1));
+      s.evaluacion.errores.forEach(function (e) {
+        total++;
+        const cat = e.categoria || 'otro';
+        cats[cat] = (cats[cat] || 0) + 1;
+        const key = String(e.correccion || '').toLowerCase().trim() + '|' + cat;
+        const g = groups.get(key) || { e: e, n: 0, users: new Set(), rel: false };
+        g.n++;
+        g.users.add(label.get(s.user_id));
+        const hay = ((e.explicacion || '') + ' ' + (e.original || '')).toLowerCase();
+        if (keywords.some(function (k) { return hay.indexOf(k) !== -1; })) g.rel = true;
+        groups.set(key, g);
+      });
+    });
+
+    const top = Array.from(groups.values())
+      .sort(function (a, b) { return (b.rel - a.rel) || (b.users.size - a.users.size) || (b.n - a.n); })
+      .slice(0, 12);
+    const lines = [];
+    lines.push(subs.length + ' textos de ' + label.size + ' alumnos de ' + hit.level + ' (recientes); ' + total + ' errores en total.');
+    lines.push('Por categoría: ' + Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; }).map(function (c) { return c + ' ' + cats[c]; }).join(', ') + '.');
+    lines.push('Errores más repetidos (* = relacionado con la regla):');
+    top.forEach(function (g) {
+      lines.push('- ' + (g.rel ? '* ' : '') + '"' + clip(g.e.original, 70) + '" -> "' + clip(g.e.correccion, 70) + '" [' + (g.e.categoria || 'otro') + '] ' + clip(g.e.explicacion, 110) + ' (x' + g.n + ', ' + g.users.size + ' alumnos)');
+    });
+    return lines.join('\n');
+  }
+
+  // ----- JSON parsing -----
+
+  function repairTruncated(s) {
+    const stack = [];
+    let inStr = false, esc_ = false;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (inStr) {
+        if (esc_) esc_ = false;
+        else if (c === '\\') esc_ = true;
+        else if (c === '"') inStr = false;
+        continue;
+      }
+      if (c === '"') inStr = true;
+      else if (c === '{') stack.push('}');
+      else if (c === '[') stack.push(']');
+      else if (c === '}' || c === ']') stack.pop();
+    }
+    let out = s;
+    if (inStr) out += '"';
+    out = out.replace(/[,:\s]+$/, '');
+    while (stack.length) out += stack.pop();
+    return out;
+  }
+
+  function parseModelJson(raw) {
+    let t = String(raw || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+    const start = t.indexOf('{');
+    if (start === -1) return null;
+    t = t.slice(start);
+    const end = t.lastIndexOf('}');
+    const candidates = [end === -1 ? t : t.slice(0, end + 1), t];
+    for (let i = 0; i < candidates.length; i++) {
+      try { const v = JSON.parse(candidates[i]); if (v && typeof v === 'object') return v; } catch (e) { }
+    }
+    try { const v = JSON.parse(repairTruncated(t)); if (v && typeof v === 'object') return v; } catch (e) { }
+    return null;
+  }
+
+  function normalizePlan(f) {
+    if (!f || typeof f !== 'object') return null;
+    const arr = function (v) { return Array.isArray(v) ? v : []; };
+    const plan = {
+      objetivo: String(f.objetivo || ''),
+      duracion_min: Number(f.duracion_min) || 60,
+      explicacion_breve: String(f.explicacion_breve || ''),
+      ejemplos: arr(f.ejemplos).filter(function (e) { return e && e.de; }).map(function (e) { return { de: String(e.de), es: String(e.es || '') }; }),
+      ejercicios: arr(f.ejercicios).filter(function (e) { return e && e.enunciado; }).map(function (e) { return { tipo: String(e.tipo || ''), enunciado: String(e.enunciado), solucion: String(e.solucion || '') }; }),
+      preguntas_orales: arr(f.preguntas_orales).map(String),
+      errores_tipicos_alumnos: arr(f.errores_tipicos_alumnos).map(String),
+      notas_profesor: String(f.notas_profesor || '')
+    };
+    return plan.objetivo && (plan.ejercicios.length || plan.ejemplos.length) ? plan : null;
+  }
+
+  // ----- Log UI -----
+
+  function logStep(kind, tag, text) {
+    const log = document.getElementById('log');
+    const empty = log.querySelector('.log-empty');
+    if (empty) empty.remove();
+    const d = document.createElement('div');
+    d.className = 'log-item ' + kind;
+    d.innerHTML = '<span class="tag">' + esc(tag) + '</span>' + esc(text);
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function setCounter() {
+    document.getElementById('step-counter').textContent = S.step ? 'Paso ' + S.step + ' / ' + MAX_STEPS : '';
+  }
+
+  function setRunning(on) {
+    S.running = on;
+    document.getElementById('run-btn').disabled = on;
+    document.getElementById('rule-select').disabled = on;
+    document.getElementById('stop-btn').disabled = !on;
+    if (on) document.getElementById('retry-row').style.display = 'none';
+  }
+
+  function showError(msg) {
+    logStep('error', 'Error', msg);
+    document.getElementById('retry-row').style.display = 'block';
+  }
+
+  // ----- Model call -----
+
+  function fitMessages() {
+    const total = function () { return S.messages.reduce(function (a, m) { return a + m.content.length; }, 0); };
+    for (let i = 1; i < S.messages.length && total() > MAX_TOTAL_MESSAGE_CHARS; i++) {
+      const m = S.messages[i];
+      if (m.role === 'user' && m.content.length > 200) m.content = clip(m.content, 160) + ' [recortado]';
+    }
+  }
+
+  async function callModel() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) throw new Error('Sesión caducada. Recarga la página.');
+    fitMessages();
+    const res = await fetch(CHAT_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session.access_token },
+      body: JSON.stringify({ messages: S.messages, system: SYSTEM_PROMPT.slice(0, MAX_SYSTEM_PROMPT_CHARS), max_tokens: 4096, json: true }),
+      signal: S.abort.signal
+    });
+    const text = await res.text();
+    let data = {};
+    try { data = JSON.parse(text); } catch (e) { }
+    if (res.status === 429) throw new Error((data.error || 'Límite de peticiones alcanzado.') + ' Espera y pulsa Reintentar.');
+    if (!res.ok) throw new Error(data.error || ('Error ' + res.status + ': ' + clip(text, 200)));
+    return String(data.reply || '');
+  }
+
+  // ----- Agent loop -----
+
+  function startRun() {
+    const ruleId = document.getElementById('rule-select').value;
+    const hit = findRule(ruleId);
+    if (!hit) return;
+    localStorage.setItem('agente_rule', ruleId);
+    S.ruleId = ruleId;
+    S.rule = hit;
+    S.plan = null;
+    S.step = 0;
+    S.invalid = 0;
+    S.used = [];
+    S.messages = [{
+      role: 'user',
+      content: 'Prepara una clase de 60 min sobre esta regla (nivel ' + hit.level + ').\n\n' + ruleText(hit.rule, 2600)
+    }];
+    document.getElementById('log').innerHTML = '';
+    document.getElementById('plan-card').style.display = 'none';
+    setCounter();
+    runLoop();
+  }
+
+  function retryRun() {
+    if (S.running || !S.messages.length) return;
+    S.invalid = 0;
+    runLoop();
+  }
+
+  function stopRun() {
+    if (S.abort) S.abort.abort();
+  }
+
+  async function runLoop() {
+    S.abort = new AbortController();
+    setRunning(true);
+    try {
+      while (S.step < MAX_STEPS) {
+        S.step++;
+        setCounter();
+        if (S.step === MAX_STEPS) {
+          S.messages[S.messages.length - 1].content += '\n\nÚLTIMO PASO: entrega ya el plan final con {"final":{...}}.';
+        }
+        const raw = await callModel();
+        const msg = parseModelJson(raw);
+
+        if (!msg) {
+          S.invalid++;
+          logStep('error', 'JSON inválido', clip(raw, 200));
+          if (S.invalid >= MAX_INVALID) { showError('El modelo devolvió JSON inválido ' + MAX_INVALID + ' veces. Abortado.'); return; }
+          S.messages.push({ role: 'assistant', content: clip(raw, 400) || '(vacío)' });
+          S.messages.push({ role: 'user', content: 'Respuesta inválida. Responde SOLO con un objeto JSON válido ({"accion":...} o {"final":{...}}).' });
+          continue;
+        }
+
+        if (msg.final) {
+          const plan = normalizePlan(msg.final);
+          if (!plan) {
+            S.invalid++;
+            logStep('error', 'Plan incompleto', 'Faltan objetivo, ejemplos o ejercicios.');
+            if (S.invalid >= MAX_INVALID) { showError('El plan final salió incompleto ' + MAX_INVALID + ' veces. Abortado.'); return; }
+            S.messages.push({ role: 'assistant', content: clip(raw, 400) });
+            S.messages.push({ role: 'user', content: 'El plan final está incompleto. Repite {"final":{...}} con todos los campos del esquema.' });
+            continue;
+          }
+          logStep('tool', 'Final', 'Plan de clase listo.');
+          S.plan = plan;
+          renderPlan();
+          return;
+        }
+
+        const name = String(msg.accion || '');
+        const args = msg.args && typeof msg.args === 'object' ? msg.args : {};
+        S.messages.push({ role: 'assistant', content: JSON.stringify({ accion: name, args: args }) });
+
+        if (!Object.prototype.hasOwnProperty.call(TOOLS, name)) {
+          S.invalid++;
+          logStep('error', 'Herramienta desconocida', name || '(vacía)');
+          if (S.invalid >= MAX_INVALID) { showError('El modelo pidió herramientas inexistentes. Abortado.'); return; }
+          S.messages.push({ role: 'user', content: 'Herramienta no válida. Usa: ' + Object.keys(TOOLS).join(', ') + ', o entrega {"final":{...}}.' });
+          continue;
+        }
+
+        logStep('tool', 'Herramienta', name + '(' + JSON.stringify(args) + ')');
+        let result;
+        try {
+          result = await TOOLS[name](args);
+        } catch (e) {
+          result = 'Error de la herramienta: ' + (e && e.message ? e.message : e);
+        }
+        result = String(result);
+        if (result.length > MAX_TOOL_RESULT_CHARS) result = result.slice(0, MAX_TOOL_RESULT_CHARS - 1) + '…';
+        S.used.push(name);
+        logStep('result', 'Resultado', clip(result, 400));
+        S.messages.push({ role: 'user', content: 'RESULTADO ' + name + ':\n' + result });
+      }
+      showError('Se alcanzó el máximo de ' + MAX_STEPS + ' pasos sin plan final.');
+    } catch (e) {
+      if (e && e.name === 'AbortError') logStep('info', 'Detenido', 'Ejecución cancelada.');
+      else showError(e && e.message ? e.message : String(e));
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  // ----- Plan output -----
+
+  function renderPlan() {
+    const p = S.plan;
+    const list = function (items) { return items.length ? '<ul>' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' : '<p>—</p>'; };
+    document.getElementById('plan').innerHTML =
+      '<h3>' + esc(S.rule.rule.id + ' · ' + S.rule.rule.titulo + ' (' + S.rule.level + ')') + ' — ' + esc(p.duracion_min) + ' min</h3>' +
+      '<h3>Objetivo</h3><p>' + esc(p.objetivo) + '</p>' +
+      '<h3>Explicación breve</h3><p>' + esc(p.explicacion_breve) + '</p>' +
+      '<h3>Ejemplos</h3>' + (p.ejemplos.length ? '<ul>' + p.ejemplos.map(function (e) { return '<li><span class="de">' + esc(e.de) + '</span> — ' + esc(e.es) + '</li>'; }).join('') + '</ul>' : '<p>—</p>') +
+      '<h3>Ejercicios</h3>' + (p.ejercicios.length ? '<ol>' + p.ejercicios.map(function (e) { return '<li>' + (e.tipo ? '<em>' + esc(e.tipo) + '</em>: ' : '') + esc(e.enunciado) + '<br><span class="sol">Solución: ' + esc(e.solucion) + '</span></li>'; }).join('') + '</ol>' : '<p>—</p>') +
+      '<h3>Preguntas orales</h3>' + list(p.preguntas_orales) +
+      '<h3>Errores típicos de los alumnos</h3>' + list(p.errores_tipicos_alumnos) +
+      '<h3>Notas para el profesor</h3><p>' + esc(p.notas_profesor || '—') + '</p>';
+    const card = document.getElementById('plan-card');
+    card.style.display = 'block';
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function planMarkdown() {
+    const p = S.plan, r = S.rule.rule;
+    const bullets = function (a) { return a.length ? a.map(function (x) { return '- ' + x; }).join('\n') : '-'; };
+    return [
+      '# Clase: ' + r.titulo + ' (' + S.rule.level + ') — ' + p.duracion_min + ' min',
+      '## Objetivo\n' + p.objetivo,
+      '## Explicación breve\n' + p.explicacion_breve,
+      '## Ejemplos\n' + bullets(p.ejemplos.map(function (e) { return e.de + ' — ' + e.es; })),
+      '## Ejercicios\n' + (p.ejercicios.length ? p.ejercicios.map(function (e, i) { return (i + 1) + '. ' + (e.tipo ? '[' + e.tipo + '] ' : '') + e.enunciado + '\n   Solución: ' + e.solucion; }).join('\n') : '-'),
+      '## Preguntas orales\n' + bullets(p.preguntas_orales),
+      '## Errores típicos de los alumnos\n' + bullets(p.errores_tipicos_alumnos),
+      '## Notas para el profesor\n' + (p.notas_profesor || '-')
+    ].join('\n\n');
+  }
+
+  async function copyPlan() {
+    if (!S.plan) return;
+    try { await navigator.clipboard.writeText(planMarkdown()); logStep('info', 'Copiado', 'Plan copiado al portapapeles.'); }
+    catch (e) { showError('No se pudo copiar al portapapeles.'); }
+  }
+
+  async function downloadPdf() {
+    if (!S.plan) return;
+    try { await PdfWorksheet.load(); } catch (e) { showError('No se pudo cargar el generador de PDF. Revisa tu conexión.'); return; }
+    const p = S.plan, r = S.rule.rule;
+    const pdf = PdfWorksheet.create();
+    const h = function (t) { pdf.write(t, { size: 12, style: 'bold', gap: 2 }); };
+    const para = function (t) { pdf.write(t || '-', { size: 10, gap: 3 }); };
+    pdf.write('Clase: ' + r.titulo + ' (' + S.rule.level + ')', { size: 16, style: 'bold', gap: 1 });
+    pdf.write(r.id + '   ·   ' + p.duracion_min + ' min', { size: 9, gap: 6 });
+    h('Objetivo'); para(p.objetivo);
+    h('Explicación breve'); para(p.explicacion_breve);
+    h('Ejemplos');
+    p.ejemplos.forEach(function (e) { pdf.write('• ' + e.de + ' — ' + e.es, { size: 10, gap: 1, indent: 4 }); });
+    pdf.space(4);
+    h('Ejercicios');
+    p.ejercicios.forEach(function (e, i) {
+      pdf.write((i + 1) + '. ' + (e.tipo ? '[' + e.tipo + '] ' : '') + e.enunciado, { size: 10, gap: 1, indent: 4 });
+      pdf.write('Solución: ' + e.solucion, { size: 9, gap: 3, indent: 8 });
+    });
+    h('Preguntas orales');
+    p.preguntas_orales.forEach(function (q) { pdf.write('• ' + q, { size: 10, gap: 1, indent: 4 }); });
+    pdf.space(4);
+    h('Errores típicos de los alumnos');
+    p.errores_tipicos_alumnos.forEach(function (q) { pdf.write('• ' + q, { size: 10, gap: 1, indent: 4 }); });
+    pdf.space(4);
+    h('Notas para el profesor'); para(p.notas_profesor);
+    pdf.save('clase-' + S.rule.level.toLowerCase() + '-' + (PdfWorksheet.slug(r.titulo) || r.id) + '.pdf');
+  }
+
+  async function init() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { location.href = '/'; return; }
+
+    const { data: profile } = await sb
+      .from('profiles')
+      .select('role')
+      .eq('id', session.user.id)
+      .maybeSingle();
+
+    if (!profile || profile.role !== 'admin') { location.href = '/'; return; }
+
+    document.getElementById('loading-overlay').style.display = 'none';
+    document.getElementById('agent-app').style.display = 'block';
+    renderRuleSelect();
+  }
+
+  init();
+</script>
+</body>
+</html>

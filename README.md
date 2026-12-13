@@ -189,6 +189,10 @@ Admin-only email draft generator for the direct teacher-student channel. Three e
 
 Admin-only editorial calendar for the `marketing_posts` pipeline. Month view (Monday-first) with each scheduled piece as a chip colored by estado (idea / generado / publicado); a **"Esta semana"** panel lists this week's pieces plus overdue ones (past `publish_date` and not yet published, highlighted in red) with a one-click "✅ Publicado" button; a **"Sin programar"** panel assigns dates in two steps (📌 Programar → click a calendar day). Clicking a chip opens a detail box to mark as published, move to another date, or remove from the calendar. Talks to Supabase directly (admin RLS) — no serverless function.
 
+### Código compartido ([marketing/common.js](marketing/common.js))
+
+`window.MarketingCommon` is loaded by the five marketing pages: admin verification, session token, the `/api/deepseek-chat` call with automatic JSON retry (invalid JSON, truncated reply, failed validation) and `savePost()` with a retry banner when saving to `marketing_posts` fails. The generator also offers a ZIP download (JSZip via CDN), an optional "real class doubt" and a configurable CTA with UTM in the brief.
+
 ### Instructivo flotante ([marketing/ayuda.js](marketing/ayuda.js))
 
 Every marketing page has a **❓ Instructivo** button that opens a draggable window with the steps of the current tool (or tab, in the generator).

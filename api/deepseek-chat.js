@@ -83,7 +83,7 @@ export default async function handler(req, res) {
             const data = await response.json();
             const reply = (data.choices?.[0]?.message?.content || '').trim();
             if (reply) {
-                return res.status(200).json({ reply });
+                return res.status(200).json({ reply, truncated: data.choices?.[0]?.finish_reason === 'length' });
             }
             lastDebug = JSON.stringify(data).slice(0, 300);
         } catch (e) {

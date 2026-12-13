@@ -6,6 +6,7 @@
   <title>Emails — Admin</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="/config.js"></script>
+  <script src="/marketing/common.js"></script>
   <script src="/grammar-data.js"></script>
   <link rel="stylesheet" href="/marketing/styles.css">
   <style>
@@ -194,7 +195,7 @@
 </div><!-- /app -->
 
 <script>
-let sb, authToken;
+let sb;
 let currentEmail = null;      // { asuntos: [a, b], cuerpo }
 let selectedAsunto = 0;
 let weeklyVocab = [];         // [{ de, es }] for the resumen semanal
@@ -229,7 +230,7 @@ const SEGMENTOS = {
     label: 'Academia de idiomas (grupos)',
     modulos: 'Vocabulario por nivel, Kasus-Trainer, Reformulaciones, Plan 30 días',
     duracion: '1 semestre',
-    precio: '€150–300/mes (hasta 20 alumnos)',
+    precio: 'a convenir según el número de alumnos (hasta 20)',
     angulo: 'complemento digital de sus clases: el profesor asigna módulos como tarea y verifica el uso desde el panel admin',
   },
   empresa: {
@@ -243,14 +244,14 @@ const SEGMENTOS = {
     label: 'Preparación certificación TELC/Goethe (individual)',
     modulos: 'Vocabulario C1/C2, Reformulaciones, Corrector, Gramática',
     duracion: '3 meses',
-    precio: '€29–49/mes',
+    precio: 'plan Examen B1–C1: 24,44 € por 3 meses o 9,85 € mes a mes (ver /ofertas.html)',
     angulo: 'preparación enfocada al examen: los módulos C1/C2 cubren contenidos evaluados en TELC y Goethe',
   },
   migrante: {
     label: 'Migrante laboral (individual)',
     modulos: 'Vocabulario A1–B1, Chat de Voz, Diccionario, Plan 30 días',
     duracion: '6 meses',
-    precio: 'prueba gratis de 15 días; después, a convenir',
+    precio: 'prueba gratis de 15 días; después, plan Conversación y vocabulario por 9,55 €/mes (ver /ofertas.html)',
     angulo: 'alemán práctico para la vida y el trabajo en Alemania, a su ritmo y desde el móvil',
   },
   colegio: {
@@ -281,26 +282,7 @@ function setStatus(msg, isErr) {
   el.className = isErr ? 'err' : '';
 }
 
-async function deepseek(system, messages, maxTokens) {
-  const res = await fetch('/api/deepseek-chat', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
-    body: JSON.stringify({ system, max_tokens: maxTokens, messages }),
-  });
-  const raw = await res.text();
-  let data;
-  try { data = JSON.parse(raw); } catch { throw new Error('Respuesta no válida del servidor: ' + raw.slice(0, 200)); }
-  if (!res.ok) throw new Error(data.error || 'Error del asistente');
-  return data.reply;
-}
-
-function parseJsonReply(reply) {
-  const clean = reply.replace(/```json/gi, '').replace(/```/g, '').trim();
-  const start = clean.indexOf('{');
-  const end = clean.lastIndexOf('}');
-  if (start === -1 || end === -1) throw new Error('La IA no devolvió JSON');
-  return JSON.parse(clean.slice(start, end + 1));
-}
+const { deepseekJson, savePost } = MarketingCommon;
 
 // ─── UI per email type ───
 function updateTipoUI() {
@@ -478,22 +460,16 @@ function buildTema() {
   return `Email promoción — ${s.label}` + (dest ? ` (${dest})` : '');
 }
 
-async function saveEmail(tipo) {
-  try {
-    const nivel = tipo === 'resumen' ? getPill('nivel-pills', 'nivel') : null;
-    const { error } = await sb.from('marketing_posts').insert({
-      id: crypto.randomUUID(),
-      kind: 'email',
-      tema: buildTema(),
-      nivel,
-      contenido: { tipo, asuntos: currentEmail.asuntos, cuerpo: currentEmail.cuerpo },
-      caption: null,
-      estado: 'generado',
-    });
-    if (error) throw error;
-  } catch (e) {
-    console.warn('No se pudo guardar el email en el pipeline:', e.message);
-  }
+function saveEmail(tipo) {
+  return savePost({
+    id: crypto.randomUUID(),
+    kind: 'email',
+    tema: buildTema(),
+    nivel: tipo === 'resumen' ? getPill('nivel-pills', 'nivel') : null,
+    contenido: { tipo, asuntos: currentEmail.asuntos, cuerpo: currentEmail.cuerpo },
+    caption: null,
+    estado: 'generado',
+  });
 }
 
 async function fetchUsedAsuntos(tipo) {
@@ -530,16 +506,17 @@ async function generar() {
       brief += '\n\nAsuntos ya usados en emails anteriores (NO los repitas ni escribas variantes casi idénticas): ' +
         usados.map(a => `"${a}"`).join('; ');
     }
-    const reply = await deepseek(IDENTITY, [{ role: 'user', content: brief }], 1800);
-    const parsed = parseJsonReply(reply);
-    if (!Array.isArray(parsed.asuntos) || parsed.asuntos.length < 2 || !parsed.cuerpo) {
-      throw new Error('JSON incompleto (faltan asuntos o cuerpo)');
-    }
+    const parsed = await deepseekJson(IDENTITY, [{ role: 'user', content: brief }], 1800, p => {
+      if (!Array.isArray(p.asuntos) || p.asuntos.length < 2 || !p.asuntos.slice(0, 2).every(a => String(a).trim())) {
+        throw new Error('faltan asuntos');
+      }
+      if (!String(p.cuerpo || '').trim()) throw new Error('falta el cuerpo');
+    });
     currentEmail = { asuntos: parsed.asuntos.slice(0, 2), cuerpo: parsed.cuerpo };
     selectedAsunto = 0;
     renderResult();
-    setStatus('✅ Email generado y guardado en el pipeline');
-    saveEmail(tipo);
+    const saved = await saveEmail(tipo);
+    setStatus(saved ? '✅ Email generado y guardado en el pipeline' : '⚠️ Email generado, pero no se guardó', !saved);
   } catch (e) {
     setStatus('❌ ' + e.message, true);
   } finally {
@@ -575,13 +552,8 @@ async function copyText(text, msg) {
 
 // ─── Init ───
 (async () => {
-  sb = window.supabase.createClient(window.SUPA_URL, window.SUPA_KEY);
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) { location.href = '/'; return; }
-
-  const { data: profile } = await sb.from('profiles').select('role').eq('id', session.user.id).single();
-  if (!profile || profile.role !== 'admin') { location.href = '/'; return; }
-  authToken = session.access_token;
+  sb = await MarketingCommon.init();
+  if (!sb) return;
 
   setupPills('tipo-pills', updateTipoUI);
   setupPills('nivel-pills', () => { fillReglas(); rerollVocab(); });

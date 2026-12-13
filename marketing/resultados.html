@@ -6,6 +6,7 @@
   <title>Resultados — Admin</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="/config.js"></script>
+  <script src="/marketing/common.js"></script>
   <link rel="stylesheet" href="/marketing/styles.css">
   <style>
     .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 28px; margin-bottom: 22px; }
@@ -380,11 +381,8 @@ function renderNps() {
 
 // ─── Init ───
 (async () => {
-  sb = window.supabase.createClient(window.SUPA_URL, window.SUPA_KEY);
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) { location.href = '/'; return; }
-  const { data: profile } = await sb.from('profiles').select('role').eq('id', session.user.id).single();
-  if (!profile || profile.role !== 'admin') { location.href = '/'; return; }
+  sb = await MarketingCommon.init();
+  if (!sb) return;
 
   const [sig, act, apps, sum, pubs, profs, funnel, nps] = await Promise.all([
     sb.from('marketing_weekly_signups').select('*'),

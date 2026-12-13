@@ -6,7 +6,9 @@
   <title>Generador de contenido — Admin</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="/config.js"></script>
+  <script src="/marketing/common.js"></script>
   <script src="/grammar-data.js"></script>
   <link rel="stylesheet" href="/marketing/styles.css">
   <style>
@@ -306,6 +308,17 @@
           <label>Vocabulario</label>
           <div class="hint">Se eligen <b>5 palabras al azar</b> del nivel seleccionado<br>(Data del nivel, mezcla de todas las categorías).</div>
         </div>
+        <div class="field" id="field-duda">
+          <label>Duda real de clase / error común (opcional)</label>
+          <input type="text" id="duda-clase" placeholder="p. ej. mis alumnos confunden «seit» y «vor»" style="min-width:260px">
+        </div>
+        <div class="field" id="field-cta">
+          <label>CTA final</label>
+          <select id="cta-select" style="min-width:200px">
+            <option value="seguir">Seguir / comentar (sin enlace)</option>
+            <option value="trial">15 días gratis · link en bio (UTM)</option>
+          </select>
+        </div>
         <div class="field" id="field-slides">
           <label>Slides</label>
           <input type="number" id="num-slides" min="4" max="8" value="6" style="min-width:80px;width:80px">
@@ -346,12 +359,14 @@
         </div>
       </div>
 
+      <div class="hint" id="bg-persist-hint" style="display:none;margin-bottom:8px">ℹ️ Las imágenes de fondo IA o subidas <b>no se guardan</b> en el historial: al recargar la pieza se usará Plantilla. Descarga los PNG antes de salir.</div>
       <button class="btn-primary" id="btn-generar">⚡ Generar carrusel</button>
       <div id="status"></div>
+      <div class="hint" id="dup-warning" style="display:none;color:#b26a00;margin-top:6px"></div>
     </div>
 
     <div class="panel" id="result">
-      <h2>Vista previa<span id="review-badge" style="display:none"></span></h2>
+      <h2>Vista previa<span id="review-badge" style="display:none"></span><button class="btn-secondary" id="btn-regen" style="display:none;margin-left:8px;padding:4px 12px;font-size:12px">🔄 Regenerar</button></h2>
       <div class="slides-strip" id="slides-strip"></div>
 
       <h2 style="margin-top:10px">Caption</h2>
@@ -359,6 +374,7 @@
 
       <div class="actions-row">
         <button class="btn-primary" id="btn-dl-all">⬇️ Descargar todas (PNG)</button>
+        <button class="btn-secondary" id="btn-dl-zip">📦 Descargar ZIP</button>
         <button class="btn-secondary" id="btn-copy-caption">📋 Copiar caption</button>
       </div>
     </div>
@@ -706,7 +722,8 @@
 <div id="export-stage"></div>
 
 <script>
-let sb, authToken;
+let sb;
+const { deepseek, deepseekJson, parseJsonReply, savePost, getToken } = MarketingCommon;
 let currentFormat = 'carrusel'; // 'carrusel' | 'reel'
 let currentCarousel = null;   // { slides:[{titulo,texto,ejemplo,imagen_sugerida?}], caption, hashtags[] }
 let currentReel = null;       // { hook, escenas:[{visual,texto_hablado,texto_pantalla,segundos}], cta, caption, hashtags[] }
@@ -802,6 +819,29 @@ const NICHES = {
 };
 const MAX_REVIEW_ROUNDS = 1;
 
+const COPY_EXAMPLE =
+  'Ejemplo de tono y formato (otro tema, NO lo copies): ' +
+  '{"slides":[{"titulo":"3 errores con «seit»","texto":"Casi nadie lo usa bien.","ejemplo":""},' +
+  '{"titulo":"Error 1: usar Perfekt","texto":"Con «seit» el verbo va en presente.","ejemplo":"Ich wohne seit 2 Jahren hier. (Vivo aquí desde hace 2 años.)"}]}.';
+const REEL_EXAMPLE =
+  'Ejemplo de tono (otro tema, NO lo copies): hook "¿Dices «ich bin kalt»? Te estás congelando… literalmente." ' +
+  'y escena "texto_hablado": "En alemán no \'tienes\' frío: dices «mir ist kalt», a mí me es frío.".';
+
+const SITE_URL = 'https://ejercicios-aleman-sand.vercel.app';
+
+function buildBriefExtras(format) {
+  const parts = [];
+  const duda = $('duda-clase').value.trim();
+  if (duda) {
+    parts.push(`Parte de una duda real de clase / error común de los alumnos: "${duda}". Úsala como ángulo central, sin inventar anécdotas.`);
+  }
+  if ($('cta-select').value === 'trial') {
+    const url = `${SITE_URL}/?utm_source=instagram&utm_medium=social&utm_campaign=${format === 'reel' ? 'reel' : 'bio'}`;
+    parts.push(`El CTA final invita a probar la plataforma "15 días gratis" con el enlace de la bio. La caption termina con la línea: "👉 15 días gratis: ${url}".`);
+  }
+  return parts.length ? '\n\n' + parts.join('\n') : '';
+}
+
 const $ = id => document.getElementById(id);
 const getPill = (containerId, attr) => $(containerId).querySelector('.pill.active').dataset[attr];
 
@@ -834,6 +874,7 @@ function updateModoUI() {
   const modo = getPill('modo-pills', 'modo');
   $('field-color').style.display = modo === 'plantilla' ? '' : 'none';
   $('field-upload').style.display = modo === 'subir' ? '' : 'none';
+  $('bg-persist-hint').style.display = modo === 'plantilla' ? 'none' : '';
 }
 
 function updateFormatoUI() {
@@ -871,16 +912,23 @@ async function pickRandomVocab(nivel, count) {
   const res = await fetch(`/Data${nivel}.json`);
   if (!res.ok) throw new Error(`No se pudo cargar Data${nivel}.json`);
   const data = await res.json();
-  const pairs = [];
-  for (const cat of Object.values(data)) {
-    if (cat && Array.isArray(cat.de) && Array.isArray(cat.es)) {
-      for (let i = 0; i < cat.de.length; i++) pairs.push({ de: cat.de[i], es: cat.es[i] });
-    }
+  const toPairs = cat => cat.de.map((de, i) => ({ de, es: cat.es[i] }));
+  const valid = ([, cat]) => cat && Array.isArray(cat.de) && Array.isArray(cat.es);
+  const entries = Object.entries(data).filter(valid);
+  const temas = entries.filter(([name, cat]) => name.startsWith('tema:') && cat.de.length >= count);
+  let pairs, temaName = null;
+  if (temas.length) {
+    const [name, cat] = temas[Math.floor(Math.random() * temas.length)];
+    temaName = name.replace(/^tema:\s*/, '');
+    pairs = toPairs(cat);
+  } else {
+    pairs = entries.flatMap(([, cat]) => toPairs(cat));
   }
   const picked = [];
   while (picked.length < count && pairs.length) {
     picked.push(pairs.splice(Math.floor(Math.random() * pairs.length), 1)[0]);
   }
+  picked.tema = temaName;
   return picked;
 }
 
@@ -898,19 +946,11 @@ function buildSourceText(fuente, nivel, vocab) {
       (rule.excepciones ? ` Excepciones/notas: ${rule.excepciones}` : '');
   }
   if (fuente === 'vocabulario') {
-    return `Vocabulario alemán nivel ${nivel}: ` + vocab.map(p => `${p.de} = ${p.es}`).join('; ');
+    return `Vocabulario alemán nivel ${nivel}${vocab.tema ? ` (tema: ${vocab.tema})` : ''}: ` + vocab.map(p => `${p.de} = ${p.es}`).join('; ');
   }
   const tema = $('tema-libre').value.trim();
   if (!tema) throw new Error('Escribe un tema');
   return `Tema libre (nivel ${nivel}): ${tema}`;
-}
-
-function parseJsonReply(reply) {
-  const clean = reply.replace(/```json/gi, '').replace(/```/g, '').trim();
-  const start = clean.indexOf('{');
-  const end = clean.lastIndexOf('}');
-  if (start === -1 || end === -1) throw new Error('La IA no devolvió JSON');
-  return JSON.parse(clean.slice(start, end + 1));
 }
 
 function buildCopySystem(niche, wantImageSuggestions) {
@@ -922,7 +962,7 @@ function buildCopySystem(niche, wantImageSuggestions) {
     'Reglas: la slide 1 es la portada (titulo = gancho potente y corto, texto = subtítulo de 1 línea, ejemplo = ""). ' +
     `Slides intermedias: titulo corto (máx 6 palabras), texto de 2-4 líneas, ejemplo = ${n.exampleHint}. ` +
     `Caption: 3-5 líneas. Hashtags: ${n.hashtagsHint}. ` +
-    MARKETING_RULES +
+    MARKETING_RULES + ' ' + COPY_EXAMPLE +
     (wantImageSuggestions
       ? ' Además, cada slide incluye "imagen_sugerida": descripción breve en español (máx 15 palabras) de la foto o fondo ideal para esa slide (el usuario la buscará en un banco de imágenes).'
       : '');
@@ -930,14 +970,18 @@ function buildCopySystem(niche, wantImageSuggestions) {
 
 async function generateCopy(sourceText, numSlides, nivel, niche, wantImageSuggestions) {
   const levelPart = NICHES[niche].isGerman ? ` (nivel ${nivel})` : '';
-  const reply = await deepseek(
+  return deepseekJson(
     buildCopySystem(niche, wantImageSuggestions),
-    [{ role: 'user', content: `Genera un carrusel de exactamente ${numSlides} slides${levelPart} sobre:\n${sourceText}` }],
-    3000
+    [{ role: 'user', content: `Genera un carrusel de exactamente ${numSlides} slides${levelPart} sobre:\n${sourceText}` + buildBriefExtras('carrusel') }],
+    3000,
+    parsed => {
+      if (!Array.isArray(parsed.slides) || parsed.slides.length !== numSlides) {
+        throw new Error(`se esperaban ${numSlides} slides y llegaron ${Array.isArray(parsed.slides) ? parsed.slides.length : 0}`);
+      }
+      const empty = parsed.slides.findIndex(sl => !String(sl.titulo || '').trim() || !String(sl.texto || '').trim());
+      if (empty !== -1) throw new Error(`la slide ${empty + 1} tiene título o texto vacío`);
+    }
   );
-  const parsed = parseJsonReply(reply);
-  if (!Array.isArray(parsed.slides) || !parsed.slides.length) throw new Error('JSON sin slides');
-  return parsed;
 }
 
 // ─── Reels ───
@@ -958,7 +1002,7 @@ function buildReelSystem(niche) {
     '"hook" = frase de apertura (lo primero que se dice a cámara, incluida en la duración de la escena 1). ' +
     '"visual" = qué se ve o hace en la escena (máx 12 palabras). "texto_hablado" = lo que se dice en voz alta. ' +
     '"segundos" = duración estimada de la escena (número entero). ' +
-    `Caption: 3-5 líneas. Hashtags: ${n.hashtagsHint}. ` + REEL_RULES;
+    `Caption: 3-5 líneas. Hashtags: ${n.hashtagsHint}. ` + REEL_RULES + ' ' + REEL_EXAMPLE;
 }
 
 function reelDuration(reel) {
@@ -967,17 +1011,22 @@ function reelDuration(reel) {
 
 async function generateReel(sourceText, targetSecs, nivel, niche) {
   const levelPart = NICHES[niche].isGerman ? ` (nivel ${nivel})` : '';
-  const ask = `Genera un guion de reel de ~${targetSecs} segundos (máximo 60)${levelPart} sobre:\n${sourceText}`;
-  let reel = parseJsonReply(await deepseek(buildReelSystem(niche), [{ role: 'user', content: ask }], 2500));
-  if (!Array.isArray(reel.escenas) || !reel.escenas.length) throw new Error('JSON sin escenas');
+  const ask = `Genera un guion de reel de ~${targetSecs} segundos (máximo 60)${levelPart} sobre:\n${sourceText}` + buildBriefExtras('reel');
+  const validateReel = r => {
+    if (!Array.isArray(r.escenas) || !r.escenas.length) throw new Error('el guion no trae escenas');
+    if (!String(r.hook || '').trim()) throw new Error('falta el hook');
+    const empty = r.escenas.findIndex(e => !String(e.texto_hablado || '').trim());
+    if (empty !== -1) throw new Error(`la escena ${empty + 1} no tiene texto hablado`);
+  };
+  let reel = await deepseekJson(buildReelSystem(niche), [{ role: 'user', content: ask }], 2500, validateReel);
 
   if (reelDuration(reel) > 60) {
     setStatus(`✂️ El guion dura ${reelDuration(reel)} s — comprimiendo a ≤ 60 s…`);
     try {
-      const fixed = parseJsonReply(await deepseek(buildReelSystem(niche), [{ role: 'user', content:
+      const fixed = await deepseekJson(buildReelSystem(niche), [{ role: 'user', content:
         `Este guion dura ${reelDuration(reel)} s en total. Recórtalo para que dure máximo ${targetSecs} s ` +
-        'sin perder el hook ni el CTA. Devuelve el JSON completo con el mismo esquema:\n' + JSON.stringify(reel) }], 2500));
-      if (Array.isArray(fixed.escenas) && fixed.escenas.length && reelDuration(fixed) <= 60) reel = fixed;
+        'sin perder el hook ni el CTA. Devuelve el JSON completo con el mismo esquema:\n' + JSON.stringify(reel) }], 2500, validateReel);
+      if (reelDuration(fixed) <= 60) reel = fixed;
     } catch (e) { /* keep the long version; the badge will warn */ }
   }
   return reel;
@@ -1091,7 +1140,7 @@ async function reviewCopy(copy, niche, wantImageSuggestions) {
       3000
     );
     const fixed = parseJsonReply(fixReply);
-    if (Array.isArray(fixed.slides) && fixed.slides.length) current = fixed;
+    if (Array.isArray(fixed.slides) && fixed.slides.length === current.slides.length) current = fixed;
   }
   return { copy: current, review };
 }
@@ -1105,7 +1154,7 @@ async function generateBackground(sourceText) {
 
   const res = await fetch('/api/image', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await getToken()}` },
     body: JSON.stringify({ prompt, size: '1024x1536', quality: 'medium' }),
   });
   const raw = await res.text();
@@ -1196,8 +1245,10 @@ function renderPreview() {
     badge.textContent = `Revisado ✓ · Idioma ${li}/10 · Marketing ${lm}/10`;
     badge.classList.toggle('warn', li < 8 || lm < 8);
     badge.style.display = '';
+    $('btn-regen').style.display = li < 8 || lm < 8 ? '' : 'none';
   } else {
     badge.style.display = 'none';
+    $('btn-regen').style.display = 'none';
   }
 
   const tags = (currentCarousel.hashtags || []).join(' ');
@@ -1250,32 +1301,33 @@ async function downloadAll() {
   }
 }
 
-// ─── Ideas & chat assistant ───
-let chatMessages = [];
-
-async function deepseek(system, messages, maxTokens) {
-  const res = await fetch('/api/deepseek-chat', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
-    body: JSON.stringify({ system, max_tokens: maxTokens, messages }),
-  });
-  const raw = await res.text();
-  let data;
-  try { data = JSON.parse(raw); } catch { throw new Error('Respuesta no válida del servidor: ' + raw.slice(0, 200)); }
-  if (!res.ok) throw new Error(data.error || 'Error del asistente');
-  return data.reply;
-}
-
-async function savePost(post) {
+async function downloadZip() {
+  if (typeof JSZip === 'undefined') { setStatus('❌ No se pudo cargar JSZip (revisa tu conexión)', true); return; }
+  const btn = $('btn-dl-zip');
+  btn.disabled = true;
   try {
-    const { error } = await sb.from('marketing_posts').insert(post);
-    if (error) throw error;
-    return true;
+    const zip = new JSZip();
+    const total = currentCarousel.slides.length;
+    for (let i = 0; i < total; i++) {
+      setStatus(`Exportando slide ${i + 1} de ${total}…`);
+      zip.file(slideFileName(i), (await slideToDataUrl(i)).split(',')[1], { base64: true });
+    }
+    const caption = $('caption-box').textContent;
+    if (caption) zip.file('caption.txt', caption);
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const url = URL.createObjectURL(blob);
+    triggerDownload(url, 'carrusel.zip');
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    setStatus('✅ ZIP descargado (slides en orden + caption.txt)');
   } catch (e) {
-    console.warn('No se pudo guardar en marketing_posts:', e.message);
-    return false;
+    setStatus('❌ ' + e.message, true);
+  } finally {
+    btn.disabled = false;
   }
 }
+
+// ─── Ideas & chat assistant ───
+let chatMessages = [];
 
 // ─── Infografía ───
 
@@ -1440,7 +1492,12 @@ function buildInfoNode(data, tipo, niche) {
     (data.puntos || []).forEach(p => {
       const d = document.createElement('div');
       d.className = 'info-tip';
-      d.innerHTML = `<span class="info-tip-dot">✓</span><span>${p}</span>`;
+      const dot = document.createElement('span');
+      dot.className = 'info-tip-dot';
+      dot.textContent = '✓';
+      const txt = document.createElement('span');
+      txt.textContent = p;
+      d.append(dot, txt);
       bodyEl.appendChild(d);
     });
   }
@@ -1513,7 +1570,7 @@ async function generarInfo() {
     currentInfo = data;
     renderInfoPreview();
 
-    await savePost({
+    const saved = await savePost({
       kind: 'infografia',
       tema: sourceText.slice(0, 300),
       nivel,
@@ -1521,7 +1578,7 @@ async function generarInfo() {
       caption: (data.caption || '') + (data.hashtags?.length ? '\n\n' + data.hashtags.join(' ') : ''),
       estado: 'generado',
     });
-    infoSetStatus('✅ Infografía generada');
+    infoSetStatus(saved ? '✅ Infografía generada' : '⚠️ Infografía generada, pero no se guardó', !saved);
   } catch (e) {
     infoSetStatus('❌ ' + e.message, true);
   } finally {
@@ -1589,7 +1646,12 @@ async function loadHistorial() {
     .order('created_at', { ascending: false })
     .limit(200);
   if (error) {
-    list.innerHTML = `<div class="hint" style="color:var(--red)">❌ ${error.message}</div>`;
+    list.innerHTML = '';
+    const errEl = document.createElement('div');
+    errEl.className = 'hint';
+    errEl.style.color = 'var(--red)';
+    errEl.textContent = '❌ ' + error.message;
+    list.appendChild(errEl);
     return;
   }
   histPosts = data || [];
@@ -1613,6 +1675,7 @@ function renderHistorial() {
   rows.forEach(post => {
     const item = document.createElement('div');
     item.className = 'hist-item';
+    item.dataset.postId = post.id;
 
     const top = document.createElement('div');
     top.className = 'hist-top';
@@ -1684,6 +1747,15 @@ function renderHistorial() {
     }
     list.appendChild(item);
   });
+
+  if (pendingHistFocus) {
+    const target = list.querySelector(`[data-post-id="${CSS.escape(pendingHistFocus)}"]`);
+    pendingHistFocus = null;
+    if (target) {
+      target.style.outline = '3px solid var(--blue)';
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
 }
 
 async function histSetEstado(post, estado) {
@@ -2139,7 +2211,7 @@ async function analizarReferenciasCurso() {
     for (const ref of cursoRefImages) {
       const res = await fetch('/api/vision', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await getToken()}` },
         body: JSON.stringify({ image_base64: ref.base64, mime_type: ref.mimeType, type: 'style-analysis' }),
       });
       const raw = await res.text();
@@ -2176,7 +2248,7 @@ async function generarImagenCurso() {
 
     const res = await fetch('/api/image', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await getToken()}` },
       body: JSON.stringify({ prompt, size: '1024x1536', quality: 'medium' }),
     });
     const raw = await res.text();
@@ -2255,10 +2327,20 @@ function similarTema(a, b) {
   return inter / Math.min(A.size, B.size) >= 0.6;
 }
 
-async function checkDuplicateTema(sourceText) {
+let pendingHistFocus = null;
+
+function focusHistPost(id) {
+  pendingHistFocus = id;
+  ['hist-estado', 'hist-kind', 'hist-nivel'].forEach(k => { $(k).value = 'todos'; });
+  switchView('historial');
+}
+
+async function warnDuplicateTema(sourceText) {
+  const box = $('dup-warning');
+  box.style.display = 'none';
   try {
     const { data } = await sb.from('marketing_posts')
-      .select('tema, created_at')
+      .select('id, tema, created_at')
       .eq('kind', currentFormat)
       .in('estado', ['generado', 'publicado'])
       .order('created_at', { ascending: false })
@@ -2266,10 +2348,14 @@ async function checkDuplicateTema(sourceText) {
     const dup = (data || []).find(p => similarTema(p.tema || '', sourceText));
     if (dup) {
       const fecha = new Date(dup.created_at).toLocaleDateString('es', { day: 'numeric', month: 'long' });
-      return confirm(`⚠️ Ya generaste una pieza con tema similar (${fecha}):\n\n«${dup.tema.slice(0, 150)}»\n\n¿Generar de todas formas?`);
+      const link = document.createElement('a');
+      link.href = '#';
+      link.textContent = 'Ver pieza en el historial';
+      link.onclick = e => { e.preventDefault(); focusHistPost(dup.id); };
+      box.replaceChildren(`⚠️ Tema similar ya generado (${fecha}): «${dup.tema.slice(0, 120)}» · `, link);
+      box.style.display = '';
     }
   } catch (e) { /* duplicate check must never block generation */ }
-  return true;
 }
 
 function useIdea(text) {
@@ -2314,7 +2400,11 @@ async function sugerirIdeas() {
       grid.appendChild(card);
     });
   } catch (e) {
-    grid.innerHTML = `<div class="hint" style="color:var(--red)">❌ ${e.message}</div>`;
+    const errDiv = document.createElement('div');
+    errDiv.className = 'hint';
+    errDiv.style.color = 'var(--red)';
+    errDiv.textContent = '❌ ' + e.message;
+    grid.replaceChildren(errDiv);
   } finally {
     btn.disabled = false;
   }
@@ -2407,7 +2497,7 @@ async function generar() {
     const sourceText = buildSourceText(fuente, nivel, vocab);
 
     setStatus('🔎 Comprobando temas ya generados…');
-    if (!await checkDuplicateTema(sourceText)) { setStatus('Generación cancelada — tema similar ya existente.'); return; }
+    await warnDuplicateTema(sourceText);
 
     if (currentFormat === 'reel') {
       const targetSecs = parseInt($('reel-duracion').value) || 45;
@@ -2415,7 +2505,7 @@ async function generar() {
       currentReel = await generateReel(sourceText, targetSecs, nivel, currentNiche);
       renderReelPreview();
       const reelTags = (currentReel.hashtags || []).join(' ');
-      savePost({
+      const reelSaved = await savePost({
         kind: 'reel',
         tema: sourceText,
         nivel,
@@ -2429,7 +2519,7 @@ async function generar() {
         caption: (currentReel.caption || '') + (reelTags ? '\n\n' + reelTags : ''),
         estado: 'generado',
       });
-      setStatus(`✅ Guion generado (~${reelDuration(currentReel)} s, ${currentReel.escenas.length} escenas)`);
+      setStatus(`${reelSaved ? '✅ Guion generado' : '⚠️ Guion generado, pero no se guardó'} (~${reelDuration(currentReel)} s, ${currentReel.escenas.length} escenas)`, !reelSaved);
       return;
     }
 
@@ -2457,7 +2547,7 @@ async function generar() {
     renderPreview();
 
     const tags = (currentCarousel.hashtags || []).join(' ');
-    savePost({
+    const carSaved = await savePost({
       kind: 'carrusel',
       tema: sourceText,
       nivel,
@@ -2472,7 +2562,8 @@ async function generar() {
       estado: 'generado',
     });
 
-    setStatus(lastReview ? '✅ Carrusel generado y revisado' : '✅ Carrusel generado (revisión no disponible)');
+    setStatus(!carSaved ? '⚠️ Carrusel generado, pero no se guardó'
+      : lastReview ? '✅ Carrusel generado y revisado' : '✅ Carrusel generado (revisión no disponible)', !carSaved);
   } catch (e) {
     setStatus('❌ ' + e.message, true);
   } finally {
@@ -2482,13 +2573,8 @@ async function generar() {
 
 // ─── Init ───
 (async () => {
-  sb = window.supabase.createClient(window.SUPA_URL, window.SUPA_KEY);
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) { location.href = '/'; return; }
-
-  const { data: profile } = await sb.from('profiles').select('role').eq('id', session.user.id).single();
-  if (!profile || profile.role !== 'admin') { location.href = '/'; return; }
-  authToken = session.access_token;
+  sb = await MarketingCommon.init();
+  if (!sb) return;
 
   $('nicho-pills').innerHTML = Object.entries(NICHES)
     .map(([key, n], i) => `<button class="pill${i === 0 ? ' active' : ''}" data-nicho="${key}">${n.label}</button>`)
@@ -2586,6 +2672,8 @@ async function generar() {
   $('btn-chat-use').onclick = usarIdeaChat;
   $('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter') chatSend(); });
   $('btn-dl-all').onclick = downloadAll;
+  $('btn-dl-zip').onclick = downloadZip;
+  $('btn-regen').onclick = generar;
   $('btn-copy-caption').onclick = async () => {
     await navigator.clipboard.writeText($('caption-box').textContent);
     setStatus('📋 Caption copiado');

@@ -57,6 +57,7 @@ Per-file detail is split out of this file. Subdir `CLAUDE.md` files load automat
 | `teacher/tareas.html` | Admin/teacher worksheet generator: Lesen + Kasus + Reformulaciones from the banks → student/teacher PDF. Detail: `teacher/CLAUDE.md` |
 | `agente/index.html` | Admin-only agentic-loop harness (browser-side loop over `/api/deepseek-chat`, read-only Supabase tools); tabs "Preparar clase" (rule → plan + PDF) and free-form "Chat". Detail: `agente/CLAUDE.md` |
 | `marketing/index.html` / `contenido.html` / `emails.html` / `calendario.html` / `resultados.html` | Admin-only marketing: strategy, content generator, emails, editorial calendar, KPIs; floating how-to via `ayuda.js`. Detail: `marketing/CLAUDE.md` |
+| `marketing/common.js` | `window.MarketingCommon`: shared admin init, `getToken`, DeepSeek call + JSON retry, `savePost` for the marketing pages. Detail: `marketing/CLAUDE.md` |
 
 ### API
 

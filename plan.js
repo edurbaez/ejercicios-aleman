@@ -1540,17 +1540,15 @@ window.PLANS = {
 
   c1: [
     // B2 → C1 bridge aimed at Goethe C1. Each rule: introduced on day D (read + 🎯 Practicar),
-    // reformulated on D+3 and D+7, then retested in the mixed Examen on days 14, 21, 27 and 30.
+    // reformulated on D+3 and D+7, then retested in the mixed Examen on days 14, 27 and 30.
     // Days 7, 14 and 21 are recovery days (no new rules) so a missed day doesn't break the D+3/D+7 spacing.
-    // Day 1/2 diagnostics run under the same conditions as the final simulacros (55-min Teil 1, full oral) so they're comparable.
+    // Diagnostics: day 1 = Examen B2 (light), day 2 = full oral, day 3 = 55-min Stellungnahme (all under final-simulacro conditions, compared on days 29/30).
     // Semana 1 (días 1-7): diagnóstico + lo que más pesa en la escritura (conectores, cohesión) + puente B2→C1
     {
       day: 1, week: 1,
-      focus: "Diagnóstico inicial: gramática B2 y C1 + Schreiben Teil 1 en condiciones de examen",
+      focus: "Diagnóstico inicial: gramática B2 (día ligero)",
       tasks: [
         { app: "gramatica.html#B2", label: "Diagnóstico: 📝 Examen de gramática B2 — anota las reglas en las que fallas", minutes: 15 },
-        { app: "gramatica.html#C1", label: "Diagnóstico: 📝 Examen C1 (aún no has visto las reglas) — guarda la nota como punto de partida", minutes: 15 },
-        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Diagnóstico: Stellungnahme (55 min con timer.html, sin diccionario, igual que en el simulacro) — guarda la nota", minutes: 55 },
         { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
@@ -1568,14 +1566,12 @@ window.PLANS = {
     },
     {
       day: 3, week: 1,
-      focus: "Nominalstil ↔ Verbalstil + Nebensatz ↔ Präpositionalgruppe",
+      focus: "Nominalstil ↔ Verbalstil + Nebensatz ↔ Präpositionalgruppe · diagnóstico de escritura",
       tasks: [
         { app: "gramatica.html#c1-18", label: "Gramática: Nominalstil ↔ Verbalstil — lee y haz 🎯 Practicar", minutes: 10 },
         { app: "gramatica.html#c1-19", label: "Gramática: Nebensatz ↔ Präpositionalgruppe — lee y haz 🎯 Practicar", minutes: 10 },
         { app: "C1.html?set=conectores", label: "Vocabulario: conectores", minutes: 10 },
-        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — estructura con einerseits/andererseits y zwar … aber, enlaza párrafos con darüber/dabei y usa ≥3 nominalizaciones", minutes: 25 },
-        { app: "kasus.html?nivel=b2&relleno=adjetivo&modo=escribir", label: "Base B2: declinación de adjetivos (modo escribir)", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=C1&lista=conectores", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «conectores» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
+        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Diagnóstico: Stellungnahme (55 min con timer.html, sin diccionario, igual que en el simulacro) — guarda la nota; si puedes, usa einerseits/andererseits y ≥3 nominalizaciones", minutes: 55 }
       ]
     },
     {
@@ -1707,9 +1703,9 @@ window.PLANS = {
     },
     {
       day: 14, week: 2,
-      focus: "Control 1 + recuperación: sin reglas nuevas",
+      focus: "Control + recuperación: sin reglas nuevas",
       tasks: [
-        { app: "gramatica.html#C1", label: "Control: 📝 Examen C1 — compara con el día 1 y anota las reglas con fallos", minutes: 15 },
+        { app: "gramatica.html#C1", label: "Control: 📝 Examen C1 (primera medición con todas las reglas vistas) — anota las reglas con fallos", minutes: 15 },
         { app: "chat-reformulaciones.html?rule=c1-12,c1-13", label: "Reformulación (repaso día 11): da/wobei + indem", minutes: 10 },
         { app: "lectura veloz.html?level=C1", label: "Recuperación: haz hoy las tareas de los días 8–13 que se quedaron sin abrir (punto gris en el calendario); si vas al día, una Comprensión C1 extra", minutes: 20 },
         { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
@@ -1723,7 +1719,7 @@ window.PLANS = {
         { app: "chat-reformulaciones.html?rule=c1-05,c1-06,c1-16,c1-17", label: "Reformulación (repaso días 8 y 12): Irrealis, Ersatzinfinitiv, inversión, es", minutes: 15 },
         { app: "gramatica.html#C1", label: "Gramática: 🔁 repasa las reglas pendientes (SRS)", minutes: 10 },
         { app: "C1.html?set=nomen-verb", label: "Vocabulario: Nomen-Verb-Verbindungen", minutes: 10 },
-        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — antes de escribir, relee las correcciones de los días 1, 3, 8 y 11 y evita esos errores", minutes: 25 },
+        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Escritura (Teil 1): Stellungnahme — antes de escribir, relee las correcciones de los días 3, 8 y 11 y evita esos errores", minutes: 25 },
         { app: "lectura veloz.html?level=C1", label: "Lectura: Comprensión C1 (Leseverstehen)", minutes: 15 },
         { app: "lectura veloz.html?modo=mitexto&level=C1&lista=nomen-verb", label: "Lectura extensiva: ✨ Generar texto C1 con la lista «nomen-verb» — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
@@ -1789,9 +1785,9 @@ window.PLANS = {
     },
     {
       day: 21, week: 3,
-      focus: "Control 2 + recuperación: sin reglas nuevas",
+      focus: "Recuperación: sin reglas nuevas",
       tasks: [
-        { app: "gramatica.html#C1", label: "Control: 📝 Examen C1 (todas las reglas) — compara con los días 1 y 14", minutes: 15 },
+        { app: "gramatica.html#C1", label: "Gramática: 🔁 repasa las reglas con fallos del Examen del día 14 (SRS)", minutes: 10 },
         { app: "chat-reformulaciones.html?rule=c1-21,c1-22,c1-24", label: "Reformulación: Genitiv-Präp., Konnektoren, modales subjetivos", minutes: 10 },
         { app: "lectura veloz.html?level=C1", label: "Recuperación: haz hoy las tareas de los días 15–20 que se quedaron sin abrir (punto gris en el calendario); si vas al día, una Comprensión C1 extra", minutes: 20 },
         { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
@@ -1857,7 +1853,7 @@ window.PLANS = {
       day: 27, week: 4,
       focus: "Control 3: examen de gramática + oral",
       tasks: [
-        { app: "gramatica.html#C1", label: "Control: 📝 Examen C1 — compara con los días 1, 14 y 21", minutes: 15 },
+        { app: "gramatica.html#C1", label: "Control: 📝 Examen C1 — compara con el día 14", minutes: 15 },
         { app: "chat-reformulaciones.html?rule=c1-05,c1-06,c1-07,c1-08", label: "Reformulación: Irrealis, Ersatzinfinitiv, evidencialidad, Aufforderungen", minutes: 10 },
         { app: "C1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 10 },
         { app: "mundliche.html?level=C1&teil=vortrag", label: "Mündliche (Teil 1): Vortrag", minutes: 10 },
@@ -1882,17 +1878,17 @@ window.PLANS = {
       focus: "Simulacro final (1/2): Lesen + Schreiben Teil 1",
       tasks: [
         { app: "lectura veloz.html?level=C1", label: "Simulacro Lesen: Teile 1, 2 y 3 seguidos, sin pausas", minutes: 30 },
-        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Simulacro Schreiben Teil 1: Stellungnahme (55 min con timer.html, sin diccionario) — compara la nota con el día 1", minutes: 55 },
+        { app: "escritura.html?level=C1&tipo=stellungnahme", label: "Simulacro Schreiben Teil 1: Stellungnahme (55 min con timer.html, sin diccionario) — compara la nota con el día 3", minutes: 55 },
         { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     },
     {
       day: 30, week: 4,
-      focus: "Simulacro final (2/2): Sprechen + Schreiben Teil 2 + gramática — compara con los días 1 y 2",
+      focus: "Simulacro final (2/2): Sprechen + Schreiben Teil 2 + gramática — compara con los días 2 y 3",
       tasks: [
         { app: "mundliche.html?level=C1&teil=vortrag", label: "Simulacro final oral: 🎓 Simulacro completo con 📝 Modo examen — compara con el día 2", minutes: 25 },
         { app: "escritura.html?level=C1&tipo=carta-formal", label: "Simulacro Schreiben Teil 2: Carta formal (25 min con timer.html)", minutes: 25 },
-        { app: "gramatica.html#C1", label: "Control final: 📝 Examen C1 — compara con los días 1, 14, 21 y 27", minutes: 15 },
+        { app: "gramatica.html#C1", label: "Control final: 📝 Examen C1 — compara con los días 14 y 27", minutes: 15 },
         { app: "lectura veloz.html?modo=mitexto&level=C1", label: "Lectura extensiva: ✨ Generar texto C1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 15 }
       ]
     }

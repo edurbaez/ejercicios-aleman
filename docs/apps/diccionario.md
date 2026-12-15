@@ -35,6 +35,16 @@ Uses `res.text()` → manual `JSON.parse()` (same pattern as `chat-voz.html`) to
 - `mostrarResultado(palabra, info)` — renders the result card.
 - `actualizarActivo(items)` / `seleccionarSugerencia(palabra)` — autocomplete from cached words.
 
+### `?q=` deep link
+`diccionario.js` reads `?q=<word>` on load, fills the input and runs `buscar()`. Used by the popup's "Abrir en el diccionario" link.
+
+### `dict-popup.js` (`window.DictPopup`)
+Floating dictionary card for reading pages. API: `attach(container, {skip})`, `show(word, rect)`, `close()`.
+- Triggers on `pointerup` inside an attached container: a text selection of up to 3 words, or a click (moved < 5px) on a single word (`caretPositionFromPoint`/`caretRangeFromPoint`). Ignores targets matching `skip` (default `input,textarea,button,select,a,[contenteditable="true"]`).
+- Lookup chain same as `buscar()`: IndexedDB `diccionario`/`palabras` → Supabase `diccionario_cache` (only rows with `definicion`) → `/api/chat` `lookup-word`; result memoized per session. Needs `window.sb` and `window.getAuthToken` (auth.js). Logs `logEvent('diccionario','lookup',{source:'popup'})`.
+- Card shows translation, CEFR level, definition, synonyms, antonym and a link to `diccionario.html?q=`. Injects its own CSS (`#dict-popup`, dark-mode aware); closes on Escape, outside mousedown or scroll.
+- Loaded after `auth.js`; currently attached in `lectura veloz.html` (see `docs/apps/lectura-veloz.md`) and `escritura.html` (see `docs/apps/escritura.md`).
+
 ### Security
 `api/chat.js` applies three layers of protection to prevent API key abuse:
 1. **Rate limit** — 20 req/min per IP via in-memory `Map` (sliding window). Resets on cold start; no external dependency.

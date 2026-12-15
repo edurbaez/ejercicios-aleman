@@ -8,6 +8,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="config.js"></script>
     <script src="auth.js"></script>
+    <script src="dict-popup.js"></script>
 </head>
 <body id="page-esc">
     <nav id="navbar">
@@ -935,6 +936,16 @@ Devuelve SOLO JSON sin texto adicional, sin markdown ni fences, con esta estruct
         localStorage.setItem('esc_hints_v1', '1');
         document.getElementById('hint-esc').style.display = 'none';
     }
+
+    // Read-only containers only; #esc-editor (textarea) is a sibling and must never be attached.
+    (function initDictPopup() {
+        if (!window.DictPopup) return;
+        const skip = 'input,textarea,button,select,a,summary,[contenteditable="true"]';
+        ['esc-task-area', 'esc-result'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) window.DictPopup.attach(el, { skip });
+        });
+    })();
     </script>
 </body>
 </html>

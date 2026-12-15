@@ -79,6 +79,7 @@ German dictionary powered by `gpt-6-luna` with two-layer caching. Logic in [`dic
 - Search any German word → returns translation (ES), CEFR level badge, definition (DE), synonyms, and antonym
 - Results cached locally in IndexedDB; shared cache stored in Supabase
 - Autocomplete suggestions from previously looked-up words
+- `?q=<word>` deep link; [`dict-popup.js`](dict-popup.js) reuses the lookup as a floating card on word click/selection in `lectura veloz.html` reading texts and `escritura.html` (task + AI evaluation)
 - Dark mode toggle
 
 ---

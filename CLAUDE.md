@@ -182,6 +182,7 @@ Files in `supabase/migrations/`, run manually in the Supabase SQL editor. Full d
 | `chat-personalize.js` | `window.ChatPersonalize`: shared "Personalizar" modal (profile, scenarios, custom scenarios, AI persona) for both voice chats. Detail: `docs/apps/chat-voz.md` |
 | `personal-lists.js` | `window.PersonalLists` append to the quiz's IndexedDB personal lists (+ `word_lists` sync) from the voice chats' 💬 Expresiones; read-only `getLists()`/`systemLists()` for `oraciones.html`. Detail: `docs/apps/chat-voz.md` |
 | `diccionario.js` | All JS for `diccionario.html`. Detail: `docs/apps/diccionario.md` |
+| `dict-popup.js` | `window.DictPopup`: floating dictionary card on word click/selection inside attached containers (used by `lectura veloz.html`, `escritura.html`). Detail: `docs/apps/diccionario.md` |
 | `corrector.js` | All JS for `corrector.html`. Detail: `docs/apps/corrector.md` |
 | `gramatica.js` | SPA logic for `gramatica.html` (Practicar quiz, Modo Examen). Detail: `docs/apps/gramatica.md` |
 | `plan.js` | `window.PLANS` data (a1–c2 × 30 days). Detail: `docs/apps/plan.md` |

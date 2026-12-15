@@ -253,3 +253,6 @@ function mostrarResultado(palabra, info) {
 
     document.getElementById("resultado").style.display = "block";
 }
+
+const _q = new URLSearchParams(location.search).get("q");
+if (_q) { input.value = _q; buscar(); }

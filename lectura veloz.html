@@ -10,6 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="config.js"></script>
     <script src="auth.js"></script>
+    <script src="dict-popup.js"></script>
     <script src="pdf-worksheet.js"></script>
 <style>
 #comp-a-gen { margin-bottom: 14px; }
@@ -804,7 +805,7 @@ mark.comp-vocab-mark { background: color-mix(in srgb, #ffd54f 70%, transparent);
             blogStartChunk = Math.min(saved, blogChunks.length - 1);
             const contentEl = document.getElementById('blog-content');
             contentEl.innerHTML = blogChunks
-                .map((c, i) => `<span id="blog-chunk-${i}" class="blog-chunk" ondblclick="selectBlogChunk(${i})">${lvChunkConPalabras(c)}</span>`)
+                .map((c, i) => `<span id="blog-chunk-${i}" class="blog-chunk" ondblclick="selectBlogChunk(${i})">${escHtml(c)}</span>`)
                 .join('\n\n');
             if (blogStartChunk > 0) {
                 const el = document.getElementById(`blog-chunk-${blogStartChunk}`);
@@ -1559,43 +1560,11 @@ mark.comp-vocab-mark { background: color-mix(in srgb, #ffd54f 70%, transparent);
             }
         }
 
-        /* ---- Traducción al vuelo dentro del blog view ---- */
-        function lvChunkConPalabras(chunk) {
-            return chunk.split(/(\s+)/).map(tok =>
-                /\p{L}/u.test(tok)
-                    ? `<span class="blog-w" onclick="lvBlogPalabra(event, this)">${escHtml(tok)}</span>`
-                    : escHtml(tok)
-            ).join('');
-        }
-
-        async function lvBlogPalabra(ev, el) {
-            ev.stopPropagation();
-            const palabra = lvNorm(el.textContent);
-            if (!palabra) return;
-            lvMostrarTooltip(el, 'traduciendo…');
-            try {
-                lvMostrarTooltip(el, palabra + ' → ' + await lvTraduccion(palabra));
-            } catch (err) {
-                lvMostrarTooltip(el, String(err.message || err));
-            }
-        }
-
-        function lvMostrarTooltip(el, texto) {
-            let tip = document.getElementById('lv-tooltip');
-            if (!tip) {
-                tip = document.createElement('div');
-                tip.id = 'lv-tooltip';
-                document.body.appendChild(tip);
-                document.addEventListener('click', e => {
-                    if (!e.target.closest('.blog-w') && !e.target.closest('#lv-tooltip')) tip.style.display = 'none';
-                });
-            }
-            tip.textContent = texto;
-            tip.style.display = 'block';
-            const r = el.getBoundingClientRect();
-            tip.style.left = Math.max(8, Math.min(window.innerWidth - tip.offsetWidth - 8, r.left)) + 'px';
-            tip.style.top = (r.top + window.scrollY - tip.offsetHeight - 8) + 'px';
-        }
+        /* ---- Diccionario al vuelo en los textos estáticos (dict-popup.js) ---- */
+        ['blog-content', 'comp-texto-contenido', 'comp-teil-textos', 'comp-teil-body'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el && window.DictPopup) window.DictPopup.attach(el);
+        });
 
         /* ========================= TEXTOS DEL SISTEMA ========================= */
         /* Los textos nivelados ya existen en reading_texts para el Modo B de Comprensión;

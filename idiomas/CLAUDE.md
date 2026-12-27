@@ -18,3 +18,9 @@ Loaded automatically by Claude Code when files in this directory are read. Keep 
 - German and Spanish always come from the root `Data{LEVEL}.json`; `vocab-{level}.json` only adds en/fr, matched by the exact German text. If a German entry is renamed or added in `Data*.json`, update its key here too: entries without a translation are silently left out of the quiz.
 - Conventions: ` / ` separates accepted alternatives; `(notes)` are shown but ignored when checking typed answers; English verbs start with `to`; French nouns carry their article, with `(m)`/`(f)` after `l'`.
 - New level: create `vocab-{level}.json`, add it to `LEVELS` in `vocabulario.js`, and update the hub card.
+
+**Level status** (entries): A2 (713) and B1 (1,124) translated; A1 (1,033), B2 (1,047), C1 (1,088) and C2 (949) still lack en/fr.
+
+## Pending ideas
+
+- **"Improvisa" screen** — postponed by the user on 2026-12-27. Once all six levels are translated, suggest it again in the next session; do not build it without a yes. End-of-session screen in `vocabulario.html` with 5–7 words from the round (failed ones first) and a 2-minute timer, to chain them aloud into an improvised speech. It matches how the user practises: a sentence per word, then linking them into a short talk.

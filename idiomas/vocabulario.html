@@ -26,7 +26,7 @@ button { cursor:pointer; }
 .row { display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; }
 .field { flex:1 1 150px; min-width:0; }
 .field label { display:block; font-size:14px; color:var(--muted); margin-bottom:4px; }
-select, input[type=text] { width:100%; min-height:44px; padding:8px 10px; background:var(--bg); border:1px solid var(--line); border-radius:8px; }
+select, input[type=text], input[type=number] { width:100%; min-height:44px; padding:8px 10px; background:var(--bg); border:1px solid var(--line); border-radius:8px; }
 .btn { min-height:44px; padding:8px 16px; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
 .btn:hover { border-color:var(--accent); }
 .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; }
@@ -48,6 +48,11 @@ select, input[type=text] { width:100%; min-height:44px; padding:8px 10px; backgr
 .feedback.ok .verdict { color:var(--ok); }
 .feedback.bad .verdict { color:var(--bad); }
 ul { padding-left:20px; }
+.words { width:100%; border-collapse:collapse; table-layout:fixed; }
+.words th { text-align:left; font-size:14px; font-weight:400; color:var(--muted); }
+.words th, .words td { padding:7px 8px 7px 0; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; }
+.words .failed td:first-child { color:var(--bad); }
+.tools { display:flex; gap:8px; }
 </style>
 </head>
 <body>
@@ -66,18 +71,26 @@ ul { padding-left:20px; }
       <div class="row" style="margin-top:12px">
         <div class="field"><label for="level">Nivel (del alemán)</label><select id="level"></select></div>
         <div class="field"><label for="list">Lista</label><select id="list"></select></div>
+        <div class="field"><label for="count">¿Cuántas palabras?</label><input type="number" id="count" min="1" step="1" inputmode="numeric" placeholder="Todas"></div>
       </div>
       <div class="checks">
         <label><input type="checkbox" id="write">Escribir la respuesta en vez de elegirla</label>
         <label><input type="checkbox" id="audio">Decir la respuesta en voz alta al acertar</label>
       </div>
       <p id="stats" class="muted" aria-live="polite">Cargando…</p>
-      <button class="btn primary" id="start" type="button" disabled>Empezar</button>
+      <div class="row">
+        <button class="btn primary" id="start" type="button" disabled>Empezar</button>
+        <button class="btn" id="only-failed" type="button" aria-pressed="false">Ver falladas</button>
+      </div>
+    </div>
+    <div class="card">
+      <table class="words"><thead><tr><th id="th-from"></th><th id="th-to"></th></tr></thead><tbody id="words"></tbody></table>
+      <p id="no-words" class="muted" hidden>No tienes palabras falladas en esta lista.</p>
     </div>
   </section>
 
   <section id="game" hidden>
-    <div class="top"><span class="muted" id="progress"></span><button class="btn" id="quit" type="button">Terminar</button></div>
+    <div class="top"><span class="muted" id="progress"></span><span class="tools"><button class="btn" id="show-fails" type="button" aria-expanded="false" aria-controls="game-fails" hidden></button><button class="btn" id="quit" type="button">Terminar</button></span></div>
     <div class="card prompt">
       <span class="muted" id="dir"></span>
       <strong id="word"></strong>
@@ -94,6 +107,7 @@ ul { padding-left:20px; }
       <div class="muted" id="others"></div>
     </div>
     <button class="btn" id="override" type="button" style="margin-top:14px" hidden></button>
+    <div class="card" id="game-fails" style="margin-top:14px" hidden></div>
   </section>
 
   <section id="end" hidden>
@@ -102,7 +116,8 @@ ul { padding-left:20px; }
       <h2 id="score"></h2>
       <div id="fails"></div>
       <div class="row" style="margin-top:14px">
-        <button class="btn primary" id="again" type="button">Otra sesión</button>
+        <button class="btn primary" id="retry" type="button">Practicar falladas</button>
+        <button class="btn" id="again" type="button">Otra sesión</button>
         <button class="btn" id="back" type="button">Cambiar opciones</button>
       </div>
     </div>

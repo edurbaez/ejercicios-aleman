@@ -10,7 +10,6 @@
     b1: { label: 'B1', base: '/DataB1.json', extra: '/idiomas/vocab-b1.json' },
   };
   const QUICK = [['de', 'en'], ['es', 'fr'], ['en', 'fr'], ['es', 'en']];
-  const SESSION_SIZE = 20;
   const WRONG_MS = 500;
   const SILENT_OK_MS = 500;
   const SILENT_ALMOST_MS = 1200;
@@ -20,6 +19,7 @@
   let session = null;
   let current = null;
   let advanceTimer = 0;
+  let onlyFailed = false;
   let lastPair = ['de', 'en'];
 
   // ── Text helpers ──
@@ -115,15 +115,17 @@
     return d.getTime();
   };
   const isDue = card => card.due <= Date.now();
+  // Cards saved before the flag existed: reps 0 means the last answer was wrong.
+  const isFailed = card => !!card && (card.failed ?? card.reps === 0);
 
   function nextCard(prev, correct) {
     // Extra practice before the due date must not push the card further away.
-    if (prev && correct && !isDue(prev)) return prev;
+    if (prev && correct && !isDue(prev)) return { ...prev, failed: false };
     const ease = prev ? prev.ease : 2.5;
-    if (!correct) return { reps: 0, interval: 1, ease: Math.max(1.3, ease - 0.2), due: dayStart(1) };
+    if (!correct) return { reps: 0, interval: 1, ease: Math.max(1.3, ease - 0.2), due: dayStart(1), failed: true };
     const reps = (prev ? prev.reps : 0) + 1;
     const interval = reps === 1 ? 1 : reps === 2 ? 3 : Math.round(prev.interval * ease);
-    return { reps, interval, ease, due: dayStart(interval) };
+    return { reps, interval, ease, due: dayStart(interval), failed: false };
   }
 
   // ── Speech ──
@@ -184,15 +186,38 @@
 
   function refresh() {
     lastPair = [$('from').value, $('to').value];
-    write(PREFS_KEY, { from: $('from').value, to: $('to').value, level: $('level').value, list: $('list').value, write: $('write').checked, audio: $('audio').checked });
+    write(PREFS_KEY, { from: $('from').value, to: $('to').value, level: $('level').value, list: $('list').value, count: $('count').value, write: $('write').checked, audio: $('audio').checked });
     [...$('quick').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.pair === $('from').value + '>' + $('to').value));
     const words = chosenWords();
-    if (!words.length) return;
     const cards = read(srsKey(), {});
+    const failed = words.filter(w => isFailed(cards[w.de]));
+    const shown = onlyFailed ? failed : words;
+    renderWords(shown, cards);
+    $('only-failed').textContent = onlyFailed ? 'Ver toda la lista' : `Ver falladas (${failed.length})`;
+    $('only-failed').setAttribute('aria-pressed', onlyFailed);
+    $('start').textContent = onlyFailed ? 'Practicar falladas' : 'Empezar';
+    $('start').disabled = !shown.length;
     const seen = words.filter(w => cards[w.de]);
     const due = seen.filter(w => isDue(cards[w.de])).length;
     $('stats').textContent = `${words.length} palabras · ${due} para repasar hoy · ${words.length - seen.length} nuevas`;
-    $('start').disabled = false;
+  }
+
+  function renderWords(words, cards) {
+    const from = $('from').value, to = $('to').value;
+    $('th-from').textContent = LANGS[from].label;
+    $('th-to').textContent = LANGS[to].label;
+    $('no-words').hidden = words.length > 0;
+    $('words').replaceChildren(...words.map(w => {
+      const tr = document.createElement('tr');
+      const failed = isFailed(cards[w.de]);
+      if (failed) tr.className = 'failed';
+      [from, to].forEach((lang, i) => {
+        const td = tr.insertCell();
+        td.lang = lang;
+        td.textContent = (failed && !i ? '✗ ' : '') + w[lang];
+      });
+      return tr;
+    }));
   }
 
   function setPair(from, to) {
@@ -211,19 +236,28 @@
     return a;
   }
 
-  function startSession() {
+  function startChosen() {
     const cards = read(srsKey(), {});
-    const words = shuffle(chosenWords());
+    const words = chosenWords().filter(w => !onlyFailed || isFailed(cards[w.de]));
+    const count = Math.floor(Number($('count').value));
+    startSession(words, count > 0 ? count : words.length);
+  }
+
+  function startSession(chosen, size) {
+    const cards = read(srsKey(), {});
+    const words = shuffle(chosen.slice());
     const due = words.filter(w => cards[w.de] && isDue(cards[w.de])).sort((a, b) => cards[a.de].due - cards[b.de].due);
     const fresh = words.filter(w => !cards[w.de]);
     const later = words.filter(w => cards[w.de] && !isDue(cards[w.de]));
-    const queue = shuffle(due.concat(fresh, later).slice(0, SESSION_SIZE));
+    const queue = shuffle(due.concat(fresh, later).slice(0, size));
     if (!queue.length) return;
     session = {
       key: srsKey(), from: $('from').value, to: $('to').value, write: $('write').checked, audio: $('audio').checked,
       pool: levelWords(), queue, total: queue.length, done: 0, correct: 0, graded: new Set(), failed: [],
     };
     show('game');
+    $('game-fails').hidden = true;
+    renderGameFails();
     nextQuestion();
   }
 
@@ -305,6 +339,7 @@
     }
     if (!correct) session.queue.push(current);
     session.missed = !correct && session.write ? { word: current, first, undo, typed: $('typed').value.trim() } : null;
+    renderGameFails();
   }
 
   function answered(result) {
@@ -345,11 +380,31 @@
       const cards = read(session.key, {});
       cards[word.de] = nextCard(undo, true);
       write(session.key, cards);
+      renderGameFails();
     }
     const i = session.queue.lastIndexOf(word);
     if (i >= 0) session.queue.splice(i, 1);
     else if (current === word) return nextQuestion();
     $('typed').focus();
+  }
+
+  function failsList() {
+    const ul = document.createElement('ul');
+    session.failed.forEach(w => {
+      const li = document.createElement('li');
+      li.textContent = w[session.from] + ' → ' + w[session.to];
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  function renderGameFails() {
+    const n = session.failed.length;
+    if (!n) $('game-fails').hidden = true;
+    $('show-fails').hidden = !n;
+    $('show-fails').textContent = `Falladas (${n})`;
+    $('show-fails').setAttribute('aria-expanded', !$('game-fails').hidden);
+    $('game-fails').replaceChildren(failsList());
   }
 
   function finish() {
@@ -364,15 +419,10 @@
     if (session.failed.length) {
       const p = document.createElement('p');
       p.className = 'muted';
-      p.textContent = 'Para repasar mañana:';
-      const ul = document.createElement('ul');
-      session.failed.forEach(w => {
-        const li = document.createElement('li');
-        li.textContent = w[session.from] + ' → ' + w[session.to];
-        ul.appendChild(li);
-      });
-      box.append(p, ul);
+      p.textContent = 'Falladas:';
+      box.append(p, failsList());
     }
+    $('retry').hidden = !session.failed.length;
     show('end');
   }
 
@@ -399,6 +449,7 @@
   $('level').value = LEVELS[prefs.level] ? prefs.level : 'b1';
   $('write').checked = !!prefs.write;
   $('audio').checked = !!prefs.audio;
+  $('count').value = prefs.count || '';
 
   ['from', 'to'].forEach((id, i) => {
     $(id).onchange = () => {
@@ -410,8 +461,16 @@
   $('swap').onclick = () => setPair($('to').value, $('from').value);
   $('level').onchange = loadLevel;
   ['list', 'write', 'audio'].forEach(id => { $(id).onchange = refresh; });
-  $('start').onclick = $('again').onclick = startSession;
-  $('back').onclick = () => { show('setup'); refresh(); };
+  $('count').onchange = refresh;
+  $('start').onclick = $('again').onclick = startChosen;
+  $('retry').onclick = () => startSession(session.failed, session.failed.length);
+  $('only-failed').onclick = () => { onlyFailed = !onlyFailed; refresh(); };
+  $('show-fails').onclick = () => {
+    $('game-fails').hidden = !$('game-fails').hidden;
+    renderGameFails();
+    if (session.write) $('typed').focus();
+  };
+  $('back').onclick = () => { onlyFailed = false; show('setup'); refresh(); };
   $('quit').onclick = finish;
   $('override').onclick = overrideWrong;
   $('say').onclick = () => { if (!session.locked && window.speechSynthesis) speak(current[session.from], session.from); };

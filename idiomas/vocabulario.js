@@ -7,6 +7,7 @@
     fr: { label: 'Francés', voice: 'fr-FR' },
   };
   const LEVELS = {
+    a2: { label: 'A2', base: '/DataA2.json', extra: '/idiomas/vocab-a2.json' },
     b1: { label: 'B1', base: '/DataB1.json', extra: '/idiomas/vocab-b1.json' },
   };
   const QUICK = [['de', 'en'], ['es', 'fr'], ['en', 'fr'], ['es', 'en']];

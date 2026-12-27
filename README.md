@@ -220,7 +220,7 @@ Admin-only agentic-loop harness. The page runs the loop itself against `/api/dee
 
 ### Gimnasios de idiomas ([idiomas/index.html](idiomas/index.html))
 
-Admin-only hub with 7 self-contained oral training decks (shadowing and drills with browser speech): English, French, Italian, Russian and Ukrainian (the last two split into basic and advanced). Progress is stored in the browser. See [idiomas/CLAUDE.md](idiomas/CLAUDE.md).
+Admin-only hub with 7 self-contained oral training decks (shadowing and drills with browser speech): English, French, Italian, Russian and Ukrainian (the last two split into basic and advanced). Progress is stored in the browser. The hub also links [idiomas/vocabulario.html](idiomas/vocabulario.html), a B1 vocabulary quiz between any two of Spanish, German, English and French (multiple choice or typed, spaced repetition stored in the browser). See [idiomas/CLAUDE.md](idiomas/CLAUDE.md).
 
 ### Generador de tareas ([teacher/tareas.html](teacher/tareas.html))
 

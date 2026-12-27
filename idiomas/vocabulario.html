@@ -47,7 +47,6 @@ select, input[type=text] { width:100%; min-height:44px; padding:8px 10px; backgr
 .feedback .answer { font-size:20px; font-weight:600; }
 .feedback.ok .verdict { color:var(--ok); }
 .feedback.bad .verdict { color:var(--bad); }
-.feedback .row { margin-top:12px; }
 ul { padding-left:20px; }
 </style>
 </head>
@@ -70,7 +69,7 @@ ul { padding-left:20px; }
       </div>
       <div class="checks">
         <label><input type="checkbox" id="write">Escribir la respuesta en vez de elegirla</label>
-        <label><input type="checkbox" id="audio">Decir la respuesta en voz alta</label>
+        <label><input type="checkbox" id="audio">Decir la respuesta en voz alta al acertar</label>
       </div>
       <p id="stats" class="muted" aria-live="polite">Cargando…</p>
       <button class="btn primary" id="start" type="button" disabled>Empezar</button>
@@ -93,12 +92,8 @@ ul { padding-left:20px; }
       <div class="verdict" id="verdict"></div>
       <div class="answer" id="answer"></div>
       <div class="muted" id="others"></div>
-      <div class="row">
-        <button class="btn primary" id="next" type="button">Siguiente</button>
-        <button class="btn" id="say-answer" type="button">🔊 Respuesta</button>
-        <button class="btn" id="override" type="button">Mi respuesta también vale</button>
-      </div>
     </div>
+    <button class="btn" id="override" type="button" style="margin-top:14px" hidden></button>
   </section>
 
   <section id="end" hidden>

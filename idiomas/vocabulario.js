@@ -11,11 +11,15 @@
   };
   const QUICK = [['de', 'en'], ['es', 'fr'], ['en', 'fr'], ['es', 'en']];
   const SESSION_SIZE = 20;
+  const WRONG_MS = 500;
+  const SILENT_OK_MS = 500;
+  const SILENT_ALMOST_MS = 1200;
   const PREFS_KEY = 'vocab4-prefs';
 
   let lists = {};
   let session = null;
   let current = null;
+  let advanceTimer = 0;
   let lastPair = ['de', 'en'];
 
   // ── Text helpers ──
@@ -124,14 +128,14 @@
 
   // ── Speech ──
 
-  function speak(text, lang) {
-    if (!window.speechSynthesis) return;
+  function speak(text, lang, onDone) {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(bare(text).replace(/\s*\/\s*/g, ', ').replace(/…/g, ', '));
     u.lang = LANGS[lang].voice;
     const voice = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').startsWith(lang));
     const exact = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-') === u.lang);
     if (exact || voice) u.voice = exact || voice;
+    if (onDone) u.onend = u.onerror = onDone;
     speechSynthesis.speak(u);
   }
 
@@ -246,6 +250,8 @@
   }
 
   function nextQuestion() {
+    clearTimeout(advanceTimer);
+    session.locked = false;
     if (!session.queue.length) return finish();
     current = session.queue.shift();
     const { from, to } = session;
@@ -261,8 +267,9 @@
       $('typed-label').textContent = 'Escribe en ' + LANGS[to].label.toLowerCase();
       $('typed').value = '';
       $('typed').lang = to;
-      $('typed').disabled = false;
-      $('form').querySelector('button').disabled = false;
+      $('typed').readOnly = false;
+      $('override').hidden = !session.missed;
+      if (session.missed) $('override').textContent = `«${session.missed.typed}» también valía`;
       $('typed').focus();
       return;
     }
@@ -273,6 +280,7 @@
       b.lang = to;
       b.textContent = `${i + 1}. ${w[to]}`;
       b.onclick = () => {
+        if (session.locked) return;
         [...$('options').children].forEach(x => { x.disabled = true; });
         if (w !== current) b.classList.add('bad');
         answered(w === current ? 'exact' : null);
@@ -284,22 +292,25 @@
 
   function grade(correct) {
     const first = !session.graded.has(current.de);
+    let undo;
     if (first) {
       session.graded.add(current.de);
       session.done++;
       const cards = read(session.key, {});
-      session.undo = cards[current.de];
-      cards[current.de] = nextCard(cards[current.de], correct);
+      undo = cards[current.de];
+      cards[current.de] = nextCard(undo, correct);
       write(session.key, cards);
       if (correct) session.correct++;
       else session.failed.push(current);
     }
-    session.lastWasFirst = first;
     if (!correct) session.queue.push(current);
+    session.missed = !correct && session.write ? { word: current, first, undo, typed: $('typed').value.trim() } : null;
   }
 
   function answered(result) {
     const { to } = session;
+    session.locked = true;
+    $('override').hidden = true;
     grade(!!result);
     [...$('options').children].forEach(b => { if (b.word === current) b.classList.add('ok'); });
     $('feedback').className = 'card feedback ' + (result ? 'ok' : 'bad');
@@ -308,25 +319,43 @@
     $('answer').lang = to;
     $('others').textContent = Object.keys(LANGS).filter(l => l !== to && l !== session.from)
       .map(l => LANGS[l].label + ': ' + current[l]).join(' · ');
-    $('override').hidden = !(session.write && !result);
     $('feedback').hidden = false;
-    $('next').focus();
-    if (session.audio) speak(current[to], to);
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (!result) return advanceAfter(WRONG_MS);
+    if (!session.audio || !window.speechSynthesis) return advanceAfter(result === 'exact' ? SILENT_OK_MS : SILENT_ALMOST_MS);
+    const word = current;
+    // Some browsers never fire onend (no voice, muted tab), so a timer always backs it up.
+    advanceAfter(2500 + word[to].length * 100);
+    speak(word[to], to, () => { if (session.locked && current === word) advanceAfter(200); });
   }
 
+  function advanceAfter(ms) {
+    clearTimeout(advanceTimer);
+    advanceTimer = setTimeout(nextQuestion, ms);
+  }
+
+  // Wrong answers only stay 0.5 s on screen, so a valid synonym is claimed from the next question.
   function overrideWrong() {
-    session.queue.pop();
-    if (session.lastWasFirst) {
-      session.failed.pop();
+    const { word, first, undo } = session.missed;
+    session.missed = null;
+    $('override').hidden = true;
+    if (first) {
+      session.failed = session.failed.filter(w => w !== word);
       session.correct++;
       const cards = read(session.key, {});
-      cards[current.de] = nextCard(session.undo, true);
+      cards[word.de] = nextCard(undo, true);
       write(session.key, cards);
     }
-    nextQuestion();
+    const i = session.queue.lastIndexOf(word);
+    if (i >= 0) session.queue.splice(i, 1);
+    else if (current === word) return nextQuestion();
+    $('typed').focus();
   }
 
   function finish() {
+    clearTimeout(advanceTimer);
+    session.locked = false;
+    $('override').hidden = true;
     if (window.speechSynthesis) speechSynthesis.cancel();
     if (!session.done) { show('setup'); refresh(); return; }
     $('score').textContent = `${session.correct} de ${session.done} a la primera`;
@@ -384,19 +413,16 @@
   $('start').onclick = $('again').onclick = startSession;
   $('back').onclick = () => { show('setup'); refresh(); };
   $('quit').onclick = finish;
-  $('next').onclick = nextQuestion;
   $('override').onclick = overrideWrong;
-  $('say').onclick = () => speak(current[session.from], session.from);
-  $('say-answer').onclick = () => speak(current[session.to], session.to);
+  $('say').onclick = () => { if (!session.locked && window.speechSynthesis) speak(current[session.from], session.from); };
   $('form').onsubmit = e => {
     e.preventDefault();
-    if ($('typed').disabled || !$('typed').value.trim()) return;
-    $('typed').disabled = true;
-    $('form').querySelector('button').disabled = true;
+    if (session.locked || !$('typed').value.trim()) return;
+    $('typed').readOnly = true;
     answered(checkTyped($('typed').value));
   };
   document.addEventListener('keydown', e => {
-    if ($('game').hidden || session.write || !$('feedback').hidden || !/^[1-4]$/.test(e.key)) return;
+    if ($('game').hidden || session.write || session.locked || !/^[1-4]$/.test(e.key)) return;
     const b = $('options').children[e.key - 1];
     if (b) b.click();
   });

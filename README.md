@@ -218,6 +218,10 @@ Installable timer PWA, open to everyone in the Menú (no access gate). When you 
 
 Admin-only agentic-loop harness. The page runs the loop itself against `/api/deepseek-chat` (max 8 steps) and calls read-only tools in the browser (grammar rule, anonymized SRS progress from `grammar_rule_progress`, recurring errors from `writing_submissions`) to build a "Preparar clase" plan for any A1-C2 grammar rule, exportable to PDF or markdown. See [agente/CLAUDE.md](agente/CLAUDE.md).
 
+### Gimnasios de idiomas ([idiomas/index.html](idiomas/index.html))
+
+Admin-only hub with 7 self-contained oral training decks (shadowing and drills with browser speech): English, French, Italian, Russian and Ukrainian (the last two split into basic and advanced). Progress is stored in the browser. See [idiomas/CLAUDE.md](idiomas/CLAUDE.md).
+
 ### Generador de tareas ([teacher/tareas.html](teacher/tareas.html))
 
 Admin/teacher-only worksheet builder (linked from the class planner `teacher/index.html`: header "📝 Tareas" and a per-class "Generar tarea con estas reglas" deep link). Per level it combines up to three blocks from the existing banks: **Leseverstehen** (one `reading_texts` v2 text, chosen or random, with selectable Teile), **Kasus** (sentences from the `grammar_practice_exercises` `kasus:*` bank, optional "✨ Generar con IA" to top up the bank via `generate-kasus`) and **Reformulaciones** (`reformulaciones-data.json` rules + combos). "Preparar tarea" shows a preview with answers; the same selection downloads as a student PDF (no solutions) and a teacher PDF (answer key appended). PDFs are built client-side with jsPDF via the shared [pdf-worksheet.js](pdf-worksheet.js).

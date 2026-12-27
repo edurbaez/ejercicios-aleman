@@ -785,7 +785,8 @@
     { id: 'nav-chatvoz2-link', href: '/chatvoz2/', text: 'Chat de Voz 2 →', color: '#1565C0' },
     { id: 'nav-finanzas-link', href: '/finance/finanzas-dashboard.html', text: 'Dashboard Financiero →', color: '#0F172A' },
     { id: 'nav-teacher-link', href: '/teacher/', text: 'Clases →', color: '#00695C' },
-    { id: 'nav-agente-link', href: '/agente/', text: 'Agente →', color: '#00695C' }
+    { id: 'nav-agente-link', href: '/agente/', text: 'Agente →', color: '#00695C' },
+    { id: 'nav-idiomas-link', href: '/idiomas/', text: 'Idiomas →', color: '#A84717' }
   ];
 
   const NAV_ITEMS = [

@@ -1,0 +1,2744 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gimnasio de ruso: shadowing y drills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#f5f2ea; --surface:#ffffff; --ink:#1c2128; --muted:#5b6470; --line:#dcd6c8; --warm:#7a5a12; --blue:#2f7a55; --ok:#2f7a3a; --ok-soft:#dcefdf; --bad:#b3261e; --accent:#9a3b2a; --accent-soft:color-mix(in srgb,#9a3b2a 14%,#ffffff); --warm-soft:color-mix(in srgb,#7a5a12 14%,#ffffff); --blue-soft:color-mix(in srgb,#2f7a55 14%,#ffffff); }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#121417; --surface:#1b1e23; --ink:#eceef1; --muted:#a3aab4; --line:#30353d; --warm:#e8c36a; --blue:#6cc896; --ok:#7fd08f; --ok-soft:#1b3322; --bad:#ff7b72; --accent:#f0a08a; --accent-soft:color-mix(in srgb,#f0a08a 22%,#1b1e23); --warm-soft:color-mix(in srgb,#e8c36a 22%,#1b1e23); --blue-soft:color-mix(in srgb,#6cc896 22%,#1b1e23); } }
+:root[data-theme="dark"]{ --bg:#121417; --surface:#1b1e23; --ink:#eceef1; --muted:#a3aab4; --line:#30353d; --warm:#e8c36a; --blue:#6cc896; --ok:#7fd08f; --ok-soft:#1b3322; --bad:#ff7b72; --accent:#f0a08a; --accent-soft:color-mix(in srgb,#f0a08a 22%,#1b1e23); --warm-soft:color-mix(in srgb,#e8c36a 22%,#1b1e23); --blue-soft:color-mix(in srgb,#6cc896 22%,#1b1e23); }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2.4rem,6vw,4.4rem)}
+h2{font-size:clamp(1.6rem,3.4vw,2.5rem);margin-bottom:.6em}
+h3{font-size:1.2rem;margin-bottom:.35em}
+p{max-width:68ch}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+.tag.warm{color:var(--warm)} .tag.blue{color:var(--blue)}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.86em}
+code{background:var(--accent-soft);padding:1px 6px;border-radius:5px}
+kbd{font-family:'JetBrains Mono',monospace;font-size:.82em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--surface);white-space:nowrap}
+
+.deck{height:100%;position:relative}
+.slide{position:absolute;inset:0;padding:clamp(24px,5vw,64px) clamp(16px,6vw,88px) 96px;overflow-y:auto;
+  opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .35s,transform .35s,visibility .35s}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide>.inner{max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.slide{transition:none;transform:none}}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2>*,.grid3>*{min-width:0}
+@media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card.accent{background:var(--accent-soft);border-color:transparent}
+.card.warm{background:var(--warm-soft);border-color:transparent}
+.card.blue{background:var(--blue-soft);border-color:transparent}
+.lead{font-size:1.15rem;color:var(--muted);margin-top:.6rem}
+ul.clean{list-style:none} ul.clean li{padding:6px 0 6px 24px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.big-quote{font-family:Fraunces,serif;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.35;border-left:4px solid var(--accent);padding-left:20px;margin:18px 0}
+.small{font-size:.85rem;color:var(--muted)}
+.key{font-weight:600;color:var(--accent)}
+.mt{margin-top:22px}
+
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:var(--bg);border:0;border-radius:999px;padding:9px 18px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible,.navbtn:focus-visible,.flag:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px clamp(16px,4vw,40px);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);z-index:5}
+.nav .count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;min-width:56px}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);width:0;transition:width .35s}
+.navbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.1rem;
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:none}
+.navbtn.lang{font-size:.75rem;font-weight:600;letter-spacing:.04em}
+
+.cover{display:flex;flex-direction:column;justify-content:center;min-height:70vh}
+
+pre.code{background:#0f1311;color:#d7e3dc;border-radius:10px;padding:12px 14px;font:13.5px/1.6 'JetBrains Mono',ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre}
+pre.code .c{color:#8a978f}
+
+/* prompt anatomy */
+.anat{font:600 clamp(1.1rem,3vw,1.7rem) 'JetBrains Mono',monospace;display:flex;flex-wrap:wrap;gap:2px;background:#0f1311;color:#d7e3dc;border-radius:12px;padding:16px 18px}
+.anat span{padding:2px 4px;border-radius:5px;border-bottom:3px solid transparent}
+.a1{color:#7ee2a8;border-color:#7ee2a8!important} .a2{color:#e8c46a;border-color:#e8c46a!important} .a3{color:#8ab4ff;border-color:#8ab4ff!important} .a4{color:#ff8a80;border-color:#ff8a80!important} .a5{color:#d7e3dc}
+.legend{list-style:none;display:grid;gap:6px;margin-top:12px;font-size:.92rem}
+.legend b{font-family:'JetBrains Mono',monospace}
+
+/* builder */
+.flags{display:flex;flex-wrap:wrap;gap:8px}
+.flag{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:.9rem}
+.flag.sel{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.built{font:600 clamp(1.05rem,2.6vw,1.5rem) 'JetBrains Mono',monospace;background:#0f1311;border-radius:12px;padding:14px 16px;color:#d7e3dc;overflow-x:auto;white-space:nowrap}
+.built .c-cmd{color:#7ee2a8} .built .c-opt{color:#e8c46a} .built .c-arg{color:#8ab4ff}
+.explain{list-style:none;display:grid;gap:8px;margin-top:12px}
+.explain li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+.explain code{white-space:nowrap}
+.warnline{font-weight:600;color:var(--bad);margin-top:10px}
+
+/* quiz */
+.q{margin-bottom:14px}
+.q p{font-weight:500;margin-bottom:8px}
+.q p.err{font-family:'JetBrains Mono',monospace;font-size:.88rem;background:#0f1311;color:#ff8a80;border-radius:8px;padding:8px 12px;max-width:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--warm-soft);border-color:var(--bad);color:var(--bad)}
+.fb{font-size:.9rem;margin-top:6px;color:var(--muted);min-height:1.2em}
+.score{font-weight:600;color:var(--accent)}
+
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details p,details pre{margin-top:8px}
+.lab-note{font-size:.85rem;color:var(--muted);margin-top:8px}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.split>*{min-width:0}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--accent-soft);color:var(--accent)}
+.pill.warm{background:var(--warm-soft);color:var(--warm)} .pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.blue{background:var(--blue-soft);color:var(--blue)}
+.src{font-size:.78rem;color:var(--muted);margin-top:10px}
+.callout{border-left:4px solid var(--accent);padding:6px 0 6px 14px;margin-top:14px}
+.callout.warm{border-color:var(--bad)}
+code{overflow-wrap:anywhere}
+.callout.err2{border-color:var(--warm)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:.85rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 11px}
+.op{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--accent);white-space:nowrap}
+.bignum{font-family:Fraunces,serif;font-size:2.6rem;line-height:1;color:var(--accent)}
+.bignum.warm{color:var(--warm)}
+.diag{width:100%;height:auto;display:block}
+.diag .box{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.diag .boxa{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.diag text{fill:var(--ink);font:600 15px 'JetBrains Mono',monospace}
+.diag text.lbl{font:500 13px Inter,sans-serif;fill:var(--muted)}
+.diag text.acc{fill:var(--accent)} .diag text.wrm{fill:var(--warm)}
+.diag .pipe{stroke:var(--line);stroke-width:14;stroke-linecap:round;fill:none}
+.diag .flow{stroke:var(--accent);stroke-width:4;stroke-dasharray:6 10;fill:none;animation:flow 1.2s linear infinite}
+.diag .flow.w{stroke:var(--warm)}
+.diag .arr{stroke:var(--accent);stroke-width:3;fill:none}
+.diag .arr.m{stroke:var(--muted)} .diag .arr.w{stroke:var(--warm)}
+.diag .head{fill:var(--accent)} .diag .head.m{fill:var(--muted)} .diag .head.w{fill:var(--warm)}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@media (prefers-reduced-motion:reduce){.diag .flow{animation:none}}
+/* timeline */
+.tl{list-style:none;display:grid;gap:14px;counter-reset:t}
+.tl>li{display:grid;grid-template-columns:44px 1fr;gap:12px}
+.tl>li::before{counter-increment:t;content:counter(t);font:700 1.8rem/1 Fraunces,serif;color:var(--accent)}
+.tl>li>div{min-width:0}
+.tl .concl{border-left:3px solid var(--accent);padding-left:10px;margin-top:6px;font-size:.93rem}
+.year{font:700 2rem/1 Fraunces,serif;color:var(--accent);display:block;margin-bottom:6px}
+.cheat h3{font-size:1.05rem}
+.cheat ul{list-style:none;font-size:.9rem;display:grid;gap:5px}
+code,.mono,pre,kbd,.term,.gout,.built,.pl-cmd,.chip,.flag,.op,.gin,.diag text{font-variant-ligatures:none}
+.gout,.tramo pre{white-space:pre-wrap;word-break:break-all}
+.navbtn[hidden]{display:none}
+
+[hidden]{display:none!important}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.field{display:block;font-weight:500;margin-top:14px}
+.field output{float:right;color:var(--accent);font-variant-numeric:tabular-nums}
+select,textarea{font:inherit;width:100%;margin-top:6px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select:focus-visible,textarea:focus-visible,input:focus-visible,.line:focus-visible,.pass:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.novoice{display:none;margin-bottom:16px}
+body.no-voice .novoice{display:block}
+
+#shPick{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#shPick select{width:auto;max-width:100%;margin:0;font-weight:500}
+.passes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pass{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:.9rem}
+.pass b{display:block;font-family:Fraunces,serif;font-size:1.05rem}
+.pass.sel{background:var(--accent-soft);border-color:var(--accent)}
+.pass.done b::after{content:" ✓";color:var(--ok)}
+@media (max-width:820px){.passes{grid-template-columns:1fr 1fr}}
+.line{display:block;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:7px 12px;color:var(--ink)}
+.line:hover{background:var(--accent-soft)}
+.line .en{font-family:Fraunces,serif;font-size:1.22rem;line-height:1.4;display:block}
+.line .tr{display:none;font-size:.88rem;color:var(--muted)}
+.show-tr .line .tr{display:block}
+.hide-en .line .en{filter:blur(7px);user-select:none}
+.line.on{background:var(--accent-soft)}
+.en mark{background:var(--accent);color:var(--bg);border-radius:4px;box-shadow:0 0 0 2px var(--accent)}
+
+.stage{min-height:290px;display:flex;flex-direction:column;gap:12px}
+.stage .task{font-weight:600;color:var(--warm)}
+.stage .prompt{font-family:Fraunces,serif;font-size:clamp(1.3rem,2.8vw,1.9rem);line-height:1.3;overflow-wrap:anywhere}
+.stage .prompt .cue{display:inline-block;background:var(--warm-soft);color:var(--warm);border-radius:10px;padding:0 12px;margin-top:8px}
+.stage .answer{font-family:Fraunces,serif;font-size:clamp(1.3rem,2.8vw,1.9rem);line-height:1.3;color:var(--blue);min-height:1.3em}
+.timer{height:8px;border-radius:6px;background:var(--line);overflow:hidden}
+.timer span{display:block;height:100%;width:0;background:var(--warm)}
+.headrow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rec audio{height:38px;max-width:100%}
+.rec .live{background:var(--bad);color:var(--bg)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pairs button{font-family:Fraunces,serif;font-size:clamp(1.4rem,4vw,2.2rem);padding:22px 8px}
+.diff{font-size:1.15rem;line-height:1.9}
+.diff .miss{background:var(--warm-soft);color:var(--bad);border-radius:5px;padding:1px 6px;font-weight:600}
+.diff .extra{text-decoration:line-through;color:var(--muted)}
+.bubble{background:var(--accent-soft);border-radius:4px 16px 16px 16px;padding:12px 16px;font-family:Fraunces,serif;font-size:1.25rem}
+.bubble.blur{filter:blur(7px);user-select:none}
+.model{font-family:Fraunces,serif;font-size:1.25rem;color:var(--blue);min-height:3em}
+
+.blocks{list-style:none;display:grid;gap:0;margin-top:10px}
+.blocks li{border-bottom:1px solid var(--line)}
+.blocks label{display:flex;align-items:center;gap:10px;padding:3px 0;cursor:pointer}
+.blocks input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--accent)}
+.blocks b{margin-left:auto;font-variant-numeric:tabular-nums}
+.blocks label:not(:has(:checked)){color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cal{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;margin-top:14px}
+.cal i{aspect-ratio:1;border-radius:5px;background:var(--line)}
+.cal i.l1{background:color-mix(in srgb,var(--accent) 45%,var(--surface))} .cal i.l2{background:var(--accent)}
+.cal i:last-child{outline:2px solid var(--ink);outline-offset:1px}
+.sess{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:6;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;
+  width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 14px;font-size:.92rem}
+.sess b{font-variant-numeric:tabular-nums}
+.sess button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:4px 12px}
+.sess.over .go{background:var(--bg);color:var(--ink);font-weight:600}
+body.in-session .slide{padding-bottom:190px}
+
+.stage .meaning{font-size:1.15rem;color:var(--muted);flex:1}
+.phbar{margin-top:10px}
+.phbar span{background:var(--accent)}
+.wins{list-style:none;display:grid;gap:6px;margin-top:8px;color:var(--muted)}
+.wins .won{color:var(--ok);font-weight:600}
+.picks{display:grid;gap:8px}
+
+/* Transcription under the target text; hidden with .tr-off on body */
+.rom{display:block;font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:.82rem;font-weight:400;line-height:1.35;color:var(--muted);letter-spacing:.01em}
+.rom:empty{display:none}
+.tr-off .rom{display:none}
+.hide-en .line .rom{display:none}
+.line .rom{margin-top:1px}
+.opt .rom{margin-top:2px;opacity:.9}
+.stage .rom.prom,.stage .answer + .rom{font-size:.95rem}
+.trbtn{float:right;margin:0 0 6px 12px;padding:4px 12px;font-size:.82rem}
+.lt4{grid-template-columns:1fr 1fr}
+.lt4 .opt{font-family:Fraunces,serif;font-size:1.7rem;padding:14px 8px;text-align:center}
+#ltChips{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+#ltChips li{white-space:nowrap}
+#ltChips b{font-family:Fraunces,serif;font-size:1.15rem}
+@media (max-width:520px){.lt4 .opt{font-size:1.4rem}}
+.trkey{margin-top:10px}
+.trkey summary{cursor:pointer;font-weight:500}
+
+/* Fraunces has no Cyrillic: without this, letters and punctuation come from different fonts */
+[lang="ru"],.pairs button,.lt4 .opt,#ltChips b,.line .en,.stage .prompt,.stage .answer{font-family:Georgia,"Times New Roman",serif!important}
+
+</style>
+<meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/config.js"></script>
+<script src="/idiomas/gate.js"></script>
+</head>
+<body>
+<main class="deck" id="deck">
+<section class="slide"><div class="inner cover">
+<div><span class="tag">Ruso · Entrenamiento oral</span></div><h1>¿Y si hoy dijeras tus primeras frases en ruso?</h1><p class="lead">Esto no es una clase para leer. Es un gimnasio: escuchas, respondes en voz alta, te comparas y repites. Cada frase lleva su transcripción, así que no necesitas saber leer cirílico para empezar.</p>
+<div class="row mt"><button class="btn" id="coverGo">Preparar mi entrenamiento</button></div><p class="mt">Empieza de cero en A0 o entra directamente en tu nivel, hasta A2.</p><p class="small mt">Busca un sitio donde puedas hablar alto. Si tienes auriculares, póntelos.</p>
+</div></section>
+
+<section class="slide"><div class="inner">
+<span class="tag">La idea</span>
+<h2>Un idioma se entrena como un músculo</h2>
+<div class="grid2"><div><p>Nadie se pone en forma leyendo sobre pesas. Con hablar pasa lo mismo: entender una regla no hace que te salga a tiempo en una conversación.</p><p class="big-quote">La meta de hoy no es saber más ruso. Es que te salga antes de pensarlo.</p></div><div class="card accent"><h3>Emil Krebs (1867–1930)</h3><p>Intérprete diplomático alemán en Pekín. Su familia contaba que dominaba 68 lenguas; nadie lo examinó. De su método sí se puede copiar una cosa: repasaba sus idiomas en rotación fija, cada uno en su día.</p></div></div>
+</div></section>
+
+<section class="slide"><div class="inner">
+<span class="tag">El método</span>
+<h2>Qué tomamos de diplomáticos e intérpretes</h2>
+<div class="grid3"><div class="card"><h3>Drills del FSI</h3><p>El Foreign Service Institute forma a los diplomáticos de EE. UU. Su curso básico de coreano usaba ejercicios orales de sustitución, transformación y respuesta. Aquí: pista, contestas, oyes la solución, repites.</p></div>
+<div class="card"><h3>Shadowing</h3><p>Hablar pegado a una voz, casi a la vez. Viene de la formación de intérpretes simultáneos y en 1992 pasó a las clases de inglés en Japón. No hemos encontrado pruebas de que sea un método oficial del FSI.</p></div>
+<div class="card"><h3>Volumen</h3><p>La escuela de idiomas del FSI da unas 25 horas de clase por semana. Tú no tienes eso, así que aprovecha cada minuto hablando.</p></div></div>
+<div class="card warm mt"><p><strong>El límite:</strong> los drills no bastan. El método audiolingual, basado en ellos, quedó desacreditado hacia 1970. Aquí sirven para ganar automatismo, y la sesión completa termina en un role-play.</p></div><p class="src">Fuentes: Kenny, «How to Use the FSI Drills for Maximum Gain» (fsi-language-courses.org); ADST, 2016 (horas de clase); Hamada, 2016 (shadowing); Wikipedia, «Audio-lingual method».</p>
+</div></section>
+
+<section class="slide"><div class="inner">
+<span class="tag">Preparación</span>
+<h2>Ajusta tu entrenamiento</h2>
+<div class="grid2"><div class="card"><p><strong>Tu nivel</strong></p><div id="level"></div><p class="small" id="levelNote" style="margin-top:8px"></p>
+<label class="field" for="voice">Voz</label><select id="voice"></select>
+<label class="field" for="rate">Velocidad <output id="rateOut"></output></label><input type="range" id="rate" min="0.6" max="1.2" step="0.05">
+<p class="field">Tiempo para responder</p><div id="pace"></div>
+<p class="field">Transcripción</p><div class="row"><button class="btn ghost" data-trtoggle></button></div><p class="small">Visible en A0 y oculta desde A1. Se guarda por nivel y no se envía a la voz. Cómo se lee: en el ejercicio de letras.</p>
+<div class="row mt"><button class="btn ghost" id="testVoice">🔊 Probar la voz</button><button class="btn" id="setupGo">Ir a mi sesión</button></div></div>
+<div class="card"><h3>Prueba el micrófono</h3><p>Grabarte es opcional, pero ayuda mucho a oír tus fallos. El audio se queda en esta página y desaparece al cerrarla.</p><div class="mt" id="recTest"></div><p class="small mt">Si usas Edge, prueba las voces «Natural»: suenan más humanas. Algunas voces son en línea y el navegador envía el texto de la frase a su proveedor.</p></div></div>
+</div></section>
+
+<section class="slide" data-ex="phrases"><div class="inner">
+<span class="tag warm">Ejercicio 1 · Primeras frases</span>
+<h2>Habla desde la primera frase</h2>
+<p>Escuchas, repites y, al rato, la dices sin leer. Cuando te sale de memoria, cuenta.</p>
+<div class="mt" id="phPick"></div>
+<div class="split mt"><div id="phBox"></div><div class="card"><strong id="phTotal" aria-live="polite"></strong><div class="timer phbar"><span id="phBar"></span></div><h3 class="mt">Tus logros</h3><ul class="wins" id="phWins"></ul></div></div>
+</div></section>
+
+<section class="slide" data-ex="letters"><div class="inner">
+<span class="tag warm">Ejercicio 2 · Letras y sonidos</span>
+<h2>Reconoce el alfabeto con el oído</h2>
+<p>Oyes una palabra y eliges la letra que lleva. Son cinco grupos: primero las letras que ya conoces, luego las que engañan y al final las nuevas. No bloquea las frases: puedes hacer los dos a la vez.</p>
+<div class="mt" id="ltPick"></div>
+<div class="split mt"><div id="ltBox"></div><div class="card"><strong id="ltTotal" aria-live="polite"></strong><div class="timer phbar"><span id="ltBar"></span></div><h3 class="mt" id="ltGroup"></h3><ul class="clean" id="ltChips"></ul>
+<h3 class="mt">Cómo se lee la transcripción</h3><ul class="clean small"><li>La tilde (á) marca la sílaba fuerte. Sin tilde, la vocal se reduce: la «o» suena «a».</li><li><b>zh</b> (<span lang="ru">ж</span>) es una «sh» con voz; <b>sh</b> (<span lang="ru">ш</span>) es la «sh» inglesa; <b>shch</b> (<span lang="ru">щ</span>) es una «sh» larga y suave; <b>ts</b> (<span lang="ru">ц</span>) y <b>ch</b> (<span lang="ru">ч</span>) como se leen.</li><li><b>j</b> (<span lang="ru">х</span>) es nuestra «j». <b>y</b> es una «i» corta, como en «hay» (<span lang="ru">й, я, ю, ё</span>).</li><li><b>ï</b> (<span lang="ru">ы</span>) es una «i» con la lengua atrás. <b>'</b> (<span lang="ru">ь</span>) marca una consonante suave.</li></ul></div></div>
+</div></section>
+
+<section class="slide" data-ex="shadow"><div class="inner">
+<span class="tag warm">Ejercicio 3 · Shadowing</span>
+<h2>Persigue la voz en 5 pasadas</h2>
+<div id="shPick" style="margin-bottom:14px"></div>
+<div class="passes" id="shPasses"></div><p class="mt"><strong id="shHow"></strong></p>
+<div class="row" style="margin:12px 0"><button class="btn" id="shPlay"></button><span id="shCue" aria-live="polite"></span></div>
+<div class="split"><div class="card" id="shText"></div><div class="card"><p class="small">¿Una frase se te resiste? Haz clic en ella y se repite cinco veces.</p><div class="mt" id="shRec"></div><h3 class="mt">Al compararte, busca una sola cosa</h3><ul class="clean"><li>¿Cargo la sílaba fuerte y reduzco las vocales sin acento, como la voz? La «o» sin acento suena casi «a».</li><li>¿Mantengo suaves las consonantes blandas (la «t» de <span lang="ru">пять</span>, la «n» de <span lang="ru">день</span>) sin añadir una «i» después?</li><li>¿Sube mi tono en la palabra clave de la pregunta y baja al final, como el suyo?</li></ul></div></div>
+</div></section>
+
+<section class="slide" data-ex="pairs"><div class="inner">
+<span class="tag warm">Ejercicio 4 · Oído</span>
+<h2>¿Cuál has oído?</h2>
+<p>Si no distingues dos sonidos, te costará decirlos bien. Escucha y elige. Luego pulsa cualquiera de las dos para volver a oírla.</p>
+<div class="card mt"><div class="row"><button class="btn" id="mpPlay">🔊 Escuchar</button><span class="score" id="mpScore"></span></div>
+<div class="pairs mt" lang="ru"><button class="opt" id="mpA" disabled>A</button><button class="opt" id="mpB" disabled>B</button></div><p class="fb mt" id="mpFb" aria-live="polite"></p></div>
+</div></section>
+
+<section class="slide" data-ex="chain"><div class="inner">
+<span class="tag warm">Ejercicio 5 · Pronunciación</span>
+<h2>Construye la frase desde el final</h2>
+<p>Repite trozos cada vez más largos, empezando por el último. Así el final de la frase, donde cambian las terminaciones, es lo que más practicas.</p>
+<div class="card stage mt"><div class="headrow"><span class="task" id="bcCue" aria-live="polite"></span><span class="small" id="bcCount"></span></div><div class="prompt" id="bcText" lang="ru" style="flex:1"></div>
+<div class="row"><button class="btn" id="bcPlay"></button><button class="btn ghost" id="bcNext">Otra frase</button></div></div>
+</div></section>
+
+<section class="slide" data-ex="sub"><div class="inner">
+<span class="tag warm">Ejercicio 6 · Drill estilo FSI</span>
+<h2>Sustitución: una pista, una frase nueva</h2>
+<p>Cada pista cambia una parte de la frase anterior. Di la frase <strong>entera</strong> y ajusta lo que haga falta.</p>
+<div class="mt" id="drSub"></div>
+</div></section>
+
+<section class="slide" data-ex="trans"><div class="inner">
+<span class="tag warm">Ejercicio 7 · Drill estilo FSI</span>
+<h2>Transformación: gira la frase</h2>
+<p>Misma idea, otra forma. Si tu versión es distinta pero correcta, cuenta como buena.</p>
+<div class="mt" id="drTrans"></div>
+</div></section>
+
+<section class="slide" data-ex="flash"><div class="inner">
+<span class="tag warm">Ejercicio 8 · Reflejos</span>
+<h2>Traducción relámpago</h2>
+<p>Ves la idea y la dices en ruso antes de que se llene la barra. En muchas de estas frases, traducir palabra por palabra te hace tropezar.</p>
+<div class="mt" id="drFlash"></div>
+</div></section>
+
+<section class="slide" data-ex="dict"><div class="inner">
+<span class="tag warm">Ejercicio 9 · Dictado</span>
+<h2>¿Qué has oído exactamente?</h2>
+<p>El dictado descubre lo que tu oído se salta: vocales sin acento, terminaciones y consonantes que cambian al final de la palabra. En A0 eliges la frase; desde A1 la escribes con el teclado ruso (en Windows, Win + Espacio).</p>
+<div class="card mt"><div class="headrow"><div class="row"><button class="btn" id="dcPlay">🔊 Escuchar</button><button class="btn ghost" id="dcSlow">🐢 Despacio</button></div><span class="small" id="dcCount"></span></div>
+<div class="picks mt" id="dcPick" lang="ru" hidden></div><div id="dcWrite"><label class="field" for="dcIn">Tu versión</label><textarea id="dcIn" rows="2" lang="ru" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="dcCheck">Comprobar</button><button class="btn ghost" id="dcNext">Otra frase</button></div>
+<p class="diff mt" id="dcOut" lang="ru"></p><p class="rom" id="dcRom" translate="no"></p><p class="fb" id="dcFb" aria-live="polite"></p></div>
+</div></section>
+
+<section class="slide" data-ex="role"><div class="inner">
+<span class="tag warm">Ejercicio 10 · Role-play</span>
+<h2>Ahora, sin guion</h2>
+<p>Escucha, responde en voz alta con tus palabras y solo después mira el modelo.</p>
+<div class="mt" id="rpPick"></div>
+<div class="grid2 mt"><div class="card"><div class="headrow"><strong id="rpScene"></strong><span class="small" id="rpCount"></span></div><p class="bubble mt" id="rpLine" lang="ru"></p><p class="rom" id="rpLineRom" translate="no"></p>
+<div class="row" style="margin-top:12px"><button class="btn ghost" id="rpAgain">🔊 Repetir</button><button class="btn ghost" id="rpReveal">Ver el texto</button></div></div>
+<div class="card"><p class="small">Tu objetivo</p><p><strong id="rpGoal"></strong></p><div class="mt" id="rpRec"></div><div class="row mt"><button class="btn" id="rpNext"></button></div>
+<p class="small mt">Una respuesta posible</p><p class="model" id="rpModel" lang="ru" aria-live="polite"></p><p class="rom" id="rpModelRom" translate="no"></p></div></div>
+</div></section>
+
+<section class="slide" data-ex="review"><div class="inner">
+<span class="tag warm">Repaso espaciado</span>
+<h2>Las frases que te hicieron tropezar</h2>
+<p>La primera vuelve mañana. Cada acierto alarga la espera: 3, 7, 14 y 30 días. Si te trabas otra vez, empieza de cero.</p>
+<div class="mt" id="drReview"></div>
+</div></section>
+
+<section class="slide"><div class="inner">
+<span class="tag">Tu sesión</span>
+<h2>Entrena con el reloj en marcha</h2>
+<div class="grid2"><div class="card"><p><strong>Duración</strong></p><div id="ssLen"></div><div class="headrow mt"><strong>Qué quieres practicar</strong><button class="btn ghost" id="ssAll"></button></div><ul class="blocks" id="ssBlocks"></ul><div class="row mt"><button class="btn" id="ssStart">▶ Empezar la sesión</button></div><p class="score" id="ssMsg" aria-live="polite" style="margin-top:10px"></p></div>
+<div class="card"><h3>Tu progreso</h3><div class="stats mt"><div><span class="bignum" id="pgStreak">0</span><p class="small">días seguidos</p></div><div><span class="bignum" id="pgMin">0</span><p class="small">min hoy</p></div><div><span class="bignum" id="pgReps">0</span><p class="small">frases hoy</p></div></div>
+<div class="cal" id="pgCal"></div><p class="mt"><strong id="pgPhr"></strong></p><p><strong id="pgLet"></strong></p><p id="pgDue"></p><p class="small mt">Un día cuenta con 5 minutos de sesión o 20 frases. Se guarda solo en este navegador.</p></div></div>
+</div></section>
+
+<section class="slide"><div class="inner">
+<span class="tag">Diagnóstico</span>
+<h2>¿Qué le dirías a cada uno?</h2>
+<div id="quizA"></div><p class="score" id="quizAScore"></p>
+</div></section>
+
+<section class="slide"><div class="inner">
+<span class="tag">Tu plan</span>
+<h2>Cuatro semanas y una regla</h2>
+<div class="grid2"><ol class="tl"><li><div><h3>Semana 1</h3><p>Sesiones de 15 minutos. Acostúmbrate a hablar a solas y en voz alta.</p></div></li><li><div><h3>Semana 2</h3><p>Pasa a 30 minutos. Grábate una vez al día en la pasada 5.</p></div></li><li><div><h3>Semana 3</h3><p>Activa «Solo oído» en los drills y elige el tiempo «Presión».</p></div></li><li><div><h3>Semana 4</h3><p>Haz shadowing con un pódcast real y habla con una persona al menos una vez.</p></div></li></ol><div><div class="card accent" style="margin-bottom:14px"><h3>¿Empiezas de cero?</h3><p>Haz un paquete de «Primeras frases» al día y un grupo de letras, más el repaso. Con los cinco paquetes, pasa a los role-plays de A0 y luego a A1. Las cuatro semanas empiezan después.</p></div><p class="big-quote" style="margin-top:0">Si no has movido la boca, no has entrenado.</p><div class="card"><ul class="clean"><li>Entiende primero, haz shadowing después.</li><li>Contesta antes de mirar la solución.</li><li>Repite lo que falla, en días distintos.</li><li>Termina siempre usando el idioma sin guion.</li></ul></div></div></div>
+</div></section>
+
+</main>
+
+<nav class="nav" aria-label="Navegación de diapositivas">
+  <a class="navbtn home" href="/idiomas/" aria-label="Volver al índice" title="Índice">⌂</a>
+  <button class="navbtn" id="prev" aria-label="Anterior">←</button>
+  <span class="count" id="count">1 / 1</span>
+  <div class="bar"><span id="progress"></span></div>
+  <a class="navbtn lang" id="lang" hidden href="gimnasio-ruso.de.html" data-base="gimnasio-ruso.de.html" hreflang="de" lang="de" aria-label="Auf Deutsch lesen">DE</a>
+  <button class="navbtn" id="next" aria-label="Siguiente">→</button>
+</nav>
+
+<script>
+(() => {
+const T = {};
+const merge = (to, from) => {
+  for (const [k, v] of Object.entries(from)) {
+    if (v && Object.getPrototypeOf(v) === Object.prototype && to[k]) merge(to[k], v);
+    else to[k] = v;
+  }
+  return to;
+};
+merge(T, {"right":"¡Correcto! ","wrong":"No exactamente. "});
+T.score = (r, n) => `Aciertos: ${r} / ${n}`;
+merge(T, {
+  noVoice: 'No hay voces en ruso',
+  noVoiceHelp: '<strong>No encuentro ninguna voz en ruso.</strong> Abre esta página en Edge o Chrome, o instala una en Windows: Configuración → Hora e idioma → Voz → Agregar voces. Mientras tanto, los ejercicios funcionan en silencio.',
+  levels: { A0: 'Desde cero: tus primeras 40 frases, con transcripción, para saludar, presentarte, pedir y moverte. Las letras las aprendes a tu ritmo.', A1: 'Frases sencillas sobre ti: familia, rutina, hora, gustos y planes. La transcripción empieza oculta.', A2: 'Frases cortas y situaciones básicas: mercado, restaurante, transporte, médico.' },
+  paces: ['Tranquilo', 'Normal', 'Presión'],
+  rec: '● Grabarme', recStop: '■ Parar grabación', recAgain: '● Grabar otra vez', compare: 'Modelo → yo',
+  micError: 'No puedo usar el micrófono. Revisa el permiso del navegador; si abriste el archivo con doble clic, puede que solo funcione desde localhost o HTTPS. Alternativa: graba con el móvil.',
+  play: '▶ Empezar', stop: '■ Parar', start: '▶ Empezar', listen: '👂 Escucha', yourTurn: '🗣 Ahora tú',
+  loop: n => `🔁 Repite encima de la voz · ${n} / 5`,
+  passes: [
+    { t: 'Oído', s: 'Sin texto', how: 'No hables. Escucha una vez entera e intenta captar de qué va.' },
+    { t: 'Sentido', s: 'Texto y traducción', how: 'Lee mientras escuchas. Aclara todo lo que no entiendas antes de seguir.' },
+    { t: 'Eco', s: 'Repite en la pausa', how: 'Escucha la frase completa y repítela en la pausa, copiando la melodía.' },
+    { t: 'Sombra', s: 'Encima, con texto', how: 'Habla a la vez que la voz, medio segundo por detrás. Va un poco más lenta.' },
+    { t: 'A ciegas', s: 'Encima, sin texto', how: 'Sin leer y a la velocidad que elegiste. Ponte auriculares y grábate.' }
+  ],
+  shLabel: 'Texto', shNext: 'Siguiente texto →', shCount: (n, all) => `${n} de ${all} terminados`,
+  cues: ['👂 Solo escucha', '👀 Escucha y lee', '👂 Escucha', '🗣 Habla encima', '🗣 Habla encima, sin leer'],
+  again: '🔊 Otra vez', nextPair: '▶ Siguiente par', pairAfter: 'Ahora di las dos en voz alta.',
+  subTask: 'Cambia la frase con la pista', flashTask: 'Dilo en ruso',
+  tasks: {
+    ask: 'Pregúntalo: las mismas palabras, y la voz sube en la palabra clave', neg: 'Dilo en negativo, con «не»',
+    past: 'Ponla en pasado (ojo: cambia según quién hace la acción)', fut: 'Ponla en futuro: «буду, будешь, будет…» y el verbo en infinitivo',
+    nyet: 'Di que no hay: «нет» y lo que falta cambia de final', pron: 'Cambia la persona por un pronombre: его, её, ему, их…',
+    polite: 'Pídelo con cortesía: «Не могли бы вы…?»', dat: 'Dilo con «нравится»: мне, ему, им, нам…'
+  },
+  said: 'Ya lo dije', rateNo: 'Me trabé', rateYes: 'Me salió', earOnly: 'Solo oído',
+  ready: n => `${n} ${n === 1 ? 'frase' : 'frases'}. Responde en voz alta antes de que se llene la barra.`,
+  drillDone: (r, n) => `Hecho: ${r} de ${n} a la primera. ${r === n ? 'Sube la presión o el nivel.' : 'Las que fallaste vuelven mañana en tu repaso.'}`,
+  set: (n, all) => `Serie ${n} / ${all} · cambiar`,
+  reviewEmpty: 'No te toca nada hoy. Las frases en las que te trabes en los drills aparecerán aquí.',
+  dictEmpty: 'Escribe algo primero, aunque sean palabras sueltas.',
+  dictPerfect: 'Perfecto, palabra por palabra.',
+  dictFb: (r, n) => `${r} de ${n} palabras. En rojo, lo que se te escapó; tachado, lo que sobra. Escúchala otra vez fijándote ahí.`,
+  phRepeat: '👂 Otra vez', phRecall: '🧠 De memoria: dilo en voz alta', phShow: 'Ya lo dije: comprobar',
+  phTotal: (n, all) => `Ya dices ${n} de ${all} frases`,
+  phReady: n => `${n} ${n === 1 ? 'frase' : 'frases'} por aprender. Primero las oyes y las repites; después las dices de memoria.`,
+  phAgain: 'Este paquete ya lo tienes. Puedes repasarlo cuando quieras.',
+  phAll: (n, lv) => `🎉 Ya dices las ${n} frases de ${lv}. Prueba el role-play y, cuando te salga, sube de nivel.`,
+  dictPick: 'Escúchala otra vez mirando el texto.',
+  rpStart: '▶ Empezar la escena', rpModel: 'Ya respondí: ver modelo', rpNext: 'Siguiente turno', rpNextScene: 'Siguiente escena',
+  trHide: 'Ocultar transcripción', trShow: 'Mostrar transcripción',
+  ltTotal: (n, all) => `Ya reconoces ${n} de ${all} letras`,
+  ltReady: n => `${n} ${n === 1 ? 'letra' : 'letras'} por aprender en este grupo. Oyes una palabra y eliges la letra que lleva.`,
+  ltAgain: 'Este grupo ya lo tienes. Puedes repasarlo cuando quieras.',
+  ltQ: 'Oyes una palabra. ¿Cuál de estas letras lleva?',
+  ltQSign: 'Estos signos no suenan solos. Mira la palabra: ¿cuál de estas letras lleva?',
+  ltListen: '🔊 Otra vez', ltNext: 'Siguiente', ltStart: '▶ Empezar el grupo',
+  ltDone: title => `🎉 Grupo completo: ${title}.`,
+  ltAll: '🎉 Ya reconoces las 33 letras. Lo que queda es leer: las frases y los textos te dan práctica.',
+  ltFb: (ok, l, sound) => `${ok ? 'Correcto. ' : 'No exactamente. '}${l}: ${sound}.`,
+  ltChips: 'Las letras de este grupo',
+  blocks: { phrases: 'Primeras frases', letters: 'Letras y sonidos', review: 'Repaso', pairs: 'Pares mínimos', dict: 'Dictado', shadow: 'Shadowing', chain: 'Desde el final', sub: 'Sustitución', trans: 'Transformación', flash: 'Traducción relámpago', role: 'Role-play' },
+  pickAll: 'Marcar todos', pickNone: 'Quitar todos', pickOne: 'Marca al menos un ejercicio.',
+  sessEnd: 'Salir', timeUp: '¡Tiempo!', pause: 'Pausa', resume: 'Seguir', nextBlock: 'Siguiente →', finish: 'Terminar ✓',
+  sessDone: 'Sesión completa. Mañana, a la misma hora.',
+  due: (n, all) => `Repaso: ${n} para hoy, ${all} en total.`,
+  quizA: [
+    { q: 'Ana empieza un audio nuevo haciendo shadowing directamente, sin saber de qué trata.', o: ['Bien: así es más intenso', 'Mejor entender primero el texto'], a: 1, why: 'En un estudio de Hamada solo mejoró de forma significativa el grupo que hizo shadowing después de trabajar el contenido.' },
+    { q: 'En el drill, Leo lee la respuesta y luego la repite.', o: ['Debe contestar antes de verla', 'Da igual el orden'], a: 0, why: 'El esfuerzo de recordar es lo que fija (Roediger y Karpicke, 2006). Si lees primero, solo reconoces.' },
+    { q: 'Marta hace drills perfectos, pero se bloquea al conversar.', o: ['Le faltan más drills', 'Le falta usar el idioma sin guion'], a: 1, why: 'Los drills dan automatismo, no conversación. Por eso la sesión acaba en un role-play, y hace falta gente real.' },
+    { q: 'Tu grabación suena peor de lo que esperabas. ¿Qué haces?', o: ['Elegir una sola cosa y repetir esa frase', 'Pasar a otro texto'], a: 0, why: 'Un foco por vez: ritmo, vocales sin acento o entonación. Haz clic en la frase para repetirla cinco veces.' }
+  ]
+});
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // Slides
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = 0;
+  const count = $('count'), prog = $('progress'), lang = $('lang');
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    count.textContent = `${i + 1} / ${slides.length}`;
+    prog.style.width = `${((i + 1) / slides.length) * 100}%`;
+    lang.href = lang.dataset.base + '#' + (i + 1);
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  $('prev').onclick = () => show(i - 1);
+  $('next').onclick = () => show(i + 1);
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,select,textarea')) return;
+    if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && e.target === document.body)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  });
+  let tx = null;
+  document.addEventListener('touchstart', e => { tx = e.target.closest('.term,.tablewrap,pre,.built,.nosw') ? null : e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 60) show(i + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
+  show((parseInt(location.hash.slice(1)) || 1) - 1);
+
+  // Quizzes
+  function quiz(containerId, scoreId, items, errStyle) {
+    const c = $(containerId);
+    if (!c) return;
+    let answered = 0, right = 0;
+    items.forEach(it => {
+      const q = document.createElement('div');
+      q.className = 'q card';
+      q.innerHTML = (it.pre ? `<pre class="code">${esc(it.pre)}</pre>` : '') + `<p class="${errStyle ? 'err' : ''}${it.pre ? ' mt' : ''}">${esc(it.q)}</p><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+      const row = q.querySelector('.opts'), fb = q.querySelector('.fb');
+      it.o.forEach((lab, idx) => {
+        const b = document.createElement('button');
+        b.className = 'opt'; b.textContent = lab;
+        b.onclick = () => {
+          if (q.dataset.done) return;
+          q.dataset.done = 1; answered++;
+          const ok = idx === it.a;
+          if (ok) right++;
+          b.classList.add(ok ? 'right' : 'wrong');
+          if (!ok) row.children[it.a].classList.add('right');
+          fb.textContent = (ok ? T.right : T.wrong) + it.why;
+          $(scoreId).textContent = answered === items.length ? T.score(right, items.length) : '';
+        };
+        row.appendChild(b);
+      });
+      c.appendChild(q);
+    });
+  }
+
+
+// ---------- Target language: to add another one, see idiomas/plantilla.md ----------
+const TARGET = {
+  code: 'ru',
+  storageKey: 'language-gym-ru',
+  levels: ['A0', 'A1', 'A2'], // the first one is where new users start
+  preferred: /^ru[-_]RU/i,
+  sample: 'Здравствуйте. Слушайте внимательно и повторяйте за мной.',
+  letters: {
+    alike: ['АО', 'ЕИЯЭ', 'БП', 'ВФ', 'ГКХ', 'ДТ', 'ЖШЩ', 'ЗСЦ', 'ЧЩШ', 'ЫИ', 'ЮУ', 'ЙИ', 'ЁО'], // can sound the same in some positions
+    signs: ['Ь', 'Ъ'] // silent: the word is shown
+  }
+};
+
+// ---------- Content (Russian target text, Spanish prompts; no stress marks in the Russian, they live in TR) ----------
+// Generated file: edit content/a0.js, a1.js or a2.js and run node content/gen.js.
+// Each text: title and lines as [ru, es].
+const PASSAGES = {
+  A0: [
+    {
+      es: 'Dos amigos se saludan',
+      lines: [
+        ['Привет!', '¡Hola!'], ['Как дела?', '¿Qué tal?'], ['Хорошо, спасибо.', 'Bien, gracias.'], ['А у тебя?', '¿Y tú?']
+      ]
+    },
+    {
+      es: 'En el café',
+      lines: [
+        ['Здравствуйте!', '¡Hola!'], ['Мне кофе, пожалуйста.', 'Un café, por favor.'], ['Сколько это стоит?', '¿Cuánto cuesta?'],
+        ['Можно картой?', '¿Puedo pagar con tarjeta?']
+      ]
+    },
+    {
+      es: 'Encantado',
+      lines: [
+        ['Меня зовут Алекс.', 'Me llamo Alex.'], ['Очень приятно!', 'Mucho gusto.'], ['Я из Мадрида.', 'Soy de Madrid.'],
+        ['Я в отпуске.', 'Estoy de vacaciones.']
+      ]
+    },
+    {
+      es: '¿Dónde está la estación?',
+      lines: [
+        ['Извините, где вокзал?', 'Perdone, ¿dónde está la estación?'], ['Прямо.', 'Todo recto.'], ['Это далеко?', '¿Está lejos?'], ['Нет.', 'No.']
+      ]
+    },
+    {
+      es: 'No entiendo',
+      lines: [
+        ['Я не понимаю.', 'No entiendo.'], ['Говорите медленнее, пожалуйста.', 'Hable más despacio, por favor.'],
+        ['Вы говорите по-английски?', '¿Habla inglés?'], ['Да, немного.', 'Sí, un poco.']
+      ]
+    }
+  ],
+  A1: [
+    {
+      es: 'Mi familia',
+      lines: [
+        ['Это моя семья.', 'Esta es mi familia.'], ['У меня есть брат и сестра.', 'Tengo un hermano y una hermana.'],
+        ['Моему брату двадцать лет.', 'Mi hermano tiene veinte años.'], ['Моя сестра живёт в Мадриде.', 'Mi hermana vive en Madrid.'],
+        ['А у вас есть дети?', '¿Y usted, tiene hijos?']
+      ]
+    },
+    {
+      es: 'Mi mañana',
+      lines: [
+        ['Я встаю в семь часов.', 'Me levanto a las siete.'], ['Я пью кофе.', 'Tomo un café.'], ['Я еду на работу на автобусе.', 'Voy al trabajo en autobús.'],
+        ['Я начинаю работать в девять.', 'Empiezo a trabajar a las nueve.'], ['Вечером я очень устаю.', 'Por la noche me canso mucho.']
+      ]
+    },
+    {
+      es: 'En el restaurante',
+      lines: [
+        ['Добрый вечер! Столик на двоих, пожалуйста.', 'Buenas noches, una mesa para dos, por favor.'],
+        ['Мне курицу, пожалуйста.', 'Quisiera el pollo, por favor.'], ['И бутылку воды.', 'Y una botella de agua.'],
+        ['Всё очень вкусно!', '¡Todo está muy rico!'], ['Принесите счёт, пожалуйста.', 'Traiga la cuenta, por favor.']
+      ]
+    },
+    {
+      es: '¿Qué día es hoy?',
+      lines: [
+        ['Сегодня понедельник, да?', 'Hoy es lunes, ¿verdad?'], ['Сейчас половина четвёртого.', 'Son las tres y media.'],
+        ['Поезд отправляется в четыре.', 'El tren sale a las cuatro.'], ['Я уже опаздываю!', '¡Ya llego tarde!'],
+        ['Извините, где вокзал?', 'Perdone, ¿dónde está la estación?']
+      ]
+    },
+    {
+      es: 'Me gusta, no me gusta',
+      lines: [
+        ['Я очень люблю музыку.', 'Me gusta mucho la música.'], ['Я обожаю готовить.', 'Me encanta cocinar.'],
+        ['Я не люблю спорт.', 'No me gusta el deporte.'], ['Я больше люблю кино.', 'Prefiero el cine.'],
+        ['А вы любите кино?', '¿Y a usted, le gusta el cine?']
+      ]
+    },
+    {
+      es: 'Planes para esta noche',
+      lines: [
+        ['Пойдём сегодня в кино?', '¿Vamos hoy al cine?'], ['Хорошая идея! Во сколько?', '¡Buena idea! ¿A qué hora?'],
+        ['В восемь, у кинотеатра.', 'A las ocho, delante del cine.'], ['Хорошо, я забронирую билеты.', 'Vale, voy a reservar las entradas.'],
+        ['Отлично, до вечера!', '¡Genial, hasta la noche!']
+      ]
+    },
+    {
+      es: 'En el hotel',
+      lines: [
+        ['Здравствуйте, у меня бронь.', 'Buenos días, tengo una reserva.'], ['Меня зовут Алекс Мартин.', 'Me llamo Alex Martin.'],
+        ['Я остаюсь на три ночи.', 'Me quedo tres noches.'], ['Завтрак входит в цену?', '¿El desayuno está incluido?'],
+        ['Извините, где здесь лифт?', 'Perdone, ¿dónde está el ascensor?']
+      ]
+    },
+    {
+      es: 'De compras',
+      lines: [
+        ['Сколько стоит эта футболка?', '¿Cuánto cuesta esta camiseta?'], ['Она стоит тысячу рублей.', 'Cuesta mil rublos.'],
+        ['У вас есть что-нибудь дешевле?', '¿Tienen algo más barato?'], ['Да, вот эта стоит пятьсот рублей.', 'Sí, esta cuesta quinientos rublos.'],
+        ['Хорошо, я беру её.', 'Bien, me la llevo.']
+      ]
+    }
+  ],
+  A2: [
+    {
+      es: 'En el mercado',
+      lines: [
+        ['Здравствуйте! Сколько стоят помидоры?', '¡Hola! ¿Cuánto cuestan los tomates?'], ['Восемьдесят рублей за килограмм.', 'Ochenta rublos el kilo.'],
+        ['Дайте, пожалуйста, два килограмма.', 'Deme dos kilos, por favor.'], ['Что-нибудь ещё?', '¿Algo más?'],
+        ['Да, полкило сыра и бутылку молока.', 'Sí, medio kilo de queso y una botella de leche.'],
+        ['С вас двести сорок рублей.', 'Son doscientos cuarenta rublos.']
+      ]
+    },
+    {
+      es: 'En el restaurante',
+      lines: [
+        ['Добрый вечер! У вас есть свободный столик?', 'Buenas noches. ¿Tienen una mesa libre?'],
+        ['Да, садитесь, пожалуйста, у окна.', 'Sí, siéntense junto a la ventana, por favor.'], ['Что вы нам посоветуете?', '¿Qué nos recomienda?'],
+        ['Сегодня очень вкусный борщ.', 'Hoy el borsch está muy rico.'],
+        ['Тогда борщ и котлету с картошкой, пожалуйста.', 'Entonces borsch y un filete ruso con patatas, por favor.'],
+        ['Чай без сахара, пожалуйста.', 'Un té sin azúcar, por favor.']
+      ]
+    },
+    {
+      es: 'En el metro',
+      lines: [
+        ['Извините, как проехать до площади Революции?', 'Disculpe, ¿cómo llego a la plaza de la Revolución?'],
+        ['Вам нужно сесть на метро и проехать три остановки.', 'Tiene que tomar el metro y pasar tres paradas.'],
+        ['А где ближайшая станция?', '¿Y dónde está la estación más cercana?'], ['Вон там, налево от аптеки.', 'Allí, a la izquierda de la farmacia.'],
+        ['Спасибо! А сколько стоит билет?', '¡Gracias! ¿Y cuánto cuesta el billete?'],
+        ['Пятьдесят рублей. Можно платить картой.', 'Cincuenta rublos. Se puede pagar con tarjeta.']
+      ]
+    },
+    {
+      es: 'En la farmacia',
+      lines: [
+        ['У меня болит голова уже два дня.', 'Me duele la cabeza desde hace dos días.'], ['У вас есть температура?', '¿Tiene fiebre?'],
+        ['Нет, но я плохо спал.', 'No, pero he dormido mal. (mujer: «спала»)'],
+        ['Принимайте эти таблетки после еды.', 'Tome estas pastillas después de comer.'], ['Сколько раз в день?', '¿Cuántas veces al día?'],
+        ['Два раза в день: утром и вечером.', 'Dos veces al día: por la mañana y por la noche.']
+      ]
+    },
+    {
+      es: 'El tiempo',
+      lines: [
+        ['Какой сегодня холодный ветер!', '¡Qué viento tan frío hace hoy!'], ['Да, вчера было теплее.', 'Sí, ayer hacía más calor.'],
+        ['Говорят, завтра будет дождь.', 'Dicen que mañana lloverá.'], ['Тогда мы не поедем на дачу.', 'Entonces no iremos a la casa de campo.'],
+        ['Возьми зонт на всякий случай.', 'Lleva el paraguas por si acaso.'], ['А в субботу будет солнечно.', 'Y el sábado hará sol.']
+      ]
+    },
+    {
+      es: 'El fin de semana',
+      lines: [
+        ['В субботу мы ходили в парк.', 'El sábado fuimos al parque.'], ['Погода была прекрасная.', 'Hacía un tiempo estupendo.'],
+        ['Потом мы обедали в маленьком кафе.', 'Luego comimos en una cafetería pequeña.'],
+        ['А в воскресенье мы весь день отдыхали.', 'Y el domingo descansamos todo el día.'],
+        ['Мы читали книги и слушали музыку.', 'Leímos libros y escuchamos música.'],
+        ['Вечером к нам приходили друзья.', 'Por la noche vinieron amigos a vernos.']
+      ]
+    },
+    {
+      es: 'Las vacaciones',
+      lines: [
+        ['Куда вы поедете в отпуск?', '¿Adónde irán de vacaciones?'], ['Мы поедем на море, в Сочи.', 'Iremos al mar, a Sochi.'],
+        ['Сколько времени вы будете там?', '¿Cuánto tiempo estarán allí?'], ['Две недели. Мы будем плавать и гулять.', 'Dos semanas. Nadaremos y pasearemos.'],
+        ['А где вы будете жить?', '¿Y dónde se alojarán?'], ['В небольшой гостинице у моря.', 'En un hotel pequeño junto al mar.']
+      ]
+    },
+    {
+      es: 'Mi casa',
+      lines: [
+        ['Я живу в небольшой квартире.', 'Vivo en un piso pequeño.'], ['В квартире две комнаты и кухня.', 'El piso tiene dos habitaciones y una cocina.'],
+        ['Окна выходят во двор.', 'Las ventanas dan al patio.'],
+        ['Здесь очень тихо, хотя центр города рядом.', 'Aquí hay mucha tranquilidad, aunque el centro está cerca.'],
+        ['Рядом есть метро и магазин.', 'Cerca hay metro y una tienda.'], ['Мне очень нравится эта квартира.', 'Me gusta mucho este piso.']
+      ]
+    },
+    {
+      es: 'Un billete de tren',
+      lines: [
+        ['Здравствуйте! Один билет до Санкт-Петербурга на завтра.', 'Hola. Un billete a San Petersburgo para mañana.'], ['В какое время?', '¿A qué hora?'],
+        ['Лучше утром.', 'Mejor por la mañana.'], ['Есть поезд в восемь утра и в одиннадцать.', 'Hay un tren a las ocho de la mañana y otro a las once.'],
+        ['Дайте, пожалуйста, в восемь.', 'Deme el de las ocho, por favor.'], ['С вас тысяча двести рублей.', 'Son mil doscientos rublos.']
+      ]
+    },
+    {
+      es: 'Una llamada',
+      lines: [
+        ['Алло! Это Маша?', '¿Diga? ¿Eres Masha?'], ['Да, это я. Привет, Алекс!', 'Sí, soy yo. ¡Hola, Alex!'],
+        ['Ты сегодня свободна вечером?', '¿Estás libre esta noche? (a una mujer)'],
+        ['К сожалению, нет, я занята.', 'Por desgracia no, estoy ocupada. (habla una mujer)'],
+        ['А завтра? Можем встретиться после работы.', '¿Y mañana? Podemos vernos después del trabajo.'],
+        ['Хорошо, я позвоню тебе завтра.', 'Vale, te llamaré mañana.']
+      ]
+    },
+    {
+      es: 'Mi trabajo',
+      lines: [
+        ['Кем вы работаете?', '¿En qué trabaja usted?'], ['Я инженер. Я работаю в небольшой компании.', 'Soy ingeniero/a. Trabajo en una empresa pequeña.'],
+        ['Вам нравится ваша работа?', '¿Le gusta su trabajo?'], ['Да, но иногда много работы.', 'Sí, pero a veces hay mucho trabajo.'],
+        ['Во сколько вы начинаете?', '¿A qué hora empieza?'], ['В девять, а заканчиваю в шесть.', 'A las nueve, y termino a las seis.']
+      ]
+    },
+    {
+      es: 'Cambiar dinero',
+      lines: [
+        ['Извините, где можно обменять деньги?', 'Disculpe, ¿dónde se puede cambiar dinero?'],
+        ['В банке на углу. Он открыт до шести часов.', 'En el banco de la esquina. Está abierto hasta las seis.'],
+        ['Какой сегодня курс евро?', '¿Cuál es hoy el cambio del euro?'], ['Девяносто рублей за евро.', 'Noventa rublos por euro.'],
+        ['Мне нужно обменять сто евро.', 'Necesito cambiar cien euros.'], ['Покажите, пожалуйста, паспорт.', 'Enséñeme el pasaporte, por favor.']
+      ]
+    }
+  ]
+};
+
+// First phrases, the core of A0: [title, achievement] and items as [ru, es].
+// Progress and review cards store the flat index: only add whole packs, and only at the end.
+const PHRASES = {
+  A0: [
+    {
+      es: ['Saludar', 'Ya puedes saludar y despedirte'],
+      items: [
+        ['Здравствуйте!', '¡Hola! (formal; también a varias personas)'], ['Привет!', '¡Hola! (entre amigos)'], ['Доброе утро!', '¡Buenos días!'],
+        ['Добрый вечер!', '¡Buenas tardes! ¡Buenas noches! (al llegar)'], ['Как дела?', '¿Qué tal?'], ['Хорошо, спасибо.', 'Bien, gracias.'],
+        ['А у тебя?', '¿Y tú? (entre amigos; de usted: «А у вас?»)'], ['До свидания!', '¡Adiós!']
+      ]
+    },
+    {
+      es: ['Salir del paso', 'Ya puedes pedir ayuda cuando no entiendes'],
+      items: [
+        ['Да, спасибо.', 'Sí, gracias.'], ['Нет, спасибо.', 'No, gracias.'], ['Извините.', 'Perdone.'], ['Я не понимаю.', 'No entiendo.'],
+        ['Пожалуйста.', 'Por favor. / De nada.'], ['Говорите медленнее, пожалуйста.', 'Hable más despacio, por favor.'],
+        ['Вы говорите по-английски?', '¿Habla inglés?'], ['Как это будет по-русски?', '¿Cómo se dice esto en ruso?']
+      ]
+    },
+    {
+      es: ['Presentarte', 'Ya puedes decir quién eres'],
+      items: [
+        ['Меня зовут Алекс.', 'Me llamo Alex. (di tu nombre)'], ['Как вас зовут?', '¿Cómo se llama usted?'], ['Очень приятно!', 'Mucho gusto.'],
+        ['Я из Мадрида.', 'Soy de Madrid. (di tu ciudad)'], ['Я живу в Мадриде.', 'Vivo en Madrid. (di tu ciudad)'],
+        ['Я говорю немного по-русски.', 'Hablo un poco de ruso.'], ['Я учу русский язык.', 'Estoy aprendiendo ruso.'],
+        ['Я в отпуске.', 'Estoy de vacaciones.']
+      ]
+    },
+    {
+      es: ['Pedir y comprar', 'Ya puedes pedir en un café y pagar'],
+      items: [
+        ['Мне кофе, пожалуйста.', 'Un café, por favor.'], ['Мне чай, пожалуйста.', 'Un té, por favor.'],
+        ['Бутылку воды, пожалуйста.', 'Una botella de agua, por favor.'], ['Сколько это стоит?', '¿Cuánto cuesta?'],
+        ['Один, два, три, четыре, пять.', '1, 2, 3, 4, 5'], ['Шесть, семь, восемь, девять, десять.', '6, 7, 8, 9, 10'],
+        ['Счёт, пожалуйста.', 'La cuenta, por favor.'], ['Можно картой?', '¿Puedo pagar con tarjeta?']
+      ]
+    },
+    {
+      es: ['Moverte', 'Ya puedes preguntar el camino'],
+      items: [
+        ['Где вокзал?', '¿Dónde está la estación?'], ['Где туалет?', '¿Dónde está el baño?'], ['Это далеко?', '¿Está lejos?'], ['Направо.', 'A la derecha.'],
+        ['Налево.', 'A la izquierda.'], ['Прямо.', 'Todo recto.'], ['Один билет до Москвы, пожалуйста.', 'Un billete a Moscú, por favor.'],
+        ['Я ищу гостиницу.', 'Busco un hotel.']
+      ]
+    }
+  ],
+  A1: [
+    {
+      es: ['Familia', 'Ya puedes hablar de tu familia'],
+      items: [
+        ['У меня есть брат и сестра.', 'Tengo un hermano y una hermana.'], ['У меня нет детей.', 'No tengo hijos.'], ['Это моя мама.', 'Esta es mi madre.'],
+        ['Мой папа на пенсии.', 'Mi padre está jubilado.'], ['Ей тридцать лет.', 'Ella tiene treinta años.'],
+        ['Мои родители живут в деревне.', 'Mis padres viven en el pueblo.'], ['У вас есть дети?', '¿Tiene hijos?'], ['Нас четверо.', 'Somos cuatro.']
+      ]
+    },
+    {
+      es: ['Rutina', 'Ya puedes contar cómo es tu día'],
+      items: [
+        ['Я встаю в семь часов.', 'Me levanto a las siete.'], ['Я завтракаю дома.', 'Desayuno en casa.'],
+        ['Я еду на работу на автобусе.', 'Voy al trabajo en autobús.'], ['Я начинаю работать в девять.', 'Empiezo a trabajar a las nueve.'],
+        ['Я обедаю с коллегами.', 'Almuerzo con mis compañeros.'], ['Я возвращаюсь домой в шесть.', 'Vuelvo a casa a las seis.'],
+        ['Вечером я смотрю сериал.', 'Por la noche veo una serie.'], ['Я ложусь спать поздно.', 'Me acuesto tarde.']
+      ]
+    },
+    {
+      es: ['Hora y días', 'Ya puedes preguntar y decir la hora'],
+      items: [
+        ['Который час?', '¿Qué hora es?'], ['Сейчас половина четвёртого.', 'Son las tres y media.'], ['Сейчас полдень.', 'Es mediodía.'],
+        ['Какой сегодня день?', '¿Qué día es hoy?'], ['Сегодня понедельник.', 'Hoy es lunes.'],
+        ['Магазин открыт в воскресенье?', '¿La tienda abre los domingos?'], ['Поезд отправляется в восемь десять.', 'El tren sale a las ocho y diez.'],
+        ['Я опаздываю.', 'Llego tarde.']
+      ]
+    },
+    {
+      es: ['Gustos', 'Ya puedes decir lo que te gusta'],
+      items: [
+        ['Я очень люблю музыку.', 'Me gusta mucho la música.'], ['Я не люблю кофе.', 'No me gusta el café.'], ['Я обожаю готовить.', 'Me encanta cocinar.'],
+        ['Я больше люблю чай.', 'Prefiero el té.'], ['Очень вкусно!', '¡Está muy rico!'],
+        ['Мне нравится этот город.', 'Me gusta esta ciudad. (algo que ves o pruebas)'], ['Что вы любите делать?', '¿Qué le gusta hacer?'],
+        ['Я тоже!', '¡Yo también!']
+      ]
+    },
+    {
+      es: ['Planes', 'Ya puedes quedar con alguien'],
+      items: [
+        ['Пойдём в кино сегодня вечером?', '¿Vamos al cine esta noche?'], ['Хорошая идея!', '¡Buena idea!'],
+        ['Извини, я не могу.', 'Lo siento, no puedo. (entre amigos)'], ['Завтра я буду работать.', 'Mañana voy a trabajar.'],
+        ['Где встретимся?', '¿Dónde quedamos?'], ['Во сколько?', '¿A qué hora?'], ['Я забронирую столик.', 'Voy a reservar una mesa.'],
+        ['До субботы!', '¡Hasta el sábado!']
+      ]
+    }
+  ]
+};
+
+// Progressive substitution: each cue changes one slot of the previous sentence.
+// Every set has exactly 8 steps and new sets go last: review cards store the flat index.
+const SUBS = {
+  A0: [
+    {
+      base: 'Мне кофе, пожалуйста.',
+      steps: [
+        ['чай', 'Мне чай, пожалуйста.'], ['сок', 'Мне сок, пожалуйста.'], ['суп', 'Мне суп, пожалуйста.'], ['хлеб', 'Мне хлеб, пожалуйста.'],
+        ['борщ', 'Мне борщ, пожалуйста.'], ['сыр', 'Мне сыр, пожалуйста.'], ['салат', 'Мне салат, пожалуйста.'], ['счёт', 'Мне счёт, пожалуйста.']
+      ]
+    },
+    {
+      base: 'Где вокзал?',
+      steps: [
+        ['туалет', 'Где туалет?'], ['гостиница', 'Где гостиница?'], ['метро', 'Где метро?'], ['банк', 'Где банк?'], ['аптека', 'Где аптека?'],
+        ['остановка', 'Где остановка?'], ['кафе', 'Где кафе?'], ['вокзал', 'Где вокзал?']
+      ]
+    }
+  ],
+  A1: [
+    {
+      base: 'У меня есть брат.',
+      steps: [
+        ['сестра', 'У меня есть сестра.'], ['дети', 'У меня есть дети.'], ['у неё', 'У неё есть дети.'], ['машина', 'У неё есть машина.'],
+        ['у нас', 'У нас есть машина.'], ['собака', 'У нас есть собака.'], ['у вас?', 'У вас есть собака?'], ['машина', 'У вас есть машина?']
+      ]
+    },
+    {
+      base: 'Я встаю в семь.',
+      steps: [
+        ['ты', 'Ты встаёшь в семь.'], ['в восемь', 'Ты встаёшь в восемь.'], ['мы', 'Мы встаём в восемь.'], ['завтракать', 'Мы завтракаем в восемь.'],
+        ['они', 'Они завтракают в восемь.'], ['в девять', 'Они завтракают в девять.'], ['она', 'Она завтракает в девять.'],
+        ['работать', 'Она работает в девять.']
+      ]
+    },
+    {
+      base: 'Я люблю музыку.',
+      steps: [
+        ['кино', 'Я люблю кино.'], ['она', 'Она любит кино.'], ['кофе', 'Она любит кофе.'], ['не', 'Она не любит кофе.'], ['я', 'Я не люблю кофе.'],
+        ['спорт', 'Я не люблю спорт.'], ['вы', 'Вы не любите спорт.'], ['да', 'Вы любите спорт.']
+      ]
+    }
+  ],
+  A2: [
+    {
+      base: 'Я хочу кофе.',
+      steps: [
+        ['ты', 'Ты хочешь кофе.'], ['чай', 'Ты хочешь чай.'], ['мы', 'Мы хотим чай.'], ['обедать', 'Мы хотим обедать.'], ['они', 'Они хотят обедать.'],
+        ['отдыхать', 'Они хотят отдыхать.'], ['она', 'Она хочет отдыхать.'], ['вы', 'Вы хотите отдыхать.']
+      ]
+    },
+    {
+      base: 'Вчера он ходил в кино.',
+      steps: [
+        ['она', 'Вчера она ходила в кино.'], ['мы', 'Вчера мы ходили в кино.'], ['в театр', 'Вчера мы ходили в театр.'], ['он', 'Вчера он ходил в театр.'],
+        ['в парк', 'Вчера он ходил в парк.'], ['они', 'Вчера они ходили в парк.'], ['на работу', 'Вчера они ходили на работу.'],
+        ['она', 'Вчера она ходила на работу.']
+      ]
+    },
+    {
+      base: 'У меня нет времени.',
+      steps: [
+        ['денег', 'У меня нет денег.'], ['у него', 'У него нет денег.'], ['машины', 'У него нет машины.'], ['у нас', 'У нас нет машины.'],
+        ['билетов', 'У нас нет билетов.'], ['у них', 'У них нет билетов.'], ['вопросов', 'У них нет вопросов.'], ['у меня', 'У меня нет вопросов.']
+      ]
+    },
+    {
+      base: 'Я живу в Москве.',
+      steps: [
+        ['мы', 'Мы живём в Москве.'], ['Мадрид', 'Мы живём в Мадриде.'], ['он', 'Он живёт в Мадриде.'], ['Лондон', 'Он живёт в Лондоне.'],
+        ['они', 'Они живут в Лондоне.'], ['Париж', 'Они живут в Париже.'], ['ты', 'Ты живёшь в Париже.'], ['Берлин', 'Ты живёшь в Берлине.']
+      ]
+    }
+  ]
+};
+
+// [source, task key, answer]
+const TRANS = {
+  A0: [
+    ['Вы говорите по-английски.', 'ask', 'Вы говорите по-английски?'], ['Я понимаю.', 'neg', 'Я не понимаю.'], ['Это далеко.', 'ask', 'Это далеко?'],
+    ['Я говорю по-русски.', 'neg', 'Я не говорю по-русски.'], ['Вы из Мадрида.', 'ask', 'Вы из Мадрида?'],
+    ['Я живу в Мадриде.', 'neg', 'Я не живу в Мадриде.'], ['Можно картой.', 'ask', 'Можно картой?'], ['Это туалет.', 'neg', 'Это не туалет.']
+  ],
+  A1: [
+    ['Я люблю кофе.', 'neg', 'Я не люблю кофе.'], ['Он работает дома.', 'past', 'Он работал дома.'],
+    ['Я работаю завтра.', 'fut', 'Я буду работать завтра.'], ['Вы любите музыку.', 'ask', 'Вы любите музыку?'],
+    ['Она живёт в Москве.', 'neg', 'Она не живёт в Москве.'], ['Мы обедаем с коллегами.', 'past', 'Мы обедали с коллегами.'],
+    ['Мы смотрим сериал.', 'fut', 'Мы будем смотреть сериал.'], ['Магазин открыт в воскресенье.', 'ask', 'Магазин открыт в воскресенье?'],
+    ['Они говорят по-английски.', 'neg', 'Они не говорят по-английски.'], ['Она встаёт в семь.', 'past', 'Она вставала в семь.'],
+    ['Она готовит ужин.', 'fut', 'Она будет готовить ужин.'], ['Ты идёшь в кино.', 'ask', 'Ты идёшь в кино?'],
+    ['Мой брат живёт здесь.', 'neg', 'Мой брат не живёт здесь.'], ['Они смотрят фильм.', 'past', 'Они смотрели фильм.'],
+    ['Я читаю книгу.', 'fut', 'Я буду читать книгу.'], ['Сегодня понедельник.', 'ask', 'Сегодня понедельник?']
+  ],
+  A2: [
+    ['Здесь есть вода.', 'nyet', 'Здесь нет воды.'], ['Он делает уроки.', 'fut', 'Он будет делать уроки.'],
+    ['Мы едим в ресторане.', 'past', 'Мы ели в ресторане.'], ['Я знаю Анну.', 'pron', 'Я знаю её.'],
+    ['Откройте окно.', 'polite', 'Не могли бы вы открыть окно?'], ['Я люблю кофе.', 'dat', 'Мне нравится кофе.'],
+    ['У меня есть время.', 'nyet', 'У меня нет времени.'], ['Мы отдыхаем на море.', 'fut', 'Мы будем отдыхать на море.'],
+    ['Она пишет письмо.', 'past', 'Она писала письмо.'], ['Я вижу Олега.', 'pron', 'Я вижу его.'], ['Повторите.', 'polite', 'Не могли бы вы повторить?'],
+    ['Он любит этот фильм.', 'dat', 'Ему нравится этот фильм.'], ['В номере есть окно.', 'nyet', 'В номере нет окна.'],
+    ['Она изучает русский.', 'fut', 'Она будет изучать русский.'], ['Он идёт домой.', 'past', 'Он шёл домой.'],
+    ['Мы любим родителей.', 'pron', 'Мы любим их.'], ['Дайте меню.', 'polite', 'Не могли бы вы дать меню?'],
+    ['Они любят город.', 'dat', 'Им нравится город.'], ['У него есть деньги.', 'nyet', 'У него нет денег.'],
+    ['Я готовлю ужин.', 'fut', 'Я буду готовить ужин.'], ['Они читают газету.', 'past', 'Они читали газету.'], ['Я звоню Ивану.', 'pron', 'Я звоню ему.'],
+    ['Говорите медленнее.', 'polite', 'Не могли бы вы говорить медленнее?'], ['Мы любим музыку.', 'dat', 'Нам нравится музыка.']
+  ]
+};
+
+// [es prompt, '' (no German), answer]
+const FLASH = {
+  A0: [
+    ['Hola, me llamo Alex.', '', 'Здравствуйте, меня зовут Алекс.'], ['Un café, por favor.', '', 'Мне кофе, пожалуйста.'],
+    ['¿Dónde está la estación?', '', 'Где вокзал?'], ['No entiendo.', '', 'Я не понимаю.'], ['¿Qué tal?', '', 'Как дела?'],
+    ['¿Cuánto cuesta?', '', 'Сколько это стоит?'], ['Estoy de vacaciones.', '', 'Я в отпуске.'], ['A la derecha.', '', 'Направо.'],
+    ['Bien, gracias. ¿Y tú?', '', 'Хорошо, спасибо. А у тебя?'], ['La cuenta, por favor.', '', 'Счёт, пожалуйста.'],
+    ['Hablo un poco de ruso.', '', 'Я говорю немного по-русски.'], ['¿Dónde está el baño?', '', 'Где туалет?'],
+    ['Hable más despacio, por favor.', '', 'Говорите медленнее, пожалуйста.'], ['Vivo en Madrid.', '', 'Я живу в Мадриде.'],
+    ['¿Está lejos?', '', 'Это далеко?'], ['¡Adiós!', '', 'До свидания!'], ['Perdone, ¿habla inglés?', '', 'Извините, вы говорите по-английски?'],
+    ['Un té, por favor.', '', 'Мне чай, пожалуйста.'], ['Busco un hotel.', '', 'Я ищу гостиницу.'], ['¿Puedo pagar con tarjeta?', '', 'Можно картой?'],
+    ['Estoy aprendiendo ruso.', '', 'Я учу русский язык.'], ['A la izquierda.', '', 'Налево.'],
+    ['Un billete a Moscú, por favor.', '', 'Один билет до Москвы, пожалуйста.'], ['¿Cómo se dice esto en ruso?', '', 'Как это будет по-русски?']
+  ],
+  A1: [
+    ['Tengo un hermano y una hermana.', '', 'У меня есть брат и сестра.'], ['¿Qué hora es?', '', 'Который час?'],
+    ['Me gusta mucho la música.', '', 'Я очень люблю музыку.'], ['¡Buena idea!', '', 'Хорошая идея!'],
+    ['Me levanto a las siete.', '', 'Я встаю в семь часов.'], ['No tengo hijos.', '', 'У меня нет детей.'], ['Hoy es lunes.', '', 'Сегодня понедельник.'],
+    ['Prefiero el té.', '', 'Я больше люблю чай.'], ['Llego tarde.', '', 'Я опаздываю.'], ['Ella tiene treinta años.', '', 'Ей тридцать лет.'],
+    ['¿A qué hora?', '', 'Во сколько?'], ['Voy al trabajo en autobús.', '', 'Я еду на работу на автобусе.'], ['¡Está muy rico!', '', 'Очень вкусно!'],
+    ['Mañana voy a trabajar.', '', 'Завтра я буду работать.'], ['¿La tienda abre los domingos?', '', 'Магазин открыт в воскресенье?'],
+    ['¡Yo también!', '', 'Я тоже!'], ['¿Vamos al cine esta noche?', '', 'Пойдём в кино сегодня вечером?'], ['Esta es mi madre.', '', 'Это моя мама.'],
+    ['Me acuesto tarde.', '', 'Я ложусь спать поздно.'], ['No me gusta el café.', '', 'Я не люблю кофе.'],
+    ['Lo siento, no puedo.', '', 'Извини, я не могу.'], ['Es mediodía.', '', 'Сейчас полдень.'], ['Voy a reservar una mesa.', '', 'Я забронирую столик.'],
+    ['¡Hasta el sábado!', '', 'До субботы!']
+  ],
+  A2: [
+    ['Tengo hambre.', '', 'Я хочу есть.'], ['Tengo veinte años.', '', 'Мне двадцать лет.'], ['¿De dónde eres?', '', 'Откуда ты?'],
+    ['Hace frío.', '', 'Холодно.'], ['Me llamo Ana.', '', 'Меня зовут Ана.'], ['¿Cuánto cuestan los tomates?', '', 'Сколько стоят помидоры?'],
+    ['Me gusta el café.', '', 'Мне нравится кофе.'], ['Aquí hay mucha gente.', '', 'Здесь много людей.'],
+    ['Me duele la cabeza.', '', 'У меня болит голова.'], ['No tengo tiempo.', '', 'У меня нет времени.'], ['Tengo prisa.', '', 'Я спешу.'],
+    ['Estoy cansado (hombre).', '', 'Я устал.'], ['Voy a llamar a Pablo.', '', 'Я позвоню Павлу.'],
+    ['¿Puede repetir, por favor?', '', 'Повторите, пожалуйста.'], ['Hasta mañana.', '', 'До завтра.'], ['Tengo sed.', '', 'Я хочу пить.'],
+    ['Ayer vimos una película.', '', 'Вчера мы смотрели фильм.'], ['¿Qué tiempo hace?', '', 'Какая сегодня погода?'],
+    ['Quisiera un kilo de tomates.', '', 'Мне, пожалуйста, килограмм помидоров.'], ['Mi hermana es médica.', '', 'Моя сестра — врач.'],
+    ['Me da igual.', '', 'Мне всё равно.'], ['No pasa nada.', '', 'Ничего страшного.'], ['Cuenta conmigo.', '', 'Рассчитывай на меня.'],
+    ['Hace calor.', '', 'Жарко.']
+  ]
+};
+
+const CHAINS = {
+  A0: [
+    ['Мне чай,', 'пожалуйста.'], ['Я говорю', 'немного по-русски.'], ['Говорите медленнее,', 'пожалуйста.'], ['Один билет до Москвы,', 'пожалуйста.'],
+    ['Вы говорите', 'по-английски?']
+  ],
+  A1: [
+    ['У меня есть брат', 'и сестра.'], ['Я еду', 'на работу', 'на автобусе.'], ['Пойдём', 'в кино', 'сегодня вечером?'], ['Я встаю', 'в семь часов.'],
+    ['Поезд отправляется', 'в восемь десять.']
+  ],
+  A2: [
+    ['Не могли бы вы', 'сказать мне,', 'где ближайшая станция метро?'], ['Я хочу', 'обменять деньги', 'перед отъездом.'],
+    ['В воскресенье', 'я поеду', 'к бабушке и дедушке.'], ['Мы ужинали', 'в маленьком ресторане', 'на берегу реки.'],
+    ['Скажите, пожалуйста,', 'есть ли здесь', 'поблизости аптека?']
+  ]
+};
+
+const DICT = {
+  A0: [
+    ['Как дела?', 'Где вокзал?', 'Это далеко?'], ['Добрый вечер!', 'Доброе утро!', 'До свидания!'], ['Налево.', 'Направо.', 'Прямо.'],
+    ['Мне чай, пожалуйста.', 'Мне кофе, пожалуйста.', 'Счёт, пожалуйста.'], ['Сколько это стоит?', 'Это далеко?', 'Где туалет?'],
+    ['Один, два, три.', 'Шесть, семь, восемь.', 'Четыре, пять, шесть.'], ['Где вокзал?', 'Где гостиница?', 'Где туалет?'],
+    ['Нет, спасибо.', 'Да, спасибо.', 'Хорошо, спасибо.'], ['Меня зовут Алекс.', 'Я учу русский язык.', 'Я из Мадрида.'],
+    ['Я не понимаю.', 'Я говорю немного по-русски.', 'Я в отпуске.']
+  ],
+  A1: [
+    'У меня есть брат.',
+    'Мой папа на пенсии.',
+    'Ей тридцать лет.',
+    'Я обожаю готовить.',
+    'Я ложусь спать поздно.',
+    'Это моя мама.',
+    'Я больше люблю чай.',
+    'Очень вкусно, спасибо!',
+    'Пойдём в кино сегодня?',
+    'У меня нет детей.'
+  ],
+  A2: [
+    'Она встаёт рано каждое утро.',
+    'На столе лежат книги.',
+    'Я не знаю, где мои ключи.',
+    'Мы провели весь день на пляже.',
+    'Ему не нравится новая работа.',
+    'Как называется эта улица?',
+    'Они купили маленький дом.',
+    'У вас есть дети?',
+    'У меня запись к стоматологу.',
+    'Здесь слишком шумно.'
+  ]
+};
+// Arrays in A0 are multiple choice: [heard, wrong, wrong].
+
+// Contrasts that Spanish speakers confuse: [word A, word B, tip]
+const PAIRS = {
+  es: [
+    ['бор', 'вор', 'Primera: «pinar», con «b». Segunda: «ladrón», con «v»: dientes de arriba sobre el labio inferior.'],
+    ['пишу', 'пищу', 'Primera: «escribo», con «sh» corta y dura. Segunda: «comida», con «shch», una «sh» larga y suave.'],
+    ['был', 'бил', 'Primera: «fue», con «ы»: una «i» dicha con la lengua atrás. Segunda: «golpeaba», con «и», como nuestra «i».'],
+    ['коза', 'коса', 'Primera: «cabra», con «z» (la garganta vibra). Segunda: «trenza», con «s».'],
+    ['жар', 'шар', 'Primera: «calor», con «zh» (la garganta vibra). Segunda: «globo», con «sh».'],
+    ['мат', 'мать', 'Primera: «jaque mate», con «t» dura. Segunda: «madre», con «t\'» suave: la lengua se pega al paladar.'],
+    ['угол', 'уголь', 'Primera: «esquina», con «l» dura. Segunda: «carbón», con «l\'» suave.'],
+    ['цвет', 'свет', 'Primera: «color», empieza con «ts». Segunda: «luz», empieza con «s» simple.'],
+    ['все', 'всё', 'Primera: «todos», suena «fsye». Segunda: «todo», suena «fsyo».'],
+    ['лук', 'люк', 'Primera: «cebolla», con «l» dura y «u». Segunda: «escotilla», con «l\'» suave y «yu».']
+  ]
+};
+
+// Scene: title and setting; turns are [partner line, goal, '' (no German), model answer].
+const ROLES = {
+  A0: [
+    {
+      es: ['El café', 'Entras en un café y pides algo.'],
+      turns: [
+        ['Здравствуйте!', 'Te saludan. Saluda y pide un café.', '', 'Здравствуйте! Мне кофе, пожалуйста.'],
+        ['Пожалуйста. Чай?', 'Te ofrecen té. Di que no, gracias.', '', 'Нет, спасибо.'],
+        ['Десять евро.', 'Son diez euros. Pregunta si puedes pagar con tarjeta.', '', 'Можно картой?']
+      ]
+    },
+    {
+      es: ['Conocer a alguien', 'Hablas con alguien en un viaje. Os tratáis de usted.'],
+      turns: [
+        ['Добрый вечер! Как дела?', 'Te preguntan qué tal. Di que bien, gracias, y pregunta tú.', '', 'Хорошо, спасибо. А у вас?'],
+        ['Хорошо. Меня зовут Мария. Как вас зовут?', 'Se presenta. Di que mucho gusto y tu nombre.', '', 'Очень приятно! Меня зовут Алекс.'],
+        ['Вы из Москвы?', 'Te preguntan si eres de Moscú. Di que no, que estás de vacaciones.', '', 'Нет, я в отпуске.']
+      ]
+    },
+    {
+      es: ['En la calle', 'Buscas la estación.'],
+      turns: [
+        ['Да?', 'Has parado a alguien. Discúlpate y pregunta por la estación.', '', 'Извините, где вокзал?'],
+        ['Вокзал? Прямо, потом налево.', 'No lo has pillado. Dilo y pide que hable más despacio.', '', 'Я не понимаю. Говорите медленнее, пожалуйста.'],
+        ['Прямо… потом налево.', 'Es todo recto y luego a la izquierda. Da las gracias y despídete.', '', 'Спасибо! До свидания!']
+      ]
+    }
+  ],
+  A1: [
+    {
+      es: ['La familia', 'Alguien te pregunta por tu familia. Os tratáis de usted.'],
+      turns: [
+        ['У вас есть братья и сёстры?', 'Di que tienes un hermano y una hermana.', '', 'Да, у меня есть брат и сестра.'],
+        ['Сколько им лет?', 'Di la edad de los dos.', '', 'Брату двадцать лет, а сестре тридцать.'],
+        ['Они живут с вами?', 'Di que no, que viven en otra ciudad.', '', 'Нет, они живут в другом городе.'],
+        ['А у меня трое детей!', 'Reacciona y pregunta cómo se llaman.', '', 'Как здорово! Как их зовут?']
+      ]
+    },
+    {
+      es: ['El restaurante', 'Cenas con alguien en un restaurante.'],
+      turns: [
+        ['Добрый вечер! Сколько вас?', 'Saluda y pide una mesa para dos.', '', 'Добрый вечер! Столик на двоих, пожалуйста.'],
+        ['Пожалуйста. Что будете пить?', 'Pide una botella de agua.', '', 'Бутылку воды, пожалуйста.'],
+        ['А что будете есть? Курицы, к сожалению, нет.', 'No queda pollo. Pide pescado.', '', 'Тогда мне рыбу, пожалуйста.'],
+        ['Всё вкусно?', 'Di que está muy rico y pide la cuenta.', '', 'Очень вкусно! Счёт, пожалуйста.']
+      ]
+    },
+    {
+      es: ['Quedar con alguien', 'Alguien te propone un plan. Os tuteáis.'],
+      turns: [
+        ['Привет! Пойдём сегодня в кино?', 'Esta noche no puedes. Discúlpate y di que trabajas.', '', 'Извини, я не могу. Я сегодня работаю.'],
+        ['Жаль. А в субботу?', 'El sábado sí. Pregunta a qué hora.', '', 'В субботу могу! Во сколько?'],
+        ['В восемь?', 'Acepta y pregunta dónde quedáis.', '', 'Хорошо. Где встретимся?'],
+        ['У кинотеатра.', 'Muy bien. Despídete hasta el sábado.', '', 'Отлично! До субботы!']
+      ]
+    },
+    {
+      es: ['Los gustos', 'Hablas de tu tiempo libre con una compañera. Os tuteáis.'],
+      turns: [
+        ['Ты любишь музыку?', 'Di que te gusta mucho.', '', 'Да, я очень люблю музыку.'],
+        ['А спорт?', 'No te gusta. Di qué prefieres.', '', 'Нет, я не люблю спорт. Я больше люблю кино.'],
+        ['А я обожаю готовить.', 'Di que tú también y pregunta qué cocina.', '', 'Я тоже! Что ты готовишь?'],
+        ['Торты. Ты любишь шоколад?', 'Responde con entusiasmo.', '', 'Да, я обожаю шоколад!']
+      ]
+    }
+  ],
+  A2: [
+    {
+      es: ['El mercado', 'Compras fruta y queso en un mercado. Os tratáis de usted.'],
+      turns: [
+        ['Здравствуйте! Что вам?', 'Saluda y pide un kilo de manzanas.', '', 'Здравствуйте! Мне килограмм яблок, пожалуйста.'],
+        ['Пожалуйста. А ещё?', 'Pide un trozo de queso; que no sea muy fuerte.', '', 'Ещё кусок сыра, только не очень острого.'],
+        ['Хотите попробовать этот?', 'Acepta y di que está muy rico.', '', 'Да, с удовольствием. Ой, как вкусно!'],
+        ['Сколько вам положить?', 'Pide unos doscientos gramos.', '', 'Примерно двести граммов, пожалуйста.'],
+        ['С вас пятьсот рублей. Карты у нас не принимают.', 'No tienes efectivo. Pregunta dónde hay un cajero.', '', 'У меня нет наличных. Где здесь банкомат?']
+      ]
+    },
+    {
+      es: ['El restaurante', 'Cenas fuera. Viene el camarero.'],
+      turns: [
+        ['Добрый вечер! Вы заказали столик?', 'No tienes reserva. Pide una mesa para dos.', '', 'Добрый вечер. Нет. У вас есть столик на двоих?'],
+        ['Да, пойдёмте. Что будете пить?', 'Pide una jarra de agua y una copa de vino tinto.', '', 'Графин воды и бокал красного вина, пожалуйста.'],
+        ['Вы выбрали?', 'No comes carne. Pregunta qué te recomienda.', '', 'Я не ем мясо. Что вы посоветуете?'],
+        ['Овощной пирог — наше фирменное блюдо.', 'Acepta y pregunta si lleva queso.', '', 'Хорошо, возьму его. А в нём есть сыр?'],
+        ['Немного. Всё было вкусно?', 'Di que estaba delicioso y pide la cuenta.', '', 'Да, было очень вкусно. Счёт, пожалуйста.']
+      ]
+    },
+    {
+      es: ['El hotel', 'Llegas cansado a la recepción del hotel.'],
+      turns: [
+        ['Добрый вечер! Чем могу помочь?', 'Di que tienes una reserva y tu apellido.', '', 'Добрый вечер, у меня бронь на фамилию Мартин.'],
+        ['Так… на две ночи, да?', 'Corrige: son tres noches.', '', 'Нет, на три ночи.'],
+        ['Да, извините. Вот ваш ключ. Что-нибудь ещё?', 'Pregunta a qué hora es el desayuno.', '', 'Да. Во сколько у вас завтрак?'],
+        ['С семи до десяти часов, на втором этаже.', 'Da las gracias y pide la contraseña del wifi.', '', 'Спасибо. А какой пароль от вай-фая?'],
+        ['Он на карточке. Всё в номере в порядке?', 'La ducha no funciona. Pide que venga alguien.', '', 'Нет, душ не работает. Не мог бы кто-нибудь прийти?']
+      ]
+    },
+    {
+      es: ['El médico', 'No te encuentras bien y vas a la consulta.'],
+      turns: [
+        ['Добрый день, садитесь. Что у вас болит?', 'Te duele la garganta y tienes tos.', '', 'У меня болит горло, и я кашляю.'],
+        ['С каких пор?', 'Desde hace tres días.', '', 'Уже три дня.'],
+        ['Температура была?', 'Anoche tuviste fiebre, hoy no.', '', 'Вчера вечером была, а сегодня нет.'],
+        ['Вы принимаете какие-нибудь лекарства?', 'Solo algo para el dolor. Di que no tienes alergias.', '', 'Только обезболивающее. У меня нет аллергии.'],
+        ['Отдыхайте и пейте много воды.', 'Pregunta si puedes ir a trabajar mañana.', '', 'Хорошо. Можно завтра пойти на работу?']
+      ]
+    },
+    {
+      es: ['La estación', 'Compras un billete de tren en la ventanilla.'],
+      turns: [
+        ['Здравствуйте, слушаю вас.', 'Pide un billete a San Petersburgo para mañana.', '', 'Здравствуйте, один билет до Санкт-Петербурга на завтра, пожалуйста.'],
+        ['В одну сторону или туда и обратно?', 'Ida y vuelta; vuelves el domingo.', '', 'Туда и обратно. Возвращаюсь в воскресенье.'],
+        ['Есть поезд в восемь утра и другой в полдень.', 'Elige el de mediodía y pregunta si es directo.', '', 'Мне лучше в полдень. Это прямой поезд?'],
+        ['Нет, с пересадкой в Москве.', 'Pregunta cuánto tiempo tienes para cambiar.', '', 'Сколько времени на пересадку?'],
+        ['Сорок минут. У вас есть карта скидки?', 'No la tienes. Pregunta el precio y de qué andén sale.', '', 'Нет. Сколько стоит билет? И с какой платформы отходит поезд?']
+      ]
+    }
+  ]
+};
+
+// Letters in groups: [letter, example word, meaning, sound]. The example word is what sounds.
+const LETTERS = [
+  {
+    es: ['Se parecen y suenan igual', 'Ya lees А К М О Т'],
+    items: [
+      ['А', 'аптека', 'farmacia', 'a'], ['К', 'кот', 'gato', 'k'], ['М', 'мама', 'mamá', 'm'], ['О', 'осень', 'otoño', 'o'], ['Т', 'такси', 'taxi', 't']
+    ]
+  },
+  {
+    es: ['Se parecen, pero suenan distinto', 'Ya distingues В Н Р С У Х'],
+    items: [
+      ['В', 'вода', 'agua', 'v'], ['Н', 'нет', 'no', 'n'], ['Р', 'река', 'río', 'r'], ['С', 'сок', 'zumo', 's'],
+      ['У', 'утро', 'mañana (momento del día)', 'u'], ['Х', 'хлеб', 'pan', 'j']
+    ]
+  },
+  {
+    es: ['Letras nuevas, sonidos conocidos', 'Ya lees Б Г Д Л П Ф З'],
+    items: [
+      ['Б', 'банан', 'plátano', 'b'], ['Г', 'город', 'ciudad', 'g'], ['Д', 'дом', 'casa', 'd'], ['Л', 'лето', 'verano', 'l'], ['П', 'парк', 'parque', 'p'],
+      ['Ф', 'фото', 'foto', 'f'], ['З', 'зима', 'invierno', 'z']
+    ]
+  },
+  {
+    es: ['Vocales y la Й', 'Ya lees Е Ё И Й Ы Э Ю Я'],
+    items: [
+      ['Е', 'евро', 'euro', 'ye'], ['Ё', 'ёлка', 'abeto (árbol de Navidad)', 'yo'], ['И', 'игра', 'juego', 'i'],
+      ['Й', 'йогурт', 'yogur', 'y (como en «hay»)'], ['Ы', 'сын', 'hijo', 'ï (una «i» con la lengua atrás)'], ['Э', 'это', 'esto', 'e'],
+      ['Ю', 'юг', 'sur', 'yu'], ['Я', 'яблоко', 'manzana', 'ya']
+    ]
+  },
+  {
+    es: ['Sonidos nuevos y dos signos mudos', 'Ya lees Ж Ц Ч Ш Щ Ь Ъ'],
+    items: [
+      ['Ж', 'жена', 'esposa', 'zh'], ['Ц', 'цена', 'precio', 'ts'], ['Ч', 'час', 'hora', 'ch'], ['Ш', 'школа', 'escuela', 'sh'],
+      ['Щ', 'борщ', 'borsch (sopa)', 'shch'], ['Ь', 'день', 'día', 'no suena; suaviza la consonante anterior (se escribe \')'],
+      ['Ъ', 'подъезд', 'portal de un edificio', 'no suena; separa: la letra de antes se dice entera y luego «ye»']
+    ]
+  }
+];
+
+// Transcription shown under the Russian text. Stress is marked here only: the acute accent is the stressed vowel.
+const TR = {
+  'Привет!': 'privét',
+  'Как дела?': 'kak dilá',
+  'Хорошо, спасибо.': 'jarashó spasíba',
+  'А у тебя?': 'a u tibyá',
+  'Здравствуйте!': 'zdrástvuyte',
+  'Мне кофе, пожалуйста.': 'mne kófe pazhálusta',
+  'Сколько это стоит?': 'skól\'ka éta stóit',
+  'Можно картой?': 'mózhna kártay',
+  'Меня зовут Алекс.': 'minyá zavút aléks',
+  'Очень приятно!': 'óchin\' priyátna',
+  'Я из Мадрида.': 'ya iz madrída',
+  'Я в отпуске.': 'ya v ótpuske',
+  'Извините, где вокзал?': 'izviníte gde vagzál',
+  'Прямо.': 'pryáma',
+  'Это далеко?': 'éta dalikó',
+  'Нет.': 'net',
+  'Я не понимаю.': 'ya ni panimáyu',
+  'Говорите медленнее, пожалуйста.': 'gavaríte médlinniye pazhálusta',
+  'Вы говорите по-английски?': 'vï gavaríte pa-anglíyski',
+  'Да, немного.': 'da nimnóga',
+  'Доброе утро!': 'dóbraye útra',
+  'Добрый вечер!': 'dóbrïy véchir',
+  'До свидания!': 'da svidániya',
+  'Да, спасибо.': 'da spasíba',
+  'Нет, спасибо.': 'net spasíba',
+  'Извините.': 'izviníte',
+  'Пожалуйста.': 'pazhálusta',
+  'Как это будет по-русски?': 'kak éta búdit pa-rúski',
+  'Как вас зовут?': 'kak vas zavút',
+  'Я живу в Мадриде.': 'ya zhïvú v madríde',
+  'Я говорю немного по-русски.': 'ya gavaryú nimnóga pa-rúski',
+  'Я учу русский язык.': 'ya uchú rúskiy yizḯk',
+  'Мне чай, пожалуйста.': 'mne chay pazhálusta',
+  'Бутылку воды, пожалуйста.': 'butḯlku vadḯ pazhálusta',
+  'Один, два, три, четыре, пять.': 'adín dva tri chitḯre pyat\'',
+  'Шесть, семь, восемь, девять, десять.': 'shest\' sem\' vósim\' dévit\' désit\'',
+  'Счёт, пожалуйста.': 'shchot pazhálusta',
+  'Где вокзал?': 'gde vagzál',
+  'Где туалет?': 'gde tualét',
+  'Направо.': 'napráva',
+  'Налево.': 'naléva',
+  'Один билет до Москвы, пожалуйста.': 'adín bilét da maskvḯ pazhálusta',
+  'Я ищу гостиницу.': 'ya ishchú gastínitsu',
+  'чай': 'chay',
+  'сок': 'sok',
+  'Мне сок, пожалуйста.': 'mne sok pazhálusta',
+  'суп': 'sup',
+  'Мне суп, пожалуйста.': 'mne sup pazhálusta',
+  'хлеб': 'jlep',
+  'Мне хлеб, пожалуйста.': 'mne jlep pazhálusta',
+  'борщ': 'borshch',
+  'Мне борщ, пожалуйста.': 'mne borshch pazhálusta',
+  'сыр': 'sïr',
+  'Мне сыр, пожалуйста.': 'mne sïr pazhálusta',
+  'салат': 'salát',
+  'Мне салат, пожалуйста.': 'mne salát pazhálusta',
+  'счёт': 'shchot',
+  'Мне счёт, пожалуйста.': 'mne shchot pazhálusta',
+  'туалет': 'tualét',
+  'гостиница': 'gastínitsa',
+  'Где гостиница?': 'gde gastínitsa',
+  'метро': 'mitró',
+  'Где метро?': 'gde mitró',
+  'банк': 'bank',
+  'Где банк?': 'gde bank',
+  'аптека': 'aptéka',
+  'Где аптека?': 'gde aptéka',
+  'остановка': 'astanófka',
+  'Где остановка?': 'gde astanófka',
+  'кафе': 'kafé',
+  'Где кафе?': 'gde kafé',
+  'вокзал': 'vagzál',
+  'Вы говорите по-английски.': 'vï gavaríte pa-anglíyski',
+  'Я понимаю.': 'ya panimáyu',
+  'Это далеко.': 'éta dalikó',
+  'Я говорю по-русски.': 'ya gavaryú pa-rúski',
+  'Я не говорю по-русски.': 'ya ni gavaryú pa-rúski',
+  'Вы из Мадрида.': 'vï iz madrída',
+  'Вы из Мадрида?': 'vï iz madrída',
+  'Я не живу в Мадриде.': 'ya ni zhïvú v madríde',
+  'Можно картой.': 'mózhna kártay',
+  'Это туалет.': 'éta tualét',
+  'Это не туалет.': 'éta ni tualét',
+  'Здравствуйте, меня зовут Алекс.': 'zdrástvuyte minyá zavút aléks',
+  'Хорошо, спасибо. А у тебя?': 'jarashó spasíba a u tibyá',
+  'Извините, вы говорите по-английски?': 'izviníte vï gavaríte pa-anglíyski',
+  'Мне чай,': 'mne chay',
+  'пожалуйста.': 'pazhálusta',
+  'Я говорю': 'ya gavaryú',
+  'немного по-русски.': 'nimnóga pa-rúski',
+  'Говорите медленнее,': 'gavaríte médlinniye',
+  'Один билет до Москвы,': 'adín bilét da maskvḯ',
+  'Вы говорите': 'vï gavaríte',
+  'по-английски?': 'pa-anglíyski',
+  'Один, два, три.': 'adín dva tri',
+  'Шесть, семь, восемь.': 'shest\' sem\' vósim\'',
+  'Четыре, пять, шесть.': 'chitḯre pyat\' shest\'',
+  'Здравствуйте! Мне кофе, пожалуйста.': 'zdrástvuyte mne kófe pazhálusta',
+  'Пожалуйста. Чай?': 'pazhálusta chay',
+  'Десять евро.': 'désit\' yévro',
+  'Добрый вечер! Как дела?': 'dóbrïy véchir kak dilá',
+  'Хорошо, спасибо. А у вас?': 'jarashó spasíba a u vas',
+  'Хорошо. Меня зовут Мария. Как вас зовут?': 'jarashó minyá zavút maríya kak vas zavút',
+  'Очень приятно! Меня зовут Алекс.': 'óchin\' priyátna minyá zavút aléks',
+  'Вы из Москвы?': 'vï iz maskvḯ',
+  'Нет, я в отпуске.': 'net ya v ótpuske',
+  'Да?': 'da',
+  'Вокзал? Прямо, потом налево.': 'vagzál pryáma patóm naléva',
+  'Я не понимаю. Говорите медленнее, пожалуйста.': 'ya ni panimáyu gavaríte médlinniye pazhálusta',
+  'Прямо… потом налево.': 'pryáma patóm naléva',
+  'Спасибо! До свидания!': 'spasíba da svidániya',
+  'Это моя семья.': 'éta mayá simyá',
+  'У меня есть брат и сестра.': 'u minyá yest\' brat i sistrá',
+  'Моему брату двадцать лет.': 'mayimú brátu dvátsat\' let',
+  'Моя сестра живёт в Мадриде.': 'mayá sistrá zhïvyót v madríde',
+  'А у вас есть дети?': 'a u vas yest\' déti',
+  'Я встаю в семь часов.': 'ya fstayú f sem\' chisóf',
+  'Я пью кофе.': 'ya pyu kófe',
+  'Я еду на работу на автобусе.': 'ya yédu na rabótu na aftóbuse',
+  'Я начинаю работать в девять.': 'ya nachináyu rabótat\' v dévit\'',
+  'Вечером я очень устаю.': 'véchiram ya óchin\' ustayú',
+  'Добрый вечер! Столик на двоих, пожалуйста.': 'dóbrïy véchir stólik na dvaíj pazhálusta',
+  'Мне курицу, пожалуйста.': 'mne kúritsu pazhálusta',
+  'И бутылку воды.': 'i butḯlku vadḯ',
+  'Всё очень вкусно!': 'fsyo óchin\' fkúsna',
+  'Принесите счёт, пожалуйста.': 'prinisíte shchot pazhálusta',
+  'Сегодня понедельник, да?': 'sivódnya panidél\'nik da',
+  'Сейчас половина четвёртого.': 'siychás palavína chitvyórtava',
+  'Поезд отправляется в четыре.': 'póyest atpravlyáyetsa f chitḯre',
+  'Я уже опаздываю!': 'ya uzhé apázdïvayu',
+  'Я очень люблю музыку.': 'ya óchin\' lyublyú múzïku',
+  'Я обожаю готовить.': 'ya abazháyu gatóvit\'',
+  'Я не люблю спорт.': 'ya ni lyublyú sport',
+  'Я больше люблю кино.': 'ya ból\'she lyublyú kinó',
+  'А вы любите кино?': 'a vï lyúbite kinó',
+  'Пойдём сегодня в кино?': 'paydyóm sivódnya f kinó',
+  'Хорошая идея! Во сколько?': 'jaróshaya idéya va skól\'ka',
+  'В восемь, у кинотеатра.': 'v vósim\' u kinatiátra',
+  'Хорошо, я забронирую билеты.': 'jarashó ya zabraníruyu bilétï',
+  'Отлично, до вечера!': 'atlíchna da véchira',
+  'Здравствуйте, у меня бронь.': 'zdrástvuyte u minyá bron\'',
+  'Меня зовут Алекс Мартин.': 'minyá zavút aléks martín',
+  'Я остаюсь на три ночи.': 'ya astayús\' na tri nóchi',
+  'Завтрак входит в цену?': 'záftrak fjódit f tsénu',
+  'Извините, где здесь лифт?': 'izviníte gde zdes\' lift',
+  'Сколько стоит эта футболка?': 'skól\'ka stóit éta fudbólka',
+  'Она стоит тысячу рублей.': 'aná stóit tḯsichu rubléy',
+  'У вас есть что-нибудь дешевле?': 'u vas yest\' shto-nibút\' dishévle',
+  'Да, вот эта стоит пятьсот рублей.': 'da vot éta stóit pit\'sót rubléy',
+  'Хорошо, я беру её.': 'jarashó ya birú yiyó',
+  'У меня нет детей.': 'u minyá net ditéy',
+  'Это моя мама.': 'éta mayá máma',
+  'Мой папа на пенсии.': 'moy pápa na pénsii',
+  'Ей тридцать лет.': 'yey trítsat\' let',
+  'Мои родители живут в деревне.': 'maí radítili zhïvút v dirévne',
+  'У вас есть дети?': 'u vas yest\' déti',
+  'Нас четверо.': 'nas chétvira',
+  'Я завтракаю дома.': 'ya záftrakayu dóma',
+  'Я обедаю с коллегами.': 'ya abédayu s kallégami',
+  'Я возвращаюсь домой в шесть.': 'ya vazvrashcháyus\' damóy f shest\'',
+  'Вечером я смотрю сериал.': 'véchiram ya smatryú siriál',
+  'Я ложусь спать поздно.': 'ya lazhús\' spat\' pózna',
+  'Который час?': 'katórïy chas',
+  'Сейчас полдень.': 'siychás póldin\'',
+  'Какой сегодня день?': 'kakóy sivódnya den\'',
+  'Сегодня понедельник.': 'sivódnya panidél\'nik',
+  'Магазин открыт в воскресенье?': 'magazín atkrḯt v vaskrisénye',
+  'Поезд отправляется в восемь десять.': 'póyest atpravlyáyetsa v vósim\' désit\'',
+  'Я опаздываю.': 'ya apázdïvayu',
+  'Я не люблю кофе.': 'ya ni lyublyú kófe',
+  'Я больше люблю чай.': 'ya ból\'she lyublyú chay',
+  'Очень вкусно!': 'óchin\' fkúsna',
+  'Мне нравится этот город.': 'mne nrávitsa état górat',
+  'Что вы любите делать?': 'shto vï lyúbite délat\'',
+  'Я тоже!': 'ya tózhe',
+  'Пойдём в кино сегодня вечером?': 'paydyóm f kinó sivódnya véchiram',
+  'Хорошая идея!': 'jaróshaya idéya',
+  'Извини, я не могу.': 'izviní ya ni magú',
+  'Завтра я буду работать.': 'záftra ya búdu rabótat\'',
+  'Где встретимся?': 'gde fstrétimsya',
+  'Во сколько?': 'va skól\'ka',
+  'Я забронирую столик.': 'ya zabraníruyu stólik',
+  'До субботы!': 'da subótï',
+  'У меня есть брат.': 'u minyá yest\' brat',
+  'сестра': 'sistrá',
+  'У меня есть сестра.': 'u minyá yest\' sistrá',
+  'дети': 'déti',
+  'У меня есть дети.': 'u minyá yest\' déti',
+  'у неё': 'u niyó',
+  'У неё есть дети.': 'u niyó yest\' déti',
+  'машина': 'mashḯna',
+  'У неё есть машина.': 'u niyó yest\' mashḯna',
+  'у нас': 'u nas',
+  'У нас есть машина.': 'u nas yest\' mashḯna',
+  'собака': 'sabáka',
+  'У нас есть собака.': 'u nas yest\' sabáka',
+  'у вас?': 'u vas',
+  'У вас есть собака?': 'u vas yest\' sabáka',
+  'У вас есть машина?': 'u vas yest\' mashḯna',
+  'Я встаю в семь.': 'ya fstayú f sem\'',
+  'ты': 'tï',
+  'Ты встаёшь в семь.': 'tï fstayósh f sem\'',
+  'в восемь': 'v vósim\'',
+  'Ты встаёшь в восемь.': 'tï fstayósh v vósim\'',
+  'мы': 'mï',
+  'Мы встаём в восемь.': 'mï fstayóm v vósim\'',
+  'завтракать': 'záftrakat\'',
+  'Мы завтракаем в восемь.': 'mï záftrakayem v vósim\'',
+  'они': 'aní',
+  'Они завтракают в восемь.': 'aní záftrakayut v vósim\'',
+  'в девять': 'v dévit\'',
+  'Они завтракают в девять.': 'aní záftrakayut v dévit\'',
+  'она': 'aná',
+  'Она завтракает в девять.': 'aná záftrakayet v dévit\'',
+  'работать': 'rabótat\'',
+  'Она работает в девять.': 'aná rabótayet v dévit\'',
+  'Я люблю музыку.': 'ya lyublyú múzïku',
+  'кино': 'kinó',
+  'Я люблю кино.': 'ya lyublyú kinó',
+  'Она любит кино.': 'aná lyúbit kinó',
+  'кофе': 'kófe',
+  'Она любит кофе.': 'aná lyúbit kófe',
+  'не': 'ni',
+  'Она не любит кофе.': 'aná ni lyúbit kófe',
+  'я': 'ya',
+  'спорт': 'sport',
+  'вы': 'vï',
+  'Вы не любите спорт.': 'vï ni lyúbite sport',
+  'да': 'da',
+  'Вы любите спорт.': 'vï lyúbite sport',
+  'Я люблю кофе.': 'ya lyublyú kófe',
+  'Он работает дома.': 'on rabótayet dóma',
+  'Он работал дома.': 'on rabótal dóma',
+  'Я работаю завтра.': 'ya rabótayu záftra',
+  'Я буду работать завтра.': 'ya búdu rabótat\' záftra',
+  'Вы любите музыку.': 'vï lyúbite múzïku',
+  'Вы любите музыку?': 'vï lyúbite múzïku',
+  'Она живёт в Москве.': 'aná zhïvyót v maskvé',
+  'Она не живёт в Москве.': 'aná ni zhïvyót v maskvé',
+  'Мы обедаем с коллегами.': 'mï abédayem s kallégami',
+  'Мы обедали с коллегами.': 'mï abédali s kallégami',
+  'Мы смотрим сериал.': 'mï smótrim siriál',
+  'Мы будем смотреть сериал.': 'mï búdim smatrét\' siriál',
+  'Магазин открыт в воскресенье.': 'magazín atkrḯt v vaskrisénye',
+  'Они говорят по-английски.': 'aní gavaryát pa-anglíyski',
+  'Они не говорят по-английски.': 'aní ni gavaryát pa-anglíyski',
+  'Она встаёт в семь.': 'aná fstayót f sem\'',
+  'Она вставала в семь.': 'aná fstavála f sem\'',
+  'Она готовит ужин.': 'aná gatóvit úzhïn',
+  'Она будет готовить ужин.': 'aná búdit gatóvit\' úzhïn',
+  'Ты идёшь в кино.': 'tï idyósh f kinó',
+  'Ты идёшь в кино?': 'tï idyósh f kinó',
+  'Мой брат живёт здесь.': 'moy brat zhïvyót zdes\'',
+  'Мой брат не живёт здесь.': 'moy brat ni zhïvyót zdes\'',
+  'Они смотрят фильм.': 'aní smótrit fil\'m',
+  'Они смотрели фильм.': 'aní smatréli fil\'m',
+  'Я читаю книгу.': 'ya chitáyu knígu',
+  'Я буду читать книгу.': 'ya búdu chitát\' knígu',
+  'Сегодня понедельник?': 'sivódnya panidél\'nik',
+  'У меня есть брат': 'u minyá yest\' brat',
+  'и сестра.': 'i sistrá',
+  'Я еду': 'ya yédu',
+  'на работу': 'na rabótu',
+  'на автобусе.': 'na aftóbuse',
+  'Пойдём': 'paydyóm',
+  'в кино': 'f kinó',
+  'сегодня вечером?': 'sivódnya véchiram',
+  'Я встаю': 'ya fstayú',
+  'в семь часов.': 'f sem\' chisóf',
+  'Поезд отправляется': 'póyest atpravlyáyetsa',
+  'в восемь десять.': 'v vósim\' désit\'',
+  'Очень вкусно, спасибо!': 'óchin\' fkúsna spasíba',
+  'Пойдём в кино сегодня?': 'paydyóm f kinó sivódnya',
+  'У вас есть братья и сёстры?': 'u vas yest\' brátya i syóstrï',
+  'Да, у меня есть брат и сестра.': 'da u minyá yest\' brat i sistrá',
+  'Сколько им лет?': 'skól\'ka im let',
+  'Брату двадцать лет, а сестре тридцать.': 'brátu dvátsat\' let a sistré trítsat\'',
+  'Они живут с вами?': 'aní zhïvút s vámi',
+  'Нет, они живут в другом городе.': 'net aní zhïvút v drugóm górade',
+  'А у меня трое детей!': 'a u minyá tróye ditéy',
+  'Как здорово! Как их зовут?': 'kak zdórava kak ij zavút',
+  'Добрый вечер! Сколько вас?': 'dóbrïy véchir skól\'ka vas',
+  'Пожалуйста. Что будете пить?': 'pazhálusta shto búdite pit\'',
+  'А что будете есть? Курицы, к сожалению, нет.': 'a shto búdite yest\' kúritsï k sazhaléniyu net',
+  'Тогда мне рыбу, пожалуйста.': 'tagdá mne rḯbu pazhálusta',
+  'Всё вкусно?': 'fsyo fkúsna',
+  'Очень вкусно! Счёт, пожалуйста.': 'óchin\' fkúsna shchot pazhálusta',
+  'Привет! Пойдём сегодня в кино?': 'privét paydyóm sivódnya f kinó',
+  'Извини, я не могу. Я сегодня работаю.': 'izviní ya ni magú ya sivódnya rabótayu',
+  'Жаль. А в субботу?': 'zhal\' a f subótu',
+  'В субботу могу! Во сколько?': 'f subótu magú va skól\'ka',
+  'В восемь?': 'v vósim\'',
+  'Хорошо. Где встретимся?': 'jarashó gde fstrétimsya',
+  'У кинотеатра.': 'u kinatiátra',
+  'Отлично! До субботы!': 'atlíchna da subótï',
+  'Ты любишь музыку?': 'tï lyúbish múzïku',
+  'Да, я очень люблю музыку.': 'da ya óchin\' lyublyú múzïku',
+  'А спорт?': 'a sport',
+  'Нет, я не люблю спорт. Я больше люблю кино.': 'net ya ni lyublyú sport ya ból\'she lyublyú kinó',
+  'А я обожаю готовить.': 'a ya abazháyu gatóvit\'',
+  'Я тоже! Что ты готовишь?': 'ya tózhe shto tï gatóvish',
+  'Торты. Ты любишь шоколад?': 'tórtï tï lyúbish shakalát',
+  'Да, я обожаю шоколад!': 'da ya abazháyu shakalát',
+  'Здравствуйте! Сколько стоят помидоры?': 'zdrástvuyte skól\'ka stóyat pamidórï',
+  'Восемьдесят рублей за килограмм.': 'vósim\'disit rubléy za kilagrám',
+  'Дайте, пожалуйста, два килограмма.': 'dáyte pazhálusta dva kilagráma',
+  'Что-нибудь ещё?': 'shto-nibút\' yishchó',
+  'Да, полкило сыра и бутылку молока.': 'da palkiló sḯra i butḯlku malaká',
+  'С вас двести сорок рублей.': 's vas dvésti sórak rubléy',
+  'Добрый вечер! У вас есть свободный столик?': 'dóbrïy véchir u vas yest\' svabódnïy stólik',
+  'Да, садитесь, пожалуйста, у окна.': 'da sadítis\' pazhálusta u akná',
+  'Что вы нам посоветуете?': 'shto vï nam pasavétuyete',
+  'Сегодня очень вкусный борщ.': 'sivódnya óchin\' fkúsnïy borshch',
+  'Тогда борщ и котлету с картошкой, пожалуйста.': 'tagdá borshch i katlétu s kartóshkay pazhálusta',
+  'Чай без сахара, пожалуйста.': 'chay bis sájara pazhálusta',
+  'Извините, как проехать до площади Революции?': 'izviníte kak prayéjat\' da plóshchadi rivalyútsïi',
+  'Вам нужно сесть на метро и проехать три остановки.': 'vam núzhna sest\' na mitró i prayéjat\' tri astanófki',
+  'А где ближайшая станция?': 'a gde blizháyshaya stántsïya',
+  'Вон там, налево от аптеки.': 'von tam naléva at aptéki',
+  'Спасибо! А сколько стоит билет?': 'spasíba a skól\'ka stóit bilét',
+  'Пятьдесят рублей. Можно платить картой.': 'pid\'disyát rubléy mózhna platít\' kártay',
+  'У меня болит голова уже два дня.': 'u minyá balít galavá uzhé dva dnya',
+  'У вас есть температура?': 'u vas yest\' timpiratúra',
+  'Нет, но я плохо спал.': 'net no ya plója spal',
+  'Принимайте эти таблетки после еды.': 'prinimáyte éti tablétki pósle yidḯ',
+  'Сколько раз в день?': 'skól\'ka ras v den\'',
+  'Два раза в день: утром и вечером.': 'dva ráza v den\' útram i véchiram',
+  'Какой сегодня холодный ветер!': 'kakóy sivódnya jalódnïy vétir',
+  'Да, вчера было теплее.': 'da fchirá bḯla tipléye',
+  'Говорят, завтра будет дождь.': 'gavaryát záftra búdit dosht\'',
+  'Тогда мы не поедем на дачу.': 'tagdá mï ni payédim na dáchu',
+  'Возьми зонт на всякий случай.': 'vaz\'mí zont na fsyákiy slúchay',
+  'А в субботу будет солнечно.': 'a f subótu búdit sólnishna',
+  'В субботу мы ходили в парк.': 'f subótu mï jadíli f park',
+  'Погода была прекрасная.': 'pagóda bïlá prikrásnaya',
+  'Потом мы обедали в маленьком кафе.': 'patóm mï abédali v málin\'kam kafé',
+  'А в воскресенье мы весь день отдыхали.': 'a v vaskrisénye mï ves\' den\' addïjáli',
+  'Мы читали книги и слушали музыку.': 'mï chitáli knígi i slúshali múzïku',
+  'Вечером к нам приходили друзья.': 'véchiram k nam prijadíli druzyá',
+  'Куда вы поедете в отпуск?': 'kudá vï payédite v ótpusk',
+  'Мы поедем на море, в Сочи.': 'mï payédim na móre f sóchi',
+  'Сколько времени вы будете там?': 'skól\'ka vrémini vï búdite tam',
+  'Две недели. Мы будем плавать и гулять.': 'dve nidéli mï búdim plávat\' i gulyát\'',
+  'А где вы будете жить?': 'a gde vï búdite zhït\'',
+  'В небольшой гостинице у моря.': 'v nibal\'shóy gastínitse u mórya',
+  'Я живу в небольшой квартире.': 'ya zhïvú v nibal\'shóy kvartíre',
+  'В квартире две комнаты и кухня.': 'f kvartíre dve kómnatï i kújnya',
+  'Окна выходят во двор.': 'ókna vïjódit va dvor',
+  'Здесь очень тихо, хотя центр города рядом.': 'zdes\' óchin\' tíja jatyá tsentr górada ryádam',
+  'Рядом есть метро и магазин.': 'ryádam yest\' mitró i magazín',
+  'Мне очень нравится эта квартира.': 'mne óchin\' nrávitsa éta kvartíra',
+  'Здравствуйте! Один билет до Санкт-Петербурга на завтра.': 'zdrástvuyte adín bilét da sankt-pitirbúrga na záftra',
+  'В какое время?': 'f kakóye vrémya',
+  'Лучше утром.': 'lúchshe útram',
+  'Есть поезд в восемь утра и в одиннадцать.': 'yest\' póyest v vósim\' utrá i v adínnatsat\'',
+  'Дайте, пожалуйста, в восемь.': 'dáyte pazhálusta v vósim\'',
+  'С вас тысяча двести рублей.': 's vas tḯsicha dvésti rubléy',
+  'Алло! Это Маша?': 'alló éta másha',
+  'Да, это я. Привет, Алекс!': 'da éta ya privét aléks',
+  'Ты сегодня свободна вечером?': 'tï sivódnya svabódna véchiram',
+  'К сожалению, нет, я занята.': 'k sazhaléniyu net ya zanitá',
+  'А завтра? Можем встретиться после работы.': 'a záftra mózhem fstrétitsa pósle rabótï',
+  'Хорошо, я позвоню тебе завтра.': 'jarashó ya pazvanyú tibé záftra',
+  'Кем вы работаете?': 'kem vï rabótayete',
+  'Я инженер. Я работаю в небольшой компании.': 'ya inzhïnér ya rabótayu v nibal\'shóy kampánii',
+  'Вам нравится ваша работа?': 'vam nrávitsa vásha rabóta',
+  'Да, но иногда много работы.': 'da no inagdá mnóga rabótï',
+  'Во сколько вы начинаете?': 'va skól\'ka vï nachináyete',
+  'В девять, а заканчиваю в шесть.': 'v dévit\' a zakánchivayu f shest\'',
+  'Извините, где можно обменять деньги?': 'izviníte gde mózhna abminyát\' dén\'gi',
+  'В банке на углу. Он открыт до шести часов.': 'v bánke na uglú on atkrḯt da shïstí chisóf',
+  'Какой сегодня курс евро?': 'kakóy sivódnya kurs yévro',
+  'Девяносто рублей за евро.': 'divinósta rubléy za yévro',
+  'Мне нужно обменять сто евро.': 'mne núzhna abminyát\' sto yévro',
+  'Покажите, пожалуйста, паспорт.': 'pakazhḯte pazhálusta páspart',
+  'Я хочу кофе.': 'ya jachú kófe',
+  'Ты хочешь кофе.': 'tï jóchish kófe',
+  'Ты хочешь чай.': 'tï jóchish chay',
+  'Мы хотим чай.': 'mï jatím chay',
+  'обедать': 'abédat\'',
+  'Мы хотим обедать.': 'mï jatím abédat\'',
+  'Они хотят обедать.': 'aní jatyát abédat\'',
+  'отдыхать': 'addïját\'',
+  'Они хотят отдыхать.': 'aní jatyát addïját\'',
+  'Она хочет отдыхать.': 'aná jóchit addïját\'',
+  'Вы хотите отдыхать.': 'vï jatíte addïját\'',
+  'Вчера он ходил в кино.': 'fchirá on jadíl f kinó',
+  'Вчера она ходила в кино.': 'fchirá aná jadíla f kinó',
+  'Вчера мы ходили в кино.': 'fchirá mï jadíli f kinó',
+  'в театр': 'f tiátr',
+  'Вчера мы ходили в театр.': 'fchirá mï jadíli f tiátr',
+  'он': 'on',
+  'Вчера он ходил в театр.': 'fchirá on jadíl f tiátr',
+  'в парк': 'f park',
+  'Вчера он ходил в парк.': 'fchirá on jadíl f park',
+  'Вчера они ходили в парк.': 'fchirá aní jadíli f park',
+  'Вчера они ходили на работу.': 'fchirá aní jadíli na rabótu',
+  'Вчера она ходила на работу.': 'fchirá aná jadíla na rabótu',
+  'У меня нет времени.': 'u minyá net vrémini',
+  'денег': 'dénik',
+  'У меня нет денег.': 'u minyá net dénik',
+  'у него': 'u nivó',
+  'У него нет денег.': 'u nivó net dénik',
+  'машины': 'mashḯnï',
+  'У него нет машины.': 'u nivó net mashḯnï',
+  'У нас нет машины.': 'u nas net mashḯnï',
+  'билетов': 'bilétaf',
+  'У нас нет билетов.': 'u nas net bilétaf',
+  'у них': 'u nij',
+  'У них нет билетов.': 'u nij net bilétaf',
+  'вопросов': 'vaprósaf',
+  'У них нет вопросов.': 'u nij net vaprósaf',
+  'у меня': 'u minyá',
+  'У меня нет вопросов.': 'u minyá net vaprósaf',
+  'Я живу в Москве.': 'ya zhïvú v maskvé',
+  'Мы живём в Москве.': 'mï zhïvyóm v maskvé',
+  'Мадрид': 'madrít',
+  'Мы живём в Мадриде.': 'mï zhïvyóm v madríde',
+  'Он живёт в Мадриде.': 'on zhïvyót v madríde',
+  'Лондон': 'lóndan',
+  'Он живёт в Лондоне.': 'on zhïvyót v lóndane',
+  'Они живут в Лондоне.': 'aní zhïvút v lóndane',
+  'Париж': 'parísh',
+  'Они живут в Париже.': 'aní zhïvút f parízhe',
+  'Ты живёшь в Париже.': 'tï zhïvyósh f parízhe',
+  'Берлин': 'birlín',
+  'Ты живёшь в Берлине.': 'tï zhïvyósh v birlíne',
+  'Здесь есть вода.': 'zdes\' yest\' vadá',
+  'Здесь нет воды.': 'zdes\' net vadḯ',
+  'Он делает уроки.': 'on délayet uróki',
+  'Он будет делать уроки.': 'on búdit délat\' uróki',
+  'Мы едим в ресторане.': 'mï yidím v ristaráne',
+  'Мы ели в ресторане.': 'mï yéli v ristaráne',
+  'Я знаю Анну.': 'ya znáyu ánnu',
+  'Я знаю её.': 'ya znáyu yiyó',
+  'Откройте окно.': 'atkróyte aknó',
+  'Не могли бы вы открыть окно?': 'ni maglí bï vï atkrḯt\' aknó',
+  'Мне нравится кофе.': 'mne nrávitsa kófe',
+  'У меня есть время.': 'u minyá yest\' vrémya',
+  'Мы отдыхаем на море.': 'mï addïjáyem na móre',
+  'Мы будем отдыхать на море.': 'mï búdim addïját\' na móre',
+  'Она пишет письмо.': 'aná píshet pis\'mó',
+  'Она писала письмо.': 'aná pisála pis\'mó',
+  'Я вижу Олега.': 'ya vízhu aléga',
+  'Я вижу его.': 'ya vízhu yivó',
+  'Повторите.': 'paftaríte',
+  'Не могли бы вы повторить?': 'ni maglí bï vï paftarít\'',
+  'Он любит этот фильм.': 'on lyúbit état fil\'m',
+  'Ему нравится этот фильм.': 'yimú nrávitsa état fil\'m',
+  'В номере есть окно.': 'v nómire yest\' aknó',
+  'В номере нет окна.': 'v nómire net akná',
+  'Она изучает русский.': 'aná izucháyet rúskiy',
+  'Она будет изучать русский.': 'aná búdit izuchát\' rúskiy',
+  'Он идёт домой.': 'on idyót damóy',
+  'Он шёл домой.': 'on shol damóy',
+  'Мы любим родителей.': 'mï lyúbim radítiley',
+  'Мы любим их.': 'mï lyúbim ij',
+  'Дайте меню.': 'dáyte minyú',
+  'Не могли бы вы дать меню?': 'ni maglí bï vï dat\' minyú',
+  'Они любят город.': 'aní lyúbit górat',
+  'Им нравится город.': 'im nrávitsa górat',
+  'У него есть деньги.': 'u nivó yest\' dén\'gi',
+  'Я готовлю ужин.': 'ya gatóvlyu úzhïn',
+  'Я буду готовить ужин.': 'ya búdu gatóvit\' úzhïn',
+  'Они читают газету.': 'aní chitáyut gazétu',
+  'Они читали газету.': 'aní chitáli gazétu',
+  'Я звоню Ивану.': 'ya zvanyú ivánu',
+  'Я звоню ему.': 'ya zvanyú yimú',
+  'Говорите медленнее.': 'gavaríte médlinniye',
+  'Не могли бы вы говорить медленнее?': 'ni maglí bï vï gavarít\' médlinniye',
+  'Мы любим музыку.': 'mï lyúbim múzïku',
+  'Нам нравится музыка.': 'nam nrávitsa múzïka',
+  'Я хочу есть.': 'ya jachú yest\'',
+  'Мне двадцать лет.': 'mne dvátsat\' let',
+  'Откуда ты?': 'atkúda tï',
+  'Холодно.': 'jóladna',
+  'Меня зовут Ана.': 'minyá zavút ána',
+  'Сколько стоят помидоры?': 'skól\'ka stóyat pamidórï',
+  'Здесь много людей.': 'zdes\' mnóga lyudéy',
+  'У меня болит голова.': 'u minyá balít galavá',
+  'Я спешу.': 'ya spishú',
+  'Я устал.': 'ya ustál',
+  'Я позвоню Павлу.': 'ya pazvanyú pávlu',
+  'Повторите, пожалуйста.': 'paftaríte pazhálusta',
+  'До завтра.': 'da záftra',
+  'Я хочу пить.': 'ya jachú pit\'',
+  'Вчера мы смотрели фильм.': 'fchirá mï smatréli fil\'m',
+  'Какая сегодня погода?': 'kakáya sivódnya pagóda',
+  'Мне, пожалуйста, килограмм помидоров.': 'mne pazhálusta kilagrám pamidóraf',
+  'Моя сестра — врач.': 'mayá sistrá vrach',
+  'Мне всё равно.': 'mne fsyo ravnó',
+  'Ничего страшного.': 'nichivó stráshnava',
+  'Рассчитывай на меня.': 'rashchítïvay na minyá',
+  'Жарко.': 'zhárka',
+  'Не могли бы вы': 'ni maglí bï vï',
+  'сказать мне,': 'skazát\' mne',
+  'где ближайшая станция метро?': 'gde blizháyshaya stántsïya mitró',
+  'Я хочу': 'ya jachú',
+  'обменять деньги': 'abminyát\' dén\'gi',
+  'перед отъездом.': 'périt atyézdam',
+  'В воскресенье': 'v vaskrisénye',
+  'я поеду': 'ya payédu',
+  'к бабушке и дедушке.': 'g bábushke i dédushke',
+  'Мы ужинали': 'mï úzhïnali',
+  'в маленьком ресторане': 'v málin\'kam ristaráne',
+  'на берегу реки.': 'na birigú rikí',
+  'Скажите, пожалуйста,': 'skazhḯte pazhálusta',
+  'есть ли здесь': 'yest\' li zdes\'',
+  'поблизости аптека?': 'pablizósti aptéka',
+  'Она встаёт рано каждое утро.': 'aná fstayót rána kázhdaye útra',
+  'На столе лежат книги.': 'na stalé lizhát knígi',
+  'Я не знаю, где мои ключи.': 'ya ni znáyu gde maí klyuchí',
+  'Мы провели весь день на пляже.': 'mï pravilí ves\' den\' na plyázhe',
+  'Ему не нравится новая работа.': 'yimú ni nrávitsa nóvaya rabóta',
+  'Как называется эта улица?': 'kak nazïváyetsa éta úlitsa',
+  'Они купили маленький дом.': 'aní kupíli málin\'kiy dom',
+  'У меня запись к стоматологу.': 'u minyá zápis\' k stamatólagu',
+  'Здесь слишком шумно.': 'zdes\' slíshkam shúmna',
+  'Здравствуйте! Что вам?': 'zdrástvuyte shto vam',
+  'Здравствуйте! Мне килограмм яблок, пожалуйста.': 'zdrástvuyte mne kilagrám yáblak pazhálusta',
+  'Пожалуйста. А ещё?': 'pazhálusta a yishchó',
+  'Ещё кусок сыра, только не очень острого.': 'yishchó kusók sḯra tól\'ka ni óchin\' óstrava',
+  'Хотите попробовать этот?': 'jatíte papróbavat\' état',
+  'Да, с удовольствием. Ой, как вкусно!': 'da s udavól\'stviyem oy kak fkúsna',
+  'Сколько вам положить?': 'skól\'ka vam palazhḯt\'',
+  'Примерно двести граммов, пожалуйста.': 'primérna dvésti grámaf pazhálusta',
+  'С вас пятьсот рублей. Карты у нас не принимают.': 's vas pit\'sót rubléy kártï u nas ni prinimáyut',
+  'У меня нет наличных. Где здесь банкомат?': 'u minyá net nalíchnïj gde zdes\' bankamát',
+  'Добрый вечер! Вы заказали столик?': 'dóbrïy véchir vï zakazáli stólik',
+  'Добрый вечер. Нет. У вас есть столик на двоих?': 'dóbrïy véchir net u vas yest\' stólik na dvaíj',
+  'Да, пойдёмте. Что будете пить?': 'da paydyómte shto búdite pit\'',
+  'Графин воды и бокал красного вина, пожалуйста.': 'grafín vadḯ i bakál krásnava viná pazhálusta',
+  'Вы выбрали?': 'vï vḯbrali',
+  'Я не ем мясо. Что вы посоветуете?': 'ya ni yem myása shto vï pasavétuyete',
+  'Овощной пирог — наше фирменное блюдо.': 'avashchnóy pirók náshe fírminnaye blyúda',
+  'Хорошо, возьму его. А в нём есть сыр?': 'jarashó vaz\'mú yivó a v nyom yest\' sïr',
+  'Немного. Всё было вкусно?': 'nimnóga fsyo bḯla fkúsna',
+  'Да, было очень вкусно. Счёт, пожалуйста.': 'da bḯla óchin\' fkúsna shchot pazhálusta',
+  'Добрый вечер! Чем могу помочь?': 'dóbrïy véchir chem magú pamóch',
+  'Добрый вечер, у меня бронь на фамилию Мартин.': 'dóbrïy véchir u minyá bron\' na famíliyu martín',
+  'Так… на две ночи, да?': 'tak na dve nóchi da',
+  'Нет, на три ночи.': 'net na tri nóchi',
+  'Да, извините. Вот ваш ключ. Что-нибудь ещё?': 'da izviníte vot vash klyuch shto-nibút\' yishchó',
+  'Да. Во сколько у вас завтрак?': 'da va skól\'ka u vas záftrak',
+  'С семи до десяти часов, на втором этаже.': 's simí da disití chisóf na ftaróm etazhé',
+  'Спасибо. А какой пароль от вай-фая?': 'spasíba a kakóy paról\' at vay-fáya',
+  'Он на карточке. Всё в номере в порядке?': 'on na kártachke fsyo v nómire f paryátke',
+  'Нет, душ не работает. Не мог бы кто-нибудь прийти?': 'net dush ni rabótayet ni mok bï kto-nibút\' priytí',
+  'Добрый день, садитесь. Что у вас болит?': 'dóbrïy den\' sadítis\' shto u vas balít',
+  'У меня болит горло, и я кашляю.': 'u minyá balít górla i ya káshliyu',
+  'С каких пор?': 's kakíj por',
+  'Уже три дня.': 'uzhé tri dnya',
+  'Температура была?': 'timpiratúra bïlá',
+  'Вчера вечером была, а сегодня нет.': 'fchirá véchiram bïlá a sivódnya net',
+  'Вы принимаете какие-нибудь лекарства?': 'vï prinimáyete kakíye-nibút\' likárstva',
+  'Только обезболивающее. У меня нет аллергии.': 'tól\'ka abizbólivayushchiye u minyá net allirgíi',
+  'Отдыхайте и пейте много воды.': 'addïjáyte i péyte mnóga vadḯ',
+  'Хорошо. Можно завтра пойти на работу?': 'jarashó mózhna záftra paytí na rabótu',
+  'Здравствуйте, слушаю вас.': 'zdrástvuyte slúshayu vas',
+  'Здравствуйте, один билет до Санкт-Петербурга на завтра, пожалуйста.': 'zdrástvuyte adín bilét da sankt-pitirbúrga na záftra pazhálusta',
+  'В одну сторону или туда и обратно?': 'v adnú stóranu íli tudá i abrátna',
+  'Туда и обратно. Возвращаюсь в воскресенье.': 'tudá i abrátna vazvrashcháyus\' v vaskrisénye',
+  'Есть поезд в восемь утра и другой в полдень.': 'yest\' póyest v vósim\' utrá i drugóy f póldin\'',
+  'Мне лучше в полдень. Это прямой поезд?': 'mne lúchshe f póldin\' éta primóy póyest',
+  'Нет, с пересадкой в Москве.': 'net s pirisátkay v maskvé',
+  'Сколько времени на пересадку?': 'skól\'ka vrémini na pirisátku',
+  'Сорок минут. У вас есть карта скидки?': 'sórak minút u vas yest\' kárta skítki',
+  'Нет. Сколько стоит билет? И с какой платформы отходит поезд?': 'net skól\'ka stóit bilét i s kakóy platfórmï atjódit póyest',
+  'Не могли бы вы сказать мне, где ближайшая станция метро?': 'ni maglí bï vï skazát\' mne gde blizháyshaya stántsïya mitró',
+  'Я хочу обменять деньги перед отъездом.': 'ya jachú abminyát\' dén\'gi périt atyézdam',
+  'В воскресенье я поеду к бабушке и дедушке.': 'v vaskrisénye ya payédu g bábushke i dédushke',
+  'Мы ужинали в маленьком ресторане на берегу реки.': 'mï úzhïnali v málin\'kam ristaráne na birigú rikí',
+  'Скажите, пожалуйста, есть ли здесь поблизости аптека?': 'skazhḯte pazhálusta yest\' li zdes\' pablizósti aptéka',
+  'бор': 'bor',
+  'вор': 'vor',
+  'пишу': 'pishú',
+  'пищу': 'pishchú',
+  'был': 'bïl',
+  'бил': 'bil',
+  'коза': 'kazá',
+  'коса': 'kasá',
+  'жар': 'zhar',
+  'шар': 'shar',
+  'мат': 'mat',
+  'мать': 'mat\'',
+  'угол': 'úgal',
+  'уголь': 'úgal\'',
+  'цвет': 'tsvet',
+  'свет': 'svet',
+  'все': 'fse',
+  'всё': 'fsyo',
+  'лук': 'luk',
+  'люк': 'lyuk',
+  'кот': 'kot',
+  'мама': 'máma',
+  'осень': 'ósin\'',
+  'такси': 'taksí',
+  'вода': 'vadá',
+  'нет': 'net',
+  'река': 'riká',
+  'утро': 'útra',
+  'банан': 'banán',
+  'город': 'górat',
+  'дом': 'dom',
+  'лето': 'léta',
+  'парк': 'park',
+  'фото': 'fóto',
+  'зима': 'zimá',
+  'евро': 'yévro',
+  'ёлка': 'yólka',
+  'игра': 'igrá',
+  'йогурт': 'yógurt',
+  'сын': 'sïn',
+  'это': 'éta',
+  'юг': 'yuk',
+  'яблоко': 'yáblaka',
+  'жена': 'zhïná',
+  'цена': 'tsïná',
+  'час': 'chas',
+  'школа': 'shkóla',
+  'день': 'den\'',
+  'подъезд': 'padyést'
+};
+
+// Language gym engine, inlined after the gym's lab.js, which holds only TARGET and the content constants.
+// Optional constants turn features on: PHRASES (first phrases), LETTERS (letters and sounds), TR (transcription).
+const L = document.documentElement.lang;
+const SET_SIZE = 8; // steps per drill set; review cards store the flat index, so it can never change
+const PACKS = typeof PHRASES === 'undefined' ? null : PHRASES;
+const LETTER_GROUPS = typeof LETTERS === 'undefined' ? null : LETTERS;
+const READINGS = typeof TR === 'undefined' ? null : TR;
+const FROM_ZERO = TARGET.levels[0] === 'A0';
+
+// ---------- Persistent state ----------
+const KEY = TARGET.storageKey;
+const S = Object.assign({ level: TARGET.start || TARGET.levels[0], voice: '', rate: FROM_ZERO ? 0.8 : 0.9, pace: FROM_ZERO ? 1.5 : 1, log: {}, cards: {}, pos: {}, done: {}, tr: {} }, (() => {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+})());
+if (!TARGET.levels.includes(S.level)) S.level = TARGET.start || TARGET.levels[0];
+if (!S.tr || typeof S.tr !== 'object') S.tr = {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const dayKey = (offset = 0) => {
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const today = () => S.log[dayKey()] = S.log[dayKey()] || { sec: 0, reps: 0 };
+// Remembers where the user left off, per exercise and level, so sessions do not restart at item 0.
+const getPos = (kind, total) => (S.pos[kind + S.level] || 0) % total;
+const setPos = (kind, n) => { S.pos[kind + S.level] = n; save(); };
+const addRep = () => { today().reps++; save(); renderProgress(); };
+
+// ---------- Transcription: shown under the target text, never sent to the voice ----------
+// Visible by default in A0 and hidden from A1 on; the choice is saved per level.
+const trOn = () => S.tr[S.level] === undefined ? S.level === 'A0' : !!S.tr[S.level];
+const rom = s => (READINGS && READINGS[s]) || '';
+const romHtml = s => rom(s) ? `<span class="rom" translate="no">${esc(rom(s))}</span>` : '';
+// The slides only have these placeholders when the gym has transcription.
+const setRom = (id, text) => { if (READINGS) $(id).textContent = text; };
+function applyTr() {
+  document.body.classList.toggle('tr-off', !trOn());
+  document.querySelectorAll('[data-trtoggle]').forEach(b => { b.textContent = trOn() ? T.trHide : T.trShow; b.setAttribute('aria-pressed', trOn()); });
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-trtoggle]')) return;
+  S.tr[S.level] = !trOn(); save(); applyTr();
+});
+
+// ---------- Speech ----------
+const synth = window.speechSynthesis;
+let voices = [], utterance = null;
+const currentVoice = () => voices.find(v => v.voiceURI === S.voice) || voices[0];
+function loadVoices() {
+  const score = v => (/natural/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (TARGET.preferred.test(v.lang) ? 1 : 0);
+  voices = synth ? synth.getVoices().filter(v => v.lang.toLowerCase().split(/[-_]/)[0] === TARGET.code).sort((a, b) => score(b) - score(a)) : [];
+  if (voices.length) document.body.classList.remove('no-voice');
+  $('voice').innerHTML = voices.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('') || `<option>${T.noVoice}</option>`;
+  if (voices.length) $('voice').value = currentVoice().voiceURI;
+}
+const wordCount = s => s.split(/\s+/).length;
+const estimate = (text, rate) => (wordCount(text) * 380 + 300) / rate;
+function speak(text, rate, onWord) {
+  return new Promise(resolve => {
+    const voice = currentVoice(), ms = estimate(text, rate);
+    if (!voice) { setTimeout(resolve, ms); return; }
+    // Module-level reference: Chrome may garbage-collect the utterance and never fire onend.
+    const u = utterance = new SpeechSynthesisUtterance(text);
+    u.voice = voice; u.lang = voice.lang; u.rate = rate;
+    const guard = setTimeout(resolve, ms * 3 + 4000);
+    u.onend = u.onerror = () => { clearTimeout(guard); resolve(); };
+    u.onboundary = e => { if (onWord && e.name !== 'sentence') onWord(e.charIndex); };
+    synth.speak(u);
+  });
+}
+
+// ---------- Cancellable jobs: only one exercise sounds at a time ----------
+const STOP = {};
+let jobId = 0, cleanup = null;
+function stopAll() {
+  jobId++;
+  if (synth) synth.cancel();
+  document.querySelectorAll('audio').forEach(a => a.pause());
+  const c = cleanup; cleanup = null;
+  if (c) c();
+}
+async function job(fn, onEnd) {
+  stopAll();
+  const id = jobId;
+  cleanup = onEnd || null;
+  const guard = p => p.then(v => { if (id !== jobId) throw STOP; return v; });
+  const ctx = {
+    wait: ms => guard(new Promise(r => setTimeout(r, ms))),
+    until: p => guard(p),
+    say: (text, rate = S.rate, onWord) => guard(speak(text, rate, pos => { if (id === jobId && onWord) onWord(pos); }))
+  };
+  try {
+    await ctx.wait(80); // Chrome drops speak() right after cancel()
+    await fn(ctx);
+    if (id === jobId) stopAll();
+  } catch (e) { if (e !== STOP) throw e; }
+}
+const recorders = [];
+const baseShow = show;
+show = n => { stopAll(); recorders.forEach(r => r.stop()); baseShow(n); };
+
+// ---------- Recorder ----------
+// model() returns an array of sentences: long single utterances get cut off in Chrome.
+function createRecorder(id, model) {
+  const root = $(id);
+  root.classList.add('rec');
+  root.innerHTML = `<button class="btn ghost" data-r>${T.rec}</button><audio controls hidden></audio><button class="btn ghost" data-c hidden>${T.compare}</button><span class="small" aria-live="polite"></span>`;
+  const btn = root.querySelector('[data-r]'), cmp = root.querySelector('[data-c]'), audio = root.querySelector('audio'), msg = root.querySelector('span');
+  let mr = null, url = null, opening = false, cancelled = false, discard = false;
+  const stop = () => { if (opening) cancelled = true; if (mr && mr.state !== 'inactive') mr.stop(); };
+  btn.onclick = async () => {
+    if (mr || opening) { stop(); return; }
+    msg.textContent = '';
+    opening = true; cancelled = discard = false;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      opening = false;
+      if (cancelled) { stream.getTracks().forEach(t => t.stop()); return; }
+      const chunks = [];
+      mr = new MediaRecorder(stream);
+      mr.ondataavailable = e => chunks.push(e.data);
+      mr.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        btn.classList.remove('live');
+        const type = mr.mimeType;
+        mr = null;
+        if (discard) { btn.textContent = T.rec; return; }
+        if (url) URL.revokeObjectURL(url);
+        audio.src = url = URL.createObjectURL(new Blob(chunks, { type }));
+        audio.hidden = cmp.hidden = false;
+        btn.textContent = T.recAgain;
+      };
+      mr.start();
+      btn.textContent = T.recStop; btn.classList.add('live');
+    } catch (e) { opening = false; mr = null; msg.textContent = T.micError; }
+  };
+  cmp.onclick = () => job(async ({ say, until }) => {
+    for (const s of model()) await say(s);
+    audio.currentTime = 0;
+    await until(new Promise(r => { audio.onended = r; audio.play().catch(r); }));
+  });
+  const reset = () => { discard = true; stop(); audio.pause(); audio.hidden = cmp.hidden = true; btn.textContent = T.rec; msg.textContent = ''; };
+  const api = { stop, reset };
+  recorders.push(api);
+  return api;
+}
+
+// ---------- Setup ----------
+const onLevel = [];
+function segmented(id, options, value, onPick) {
+  const root = $(id);
+  root.classList.add('seg');
+  root.innerHTML = options.map(([v, label]) => `<button class="btn ghost" data-v="${v}">${label}</button>`).join('');
+  const paint = v => root.querySelectorAll('button').forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
+  root.onclick = e => { const b = e.target.closest('button'); if (b) { paint(b.dataset.v); onPick(b.dataset.v); } };
+  paint(value);
+}
+segmented('level', TARGET.levels.map(lv => [lv, lv]), S.level, v => {
+  S.level = v; save(); stopAll(); $('levelNote').textContent = T.levels[v]; onLevel.forEach(f => f());
+});
+$('levelNote').textContent = T.levels[S.level];
+segmented('pace', [[1.5, T.paces[0]], [1, T.paces[1]], [0.7, T.paces[2]]], S.pace, v => { S.pace = +v; save(); });
+$('voice').onchange = () => { S.voice = $('voice').value; save(); };
+const paintRate = () => { $('rateOut').textContent = S.rate.toFixed(2) + '×'; };
+$('rate').value = S.rate; paintRate();
+$('rate').oninput = () => { S.rate = +$('rate').value; paintRate(); save(); };
+const SAMPLE = TARGET.sample;
+$('testVoice').onclick = () => job(({ say }) => say(SAMPLE));
+createRecorder('recTest', () => [SAMPLE]);
+document.querySelectorAll('[data-ex]').forEach(s => s.querySelector('.inner').insertAdjacentHTML('afterbegin', `<div class="card warm novoice">${T.noVoiceHelp}</div>${READINGS ? '<button class="btn ghost trbtn" data-trtoggle></button>' : ''}`));
+applyTr();
+onLevel.push(applyTr);
+loadVoices();
+if (synth && synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices);
+setTimeout(() => { if (!voices.length) document.body.classList.add('no-voice'); }, 1500);
+
+// ---------- Shadowing ----------
+(() => {
+  let pass = 0, playing = false;
+  const lines = () => [...$('shText').children];
+  const current = () => getPos('shadow', PASSAGES[S.level].length);
+  const passage = () => PASSAGES[S.level][current()].lines;
+  const text = () => passage().map(p => p[0]);
+  const recorder = createRecorder('shRec', text);
+  function view() {
+    [...$('shPasses').children].forEach((b, k) => { b.classList.toggle('sel', k === pass); b.setAttribute('aria-pressed', k === pass); });
+    $('shText').classList.toggle('hide-en', pass === 0 || pass === 4);
+    $('shText').classList.toggle('show-tr', pass === 1);
+    $('shHow').textContent = T.passes[pass].how;
+  }
+  function begin() { playing = true; $('shPlay').textContent = T.stop; }
+  function clean() {
+    playing = false;
+    lines().forEach((el, k) => { el.classList.remove('on'); el.firstElementChild.textContent = text()[k]; });
+    $('shPlay').textContent = T.play; $('shCue').textContent = '';
+  }
+  function highlight(k) {
+    lines().forEach((el, j) => { el.classList.toggle('on', j === k); el.firstElementChild.textContent = text()[j]; });
+    lines()[k].scrollIntoView({ block: 'nearest' });
+    const en = lines()[k].firstElementChild, s = text()[k];
+    return pos => {
+      const word = (s.slice(pos).match(/^\S+/) || [''])[0];
+      en.innerHTML = `${esc(s.slice(0, pos))}<mark>${esc(word)}</mark>${esc(s.slice(pos + word.length))}`;
+    };
+  }
+  const play = () => job(async ({ say, wait }) => {
+    begin();
+    const step = pass, rate = step === 3 ? S.rate * 0.85 : S.rate;
+    for (const [k, s] of text().entries()) {
+      const mark = highlight(k);
+      $('shCue').textContent = T.cues[step];
+      await say(s, rate, mark);
+      if (step === 2) { $('shCue').textContent = T.yourTurn; await wait(estimate(s, rate) * 1.25 + 600); }
+      if (step >= 2) addRep();
+      await wait(250);
+    }
+    $('shPasses').children[step].classList.add('done');
+    if (step < 4) { pass = step + 1; view(); }
+    else { S.done[`${S.level}:${current()}`] = dayKey(); save(); picker(); }
+  }, clean);
+  const loop = k => job(async ({ say, wait }) => {
+    begin();
+    for (let n = 1; n <= 5; n++) {
+      const mark = highlight(k);
+      $('shCue').textContent = T.loop(n);
+      await say(text()[k], S.rate, mark);
+      addRep();
+      await wait(500);
+    }
+  }, clean);
+  $('shPasses').innerHTML = T.passes.map((p, k) => `<button class="pass"><b>${k + 1}. ${p.t}</b>${p.s}</button>`).join('');
+  $('shPasses').onclick = e => { const b = e.target.closest('button'); if (b) { stopAll(); pass = [...$('shPasses').children].indexOf(b); view(); } };
+  $('shPlay').onclick = () => { if (playing) stopAll(); else play(); };
+  $('shText').onclick = e => { const b = e.target.closest('.line'); if (b) loop(lines().indexOf(b)); };
+  $('shPick').innerHTML = `<select aria-label="${T.shLabel}"></select><button class="btn ghost">${T.shNext}</button><span class="small"></span>`;
+  const [textList, nextText, textCount] = $('shPick').children;
+  function picker() {
+    const texts = PASSAGES[S.level], isDone = k => S.done[`${S.level}:${k}`];
+    textList.innerHTML = texts.map((p, k) => `<option value="${k}">${k + 1}. ${esc(p[L])}${isDone(k) ? ' ✓' : ''}</option>`).join('');
+    textList.value = current();
+    textCount.textContent = T.shCount(texts.filter((p, k) => isDone(k)).length, texts.length);
+  }
+  const openText = k => { stopAll(); setPos('shadow', k % PASSAGES[S.level].length); render(); };
+  textList.onchange = () => openText(+textList.value);
+  nextText.onclick = () => openText(current() + 1);
+  function render() {
+    pass = 0; recorder.reset(); picker();
+    $('shText').innerHTML = passage().map(p => `<button class="line"><span class="en" lang="${TARGET.code}">${esc(p[0])}</span>${romHtml(p[0])}<span class="tr">${esc(p[L === 'de' ? 2 : 1])}</span></button>`).join('');
+    [...$('shPasses').children].forEach(b => b.classList.remove('done'));
+    clean(); view();
+  }
+  onLevel.push(render); render();
+})();
+
+// ---------- Minimal pairs ----------
+(() => {
+  let pair = null, target = 0, n = 0, right = 0, last = -1, answered = true;
+  const btns = [$('mpA'), $('mpB')];
+  const hear = w => job(({ say }) => say(w, 0.85));
+  $('mpPlay').onclick = () => {
+    if (!answered) { hear(pair[target]); return; }
+    let k; do k = Math.floor(Math.random() * PAIRS[L].length); while (k === last);
+    last = k; pair = PAIRS[L][k]; target = Math.random() < 0.5 ? 0 : 1; answered = false;
+    btns.forEach((b, j) => { b.innerHTML = esc(pair[j]) + romHtml(pair[j]); b.className = 'opt'; b.disabled = false; });
+    $('mpFb').textContent = ''; $('mpPlay').textContent = T.again;
+    hear(pair[target]);
+  };
+  btns.forEach((b, j) => b.onclick = () => {
+    if (answered) { hear(pair[j]); return; }
+    answered = true; n++;
+    if (j === target) right++; else b.classList.add('wrong');
+    btns[target].classList.add('right');
+    $('mpFb').textContent = `${j === target ? T.right : T.wrong}${pair[2]} ${T.pairAfter}`;
+    $('mpScore').textContent = T.score(right, n);
+    $('mpPlay').textContent = T.nextPair;
+    job(async ({ say, wait }) => { await say(pair[0], 0.85); await wait(400); await say(pair[1], 0.85); });
+  });
+})();
+
+// ---------- Backchaining ----------
+(() => {
+  let k = getPos('chain', CHAINS[S.level].length), playing = false;
+  // Transcription of what is on screen: the whole sentence when it has a transcription, otherwise piece by piece.
+  const romOf = (parts, from) => {
+    const whole = from === 0 ? rom(parts.join(' ')) : '';
+    const bits = parts.slice(from).map(rom);
+    return whole || (bits.every(Boolean) ? bits.join(' ') : '');
+  };
+  const paint = (parts, from) => {
+    const r = romOf(parts, from);
+    $('bcText').innerHTML = `${from ? '… ' : ''}${esc(parts.slice(from).join(' '))}${r ? `<span class="rom" translate="no">${from ? '… ' : ''}${esc(r)}</span>` : ''}`;
+  };
+  function render() {
+    playing = false;
+    $('bcPlay').textContent = T.play; $('bcCue').textContent = '';
+    paint(CHAINS[S.level][k], 0);
+    $('bcCount').textContent = `${k + 1} / ${CHAINS[S.level].length}`;
+  }
+  $('bcPlay').onclick = () => {
+    if (playing) { stopAll(); return; }
+    job(async ({ say, wait }) => {
+      playing = true; $('bcPlay').textContent = T.stop;
+      const parts = CHAINS[S.level][k];
+      for (let from = parts.length - 1; from >= 0; from--) {
+        const piece = parts.slice(from).join(' ');
+        paint(parts, from);
+        for (let r = 0; r < 2; r++) {
+          $('bcCue').textContent = T.listen;
+          await say(piece);
+          $('bcCue').textContent = T.yourTurn;
+          await wait(estimate(piece, S.rate) * 1.2 + 700);
+          addRep();
+        }
+      }
+    }, render);
+  };
+  $('bcNext').onclick = () => { stopAll(); k = (k + 1) % CHAINS[S.level].length; setPos('chain', k); render(); };
+  onLevel.push(() => { k = getPos('chain', CHAINS[S.level].length); render(); });
+  render();
+})();
+
+// ---------- Drills (substitution, transformation, flash translation, review) ----------
+const DECKS = { sub: lv => SUBS[lv].flatMap(set => set.steps), trans: lv => TRANS[lv], flash: lv => FLASH[lv], phrase: lv => (PACKS && PACKS[lv] || []).flatMap(p => p.items) };
+// Levels without packs of their own practise the last ones available.
+const phraseLevel = () => PACKS[S.level] ? S.level : Object.keys(PACKS).pop();
+const letterStats = () => ({
+  done: LETTER_GROUPS.reduce((n, g, gi) => n + g.items.filter((_, i) => S.done[`letter:${gi}:${i}`]).length, 0),
+  all: LETTER_GROUPS.reduce((n, g) => n + g.items.length, 0)
+});
+const phraseStats = () => {
+  const lv = phraseLevel(), all = DECKS.phrase(lv).length;
+  return { done: Array.from({ length: all }, (_, k) => S.done[`phrase:${lv}:${k}`]).filter(Boolean).length, all };
+};
+function getItem(id) {
+  const [kind, lv, n] = id.split(':'), k = +n;
+  const row = DECKS[kind] && PASSAGES[lv] && DECKS[kind](lv)[k];
+  if (!row) return null;
+  if (kind === 'sub') {
+    const prev = k % SET_SIZE ? DECKS.sub(lv)[k - 1][1] : SUBS[lv][k / SET_SIZE].base;
+    return { task: T.subTask, html: `${esc(prev)}${romHtml(prev)}<br><span class="cue">${esc(row[0])}</span>${romHtml(row[0])}`, say: [prev, row[0]], answer: row[1] };
+  }
+  if (kind === 'trans') return { task: T.tasks[row[1]], html: esc(row[0]) + romHtml(row[0]), say: [row[0]], answer: row[2] };
+  if (kind === 'phrase') {
+    const meaning = row[L === 'de' ? 2 : 1];
+    return { task: T.flashTask, html: esc(meaning), meaning, say: [], answer: row[0] };
+  }
+  return { task: T.flashTask, html: esc(row[L === 'de' ? 1 : 0]), say: [], answer: row[2] };
+}
+const setCount = kind => DECKS[kind](S.level).length / SET_SIZE;
+const deckIds = kind => {
+  const from = getPos(kind, setCount(kind)) * SET_SIZE;
+  return Array.from({ length: SET_SIZE }, (_, k) => `${kind}:${S.level}:${from + k}`);
+};
+
+// Leitner boxes: days until the next review after each success.
+const BOXES = [1, 3, 7, 14, 30];
+function schedule(id, ok) {
+  const c = S.cards[id];
+  // A success before the due date must not advance the interval.
+  if (ok && (!c || c.due > dayKey())) return;
+  const box = ok ? c.box + 1 : 0;
+  if (box >= BOXES.length) delete S.cards[id];
+  else S.cards[id] = { box, due: dayKey(BOXES[box]) };
+  save();
+}
+const dueIds = () => Object.keys(S.cards).filter(id => S.cards[id].due <= dayKey() && getItem(id));
+
+const drills = [];
+function createDrill(rootId, ids, { kind, emptyText } = {}) {
+  const root = $(rootId);
+  root.innerHTML = `<div class="card stage">
+    <div class="headrow"><span class="task" data-task></span><span class="small" data-count></span></div>
+    <div class="prompt" data-prompt></div>
+    <div class="timer"><span data-bar></span></div>
+    <div class="answer" data-answer lang="${TARGET.code}" aria-live="polite"></div><div class="rom" data-arom translate="no"></div>
+    <div class="row"><button class="btn" data-go></button><button class="btn ghost" data-set hidden></button><button class="btn" data-said hidden>${T.said}</button>
+      <button class="btn ghost" data-no hidden>${T.rateNo} <kbd>1</kbd></button><button class="btn ghost" data-yes hidden>${T.rateYes} <kbd>2</kbd></button>
+      <label class="small" data-earwrap><input type="checkbox" data-ear> ${T.earOnly}</label></div></div>`;
+  const q = n => root.querySelector(`[data-${n}]`);
+  const hide = (names, h) => names.forEach(n => { q(n).hidden = h; });
+  let playing = false;
+  function idle(text) {
+    playing = false;
+    hide(['said', 'no', 'yes'], true);
+    q('go').textContent = T.start; q('bar').style.width = '0';
+    ['task', 'count', 'answer', 'arom'].forEach(n => { q(n).textContent = ''; });
+    const n = ids().length;
+    q('prompt').textContent = text || (n ? T.ready(n) : emptyText);
+    q('go').disabled = !n;
+    q('set').hidden = !kind;
+    if (kind) q('set').textContent = T.set(getPos(kind, setCount(kind)) + 1, setCount(kind));
+  }
+  const nextSet = () => setPos(kind, (getPos(kind, setCount(kind)) + 1) % setCount(kind));
+  q('set').onclick = () => { nextSet(); idle(); };
+  const click = names => new Promise(resolve => names.forEach(n => { q(n).onclick = () => resolve(n); }));
+  async function countdown(ctx, ms) {
+    let pressed = false;
+    click(['said']).then(() => { pressed = true; });
+    hide(['said'], false);
+    const t0 = performance.now();
+    while (!pressed && performance.now() - t0 < ms) {
+      q('bar').style.width = Math.min(100, (performance.now() - t0) / ms * 100) + '%';
+      await ctx.wait(60);
+    }
+    hide(['said'], true); q('bar').style.width = '100%';
+  }
+  q('go').onclick = () => {
+    if (playing) { stopAll(); return; }
+    let summary = '';
+    job(async ctx => {
+      playing = true; q('go').textContent = T.stop; q('set').hidden = true;
+      const list = ids(), queue = list.map(id => ({ id, retry: false }));
+      let first = 0, prev = null;
+      for (let k = 0; k < queue.length; k++) {
+        const { id, retry } = queue[k], it = getItem(id);
+        const ear = q('ear').checked && it.say.length > 0;
+        q('task').textContent = it.task;
+        q('count').textContent = `${k + 1} / ${queue.length}`;
+        q('answer').textContent = ''; q('arom').textContent = ''; q('bar').style.width = '0';
+        q('prompt').innerHTML = ear ? '🎧 …' : it.html;
+        // FSI style: the previous answer was just heard, so the cue alone is enough.
+        const chained = it.say.length > 1 && prev === it.say[0];
+        for (const s of chained ? it.say.slice(1) : it.say) await ctx.say(s);
+        await countdown(ctx, (wordCount(it.answer) * 550 + 1800) * S.pace);
+        q('answer').textContent = it.answer; q('arom').textContent = rom(it.answer);
+        if (ear) q('prompt').innerHTML = it.html;
+        await ctx.say(it.answer);
+        hide(['no', 'yes'], false);
+        const ok = await ctx.until(click(['no', 'yes'])) === 'yes';
+        hide(['no', 'yes'], true);
+        addRep();
+        if (!retry) { schedule(id, ok); if (ok) first++; else queue.push({ id, retry: true }); }
+        prev = it.answer;
+      }
+      summary = T.drillDone(first, list.length);
+      if (kind) nextSet();
+    }, () => { idle(summary); refreshReview(); renderProgress(); });
+  };
+  const d = { root, idle, q, playing: () => playing };
+  drills.push(d);
+  onLevel.push(() => idle());
+  idle();
+  return d;
+}
+createDrill('drSub', () => deckIds('sub'), { kind: 'sub' });
+createDrill('drTrans', () => deckIds('trans'), { kind: 'trans' });
+createDrill('drFlash', () => deckIds('flash'), { kind: 'flash' });
+const review = createDrill('drReview', dueIds, { emptyText: T.reviewEmpty });
+function refreshReview() { if (!review.root.closest('.slide').classList.contains('active')) review.idle(); }
+$('drFlash').querySelector('[data-earwrap]').hidden = true;
+document.addEventListener('keydown', e => {
+  if (!['1', '2'].includes(e.key) || e.target.closest('textarea,select')) return;
+  const d = drills.find(x => x.root.closest('.slide').classList.contains('active'));
+  const b = d && d.q(e.key === '1' ? 'no' : 'yes');
+  if (b && !b.hidden) b.click();
+});
+
+// ---------- First phrases: listen, repeat, then say them from memory ----------
+if (PACKS) (() => {
+  // Small groups put a few other phrases between hearing one and recalling it.
+  const GROUP = 4;
+  const root = $('phBox');
+  root.innerHTML = `<div class="card stage">
+    <div class="headrow"><span class="task" data-task aria-live="polite"></span><span class="small" data-count></span></div>
+    <div class="prompt" data-fr lang="${TARGET.code}" aria-live="polite"></div><p class="rom" data-rom translate="no"></p><p class="meaning" data-mean></p>
+    <div class="row"><button class="btn" data-go></button><button class="btn" data-show hidden>${T.phShow}</button>
+      <button class="btn ghost" data-no hidden>${T.rateNo} <kbd>1</kbd></button><button class="btn ghost" data-yes hidden>${T.rateYes} <kbd>2</kbd></button></div></div>`;
+  const q = n => root.querySelector(`[data-${n}]`);
+  const hide = (names, h) => names.forEach(n => { q(n).hidden = h; });
+  const packs = () => PACKS[phraseLevel()];
+  const ids = n => {
+    const from = packs().slice(0, n).reduce((sum, p) => sum + p.items.length, 0);
+    return packs()[n].items.map((_, k) => `phrase:${phraseLevel()}:${from + k}`);
+  };
+  const isDone = n => ids(n).every(id => S.done[id]);
+  const firstOpen = () => Math.max(0, packs().findIndex((_, n) => !isDone(n)));
+  let at = firstOpen(), playing = false;
+  function picker() {
+    segmented('phPick', packs().map((p, n) => [n, p[L][0] + (isDone(n) ? ' ✓' : '')]), at, v => { stopAll(); at = +v; idle(); });
+    const s = phraseStats();
+    $('phTotal').textContent = T.phTotal(s.done, s.all);
+    $('phBar').style.width = s.done / s.all * 100 + '%';
+    $('phWins').innerHTML = packs().map((p, n) => `<li class="${isDone(n) ? 'won' : ''}">${isDone(n) ? '✓ ' + esc(p[L][1]) : '○ ' + esc(p[L][0])}</li>`).join('');
+  }
+  function idle(message) {
+    playing = false;
+    hide(['show', 'no', 'yes'], true);
+    ['task', 'count', 'fr', 'rom'].forEach(n => { q(n).textContent = ''; });
+    const left = ids(at).filter(id => !S.done[id]).length;
+    q('mean').textContent = message || (left ? T.phReady(left) : T.phAgain);
+    q('go').textContent = T.start;
+    picker();
+  }
+  const click = names => new Promise(resolve => names.forEach(n => { q(n).onclick = () => resolve(n); }));
+  const shuffle = list => {
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    return list;
+  };
+  q('go').onclick = () => {
+    if (playing) { stopAll(); return; }
+    let message = '';
+    job(async ({ say, wait, until }) => {
+      playing = true; q('go').textContent = T.stop;
+      const wasDone = isDone(at), open = ids(at).filter(id => !S.done[id]), list = open.length ? open : ids(at);
+      for (let from = 0; from < list.length; from += GROUP) {
+        const group = list.slice(from, from + GROUP);
+        for (const id of group) {
+          const it = getItem(id);
+          q('count').textContent = `${list.indexOf(id) + 1} / ${list.length}`;
+          q('fr').textContent = it.answer; q('rom').textContent = rom(it.answer); q('mean').textContent = it.meaning;
+          q('task').textContent = T.listen;
+          await say(it.answer);
+          await wait(500);
+          q('task').textContent = T.phRepeat;
+          await say(it.answer);
+          q('task').textContent = T.yourTurn;
+          await wait(estimate(it.answer, S.rate) * 1.5 + 1200);
+          addRep();
+        }
+        const queue = shuffle([...group]).map(id => ({ id, retry: false }));
+        for (let k = 0; k < queue.length; k++) {
+          const { id, retry } = queue[k], it = getItem(id);
+          q('task').textContent = T.phRecall;
+          q('count').textContent = `${k + 1} / ${queue.length}`;
+          q('fr').textContent = ''; q('rom').textContent = ''; q('mean').textContent = it.meaning;
+          hide(['show'], false);
+          await until(click(['show']));
+          hide(['show'], true);
+          q('fr').textContent = it.answer; q('rom').textContent = rom(it.answer);
+          await say(it.answer);
+          hide(['no', 'yes'], false);
+          const ok = await until(click(['no', 'yes'])) === 'yes';
+          hide(['no', 'yes'], true);
+          addRep();
+          if (!retry) { schedule(id, ok); if (!ok) queue.push({ id, retry: true }); }
+          if (ok) { S.done[id] = dayKey(); save(); picker(); }
+        }
+      }
+      if (isDone(at)) {
+        const s = phraseStats();
+        message = !wasDone && s.done === s.all ? T.phAll(s.all, phraseLevel()) : `🎉 ${packs()[at][L][1]}.`;
+        if (s.done < s.all) at = firstOpen();
+      }
+    }, () => { idle(message); refreshReview(); renderProgress(); });
+  };
+  drills.push({ root, q });
+  onLevel.push(() => { at = firstOpen(); idle(); });
+  idle();
+})();
+
+// ---------- Letters and sounds: hear a word and pick the letter it contains ----------
+if (LETTER_GROUPS) (() => {
+  // alike: letters that can sound the same in some positions, never offered next to a letter the word contains.
+  // signs: silent letters, asked by showing the word.
+  const { alike: CONF = [], signs: SIGNS = [] } = TARGET.letters || {};
+  const near = (a, b) => a === b || CONF.some(c => c.includes(a) && c.includes(b));
+  const ALL = LETTER_GROUPS.flatMap(g => g.items.map(i => i[0]));
+  const root = $('ltBox');
+  root.innerHTML = `<div class="card stage">
+    <div class="headrow"><span class="task" data-task aria-live="polite"></span><span class="small" data-count></span></div>
+    <div class="prompt" data-word lang="${TARGET.code}"></div><p class="rom" data-rom translate="no"></p><p class="meaning" data-mean></p>
+    <div class="picks lt4" data-opts></div><p class="fb" data-fb aria-live="polite"></p>
+    <div class="row"><button class="btn" data-go></button><button class="btn ghost" data-again hidden>${T.ltListen}</button><button class="btn" data-next hidden>${T.ltNext}</button></div></div>`;
+  const q = n => root.querySelector(`[data-${n}]`);
+  const hide = (names, h) => names.forEach(n => { q(n).hidden = h; });
+  const key = (g, i) => `letter:${g}:${i}`;
+  const isDone = g => LETTER_GROUPS[g].items.every((_, i) => S.done[key(g, i)]);
+  const firstOpen = () => Math.max(0, LETTER_GROUPS.findIndex((_, g) => !isDone(g)));
+  const label = l => `${l} ${l.toLowerCase()}`;
+  const shuffle = list => {
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    return list;
+  };
+  let at = firstOpen(), queue = [], cur = null, answered = false, total = 0;
+  function picker() {
+    segmented('ltPick', LETTER_GROUPS.map((g, n) => [n, g.items.map(i => i[0]).join(' ') + (isDone(n) ? ' ✓' : '')]), at, v => { stopAll(); at = +v; idle(); });
+    const s = letterStats(), g = LETTER_GROUPS[at];
+    $('ltTotal').textContent = T.ltTotal(s.done, s.all);
+    $('ltBar').style.width = s.done / s.all * 100 + '%';
+    $('ltGroup').textContent = g.es[0];
+    $('ltChips').innerHTML = g.items.map(i => `<li><b>${esc(label(i[0]))}</b> ${esc(i[3])}</li>`).join('');
+  }
+  function idle(message) {
+    hide(['again', 'next'], true); hide(['go'], false);
+    ['task', 'count', 'word', 'rom', 'fb'].forEach(n => { q(n).textContent = ''; });
+    q('opts').innerHTML = '';
+    const left = LETTER_GROUPS[at].items.filter((_, i) => !S.done[key(at, i)]).length;
+    q('mean').textContent = message || (left ? T.ltReady(left) : T.ltAgain);
+    q('go').textContent = T.ltStart;
+    picker();
+  }
+  // Wrong options never appear in the word and never sound like one of its letters.
+  function options(item) {
+    const [l, word] = item, up = [...word.toUpperCase()];
+    const ok = c => c !== l && !up.includes(c) && !up.some(w => near(w, c));
+    const group = LETTER_GROUPS[at].items.map(i => i[0]);
+    const first = SIGNS.includes(l) ? SIGNS.filter(ok) : [];
+    const pool = [...first, ...shuffle(group.filter(c => ok(c) && !first.includes(c))), ...shuffle(ALL.filter(c => ok(c) && !group.includes(c)))];
+    return shuffle([l, ...pool.slice(0, 3)]);
+  }
+  function ask() {
+    answered = false;
+    const [l, word, , ] = cur.item, sign = SIGNS.includes(l);
+    const opts = options(cur.item);
+    q('task').textContent = sign ? T.ltQSign : T.ltQ;
+    q('count').textContent = `${total - queue.length} / ${total}`;
+    q('word').textContent = sign ? word : ''; q('rom').textContent = ''; q('mean').textContent = ''; q('fb').textContent = '';
+    q('opts').innerHTML = opts.map(o => `<button class="opt">${esc(label(o))}</button>`).join('');
+    hide(['go', 'next'], true); hide(['again'], false);
+    const btns = [...q('opts').children];
+    btns.forEach((b, n) => b.onclick = () => {
+      if (answered) return;
+      answered = true;
+      const right = opts[n] === l;
+      b.classList.add(right ? 'right' : 'wrong'); btns[opts.indexOf(l)].classList.add('right');
+      btns.forEach(x => { x.disabled = true; });
+      q('word').textContent = word; q('rom').textContent = rom(word); q('mean').textContent = cur.item[2];
+      q('fb').textContent = T.ltFb(right, label(l), cur.item[3]);
+      if (right) { S.done[key(at, cur.idx)] = dayKey(); save(); } else queue.push(cur);
+      addRep(); picker();
+      hide(['next'], false);
+      job(({ say }) => say(word));
+    });
+    job(({ say }) => say(word));
+  }
+  function next() {
+    stopAll();
+    if (queue.length) { cur = queue.shift(); ask(); return; }
+    const s = letterStats();
+    const message = s.done === s.all ? T.ltAll : isDone(at) ? T.ltDone(LETTER_GROUPS[at].es[0]) : '';
+    if (isDone(at) && s.done < s.all) at = firstOpen();
+    idle(message);
+  }
+  q('go').onclick = () => {
+    const items = LETTER_GROUPS[at].items.map((item, idx) => ({ item, idx }));
+    const open = items.filter(x => !S.done[key(at, x.idx)]);
+    queue = shuffle(open.length ? open : items);
+    total = queue.length;
+    next();
+  };
+  q('next').onclick = next;
+  q('again').onclick = () => { if (cur) job(({ say }) => say(cur.item[1])); };
+  onLevel.push(() => { at = firstOpen(); idle(); });
+  idle();
+})();
+
+// ---------- Dictation ----------
+(() => {
+  let k = getPos('dict', DICT[S.level].length);
+  // ё is often typed as е.
+  const norm = w => w.normalize('NFC').toLowerCase().replace(/ё/g, 'е').replace(/[’‘]/g, "'").replace(/[^\p{L}\p{M}\p{N}']/gu, '');
+  const words = s => s.trim().split(/\s+/).filter(norm);
+  // Word-level LCS diff.
+  function diff(ref, got) {
+    const a = words(ref), b = words(got), n = a.length, m = b.length;
+    const t = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) t[i][j] = norm(a[i]) === norm(b[j]) ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+    const out = [];
+    let i = 0, j = 0;
+    while (i < n || j < m) {
+      if (i < n && j < m && norm(a[i]) === norm(b[j])) { out.push(esc(a[i])); i++; j++; }
+      else if (j < m && (i >= n || t[i][j + 1] >= t[i + 1][j])) out.push(`<span class="extra">${esc(b[j++])}</span>`);
+      else out.push(`<span class="miss">${esc(a[i++])}</span>`);
+    }
+    return { html: out.join(' '), hits: t[0][0], total: n, perfect: t[0][0] === n && n === m };
+  }
+  const entry = () => DICT[S.level][k];
+  const isChoice = () => Array.isArray(entry());
+  const cur = () => isChoice() ? entry()[0] : entry();
+  function renderChoices() {
+    if (!$('dcPick')) return; // gyms without multiple-choice dictation
+    $('dcWrite').hidden = $('dcCheck').hidden = isChoice();
+    $('dcPick').hidden = !isChoice();
+    if (!isChoice()) return;
+    const options = [...entry()].sort();
+    $('dcPick').innerHTML = options.map(o => `<button class="opt">${esc(o)}</button>`).join('');
+    const btns = [...$('dcPick').children];
+    btns.forEach((b, n) => b.onclick = () => {
+      const ok = options[n] === cur();
+      if (!ok) b.classList.add('wrong');
+      btns[options.indexOf(cur())].classList.add('right');
+      btns.forEach((x, i) => { x.disabled = true; x.insertAdjacentHTML('beforeend', romHtml(options[i])); });
+      $('dcFb').textContent = `${ok ? T.right : T.wrong}${T.dictPick}`;
+      addRep();
+      job(({ say }) => say(cur()));
+    });
+  }
+  function render() {
+    renderChoices();
+    $('dcIn').value = ''; $('dcOut').innerHTML = ''; setRom('dcRom', ''); $('dcFb').textContent = '';
+    $('dcCount').textContent = `${k + 1} / ${DICT[S.level].length}`;
+  }
+  $('dcPlay').onclick = () => job(({ say }) => say(cur()));
+  $('dcSlow').onclick = () => job(({ say }) => say(cur(), 0.6));
+  $('dcCheck').onclick = () => {
+    if (!$('dcIn').value.trim()) { $('dcFb').textContent = T.dictEmpty; return; }
+    const r = diff(cur(), $('dcIn').value);
+    $('dcOut').innerHTML = r.html; setRom('dcRom', rom(cur()));
+    $('dcFb').textContent = r.perfect ? T.dictPerfect : T.dictFb(r.hits, r.total);
+    job(({ say }) => say(cur()));
+  };
+  $('dcNext').onclick = () => { stopAll(); k = (k + 1) % DICT[S.level].length; setPos('dict', k); render(); };
+  onLevel.push(() => { k = getPos('dict', DICT[S.level].length); render(); });
+  render();
+})();
+
+// ---------- Role-play ----------
+(() => {
+  let k = 0, phase = 'idle';
+  const total = () => ROLES[S.level].length;
+  // The next scene is saved on finishing, but the finished one stays on screen until the user moves on.
+  let at = getPos('role', total());
+  const scene = () => ROLES[S.level][at];
+  const turn = () => scene().turns[k];
+  const doneKey = n => `role:${S.level}:${n}`;
+  const picker = () => segmented('rpPick', ROLES[S.level].map((s, n) => [n, s[L][0] + (S.done[doneKey(n)] ? ' ✓' : '')]), at, v => { stopAll(); setPos('role', +v); restart(); });
+  const restart = () => { at = getPos('role', total()); k = 0; phase = 'idle'; recorder.reset(); picker(); render(); };
+  const recorder = createRecorder('rpRec', () => [turn()[3]]);
+  // The transcription follows the text: hidden while the partner's line is blurred.
+  const paintRom = () => {
+    setRom('rpLineRom', $('rpLine').classList.contains('blur') ? '' : rom(turn()[0]));
+    setRom('rpModelRom', phase === 'model' ? rom(turn()[3]) : '');
+  };
+  function render() {
+    const lastTurn = k === scene().turns.length - 1;
+    $('rpScene').textContent = scene()[L][1];
+    $('rpCount').textContent = `${k + 1} / ${scene().turns.length}`;
+    $('rpLine').textContent = turn()[0];
+    $('rpLine').classList.toggle('blur', phase !== 'model');
+    $('rpGoal').textContent = turn()[L === 'de' ? 2 : 1];
+    $('rpModel').textContent = phase === 'model' ? turn()[3] : '';
+    paintRom();
+    $('rpNext').textContent = phase === 'idle' ? T.rpStart : phase === 'ask' ? T.rpModel : lastTurn ? T.rpNextScene : T.rpNext;
+    $('rpAgain').hidden = $('rpReveal').hidden = phase === 'idle';
+  }
+  $('rpNext').onclick = () => {
+    if (phase === 'ask') { recorder.stop(); phase = 'model'; render(); addRep();
+      if (k === scene().turns.length - 1) { S.done[doneKey(at)] = dayKey(); setPos('role', (at + 1) % total()); picker(); }
+      job(({ say }) => say(turn()[3])); return; }
+    if (phase === 'model') {
+      if (k === scene().turns.length - 1) { stopAll(); restart(); return; }
+      k++;
+    }
+    phase = 'ask'; recorder.reset(); render(); job(({ say }) => say(turn()[0]));
+  };
+  $('rpAgain').onclick = () => job(({ say }) => say(turn()[0]));
+  $('rpReveal').onclick = () => { $('rpLine').classList.remove('blur'); paintRom(); };
+  onLevel.push(restart); restart();
+})();
+
+// ---------- Guided session and progress ----------
+function renderProgress() {
+  const t = S.log[dayKey()] || { sec: 0, reps: 0 };
+  const active = d => { const x = S.log[dayKey(d)]; return !!x && (x.sec >= 300 || x.reps >= 20); };
+  let streak = 0, d = active(0) ? 0 : -1;
+  while (active(d)) { streak++; d--; }
+  $('pgStreak').textContent = streak;
+  $('pgMin').textContent = Math.floor(t.sec / 60);
+  $('pgReps').textContent = t.reps;
+  $('pgCal').innerHTML = Array.from({ length: 28 }, (_, k) => {
+    const off = k - 27, x = S.log[dayKey(off)] || { sec: 0, reps: 0 };
+    return `<i class="${active(off) ? 'l2' : x.sec || x.reps ? 'l1' : ''}" title="${dayKey(off)}: ${Math.floor(x.sec / 60)} min, ${x.reps}"></i>`;
+  }).join('');
+  if (PACKS) {
+    const phrases = phraseStats();
+    $('pgPhr').hidden = !PACKS[S.level];
+    $('pgPhr').textContent = T.phTotal(phrases.done, phrases.all);
+  }
+  if (LETTER_GROUPS) {
+    const letters = letterStats();
+    $('pgLet').textContent = T.ltTotal(letters.done, letters.all);
+  }
+  $('pgDue').textContent = T.due(dueIds().length, Object.keys(S.cards).length);
+}
+(() => {
+  // Session order; the numbers are weights used to share out the time.
+  const PLAN = [['review', 2], ['phrases', 8], ['letters', 4], ['pairs', 3], ['dict', 3], ['shadow', 8], ['chain', 3], ['sub', 4], ['trans', 3], ['flash', 3], ['role', 4]]
+    .filter(([ex]) => (ex !== 'phrases' || PACKS) && (ex !== 'letters' || LETTER_GROUPS));
+  const ALL = PLAN.map(([ex]) => ex);
+  // Until the user picks exercises, ear training alternates by day.
+  const skipped = new Date().getDate() % 2 ? 'pairs' : 'dict';
+  // Beginners get a short session of their own, so switching level never overwrites the other one.
+  const isBeginner = () => S.level === 'A0';
+  const slot = () => isBeginner() ? 'sessionA0' : 'session';
+  const defaults = () => isBeginner() ? ALL.filter(ex => ['review', 'letters', 'phrases', 'chain', 'role'].includes(ex)) : ALL.filter(ex => ex !== skipped && ex !== 'letters' && (ex !== 'phrases' || PACKS[S.level]));
+  let picked, total, run = null;
+  function load() {
+    const saved = S[slot()] || {};
+    picked = new Set(Array.isArray(saved.ex) ? saved.ex.filter(ex => ALL.includes(ex)) : defaults());
+    total = [15, 30, 45].includes(saved.min) ? saved.min : isBeginner() ? 15 : 30;
+    segmented('ssLen', [[15, '15 min'], [30, '30 min'], [45, '45 min']], total, v => { total = +v; S[slot()] = { ...S[slot()], min: total }; save(); preview(); });
+  }
+  // Shares the total in half-minute units (largest remainder), so the blocks always add up exactly.
+  const scaled = () => {
+    const blocks = PLAN.filter(([ex]) => picked.has(ex)), weight = blocks.reduce((sum, [, w]) => sum + w, 0);
+    const parts = blocks.map(([ex, w]) => { const exact = total * 2 * w / weight; return { ex, units: Math.floor(exact), rest: exact % 1 }; });
+    const left = total * 2 - parts.reduce((sum, p) => sum + p.units, 0);
+    if (parts.length) [...parts].sort((a, b) => b.rest - a.rest).slice(0, left).forEach(p => p.units++);
+    return parts.map(p => [p.ex, p.units / 2]);
+  };
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  $('ssBlocks').innerHTML = ALL.map(ex => `<li><label><input type="checkbox" value="${ex}"><span>${T.blocks[ex]}</span><b></b></label></li>`).join('');
+  const boxes = [...$('ssBlocks').querySelectorAll('input')];
+  function preview() {
+    const time = Object.fromEntries(scaled());
+    boxes.forEach(b => {
+      b.checked = picked.has(b.value);
+      b.parentElement.querySelector('b').textContent = b.checked ? `${String(time[b.value]).replace('.', ',')} min` : '—';
+    });
+    $('ssAll').textContent = picked.size === ALL.length ? T.pickNone : T.pickAll;
+    $('ssStart').disabled = !picked.size;
+    $('ssMsg').textContent = picked.size ? '' : T.pickOne;
+  }
+  const choose = ex => { picked = new Set(ex); S[slot()] = { min: total, ex: [...picked] }; save(); preview(); };
+  $('ssBlocks').onchange = () => choose(boxes.filter(b => b.checked).map(b => b.value));
+  $('ssAll').onclick = () => choose(picked.size === ALL.length ? [] : ALL);
+  onLevel.push(() => { load(); preview(); renderProgress(); });
+  const bar = document.createElement('div');
+  bar.className = 'sess'; bar.hidden = true;
+  bar.innerHTML = `<span data-n></span><b data-t></b><button data-p></button><button class="go" data-g></button><button data-x>${T.sessEnd}</button>`;
+  document.body.appendChild(bar);
+  const q = n => bar.querySelector(`[data-${n}]`);
+  const slideOf = ex => slides.findIndex(s => s.dataset.ex === ex);
+  const slideWith = id => slides.indexOf($(id).closest('.slide'));
+  function paint() {
+    const [ex, m] = run.blocks[run.k], left = m * 60 - run.sec;
+    q('n').textContent = `${run.k + 1}/${run.blocks.length} · ${T.blocks[ex]}`;
+    q('t').textContent = left > 0 ? fmt(left) : T.timeUp;
+    q('p').textContent = run.paused ? T.resume : T.pause;
+    q('g').textContent = run.k < run.blocks.length - 1 ? T.nextBlock : T.finish;
+    bar.classList.toggle('over', left <= 0);
+  }
+  function end(done) {
+    clearInterval(run.timer); run = null;
+    bar.hidden = true; document.body.classList.remove('in-session');
+    save(); renderProgress();
+    $('ssMsg').textContent = done ? T.sessDone : '';
+    show(slideWith('ssStart'));
+  }
+  function start() {
+    if (run) clearInterval(run.timer);
+    run = { blocks: scaled(), k: 0, sec: 0, paused: false, last: Date.now() };
+    run.timer = setInterval(() => {
+      const now = Date.now(), dt = (now - run.last) / 1000;
+      run.last = now;
+      if (run.paused) return;
+      // Credit at most the planned time so an abandoned tab does not inflate the log.
+      const room = Math.max(0, run.blocks[run.k][1] * 60 - run.sec);
+      today().sec += Math.min(dt, room);
+      const minute = Math.floor(run.sec / 60);
+      run.sec += dt;
+      if (Math.floor(run.sec / 60) !== minute) { save(); renderProgress(); }
+      paint();
+    }, 500);
+    bar.hidden = false; document.body.classList.add('in-session');
+    paint(); show(slideOf(run.blocks[0][0]));
+  }
+  q('p').onclick = () => { run.paused = !run.paused; if (run.paused) stopAll(); paint(); };
+  q('g').onclick = () => {
+    if (run.k === run.blocks.length - 1) { end(true); return; }
+    run.k++; run.sec = 0; paint(); show(slideOf(run.blocks[run.k][0]));
+  };
+  q('x').onclick = () => end(false);
+  $('ssStart').onclick = start;
+  $('coverGo').onclick = () => show(slideWith('level'));
+  $('setupGo').onclick = () => show(slideWith('ssStart'));
+  window.addEventListener('pagehide', save);
+  load(); preview(); renderProgress();
+})();
+
+quiz('quizA', 'quizAScore', T.quizA);
+
+})();
+</script>
+</body>
+</html>

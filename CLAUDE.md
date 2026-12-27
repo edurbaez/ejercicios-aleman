@@ -24,7 +24,7 @@ Per-file detail is split out of this file. Subdir `CLAUDE.md` files load automat
 | One doc per root app (+ its JS/data and implementation notes) | `docs/apps/{lectura-veloz,mundliche,escritura,kasus,chat-voz,corrector,diccionario,chat-reformulaciones,gramatica,plan,landing,timer,aussprache,oraciones}.md` |
 | `auth.js`, `config.js`, `onboarding.js` | `docs/apps/auth.md` |
 | `styles.css` / `Data*.json` | `docs/styles.md` / `docs/data.md` |
-| `chatvoz2/`, `admin/`, `teacher/`, `marketing/`, `scripts/` | `<subdir>/CLAUDE.md` |
+| `chatvoz2/`, `admin/`, `teacher/`, `marketing/`, `idiomas/`, `scripts/` | `<subdir>/CLAUDE.md` |
 | `api/*.js`, Push Notifications flow, push env vars, Cron | `api/CLAUDE.md` |
 | Migrations + every "Supabase table: X" schema | `supabase/CLAUDE.md` |
 | Manual browser validation recipe | `docs/dev/browser-validation.md` |
@@ -56,6 +56,7 @@ Per-file detail is split out of this file. Subdir `CLAUDE.md` files load automat
 | `teacher/index.html` | Admin/teacher class planner per level (martes/jueves classes vs `GRAMMAR_DATA`). Detail: `teacher/CLAUDE.md` |
 | `teacher/tareas.html` | Admin/teacher worksheet generator: Lesen + Kasus + Reformulaciones from the banks → student/teacher PDF. Detail: `teacher/CLAUDE.md` |
 | `agente/index.html` | Admin-only agentic-loop harness (browser-side loop over `/api/deepseek-chat`, read-only Supabase tools); tabs "Preparar clase" (rule → plan + PDF) and free-form "Chat". Detail: `agente/CLAUDE.md` |
+| `idiomas/index.html` + `gimnasio-*.html` (7) + `gate.js` | Admin-only hub and oral gyms (shadowing + drills) for en/fr/it/ru/uk, shared admin gate. Detail: `idiomas/CLAUDE.md` |
 | `marketing/index.html` / `contenido.html` / `emails.html` / `calendario.html` / `resultados.html` | Admin-only marketing: strategy, content generator, emails, editorial calendar, KPIs; floating how-to via `ayuda.js`. Detail: `marketing/CLAUDE.md` |
 | `marketing/common.js` | `window.MarketingCommon`: shared admin init, `getToken`, DeepSeek call + JSON retry, `savePost` for the marketing pages. Detail: `marketing/CLAUDE.md` |
 

@@ -48,7 +48,7 @@ Per-file detail is split out of this file. Subdir `CLAUDE.md` files load automat
 | `chat-reformulaciones.html` | Umformung practice (rules / 🔗 Combos) from pregenerated banks, hybrid evaluation, rule SRS. Detail: `docs/apps/chat-reformulaciones.md` |
 | `gramatica.html` | Grammar rules SPA per level (accordion) with "🎯 Practicar" quiz and Modo Examen. Detail: `docs/apps/gramatica.md` |
 | `gramaticaA1.html` … `gramaticaC2.html` (6 files) | Static JS-free per-level grammar references, hand-transcribed from `GRAMMAR_DATA`. Detail: `docs/apps/gramatica.md` |
-| `plan.html` | 30-day study plan SPA, progress synced to `user_data.plan_progress`; installable PWA. Detail: `docs/apps/plan.md` |
+| `plan.html` | 30-day study plan SPA (A1–C2) + 10-day A0 ramp, progress synced to `user_data.plan_progress`; installable PWA. Detail: `docs/apps/plan.md` |
 | `timer.html` | Installable interval / pomodoro / countdown timer, open to everyone (`data-access-free`), presets + own sounds only in IndexedDB. Detail: `docs/apps/timer.md` |
 | `oraciones.html` | One AI sentence per word of any list (any level) at a chosen CEFR level + topic, applying that level's rules; local sets + TTS repetition. Detail: `docs/apps/oraciones.md` |
 | `aussprache.html` | Pronunciation reference (rules → Spanish-spelling approximations, examples with browser TTS 🔊), filter by category. Detail: `docs/apps/aussprache.md` |

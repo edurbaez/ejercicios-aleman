@@ -1,4 +1,100 @@
 window.PLANS = {
+  // Pre-A1 ramp (10 days, about 15 min each): sounds, alphabet, numbers and set phrases. Reuses the A1 lists,
+  // whose first blocks of 10 already follow this order, so it needs no word lists of its own.
+  a0: [
+    {
+      day: 1, week: 1,
+      focus: "🎯 Etapa 1: sonidos y saludos. Hoy puedo saludar y despedirme",
+      tasks: [
+        { app: "aussprache.html?cat=vocales", label: "Sonidos: mira solo ei, ie, eu y au. Escucha cada ejemplo con 🔊 y repítelo en voz alta", minutes: 6 },
+        { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones», primer bloque de 10 (Hallo, Guten Tag, Tschüss…). Pulsa Leer para oírlas", minutes: 8 },
+        { app: "timer.html", label: "Habla: pon 1 minuto y saluda y despídete en voz alta como si fuera la mañana, la tarde y la noche", minutes: 2 }
+      ]
+    },
+    {
+      day: 2, week: 1,
+      focus: "Puedo dar las gracias y pedir disculpas, y conozco la primera mitad del alfabeto",
+      tasks: [
+        { app: "A1.html?set=expresiones", label: "Repaso: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
+        { app: "aussprache.html?cat=alfabeto", label: "Alfabeto: escucha y repite las vocales y las letras de la B a la M", minutes: 6 },
+        { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones», siguiente bloque de 10 (Bitte, Danke, Entschuldigung…). Pulsa Leer para oírlas", minutes: 7 }
+      ]
+    },
+    {
+      day: 3, week: 1,
+      focus: "Puedo deletrear mi nombre en alemán",
+      tasks: [
+        { app: "A1.html?set=expresiones", label: "Repaso: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
+        { app: "aussprache.html?cat=alfabeto", label: "Alfabeto: escucha y repite las letras de la N a la Z y la ficha «deletrear»", minutes: 7 },
+        { app: "timer.html", label: "Habla: pon 2 minutos y deletrea tu nombre y tu apellido en voz alta, primero despacio y luego sin mirar", minutes: 3 }
+      ]
+    },
+    {
+      day: 4, week: 1,
+      focus: "Puedo preguntar «¿cómo estás?» y responder, y distingo ä, ö y ü",
+      tasks: [
+        { app: "aussprache.html?cat=umlaute", label: "Sonidos: ä, ö y ü. Escucha cada ejemplo con 🔊 y repítelo exagerando los labios", minutes: 6 },
+        { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones», siguiente bloque de 10 (Wie geht's?, Mir geht's gut, Und dir?…). Pulsa Leer para oírlas", minutes: 8 },
+        { app: "timer.html", label: "Habla: pon 1 minuto y haz los dos papeles: «Hallo, wie geht's?», «Mir geht's gut, danke. Und dir?»", minutes: 2 }
+      ]
+    },
+    {
+      day: 5, week: 1,
+      focus: "🎯 Etapa 2: números y datos personales. Hoy puedo contar del 0 al 9 y decir mi teléfono",
+      tasks: [
+        { app: "A1.html?set=expresiones", label: "Repaso: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
+        { app: "A1.html?set=esenciales", label: "Palabras nuevas: «esenciales», primer bloque de 10 (null, eins, zwei… neun). Pulsa Leer para oírlas", minutes: 7 },
+        { app: "aussprache.html?cat=consonantes", label: "Sonidos: mira solo z, w, v y sch, y repite los ejemplos (zwei, vier…)", minutes: 5 },
+        { app: "timer.html", label: "Habla: pon 1 minuto y di tu número de teléfono cifra por cifra, tres veces", minutes: 2 }
+      ]
+    },
+    {
+      day: 6, week: 1,
+      focus: "Puedo contar hasta 20",
+      tasks: [
+        { app: "A1.html?set=esenciales", label: "Repaso: abre «esenciales», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
+        { app: "A1.html?set=esenciales", label: "Palabras nuevas: «esenciales», siguiente bloque de 10 (zehn, zwanzig, hundert… y los pronombres ich, du, er…)", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20n%C3%BAmeros%20y%20hora", label: "Palabras nuevas: «tema: números y hora», primer bloque de 10 (elf, zwölf, dreizehn…). Pulsa Leer para oírlas", minutes: 7 }
+      ]
+    },
+    {
+      day: 7, week: 1,
+      focus: "Puedo contar hasta 100 y decir mi edad: «Ich bin … Jahre alt»",
+      tasks: [
+        { app: "aussprache.html?cat=finales", label: "Sonidos: mira solo -ig y -er al final de palabra, y repite los ejemplos (zwanzig…)", minutes: 4 },
+        { app: "A1.html?set=tema%3A%20n%C3%BAmeros%20y%20hora", label: "Palabras nuevas: «tema: números y hora», siguiente bloque de 10 (dreißig, vierzig, fünfzig…). Ojo: 21 es einundzwanzig, «uno y veinte»", minutes: 8 },
+        { app: "timer.html", label: "Habla: pon 2 minutos, di tu edad con «Ich bin … Jahre alt» y luego la de tres personas que conozcas (solo el número)", minutes: 3 }
+      ]
+    },
+    {
+      day: 8, week: 2,
+      focus: "Puedo decir cómo me llamo, de dónde vengo y dónde vivo. Apréndelo como frases hechas, sin gramática",
+      tasks: [
+        { app: "A1.html?set=tema%3A%20n%C3%BAmeros%20y%20hora", label: "Repaso: abre «tema: números y hora», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
+        { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones», siguiente bloque de 10 (Ich heiße…, Ich komme aus…, Ich wohne in…). Pulsa Leer para oírlas", minutes: 8 },
+        { app: "timer.html", label: "Habla: pon 2 minutos y di las tres frases con tus datos: Ich heiße… Ich komme aus… Ich wohne in…", minutes: 3 }
+      ]
+    },
+    {
+      day: 9, week: 2,
+      focus: "Puedo decir que no entiendo y pedir que me repitan. Primera mirada a «ich bin» y «ich habe»",
+      tasks: [
+        { app: "A1.html?set=expresiones", label: "Repaso: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
+        { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones», siguiente bloque de 10 (Ich verstehe nicht, Bitte sprechen Sie langsamer…). Pulsa Leer para oírlas", minutes: 8 },
+        { app: "gramatica.html#a1-03", label: "Gramática: verbos sein y haben. Mira solo la fila de «ich» (ich bin, ich habe); el resto de la tabla llega en el A1", minutes: 5 }
+      ]
+    },
+    {
+      day: 10, week: 2,
+      focus: "🏁 Cierre: puedo presentarme en 30 segundos. ¡Listo para empezar el plan A1!",
+      tasks: [
+        { app: "A1.html?set=expresiones", label: "Repaso: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "A1.html?set=esenciales", label: "Repaso: abre «esenciales», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
+        { app: "aussprache.html?cat=alfabeto", label: "Repaso: deletrea tu nombre sin mirar y comprueba las letras que dudes", minutes: 3 },
+        { app: "timer.html", label: "Habla: pon 1 minuto y graba con tu celular tu presentación: saludo, nombre (deletreado), país, ciudad, edad y teléfono. Guárdala", minutes: 5 }
+      ]
+    }
+  ],
   a1: [
     // Semana 1 (días 1-7): sonidos, presentarse (tema: datos personales). 1 regla nueva/día + repaso D+1/D+3/D+7
     {

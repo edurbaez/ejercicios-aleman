@@ -29,6 +29,7 @@
         <h1 id="plan-title">Plan 30 días</h1>
 
         <div id="plan-level-selector">
+            <button class="plan-level-btn" data-level="a0" title="Desde cero: 10 días antes del A1">A0</button>
             <button class="plan-level-btn active" data-level="a1">A1</button>
             <button class="plan-level-btn" data-level="a2">A2</button>
             <button class="plan-level-btn" data-level="b1">B1</button>
@@ -48,6 +49,11 @@
         <div id="plan-testimonial" hidden style="margin:0 0 16px;text-align:center;">
             <p style="margin:0 0 8px;">🎉 Completaste los 30 días. ¿Nos cuentas cómo te fue?</p>
             <button id="plan-testimonial-btn" type="button">💬 Dejar mi opinión</button>
+        </div>
+
+        <div id="plan-next" hidden style="margin:0 0 16px;text-align:center;">
+            <p style="margin:0 0 8px;">🎉 Completaste el A0. Ya puedes empezar el plan de 30 días.</p>
+            <button id="plan-next-btn" class="plan-level-btn" type="button">Empezar el A1</button>
         </div>
 
         <div id="plan-content">
@@ -71,6 +77,10 @@
         let selectedDay = null;
         let remotePlanProgress = null; // cache of user_data.plan_progress once fetched
 
+        function planLength(level) {
+            return window.PLANS[level].length;
+        }
+
         function getProgressKey(level) {
             return 'plan_progress_' + level;
         }
@@ -80,7 +90,7 @@
             if (raw) {
                 try { return JSON.parse(raw); } catch(e) {}
             }
-            return new Array(30).fill(false);
+            return new Array(planLength(level)).fill(false);
         }
 
         function saveProgress(level, progress) {
@@ -250,7 +260,7 @@
 
         function getCurrentDayIndex(progress) {
             const first = progress.findIndex(function(v) { return !v; });
-            return first === -1 ? 29 : first;
+            return first === -1 ? progress.length - 1 : first;
         }
 
         function getLastDayKey(level) {
@@ -260,7 +270,7 @@
         function loadLastDay(level) {
             const raw = localStorage.getItem(getLastDayKey(level));
             const idx = raw === null ? NaN : parseInt(raw, 10);
-            return (idx >= 0 && idx <= 29) ? idx : null;
+            return (idx >= 0 && idx < planLength(level)) ? idx : null;
         }
 
         function saveLastDay(level, index) {
@@ -269,9 +279,13 @@
 
         function renderProgressBar(progress) {
             const done = progress.filter(Boolean).length;
-            document.getElementById('plan-progress-label').textContent = done + ' / 30 días completados';
-            document.getElementById('plan-progress-fill').style.width = ((done / 30) * 100) + '%';
-            document.getElementById('plan-testimonial').hidden = done < 30;
+            const total = planLength(activeLevel);
+            const isIntro = activeLevel === 'a0';
+            document.getElementById('plan-title').textContent = 'Plan ' + total + ' días';
+            document.getElementById('plan-progress-label').textContent = done + ' / ' + total + ' días completados';
+            document.getElementById('plan-progress-fill').style.width = ((done / total) * 100) + '%';
+            document.getElementById('plan-testimonial').hidden = isIntro || done < total;
+            document.getElementById('plan-next').hidden = !isIntro || done < total;
         }
 
         function renderCalendar(level, progress) {
@@ -380,7 +394,7 @@
             const level = activeLevel;
             if (!confirm('¿Reiniciar el progreso del nivel ' + level.toUpperCase() + '? Se borrarán los días completados y las actividades abiertas.')) return;
 
-            const progress = new Array(30).fill(false);
+            const progress = new Array(planLength(level)).fill(false);
             const resetAt = Date.now();
             localStorage.setItem(getProgressKey(level), JSON.stringify(progress));
             localStorage.setItem(getResetKey(level), String(resetAt));
@@ -408,7 +422,7 @@
             selectedDay = null;
             localStorage.setItem('plan_last_level', level);
 
-            document.querySelectorAll('.plan-level-btn').forEach(function(btn) {
+            document.querySelectorAll('.plan-level-btn[data-level]').forEach(function(btn) {
                 btn.classList.toggle('active', btn.dataset.level === level);
             });
 
@@ -422,7 +436,7 @@
             document.getElementById('plan-detail').style.display = 'block';
         }
 
-        document.querySelectorAll('.plan-level-btn').forEach(function(btn) {
+        document.querySelectorAll('.plan-level-btn[data-level]').forEach(function(btn) {
             btn.addEventListener('click', function() {
                 switchLevel(btn.dataset.level);
             });
@@ -430,6 +444,7 @@
 
         document.getElementById('plan-complete-btn').addEventListener('click', markComplete);
         document.getElementById('plan-reset-btn').addEventListener('click', resetProgress);
+        document.getElementById('plan-next-btn').addEventListener('click', function() { switchLevel('a1'); });
         document.getElementById('plan-testimonial-btn').addEventListener('click', function() {
             const level = activeLevel.toUpperCase();
             window.openTestimonialSurvey({ app: 'plan', nivel: level });

@@ -208,7 +208,7 @@ Sentence builder for vocabulary lists. The student picks any list (system lists 
 
 ### Pronunciación ([aussprache.html](aussprache.html))
 
-Pronunciation reference for Spanish speakers. Each rule shows the German spelling and how it sounds written with Spanish spelling (e.g. `ei → «ai»`: *schreiben = schraiben*), a short explanation and example words with the relevant letters highlighted, a translation and a 🔊 button (browser speech synthesis in German, no API cost). Rules are grouped into vowels and diphthongs, Umlaute, consonants and word endings, with a category filter. Data lives in [aussprache-data.js](aussprache-data.js).
+Pronunciation reference for Spanish speakers. Each rule shows the German spelling and how it sounds written with Spanish spelling (e.g. `ei → «ai»`: *schreiben = schraiben*), a short explanation and example words with the relevant letters highlighted, a translation and a 🔊 button (browser speech synthesis in German, no API cost). Rules are grouped into alphabet (letter names and spelling), vowels and diphthongs, Umlaute, consonants and word endings, with a category filter. Data lives in [aussprache-data.js](aussprache-data.js).
 
 ### Temporizador ([timer.html](timer.html))
 

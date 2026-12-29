@@ -10,6 +10,10 @@ Detail doc split out of the root `CLAUDE.md` (which keeps a one-line index entry
 | `aussprache-data.js` | `window.AUSSPRACHE_CATEGORIAS` (`{ id, label }`) and `window.AUSSPRACHE`: `{ id, categoria, grafia, suenaComo, explicacion, ejemplos: [{ palabra, aproximacion, traduccion }] }`. In `palabra`, `[brackets]` mark the letters the rule is about: they are highlighted with `<mark>` and stripped before TTS. `aproximacion` uses Spanish spelling: doubled vowel = long, accent mark = stress, `j` = Spanish j (softer for Ich-Laut / initial h), `sch` = "sh"; ö/ü are kept as is. |
 | `aussprache.js` | All JS (IIFE, no Supabase calls). Renders chips and cards with DOM nodes (no `innerHTML`). 🔊 uses the browser's `speechSynthesis` (`de-DE`, rate 0.85), picking a German voice on `voiceschanged`; shows a warning if the browser has voices but none German, or has no `speechSynthesis` (then the 🔊 buttons are not rendered). Defines `window.toggleDarkMode` for the navbar button. |
 
+## Alphabet and deep link
+
+Category `alfabeto` (first chip): five cards `abc-*` with the letter names (`palabra` is the letter itself, so 🔊 says its name) and spelling phrases. `?cat=<categoria>` opens the page with that chip selected; used by the A0 plan.
+
 ## Adding a rule
 
 Append an object to `window.AUSSPRACHE` with an existing `categoria`; cards are grouped by category in `AUSSPRACHE_CATEGORIAS` order and keep array order within a category. No other file needs changes.

@@ -3,6 +3,7 @@
 // accent mark = stressed syllable, "h" = soft aspirated h (air only, not a rasping j), "ç" = Ich-Laut (very soft "sh"),
 // "j" = Spanish j (only for the Ach-Laut), "sch" = "sh".
 window.AUSSPRACHE_CATEGORIAS = [
+  { id: 'alfabeto', label: 'Alfabeto' },
   { id: 'vocales', label: 'Vocales y diptongos' },
   { id: 'umlaute', label: 'Umlaute' },
   { id: 'consonantes', label: 'Consonantes' },
@@ -11,6 +12,70 @@ window.AUSSPRACHE_CATEGORIAS = [
 ];
 
 window.AUSSPRACHE = [
+  // ── Alfabeto (nombres de las letras) ──
+  {
+    id: 'abc-vocales', categoria: 'alfabeto', grafia: 'A · E · I · O · U', suenaComo: 'aa, ee, ii, oo, uu',
+    explicacion: 'Las vocales se llaman como suenan, pero largas. Cuidado al deletrear: la «E» alemana es muy cerrada y puede parecerte una «i».',
+    ejemplos: [
+      { palabra: '[A]', aproximacion: 'aa', traduccion: 'como en Apfel (manzana)' },
+      { palabra: '[E]', aproximacion: 'ee', traduccion: 'como en Essen (comida)' },
+      { palabra: '[I]', aproximacion: 'ii', traduccion: 'como en Insel (isla)' },
+      { palabra: '[O]', aproximacion: 'oo', traduccion: 'como en Obst (fruta)' },
+      { palabra: '[U]', aproximacion: 'uu', traduccion: 'como en Uhr (reloj)' },
+    ],
+  },
+  {
+    id: 'abc-b-m', categoria: 'alfabeto', grafia: 'B – M', suenaComo: 'bee, tsee, dee…',
+    explicacion: 'Las que más se confunden: la «C» se llama «tsee», la «G» es «guee» (nunca «je»), la «H» es «haa» con aire y la «J» es «yot».',
+    ejemplos: [
+      { palabra: '[B]', aproximacion: 'bee', traduccion: 'como en Brot (pan)' },
+      { palabra: '[C]', aproximacion: 'tsee', traduccion: 'como en Computer (computadora)' },
+      { palabra: '[D]', aproximacion: 'dee', traduccion: 'como en Danke (gracias)' },
+      { palabra: '[F]', aproximacion: 'ef', traduccion: 'como en Frau (mujer)' },
+      { palabra: '[G]', aproximacion: 'guee', traduccion: 'como en Geld (dinero)' },
+      { palabra: '[H]', aproximacion: 'haa', traduccion: 'como en Haus (casa)' },
+      { palabra: '[J]', aproximacion: 'yot', traduccion: 'como en Jahr (año)' },
+      { palabra: '[K]', aproximacion: 'kaa', traduccion: 'como en Kaffee (café)' },
+      { palabra: '[L]', aproximacion: 'el', traduccion: 'como en Lampe (lámpara)' },
+      { palabra: '[M]', aproximacion: 'em', traduccion: 'como en Mann (hombre)' },
+    ],
+  },
+  {
+    id: 'abc-n-z', categoria: 'alfabeto', grafia: 'N – Z', suenaComo: 'en, pee, kuu…',
+    explicacion: 'Las que más se confunden: la «V» se llama «fau», la «W» es «vee», la «Y» es «ÜPsilon» y la «Z» es «tset».',
+    ejemplos: [
+      { palabra: '[N]', aproximacion: 'en', traduccion: 'como en Name (nombre)' },
+      { palabra: '[P]', aproximacion: 'pee', traduccion: 'como en Park (parque)' },
+      { palabra: '[Q]', aproximacion: 'kuu', traduccion: 'como en Quittung (recibo)' },
+      { palabra: '[R]', aproximacion: 'ea', traduccion: 'como en Rot (rojo)' },
+      { palabra: '[S]', aproximacion: 'es', traduccion: 'como en Sonne (sol)' },
+      { palabra: '[T]', aproximacion: 'tee', traduccion: 'como en Tisch (mesa)' },
+      { palabra: '[V]', aproximacion: 'fau', traduccion: 'como en Vater (padre)' },
+      { palabra: '[W]', aproximacion: 'vee', traduccion: 'como en Wasser (agua)' },
+      { palabra: '[X]', aproximacion: 'iks', traduccion: 'como en Taxi (taxi)' },
+      { palabra: '[Y]', aproximacion: 'üpsilon', traduccion: 'como en Handy (celular)' },
+      { palabra: '[Z]', aproximacion: 'tset', traduccion: 'como en Zeit (tiempo)' },
+    ],
+  },
+  {
+    id: 'abc-especiales', categoria: 'alfabeto', grafia: 'Ä · Ö · Ü · ß', suenaComo: 'letras propias del alemán',
+    explicacion: 'Las tres vocales con puntos se nombran con su propio sonido (mira la categoría Umlaute). La «ß» se llama «es-tset», nunca va al principio de palabra y suena como una «s» normal.',
+    ejemplos: [
+      { palabra: '[Ä]', aproximacion: 'ää (e abierta)', traduccion: 'como en Äpfel (manzanas)' },
+      { palabra: '[Ö]', aproximacion: 'öö', traduccion: 'como en Öl (aceite)' },
+      { palabra: '[Ü]', aproximacion: 'üü', traduccion: 'como en Übung (ejercicio)' },
+      { palabra: '[ß]', aproximacion: 'es-tsét', traduccion: 'como en Straße (calle)' },
+    ],
+  },
+  {
+    id: 'abc-deletrear', categoria: 'alfabeto', grafia: 'deletrear', suenaComo: 'Wie schreibt man das?',
+    explicacion: 'Así te lo piden y así respondes. Cuando una letra va dos veces se dice «Doppel-»: «Anna» es «A, Doppel-N, A». En un correo, la @ se dice «at» (como en inglés) y el punto «Punkt».',
+    ejemplos: [
+      { palabra: 'Wie schreibt man das?', aproximacion: 'vii schraipt man das', traduccion: '¿cómo se escribe eso?' },
+      { palabra: '[Doppel]-N', aproximacion: 'dópel en', traduccion: 'doble n' },
+      { palabra: '[Punkt]', aproximacion: 'punkt', traduccion: 'punto' },
+    ],
+  },
   // ── Vocales y diptongos ──
   {
     id: 'ei', categoria: 'vocales', grafia: 'ei / ai', suenaComo: 'ai',

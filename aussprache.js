@@ -8,7 +8,9 @@
   const warnEl = document.getElementById('au-tts-warn');
   const hasTTS = 'speechSynthesis' in window;
   let deVoice = null;
-  let current = 'todas';
+  // Deep link: aussprache.html?cat=alfabeto
+  const paramCat = new URLSearchParams(location.search).get('cat');
+  let current = CATS.some(c => c.id === paramCat) ? paramCat : 'todas';
 
   window.toggleDarkMode = function () {
     document.body.classList.toggle('dark');

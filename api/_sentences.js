@@ -92,7 +92,7 @@ export function buildSentencesPrompt(level, tema, words, assigned, ruleIds = [])
         'Nivel: ' + level + '\n' +
         'Longitud orientativa: ' + LEVEL_LENGTH[level] + '\n' +
         'Tema: ' + tema + '\n\n' +
-        (seen.length ? 'El estudiante solo ha visto estas reglas: ' + seen.join('; ') + '. No uses tiempos, casos ni estructuras que no estén en esa lista.\n\n' : '') +
+        (seen.length ? (level === 'A1' ? 'El estudiante solo ha visto estas reglas: ' : 'De este nivel, el estudiante solo ha visto estas reglas (además de todo lo de los niveles inferiores): ') + seen.join('; ') + '. No uses tiempos, casos ni estructuras que no conozca.\n\n' : '') +
         'Palabras (índice. "palabra" → regla asignada):\n' + lines.join('\n') + '\n\n' +
         'Escribe exactamente ' + words.length + ' oraciones, una por palabra, en el mismo orden.'
     );

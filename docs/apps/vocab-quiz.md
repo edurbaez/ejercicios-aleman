@@ -7,7 +7,7 @@ Detail doc split out of the root `CLAUDE.md` (which keeps a one-line index entry
 | File | Purpose |
 |------|---------|
 | `B2.html` | Vocabulary quiz app targeting B2-level German words. Deployed as PWA on Vercel. Logic delegated to `shared-game.js` via `window.APP_CONFIG`. |
-| `A1.html` | Vocabulary quiz app targeting A1-level German words (Goethe-Zertifikat A1 / Start Deutsch 1). Same engine as B1/B2 via `shared-game.js`, plus the A1-only flags in **A1 engine flags** below. PWA with offline support. |
+| `A1.html` | Vocabulary quiz app targeting A1-level German words (Goethe-Zertifikat A1 / Start Deutsch 1). Same engine as B1/B2 via `shared-game.js`, plus the flags in **A1 engine flags** below. PWA with offline support. |
 | `A2.html` | Vocabulary quiz app targeting A2-level German words. Same engine as B1/B2 via `shared-game.js`. PWA with offline support. |
 | `B1.html` | Vocabulary quiz app targeting B1-level German words. Same engine as B2 via `shared-game.js`. PWA with offline support. |
 | `C1.html` | Vocabulary quiz app targeting C1-level German words. Same engine as B1/B2 via `shared-game.js`. PWA with offline support. |
@@ -25,7 +25,7 @@ Detail doc split out of the root `CLAUDE.md` (which keeps a one-line index entry
 
 ## A1 engine flags
 
-Optional `window.APP_CONFIG` booleans read by `shared-game.js`. All default to off and **only `A1.html` sets them**, so A2–C2 keep the original behavior (every flag-gated path is a no-op without its flag).
+Optional `window.APP_CONFIG` booleans read by `shared-game.js`. All default to off. `A1.html` sets all of them; `A2.html` sets `srsV2`, `audioOnAnswer` and `listenMode` (its plan needs words to come back the next day and uses 🎧 Escuchar); B1–C2 keep the original behavior (every flag-gated path is a no-op without its flag).
 
 | Flag | Effect |
 |------|--------|

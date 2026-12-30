@@ -469,362 +469,364 @@ window.PLANS = {
   ],
 
   a2: [
-    // Semana 1: primera pasada secuencial de gramática A2 (3 reglas/día)
+    // Semana 1 (días 1-7): contar el pasado y hacer planes. Máx. 1 regla nueva/día + repaso D+1/D+3/D+7
     {
       day: 1, week: 1,
-      focus: "Verbos modales, Perfekt y Dativo",
+      focus: "🎯 Semana 1 — Puedo contar qué hice, qué tuve que hacer y qué planes tengo. Hoy: qué puedo, quiero y debo hacer (sin nota: grabación de partida)",
       tasks: [
-        { app: "gramatica.html#a2-01", label: "Gramática: Verbos modales", minutes: 5 },
-        { app: "gramatica.html#a2-02", label: "Gramática: Pretérito perfecto (Perfekt)", minutes: 5 },
-        { app: "kasus.html?nivel=a2&caso=Dativ&relleno=articulo", label: "Gramática: Dativo", minutes: 5 },
-        { app: "A2.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=email", label: "Escritura: email", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "timer.html", label: "🎙️ Grabación de partida (sin nota): pon 1 minuto y graba con tu celular qué hiciste el fin de semana y qué planes tienes. Guárdala: la compararás el día 30", minutes: 4 },
+        { app: "lectura veloz.html?modo=mitexto&level=A2&lista=tema%3A%20ocio%20y%20cultura", label: "Lectura con audio: ✨ genera un texto A2 con la lista «tema: ocio y cultura» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20ocio%20y%20cultura", label: "Palabras nuevas: «tema: ocio y cultura» — siguiente bloque de 10, pulsa Leer para oírlas (tiempo libre: Spiel, Mannschaft, Training…)", minutes: 7 },
+        { app: "gramatica.html#a2-01", label: "Gramática nueva: Verbos modales — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=a2-01", label: "Práctica aplicada: reformula frases con Verbos modales", minutes: 5 },
+        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche Teil 1: preséntate con las tarjetas (nombre, trabajo, familia, tiempo libre). Al terminar, compara con 📖 Ver respuesta modelo", minutes: 8 }
       ]
     },
     {
       day: 2, week: 1,
-      focus: "Preposiciones + Acusativo/Dativo y Wechselpräpositionen",
+      focus: "Puedo contar en Perfekt qué hice el fin de semana. Día de clase: carga ligera",
       tasks: [
-        { app: "gramatica.html#a2-04", label: "Gramática: Preposiciones + Acusativo", minutes: 5 },
-        { app: "gramatica.html#a2-05", label: "Gramática: Preposiciones + Dativo", minutes: 5 },
-        { app: "kasus.html?nivel=a2&caso=Wechsel&relleno=articulo", label: "Gramática: Wechselpräpositionen", minutes: 5 },
-        { app: "A2.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=nota", label: "Escritura: nota", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche: Thema erzählen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20ocio%20y%20cultura", label: "Calentamiento SRS: abre «tema: ocio y cultura», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en A2, 💬 Libre — pídele «Erzähl mir bitte, was du am Wochenende gemacht hast» y anota tres actividades", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20ocio%20y%20cultura", label: "Palabras nuevas: «tema: ocio y cultura» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a2-02", label: "Gramática nueva: Pretérito perfecto (Perfekt) — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-01", label: "Repaso espaciado — 🎯 Practicar en cada una: Verbos modales (ayer)", minutes: 4 },
+        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche Teil 1: responde las tarjetas y formula tú también 4 preguntas en voz alta (Wo…?, Was…?, Wann…?), como en el examen", minutes: 8 }
       ]
     },
     {
       day: 3, week: 1,
-      focus: "Comparativo/superlativo, reflexivos y posiciones en la oración",
+      focus: "Puedo construir frases con el verbo al final: Ich habe gestern Fußball gespielt",
       tasks: [
-        { app: "gramatica.html#a2-09", label: "Gramática: Comparativo y superlativo", minutes: 5 },
-        { app: "gramatica.html#a2-10", label: "Gramática: Verbos reflexivos", minutes: 5 },
-        { app: "gramatica.html#a2-11", label: "Gramática: Zwei feste Positionen im Satz", minutes: 5 },
-        { app: "A2.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=invitacion", label: "Escritura: invitación", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam etwas planen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20ocio%20y%20cultura", label: "Calentamiento SRS: abre «tema: ocio y cultura», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A2&lista=tema%3A%20ocio%20y%20cultura", label: "Lectura con audio: ✨ genera un texto A2 con la lista «tema: ocio y cultura» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A2.html?set=verbos%20separables", label: "Palabras nuevas: «verbos separables» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a2-11", label: "Gramática nueva: Zwei feste Positionen im Satz — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-02", label: "Repaso espaciado — 🎯 Practicar en cada una: Pretérito perfecto (Perfekt) (ayer)", minutes: 4 },
+        { app: "escritura.html?level=A2&tipo=email&tema=contarle%20a%20un%20amigo%20qu%C3%A9%20hiciste%20el%20fin%20de%20semana", label: "Escritura: e-mail a un amigo sobre tu fin de semana (usa 4–5 verbos en Perfekt)", minutes: 10 }
       ]
     },
     {
       day: 4, week: 1,
-      focus: "Verbos con Akkusativ/Dativ y preguntas por personas/cosas",
+      focus: "Puedo decir dónde estuve y cómo fue: Ich war müde, wir hatten Spaß. Día de clase",
       tasks: [
-        { app: "gramatica.html#a2-12", label: "Gramática: Verben mit Akkusativ und Dativ", minutes: 5 },
-        { app: "gramatica.html#a2-13", label: "Gramática: Verben mit Dativ", minutes: 5 },
-        { app: "gramatica.html#a2-14", label: "Gramática: Frage nach Personen und Sachen", minutes: 5 },
-        { app: "A2.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=email", label: "Escritura: email", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A2.html?set=verbos%20separables", label: "Calentamiento SRS: abre «verbos separables», añade «tema: ocio y cultura», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en A2, 💬 Libre — pídele que te cuente una fiesta de su país y escucha quién estaba y qué comieron", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20fiestas%20y%20familia", label: "Palabras nuevas: «tema: fiestas y familia» — siguiente bloque de 10, pulsa Leer para oírlas (fiestas: Feier, Weihnachten, Silvester…)", minutes: 7 },
+        { app: "gramatica.html#a2-15", label: "Gramática nueva: Präteritum: sein und haben — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-11", label: "Repaso espaciado — 🎯 Practicar en cada una: Zwei feste Positionen im Satz (ayer) · Verbos modales (hace 3 días)", minutes: 6 },
+        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche Teil 2: habla 1 minuto sobre una fiesta o tu familia, con war / hatte y Perfekt", minutes: 8 }
       ]
     },
     {
       day: 5, week: 1,
-      focus: "Präteritum de sein/haben, modales y uso de tiempos",
+      focus: "Puedo contar qué tenía que hacer y qué podía hacer de niño: Ich musste…, ich durfte nicht…",
       tasks: [
-        { app: "gramatica.html#a2-15", label: "Gramática: Präteritum: sein und haben", minutes: 5 },
-        { app: "gramatica.html#a2-16", label: "Gramática: Präteritum: Modalverben", minutes: 5 },
-        { app: "gramatica.html#a2-17", label: "Gramática: Zeitgebrauch", minutes: 5 },
-        { app: "A2.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=nota", label: "Escritura: nota", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche: Thema erzählen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20fiestas%20y%20familia", label: "Calentamiento SRS: abre «tema: fiestas y familia», añade «tema: ocio y cultura», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=A2", label: "Lectura A2 (Leseverstehen): obtén un texto y resuelve solo el Teil 1 (artículo) — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
+        { app: "A2.html?set=tema%3A%20escuela%20y%20estudios", label: "Palabras nuevas: «tema: escuela y estudios» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html?nivel=A2&lista=tema%3A%20fiestas%20y%20familia&tema=una%20fiesta%20en%20familia&n=8&reglas=a2-01,a2-02,a2-11,a2-15", label: "Repite en voz alta: 8 oraciones con «tema: fiestas y familia», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.9)", minutes: 5 },
+        { app: "gramatica.html#a2-16", label: "Gramática nueva: Präteritum: Modalverben — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-15", label: "Repaso espaciado — 🎯 Practicar en cada una: Präteritum: sein und haben (ayer) · Pretérito perfecto (Perfekt) (hace 3 días)", minutes: 6 },
+        { app: "escritura.html?level=A2&tipo=sms&tema=avisar%20a%20un%20amigo%20que%20ayer%20no%20pudiste%20ir%20y%20por%20qu%C3%A9", label: "Escritura: 💬 SMS (Schreiben Teil 1, 20–30 palabras) — discúlpate: ich konnte nicht…, ich musste…", minutes: 10 }
       ]
     },
     {
       day: 6, week: 1,
-      focus: "Preposiciones locales: Wohin, Wo y Woher",
+      focus: "Puedo elegir bien entre Präteritum y Perfekt y ponerme de acuerdo para un plan",
       tasks: [
-        { app: "gramatica.html#a2-18", label: "Gramática: Lokale Präpositionen: Wohin?", minutes: 5 },
-        { app: "gramatica.html#a2-19", label: "Gramática: Lokale Präpositionen: Wo?", minutes: 5 },
-        { app: "gramatica.html#a2-20", label: "Gramática: Lokale Präpositionen: Woher?", minutes: 5 },
-        { app: "A2.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=invitacion", label: "Escritura: invitación", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam etwas planen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20escuela%20y%20estudios", label: "Calentamiento SRS: abre «tema: escuela y estudios», añade «verbos separables», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A2&lista=tema%3A%20escuela%20y%20estudios", label: "Lectura con audio: ✨ genera un texto A2 con la lista «tema: escuela y estudios» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A2.html?set=expresiones", label: "Palabras nuevas: «expresiones» — siguiente bloque de 10, pulsa Leer para oírlas (Lust haben, Bescheid sagen, Spaß machen…)", minutes: 7 },
+        { app: "chat-reformulaciones.html?rule=a2-02", label: "Práctica aplicada: reformula frases con Pretérito perfecto (Perfekt)", minutes: 5 },
+        { app: "gramatica.html#a2-17", label: "Gramática nueva: Zeitgebrauch — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-16", label: "Repaso espaciado — 🎯 Practicar en cada una: Präteritum: Modalverben (ayer) · Zwei feste Positionen im Satz (hace 3 días)", minutes: 6 },
+        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche Teil 3: planea una salida con tu compañero: Hast du Lust…? / Wann kannst du? / Das passt mir gut", minutes: 8 }
       ]
     },
     {
       day: 7, week: 1,
-      focus: "Conectores, Nebensätze (weil/wenn/dass) y partículas",
+      focus: "🔄 Día de recuperación (sin regla nueva). Kann-Check semana 1: ¿puedo contar mi fin de semana y explicar por qué no pude hacer algo? Si no, repite la tarea de ese día",
       tasks: [
-        { app: "gramatica.html#a2-21", label: "Gramática: Hauptsätze verbinden: Position 1", minutes: 5 },
-        { app: "gramatica.html#a2-22", label: "Gramática: Nebensätze mit weil, wenn und dass", minutes: 5 },
-        { app: "gramatica.html#a2-23", label: "Gramática: Partikeln und Wortbildung", minutes: 5 },
-        { app: "A2.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=email", label: "Escritura: email", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 1–6 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 8 },
+        { app: "A2.html?set=tema%3A%20ocio%20y%20cultura", label: "Repaso SRS grande: abre «tema: ocio y cultura», añade «verbos separables», «tema: fiestas y familia» y «tema: escuela y estudios», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "gramatica.html#a2-17", label: "Repaso espaciado — 🎯 Practicar en cada una: Zeitgebrauch (ayer) · Präteritum: sein und haben (hace 3 días)", minutes: 6 },
+        { app: "chat-voz.html", label: "Conversación libre (sin presión): chat de voz A2, 💬 Libre — cuenta tu semana y deja que te haga preguntas", minutes: 8 }
       ]
     },
-    // Semana 2: consolidación temática (mismas 21 reglas, agrupadas por familia)
+    // Semana 2 (días 8-14): regalos, comida y ropa (Dativ, comparar, dar razones)
     {
       day: 8, week: 2,
-      focus: "Dativo: caso, verbos con doble objeto y verbos de Dativo",
+      focus: "🎯 Semana 2 — Puedo hablar de regalos, comida y ropa, comparar y dar razones. Hoy: ¿a quién? mir, dir, meiner Schwester (Dativo)",
       tasks: [
-        { app: "kasus.html?nivel=a2&caso=Dativ&relleno=articulo", label: "Gramática: Dativo", minutes: 5 },
-        { app: "gramatica.html#a2-12", label: "Gramática: Verben mit Akkusativ und Dativ", minutes: 5 },
-        { app: "gramatica.html#a2-13", label: "Gramática: Verben mit Dativ", minutes: 5 },
-        { app: "A2.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=nota", label: "Escritura: nota", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche: Thema erzählen", minutes: 10 }
+        { app: "A2.html?set=expresiones", label: "Calentamiento SRS: abre «expresiones», añade «tema: escuela y estudios», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A2&lista=tema%3A%20fiestas%20y%20familia", label: "Lectura con audio: ✨ genera un texto A2 con la lista «tema: fiestas y familia» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20fiestas%20y%20familia", label: "Palabras nuevas: «tema: fiestas y familia» — siguiente bloque de 10, pulsa Leer para oírlas (familia: Enkel, Nichte, Schwiegermutter…)", minutes: 7 },
+        { app: "gramatica.html#a2-03", label: "Gramática nueva: Dativo — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "kasus.html?nivel=a2&caso=Dativ&relleno=articulo", label: "Práctica aplicada: kasus A2, Dativ, artículos (dem, der, den + -n)", minutes: 5 },
+        { app: "gramatica.html#a2-16", label: "Repaso espaciado — 🎯 Practicar en cada una: Präteritum: Modalverben (hace 3 días) · Verbos modales (hace 1 semana)", minutes: 6 },
+        { app: "escritura.html?level=A2&tipo=sms&tema=preguntarle%20a%20tu%20hermana%20qu%C3%A9%20regalarle%20a%20la%20abuela", label: "Escritura: 💬 SMS (Teil 1) — pregunta y propón un regalo", minutes: 10 }
       ]
     },
     {
       day: 9, week: 2,
-      focus: "Preposiciones de caso fijo y Wechselpräpositionen",
+      focus: "Puedo ayudar, agradecer y decir qué me gusta: Das gefällt mir. Día de clase",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a2-04", label: "Gramática: Preposiciones + Acusativo", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=a2-05", label: "Gramática: Preposiciones + Dativo", minutes: 5 },
-        { app: "kasus.html?nivel=a2&caso=Wechsel&relleno=articulo", label: "Gramática: Wechselpräpositionen", minutes: 5 },
-        { app: "A2.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=invitacion", label: "Escritura: invitación", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam etwas planen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20fiestas%20y%20familia", label: "Calentamiento SRS: abre «tema: fiestas y familia», añade «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en A2, ☕ Cafetería — pregunta qué te recomienda y escucha los platos y los precios sin leer el texto", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20comida%20y%20cocina", label: "Palabras nuevas: «tema: comida y cocina» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a2-13", label: "Gramática nueva: Verben mit Dativ — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-03", label: "Repaso espaciado — 🎯 Practicar en cada una: Dativo (ayer) · Zeitgebrauch (hace 3 días) · Pretérito perfecto (Perfekt) (hace 1 semana)", minutes: 8 },
+        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche Teil 2: habla 1 minuto sobre comer y cocinar: was schmeckt dir?", minutes: 8 }
       ]
     },
     {
       day: 10, week: 2,
-      focus: "Verbos modales y Präteritum de sein/haben/modales",
+      focus: "Puedo decir qué regalo y a quién: Ich schenke meinem Vater ein Buch. Hoy escribo mi primer mensaje con Sie",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a2-01", label: "Gramática: Verbos modales", minutes: 5 },
-        { app: "gramatica.html#a2-15", label: "Gramática: Präteritum: sein und haben", minutes: 5 },
-        { app: "gramatica.html#a2-16", label: "Gramática: Präteritum: Modalverben", minutes: 5 },
-        { app: "A2.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=email", label: "Escritura: email", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20comida%20y%20cocina", label: "Calentamiento SRS: abre «tema: comida y cocina», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=A2", label: "Lectura A2 (Leseverstehen): obtén un texto y resuelve solo el Teil 3 (correo electrónico) — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
+        { app: "A2.html?set=expresiones", label: "Palabras nuevas: «expresiones» — siguiente bloque de 10, pulsa Leer para oírlas (Gute Reise!, Sehr geehrte Damen und Herren, Liebe Grüße…)", minutes: 7 },
+        { app: "gramatica.html#a2-12", label: "Gramática nueva: Verben mit Akkusativ und Dativ — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "kasus.html?nivel=a2&caso=Dativ&relleno=pronombre", label: "Práctica aplicada: kasus A2, Dativ, pronombres (mir, dir, ihm, ihr…)", minutes: 5 },
+        { app: "gramatica.html#a2-13", label: "Repaso espaciado — 🎯 Practicar en cada una: Verben mit Dativ (ayer) · Zwei feste Positionen im Satz (hace 1 semana)", minutes: 6 },
+        { app: "escritura.html?level=A2&tipo=email-semiformal&tema=responder%20a%20tu%20jefe%2C%20que%20te%20invita%20a%20una%20fiesta%20de%20la%20empresa", label: "Escritura: ✉️ E-Mail semiformal (Schreiben Teil 2, 30–40 palabras) — da las gracias, confirma y pregunta algo. Usa Sie, Sehr geehrte/r… y Mit freundlichen Grüßen", minutes: 10 }
       ]
     },
     {
       day: 11, week: 2,
-      focus: "Perfekt, uso de tiempos pasados y estructura de la oración",
+      focus: "Puedo preguntar por personas y cosas: Wer? Wen? Wem? Was? Día de clase",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a2-02", label: "Gramática: Pretérito perfecto (Perfekt)", minutes: 5 },
-        { app: "gramatica.html#a2-17", label: "Gramática: Zeitgebrauch", minutes: 5 },
-        { app: "gramatica.html#a2-11", label: "Gramática: Zwei feste Positionen im Satz", minutes: 5 },
-        { app: "A2.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=nota", label: "Escritura: nota", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche: Thema erzählen", minutes: 10 }
+        { app: "A2.html?set=expresiones", label: "Calentamiento SRS: abre «expresiones», añade «tema: fiestas y familia», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en A2, 🛒 Supermercado — pregunta dónde están tres productos y anota lo que te responde", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20ropa%20y%20accesorios", label: "Palabras nuevas: «tema: ropa y accesorios» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a2-14", label: "Gramática nueva: Frage nach Personen und Sachen — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-12", label: "Repaso espaciado — 🎯 Practicar en cada una: Verben mit Akkusativ und Dativ (ayer) · Dativo (hace 3 días) · Präteritum: sein und haben (hace 1 semana)", minutes: 8 },
+        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche Teil 1: haz y responde 4 preguntas con las tarjetas: Wem hilfst du? Wen triffst du oft?", minutes: 8 }
       ]
     },
     {
       day: 12, week: 2,
-      focus: "Preposiciones locales: Wohin, Wo y Woher",
+      focus: "Puedo comparar ropa, precios y personas: billiger als, am schönsten",
       tasks: [
-        { app: "gramatica.html#a2-18", label: "Gramática: Lokale Präpositionen: Wohin?", minutes: 5 },
-        { app: "gramatica.html#a2-19", label: "Gramática: Lokale Präpositionen: Wo?", minutes: 5 },
-        { app: "gramatica.html#a2-20", label: "Gramática: Lokale Präpositionen: Woher?", minutes: 5 },
-        { app: "A2.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=invitacion", label: "Escritura: invitación", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam etwas planen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20ropa%20y%20accesorios", label: "Calentamiento SRS: abre «tema: ropa y accesorios», añade «tema: comida y cocina», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A2&lista=tema%3A%20ropa%20y%20accesorios", label: "Lectura con audio: ✨ genera un texto A2 con la lista «tema: ropa y accesorios» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A2.html?set=adjetivos", label: "Palabras nuevas: «adjetivos» — siguiente bloque de 10, pulsa Leer para oírlas (beliebt, bequem, berühmt…)", minutes: 7 },
+        { app: "gramatica.html#a2-09", label: "Gramática nueva: Comparativo y superlativo — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=a2-09", label: "Práctica aplicada: reformula frases con Comparativo y superlativo", minutes: 5 },
+        { app: "gramatica.html#a2-14", label: "Repaso espaciado — 🎯 Practicar en cada una: Frage nach Personen und Sachen (ayer) · Verben mit Dativ (hace 3 días) · Präteritum: Modalverben (hace 1 semana)", minutes: 8 },
+        { app: "escritura.html?level=A2&tipo=email&tema=contarle%20a%20una%20amiga%20qu%C3%A9%20ropa%20compraste%20y%20comparar%20dos%20tiendas", label: "Escritura: e-mail sobre una compra (usa 3 comparativos)", minutes: 10 }
       ]
     },
     {
       day: 13, week: 2,
-      focus: "Conectores, Nebensätze (weil/wenn/dass) y partículas",
+      focus: "Puedo dar razones y opinar: …, weil ich keine Zeit habe / Ich finde, dass…",
       tasks: [
-        { app: "gramatica.html#a2-21", label: "Gramática: Hauptsätze verbinden: Position 1", minutes: 5 },
-        { app: "gramatica.html#a2-22", label: "Gramática: Nebensätze mit weil, wenn und dass", minutes: 5 },
-        { app: "gramatica.html#a2-23", label: "Gramática: Partikeln und Wortbildung", minutes: 5 },
-        { app: "A2.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=email", label: "Escritura: email", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 }
+        { app: "A2.html?set=adjetivos", label: "Calentamiento SRS: abre «adjetivos», añade «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=A2", label: "Lectura A2 (Leseverstehen): obtén un texto y resuelve solo el Teil 4 (anuncios) — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
+        { app: "A2.html?set=esenciales", label: "Palabras nuevas: «esenciales» — siguiente bloque de 10, pulsa Leer para oírlas (weil, wenn, dass, deshalb…)", minutes: 7 },
+        { app: "oraciones.html?nivel=A2&lista=adjetivos&tema=ir%20de%20compras&n=8&reglas=a2-01,a2-02,a2-11,a2-15,a2-16,a2-17,a2-03,a2-13,a2-12,a2-14,a2-09", label: "Repite en voz alta: 8 oraciones con «adjetivos», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.9)", minutes: 5 },
+        { app: "gramatica.html#a2-22", label: "Gramática nueva: Nebensätze mit weil, wenn und dass — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-09", label: "Repaso espaciado — 🎯 Practicar en cada una: Comparativo y superlativo (ayer) · Verben mit Akkusativ und Dativ (hace 3 días) · Zeitgebrauch (hace 1 semana)", minutes: 8 },
+        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche Teil 2: habla 1 minuto sobre ir de compras y da dos razones con weil", minutes: 8 }
       ]
     },
     {
       day: 14, week: 2,
-      focus: "Comparativo/superlativo, reflexivos y preguntas por personas/cosas",
+      focus: "🔄 Día de recuperación (sin regla nueva). Kann-Check semana 2: ¿puedo decir qué regalo y a quién, comparar dos cosas y dar una razón con weil?",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a2-09", label: "Gramática: Comparativo y superlativo", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=a2-10", label: "Gramática: Verbos reflexivos", minutes: 5 },
-        { app: "gramatica.html#a2-14", label: "Gramática: Frage nach Personen und Sachen", minutes: 5 },
-        { app: "A2.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=nota", label: "Escritura: nota", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche: Thema erzählen", minutes: 10 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 8–13 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 8 },
+        { app: "A2.html?set=tema%3A%20comida%20y%20cocina", label: "Repaso SRS grande: abre «tema: comida y cocina», añade «tema: ropa y accesorios», «adjetivos», «esenciales» y «expresiones», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "gramatica.html#a2-22", label: "Repaso espaciado — 🎯 Practicar en cada una: Nebensätze mit weil, wenn und dass (ayer) · Frage nach Personen und Sachen (hace 3 días)", minutes: 6 },
+        { app: "lectura veloz.html?level=A2", label: "🧪 Mini-simulacro Lesen (30 min): Comprensión A2 con ⏱️ Modo examen activado — haz los 4 Teile", minutes: 30 }
       ]
     },
-    // Semana 3: repaso cruzado de reglas A2 combinando temas ya vistos
+    // Semana 3 (días 15-21): ciudad, viajes y vivienda (preposiciones)
     {
       day: 15, week: 3,
-      focus: "Repaso: verbos modales + pasado hablado de sein/haben y modales",
+      focus: "🎯 Semana 3 — Puedo moverme por la ciudad, viajar y describir dónde vivo. Hoy: durch die Stadt, ohne mein Handy (preposiciones + Acusativo)",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a2-01", label: "Gramática: Verbos modales", minutes: 5 },
-        { app: "gramatica.html#a2-15", label: "Gramática: Präteritum sein und haben", minutes: 5 },
-        { app: "gramatica.html#a2-16", label: "Gramática: Präteritum Modalverben", minutes: 5 },
-        { app: "A2.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=invitacion", label: "Escritura: invitación", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam etwas planen", minutes: 10 }
+        { app: "A2.html?set=esenciales", label: "Calentamiento SRS: abre «esenciales», añade «adjetivos», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en A2, 🚉 Estación — pregunta por un tren y anota hora, andén y precio sin leer el texto", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20tr%C3%A1fico%20y%20viajes", label: "Palabras nuevas: «tema: tráfico y viajes» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a2-04", label: "Gramática nueva: Preposiciones + Acusativo — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-09", label: "Repaso espaciado — 🎯 Practicar en cada una: Comparativo y superlativo (hace 3 días) · Dativo (hace 1 semana)", minutes: 6 },
+        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche Teil 3: planea un viaje de fin de semana: Wohin?, Wie?, Wann?", minutes: 8 }
       ]
     },
     {
       day: 16, week: 3,
-      focus: "Repaso: Perfekt, estructura de dos posiciones y uso de tiempos pasados",
+      focus: "Puedo decir con quién, desde cuándo y de dónde: mit dem Bus, seit einem Jahr. Día de clase",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a2-02", label: "Gramática: Pretérito perfecto (Perfekt)", minutes: 5 },
-        { app: "gramatica.html#a2-11", label: "Gramática: Zwei feste Positionen im Satz", minutes: 5 },
-        { app: "gramatica.html#a2-17", label: "Gramática: Zeitgebrauch (¿Präteritum o Perfekt?)", minutes: 5 },
-        { app: "A2.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=email", label: "Escritura: email", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche: Vorstellung", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20tr%C3%A1fico%20y%20viajes", label: "Calentamiento SRS: abre «tema: tráfico y viajes», añade «esenciales», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A2&lista=tema%3A%20tr%C3%A1fico%20y%20viajes", label: "Lectura con audio: ✨ genera un texto A2 con la lista «tema: tráfico y viajes» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20tr%C3%A1fico%20y%20viajes", label: "Palabras nuevas: «tema: tráfico y viajes» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a2-05", label: "Gramática nueva: Preposiciones + Dativo — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-04", label: "Repaso espaciado — 🎯 Practicar en cada una: Preposiciones + Acusativo (ayer) · Nebensätze mit weil, wenn und dass (hace 3 días) · Verben mit Dativ (hace 1 semana)", minutes: 8 },
+        { app: "escritura.html?level=A2&tipo=sms&tema=avisar%20a%20una%20amiga%20de%20que%20llegas%20tarde%20por%20un%20atasco", label: "Escritura: 💬 SMS (Teil 1) — llegas tarde: explica por qué y propón una hora", minutes: 10 }
       ]
     },
     {
       day: 17, week: 3,
-      focus: "Repaso: Dativo (artículos, verbos con Akk./Dativ y verbos de Dativo)",
+      focus: "Puedo decir dónde está algo y dónde lo pongo: auf dem Tisch / auf den Tisch",
       tasks: [
-        { app: "kasus.html?nivel=a2&caso=Dativ&relleno=articulo", label: "Gramática: Dativo", minutes: 5 },
-        { app: "gramatica.html#a2-12", label: "Gramática: Verben mit Akkusativ und Dativ", minutes: 5 },
-        { app: "gramatica.html#a2-13", label: "Gramática: Verben mit Dativ", minutes: 5 },
-        { app: "A2.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=nota", label: "Escritura: nota", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche: Thema erzählen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20tr%C3%A1fico%20y%20viajes", label: "Calentamiento SRS: abre «tema: tráfico y viajes», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en A2, 🏠 Piso — pregunta cómo es la vivienda y dibuja un plano con lo que escuchas", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20vivienda%20y%20hogar", label: "Palabras nuevas: «tema: vivienda y hogar» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a2-06", label: "Gramática nueva: Wechselpräpositionen — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "kasus.html?nivel=a2&caso=Wechsel&relleno=articulo", label: "Práctica aplicada: kasus A2, Wechselpräpositionen, artículos (¿adónde? / ¿dónde?)", minutes: 5 },
+        { app: "gramatica.html#a2-05", label: "Repaso espaciado — 🎯 Practicar en cada una: Preposiciones + Dativo (ayer) · Verben mit Akkusativ und Dativ (hace 1 semana)", minutes: 6 },
+        { app: "chat-voz.html", label: "Roleplay: chat de voz A2, 🏠 Piso — di qué muebles tienes y dónde los vas a poner", minutes: 8 }
       ]
     },
     {
       day: 18, week: 3,
-      focus: "Repaso: preposiciones + Acusativo, + Dativo y Wechselpräpositionen",
+      focus: "Puedo decir adónde voy: ins Kino, nach Berlin, zum Arzt. Día de clase",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a2-04", label: "Gramática: Preposiciones + Acusativo", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=a2-05", label: "Gramática: Preposiciones + Dativo", minutes: 5 },
-        { app: "kasus.html?nivel=a2&caso=Wechsel&relleno=articulo", label: "Gramática: Wechselpräpositionen", minutes: 5 },
-        { app: "A2.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=invitacion", label: "Escritura: invitación", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam etwas planen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20vivienda%20y%20hogar", label: "Calentamiento SRS: abre «tema: vivienda y hogar», añade «tema: tráfico y viajes», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=A2", label: "Lectura A2 (Leseverstehen): obtén un texto y resuelve solo el Teil 2 (guía o directorio) — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
+        { app: "A2.html?set=tema%3A%20vivienda%20y%20hogar", label: "Palabras nuevas: «tema: vivienda y hogar» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a2-18", label: "Gramática nueva: Lokale Präpositionen: Wohin? — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-06", label: "Repaso espaciado — 🎯 Practicar en cada una: Wechselpräpositionen (ayer) · Preposiciones + Acusativo (hace 3 días) · Frage nach Personen und Sachen (hace 1 semana)", minutes: 8 },
+        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche Teil 2: habla 1 minuto sobre tus viajes: Wohin fährst du gern? Mit wem?", minutes: 8 }
       ]
     },
     {
       day: 19, week: 3,
-      focus: "Repaso: preposiciones locales (wohin, wo, woher)",
+      focus: "Puedo decir dónde estoy: im Kino, am See, beim Arzt",
       tasks: [
-        { app: "gramatica.html#a2-18", label: "Gramática: Lokale Präpositionen: Wohin?", minutes: 5 },
-        { app: "gramatica.html#a2-19", label: "Gramática: Lokale Präpositionen: Wo?", minutes: 5 },
-        { app: "gramatica.html#a2-20", label: "Gramática: Lokale Präpositionen: Woher?", minutes: 5 },
-        { app: "A2.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=email", label: "Escritura: email", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche: Vorstellung", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20vivienda%20y%20hogar", label: "Calentamiento SRS: abre «tema: vivienda y hogar», añade «tema: tráfico y viajes», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A2&lista=tema%3A%20vivienda%20y%20hogar", label: "Lectura con audio: ✨ genera un texto A2 con la lista «tema: vivienda y hogar» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20tiempo%20y%20naturaleza", label: "Palabras nuevas: «tema: tiempo y naturaleza» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html?nivel=A2&lista=tema%3A%20vivienda%20y%20hogar&tema=mi%20casa%20y%20mi%20barrio&n=8&reglas=a2-01,a2-02,a2-11,a2-15,a2-16,a2-17,a2-03,a2-13,a2-12,a2-14,a2-09,a2-22,a2-04,a2-05,a2-06,a2-18", label: "Repite en voz alta: 8 oraciones con «tema: vivienda y hogar», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.9)", minutes: 5 },
+        { app: "gramatica.html#a2-19", label: "Gramática nueva: Lokale Präpositionen: Wo? — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-18", label: "Repaso espaciado — 🎯 Practicar en cada una: Lokale Präpositionen: Wohin? (ayer) · Preposiciones + Dativo (hace 3 días) · Comparativo y superlativo (hace 1 semana)", minutes: 8 },
+        { app: "escritura.html?level=A2&tipo=invitacion&tema=un%20amigo%20te%20invita%20a%20una%20excursi%C3%B3n%20al%20lago", label: "Escritura: responde a la invitación — acepta o rechaza, explica con weil y pregunta dónde es", minutes: 10 }
       ]
     },
     {
       day: 20, week: 3,
-      focus: "Repaso: comparativo/superlativo, verbos reflexivos y preguntas por personas/cosas",
+      focus: "Puedo decir de dónde vengo: aus der Schule, vom Arzt. También puedo decir si estoy de acuerdo",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=a2-09", label: "Gramática: Comparativo y superlativo", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=a2-10", label: "Gramática: Verbos reflexivos", minutes: 5 },
-        { app: "gramatica.html#a2-14", label: "Gramática: Frage nach Personen und Sachen", minutes: 5 },
-        { app: "A2.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=nota", label: "Escritura: nota", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche: Thema erzählen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20tiempo%20y%20naturaleza", label: "Calentamiento SRS: abre «tema: tiempo y naturaleza», añade «tema: vivienda y hogar», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en A2, 💬 Libre — pídele «Beschreib mir bitte das Wetter und die Natur in deiner Stadt» y anota cinco palabras", minutes: 7 },
+        { app: "A2.html?set=expresiones", label: "Palabras nuevas: «expresiones» — siguiente bloque de 10, pulsa Leer para oírlas (para opinar: Meiner Meinung nach, Ich finde, dass…)", minutes: 7 },
+        { app: "gramatica.html#a2-20", label: "Gramática nueva: Lokale Präpositionen: Woher? — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-19", label: "Repaso espaciado — 🎯 Practicar en cada una: Lokale Präpositionen: Wo? (ayer) · Wechselpräpositionen (hace 3 días) · Nebensätze mit weil, wenn und dass (hace 1 semana)", minutes: 8 },
+        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche Teil 3: planea una excursión: opina con Ich finde, dass… y reacciona con Ich bin dafür / dagegen", minutes: 8 }
       ]
     },
     {
       day: 21, week: 3,
-      focus: "Repaso: conectores en posición 1, subordinadas (weil/wenn/dass) y partículas",
+      focus: "🔄 Día de recuperación (sin regla nueva). Kann-Check semana 3: ¿puedo decir adónde voy, dónde estoy y de dónde vengo?",
       tasks: [
-        { app: "gramatica.html#a2-21", label: "Gramática: Hauptsätze verbinden: Position 1", minutes: 5 },
-        { app: "gramatica.html#a2-22", label: "Gramática: Nebensätze mit weil, wenn und dass", minutes: 5 },
-        { app: "gramatica.html#a2-23", label: "Gramática: Partikeln und Wortbildung", minutes: 5 },
-        { app: "A2.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=invitacion", label: "Escritura: invitación", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam etwas planen", minutes: 10 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 15–20 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 8 },
+        { app: "A2.html?set=tema%3A%20tr%C3%A1fico%20y%20viajes", label: "Repaso SRS grande: abre «tema: tráfico y viajes», añade «tema: vivienda y hogar», «tema: tiempo y naturaleza» y «expresiones», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "gramatica.html#a2-20", label: "Repaso espaciado — 🎯 Practicar en cada una: Lokale Präpositionen: Woher? (ayer) · Lokale Präpositionen: Wohin? (hace 3 días)", minutes: 6 },
+        { app: "A2.html?set=tema%3A%20tr%C3%A1fico%20y%20viajes", label: "🎧 Oído: en «tema: tráfico y viajes» activa 🎧 Escuchar y responde 20 palabras solo de oído. Al terminar, desactívalo", minutes: 5 },
+        { app: "chat-voz.html", label: "🎧 Mini-simulacro Hören (sustituto, aún no hay herramienta Hören): chat de voz A2, 🚉 Estación — escucha horarios y andenes sin leer el texto y anótalos", minutes: 10 }
       ]
     },
-    // Semana 4: repaso final secuencial + simulacro
+    // Semana 4 (días 22-28): salud, trabajo y propuestas; 25-28 sin reglas nuevas; 29-30 simulacro Goethe A2
     {
       day: 22, week: 4,
-      focus: "Repaso final: verbos modales, Perfekt y Dativo",
+      focus: "🎯 Semana 4 — Puedo hablar de mi salud y mi trabajo, dar consecuencias y hacer propuestas. Hoy: Ich fühle mich nicht gut (verbos reflexivos)",
       tasks: [
-        { app: "gramatica.html#a2-01", label: "Gramática: Verbos modales", minutes: 5 },
-        { app: "gramatica.html#a2-02", label: "Gramática: Pretérito perfecto (Perfekt)", minutes: 5 },
-        { app: "kasus.html?nivel=a2&caso=Dativ&relleno=articulo", label: "Gramática: Dativo", minutes: 5 },
-        { app: "A2.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=email", label: "Escritura: email", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche: Vorstellung", minutes: 10 }
+        { app: "A2.html?set=expresiones", label: "Calentamiento SRS: abre «expresiones», añade «tema: tiempo y naturaleza», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A2&lista=tema%3A%20salud%20y%20cuerpo", label: "Lectura con audio: ✨ genera un texto A2 con la lista «tema: salud y cuerpo» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A2.html?set=verbos%20reflexivos", label: "Palabras nuevas: «verbos reflexivos» — siguiente bloque de 10, pulsa Leer para oírlas (sich ausruhen, sich beeilen, sich fühlen…)", minutes: 7 },
+        { app: "gramatica.html#a2-10", label: "Gramática nueva: Verbos reflexivos — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-19", label: "Repaso espaciado — 🎯 Practicar en cada una: Lokale Präpositionen: Wo? (hace 3 días) · Preposiciones + Acusativo (hace 1 semana)", minutes: 6 },
+        { app: "chat-voz.html", label: "Roleplay: chat de voz A2, 🏥 Médico — explica qué te duele y desde cuándo", minutes: 8 }
       ]
     },
     {
       day: 23, week: 4,
-      focus: "Repaso final: preposiciones + Acusativo/Dativo y Wechselpräpositionen",
+      focus: "Puedo expresar consecuencias: Ich bin krank, deshalb bleibe ich zu Hause. Día de clase",
       tasks: [
-        { app: "gramatica.html#a2-04", label: "Gramática: Preposiciones + Acusativo", minutes: 5 },
-        { app: "gramatica.html#a2-05", label: "Gramática: Preposiciones + Dativo", minutes: 5 },
-        { app: "kasus.html?nivel=a2&caso=Wechsel&relleno=articulo", label: "Gramática: Wechselpräpositionen", minutes: 5 },
-        { app: "A2.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=nota", label: "Escritura: nota", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche: Thema erzählen", minutes: 10 }
+        { app: "A2.html?set=verbos%20reflexivos", label: "Calentamiento SRS: abre «verbos reflexivos», añade «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en A2, 🏥 Médico — cuéntale un síntoma y anota los consejos que te da", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20salud%20y%20cuerpo", label: "Palabras nuevas: «tema: salud y cuerpo» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#a2-21", label: "Gramática nueva: Hauptsätze verbinden: Position 1 — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-10", label: "Repaso espaciado — 🎯 Practicar en cada una: Verbos reflexivos (ayer) · Lokale Präpositionen: Woher? (hace 3 días) · Preposiciones + Dativo (hace 1 semana)", minutes: 8 },
+        { app: "escritura.html?level=A2&tipo=email-semiformal&tema=avisar%20a%20tu%20profesora%20del%20curso%20de%20que%20est%C3%A1s%20enfermo%20y%20no%20puedes%20ir", label: "Escritura: ✉️ E-Mail semiformal (Teil 2) — discúlpate, da la razón y pide los deberes (Sie)", minutes: 10 }
       ]
     },
     {
       day: 24, week: 4,
-      focus: "Repaso final: comparativo y superlativo, verbos reflexivos y Zwei feste Positionen",
+      focus: "Puedo sonar más natural: Komm doch mal vorbei! Última regla nueva del nivel",
       tasks: [
-        { app: "gramatica.html#a2-09", label: "Gramática: Comparativo y superlativo", minutes: 5 },
-        { app: "gramatica.html#a2-10", label: "Gramática: Verbos reflexivos", minutes: 5 },
-        { app: "gramatica.html#a2-11", label: "Gramática: Zwei feste Positionen im Satz", minutes: 5 },
-        { app: "A2.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=invitacion", label: "Escritura: invitación", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam etwas planen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20salud%20y%20cuerpo", label: "Calentamiento SRS: abre «tema: salud y cuerpo», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=A2", label: "Lectura A2 (Leseverstehen): obtén un texto y resuelve solo el Teil 3 (correo electrónico) — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
+        { app: "A2.html?set=expresiones", label: "Palabras nuevas: «expresiones» — siguiente bloque de 10, pulsa Leer para oírlas (para proponer: Wie wäre es mit…?, Lass uns…)", minutes: 7 },
+        { app: "gramatica.html#a2-23", label: "Gramática nueva: Partikeln und Wortbildung — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#a2-21", label: "Repaso espaciado — 🎯 Practicar en cada una: Hauptsätze verbinden: Position 1 (ayer) · Wechselpräpositionen (hace 1 semana)", minutes: 6 },
+        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche Teil 3: planea una fiesta de despedida: Wie wäre es mit…? / Lass uns… / Gute Idee!", minutes: 8 }
       ]
     },
     {
       day: 25, week: 4,
-      focus: "Repaso final: Verben mit Akkusativ und Dativ, Verben mit Dativ y Frage nach Personen und Sachen",
+      focus: "Puedo hablar de mi trabajo y de mis planes. Sin regla nueva: consolidamos. Día de clase",
       tasks: [
-        { app: "gramatica.html#a2-12", label: "Gramática: Verben mit Akkusativ und Dativ", minutes: 5 },
-        { app: "gramatica.html#a2-13", label: "Gramática: Verben mit Dativ", minutes: 5 },
-        { app: "gramatica.html#a2-14", label: "Gramática: Frage nach Personen und Sachen", minutes: 5 },
-        { app: "A2.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=email", label: "Escritura: email", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche: Vorstellung", minutes: 10 }
+        { app: "A2.html?set=expresiones", label: "Calentamiento SRS: abre «expresiones», añade «verbos reflexivos», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en A2, 💼 Entrevista — responde a dos preguntas y anota lo que te cuenta sobre el puesto", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20trabajo%20y%20dinero", label: "Palabras nuevas: «tema: trabajo y dinero» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "chat-reformulaciones.html?rule=a2-10", label: "Práctica aplicada: reformula frases con Verbos reflexivos", minutes: 5 },
+        { app: "gramatica.html#a2-23", label: "Repaso espaciado — 🎯 Practicar en cada una: Partikeln und Wortbildung (ayer) · Verbos reflexivos (hace 3 días) · Lokale Präpositionen: Wohin? (hace 1 semana) · Dativo (repaso clave)", minutes: 10 },
+        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche Teil 1: haz 4 preguntas y responde otras 4 sobre trabajo y tiempo libre, como en el examen", minutes: 8 }
       ]
     },
     {
       day: 26, week: 4,
-      focus: "Repaso final: Präteritum sein/haben, Präteritum Modalverben y Zeitgebrauch",
+      focus: "Puedo escribir con Sie y con du sin mezclarlos. Sin regla nueva: consolidamos",
       tasks: [
-        { app: "gramatica.html#a2-15", label: "Gramática: Präteritum sein und haben", minutes: 5 },
-        { app: "gramatica.html#a2-16", label: "Gramática: Präteritum Modalverben", minutes: 5 },
-        { app: "gramatica.html#a2-17", label: "Gramática: Zeitgebrauch (¿Präteritum o Perfekt?)", minutes: 5 },
-        { app: "A2.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=nota", label: "Escritura: nota", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche: Thema erzählen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20trabajo%20y%20dinero", label: "Calentamiento SRS: abre «tema: trabajo y dinero», añade «tema: salud y cuerpo», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?modo=mitexto&level=A2&lista=tema%3A%20trabajo%20y%20dinero", label: "Lectura con audio: ✨ genera un texto A2 con la lista «tema: trabajo y dinero» y léelo mientras lo escuchas con 🔊", minutes: 7 },
+        { app: "A2.html?set=tema%3A%20medios%20e%20internet", label: "Palabras nuevas: «tema: medios e internet» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html?nivel=A2&lista=tema%3A%20trabajo%20y%20dinero&tema=mi%20trabajo&n=8&reglas=a2-01,a2-02,a2-11,a2-15,a2-16,a2-17,a2-03,a2-13,a2-12,a2-14,a2-09,a2-22,a2-04,a2-05,a2-06,a2-18,a2-19,a2-20,a2-10,a2-21,a2-23", label: "Repite en voz alta: 8 oraciones con «tema: trabajo y dinero», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.9)", minutes: 5 },
+        { app: "gramatica.html#a2-21", label: "Repaso espaciado — 🎯 Practicar en cada una: Hauptsätze verbinden: Position 1 (hace 3 días) · Lokale Präpositionen: Wo? (hace 1 semana) · Wechselpräpositionen (repaso clave)", minutes: 8 },
+        { app: "escritura.html?level=A2&tipo=email-semiformal&tema=pedir%20a%20tu%20jefa%20cambiar%20un%20d%C3%ADa%20de%20trabajo", label: "Escritura: ✉️ E-Mail semiformal (Teil 2) — pide un cambio, da la razón y propón otro día (Sie)", minutes: 10 }
       ]
     },
     {
       day: 27, week: 4,
-      focus: "Repaso final: preposiciones locales wohin, wo y woher",
+      focus: "Puedo hablar 1 minuto sobre un tema cotidiano uniendo ideas con weil, deshalb y dann",
       tasks: [
-        { app: "gramatica.html#a2-18", label: "Gramática: Lokale Präpositionen: Wohin?", minutes: 5 },
-        { app: "gramatica.html#a2-19", label: "Gramática: Lokale Präpositionen: Wo?", minutes: 5 },
-        { app: "gramatica.html#a2-20", label: "Gramática: Lokale Präpositionen: Woher?", minutes: 5 },
-        { app: "A2.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=invitacion", label: "Escritura: invitación", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam etwas planen", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20medios%20e%20internet", label: "Calentamiento SRS: abre «tema: medios e internet», añade «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=A2", label: "Lectura A2 (Leseverstehen): obtén un texto y resuelve solo el Teil 4 (anuncios) — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
+        { app: "A2.html?set=verbos", label: "Palabras nuevas: «verbos» — siguiente bloque de 10, pulsa Leer para oírlas (begründen, berichten, beschreiben…)", minutes: 7 },
+        { app: "kasus.html?nivel=a2&caso=Todos&relleno=pronombre", label: "Práctica aplicada: kasus A2, todos los casos, pronombres (mich, dir, ihm, uns…)", minutes: 5 },
+        { app: "gramatica.html#a2-23", label: "Repaso espaciado — 🎯 Practicar en cada una: Partikeln und Wortbildung (hace 3 días) · Lokale Präpositionen: Woher? (hace 1 semana) · Nebensätze mit weil, wenn und dass (repaso clave)", minutes: 8 },
+        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "Mündliche Teil 2: habla 1 minuto sobre internet y el celular; usa weil, deshalb y dann. Al terminar, compara con 📖 Ver respuesta modelo", minutes: 8 }
       ]
     },
     {
       day: 28, week: 4,
-      focus: "Repaso libre: conectores en posición 1, subordinadas (weil/wenn/dass) y partículas",
+      focus: "Ensayo con tiempo antes del simulacro. Kann-Check semana 4: ¿puedo hablar de mi salud, dar una consecuencia y hacer una propuesta?",
       tasks: [
-        { app: "gramatica.html#a2-21", label: "Gramática: Hauptsätze verbinden: Position 1", minutes: 5 },
-        { app: "gramatica.html#a2-22", label: "Gramática: Nebensätze mit weil, wenn und dass", minutes: 5 },
-        { app: "gramatica.html#a2-23", label: "Gramática: Partikeln und Wortbildung", minutes: 5 },
-        { app: "A2.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=email", label: "Escritura: email", minutes: 15 },
-        { app: "mundliche.html?level=A2&teil=vorstellung", label: "Mündliche: Vorstellung", minutes: 10 }
+        { app: "A2.html?set=tema%3A%20salud%20y%20cuerpo", label: "Repaso SRS grande: abre «tema: salud y cuerpo», añade «verbos reflexivos», «tema: trabajo y dinero», «tema: medios e internet» y «verbos», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "gramatica.html#a2-02", label: "Repaso de reglas clave — 🎯 Practicar en cada una: Pretérito perfecto (Perfekt) · Nebensätze mit weil, wenn und dass · Wechselpräpositionen", minutes: 8 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en A2, 🚉 Estación — escucha una vez, anota y pide que lo repita, como en el examen (cada audio se oye una o dos veces)", minutes: 7 },
+        { app: "escritura.html?level=A2&tipo=sms", label: "✍️ Ensayo con tiempo: 💬 SMS (Teil 1) con Modo examen", minutes: 15 }
       ]
     },
     {
       day: 29, week: 4,
-      focus: "Simulacro final A2 (día 1/2): escritura evaluada + Teil 1 oral",
+      focus: "🎓 Simulacro Goethe A2 (1/2): Lesen + Hören + Schreiben, como en el examen escrito (≈90 min)",
       tasks: [
-        { app: "gramatica.html#a2-03", label: "Repaso: Dativo", minutes: 5 },
-        { app: "escritura.html?level=A2&tipo=aleatorio", label: "📝 Simulacro: tarea de escritura completa evaluada", minutes: 20 },
-        { app: "mundliche.html?level=A2&teil=vorstellung", label: "🎤 Simulacro oral: Teil 1 Sich vorstellen", minutes: 10 }
+        { app: "lectura veloz.html?level=A2", label: "📖 Lesen (30 min): Comprensión A2 con ⏱️ Modo examen activado — haz los 4 Teile", minutes: 30 },
+        { app: "chat-voz.html", label: "🎧 Hören (≈20 min, sustituto: aún no hay herramienta Hören): chat de voz A2, 🚉 Estación y 🏥 Médico — escucha sin leer el texto y anota. Mejor aún: haz el Hören del modelo oficial Goethe-Zertifikat A2, gratis en goethe.de", minutes: 20 },
+        { app: "escritura.html?level=A2&tipo=sms", label: "✍️ Schreiben Teil 1 (15 min): 💬 SMS con Modo examen y nota", minutes: 15 },
+        { app: "escritura.html?level=A2&tipo=email-semiformal", label: "✍️ Schreiben Teil 2 (15 min): ✉️ E-Mail semiformal con Modo examen y nota", minutes: 15 }
       ]
     },
     {
       day: 30, week: 4,
-      focus: "Simulacro final A2 (día 2/2): Teile 2 y 3 orales, puntuación 0-100",
+      focus: "🎓 Simulacro Goethe A2 (2/2): Sprechen (3 Teile) + examen de gramática + comparación con el día 1. Kann-Check final: ¿qué puedo hacer hoy que el día 1 no podía?",
       tasks: [
-        { app: "gramatica.html#a2-06", label: "Repaso: Wechselpräpositionen", minutes: 5 },
-        { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "🎤 Simulacro oral: Teil 2 Über ein Thema sprechen", minutes: 10 },
-        { app: "mundliche.html?level=A2&teil=gemeinsam-planen", label: "🎤 Simulacro oral: Teil 3 Etwas gemeinsam planen", minutes: 10 }
+        { app: "mundliche.html?level=A2", label: "🎤 Sprechen: pulsa 🎓 Simulacro completo (Teil 1 + 2 + 3, con nota)", minutes: 15 },
+        { app: "gramatica.html#a2", label: "📝 Examen A2: pulsa 📝 Examen (5 reglas al azar del nivel)", minutes: 10 },
+        { app: "timer.html", label: "🎙️ Grabación final: pon 1 minuto, cuenta otra vez tu fin de semana y tus planes, y escúchala junto a la del día 1", minutes: 5 }
       ]
     }
   ],

@@ -120,7 +120,7 @@
             <summary>📖 ¿Qué se pide en cada nivel?</summary>
             <div class="esc-theory-body">
                 <p><strong>A1</strong> — Como el Goethe Start Deutsch 1: Formular (rellenar 5 datos de un texto) y mensajes muy breves (~30 palabras): SMS, postales, e-mails sencillos o un mensaje semiformal (profesor, casero) con 3 puntos guía. Frases simples en presente, saludo y despedida. En A1 ves la consigna en español, frases útiles y un modelo antes de escribir.</p>
-                <p><strong>A2</strong> — E-mails y notas breves (~40 palabras) sobre situaciones cotidianas: responder a una invitación, avisar de algo, contar el fin de semana.</p>
+                <p><strong>A2</strong> — Como el Goethe A2: SMS informal (20–30 palabras) y e-mail semiformal con Sie (30–40), cada uno con 3 puntos guía. Además, e-mails, notas y respuestas a invitaciones para practicar.</p>
                 <p><strong>B1</strong> — E-mail informal (~80 palabras), aportación de opinión en un foro y e-mail semi-formal breve. Conectores (weil, deshalb, trotzdem) y estructura clara.</p>
                 <p><strong>B2</strong> — Comentario de opinión en foro (~150 palabras) sobre temas sociales y carta/e-mail formal de reclamación. Argumentar pros y contras, registro formal.</p>
                 <p><strong>C1</strong> — Stellungnahme argumentativa (~230 palabras) a partir de puntos guía o datos, y correspondencia formal compleja. Estructura retórica, léxico preciso.</p>
@@ -161,6 +161,8 @@
         A2: {
             palabras: [35, 60],
             tipos: [
+                { id: 'sms',        nombre: '💬 SMS (Teil 1)',   desc: 'SMS informal a un amigo o conocido: disculparse, explicar algo, proponer o preguntar', registro: 'informal', palabras: [20, 30] },
+                { id: 'email-semiformal', nombre: '✉️ E-Mail semiformal (Teil 2)', desc: 'e-mail breve en registro semiformal (Sie) a un jefe, una profesora, el casero o una oficina', registro: 'formal', palabras: [30, 40] },
                 { id: 'email',      nombre: '📧 E-Mail breve',   desc: 'e-mail informal sobre la vida cotidiana', registro: 'informal' },
                 { id: 'nota',       nombre: '📌 Nota / aviso',   desc: 'nota breve para un vecino, compañero o familiar', registro: 'informal' },
                 { id: 'invitacion', nombre: '🎉 Responder invitación', desc: 'aceptar o rechazar una invitación explicando por qué', registro: 'informal' },
@@ -759,7 +761,7 @@ Devuelve SOLO JSON sin texto adicional, sin markdown ni fences, con esta estruct
     }
 
     // ── Modo examen (temporizador opcional por nivel) ──
-    const EXAM_MINUTES = { A1: 15, A2: 20, B1: 30, B2: 45, C1: 60, C2: 80 };
+    const EXAM_MINUTES = { A1: 15, A2: 15, B1: 30, B2: 45, C1: 60, C2: 80 };
     let _examInterval = null;
 
     function startExamTimer(level) {

@@ -15,5 +15,6 @@ Detail doc split out of the root `CLAUDE.md` (which keeps a one-line index entry
 ## A1 (Goethe Start Deutsch 1) specifics
 
 - `LEVEL_SPECS.A1.tipos` adds `formular` (Schreiben Teil 1: 5 form fields from a short German text, `palabras: [5, 25]` per-tipo override, exactly 5 `puntos`) and `nachricht-formell` (Teil 2, semiformal `Sie` message to a teacher/landlord/school/hotel). `buildTaskPrompt()` adds A1-only type blocks and asks for extra fields `consigna_es` (Venezuelan Spanish), `ayuda[]` (Redemittel) and `modelo`; `renderTarea()` shows them in an open `<details>` (`a1AyudaHtml()`) BEFORE writing. Other levels never request or keep those fields.
+- `LEVEL_SPECS.A2.tipos` includes the two real Goethe A2 tasks: `sms` (Teil 1, `palabras: [20, 30]`) and `email-semiformal` (Teil 2, Sie, `palabras: [30, 40]`). `EXAM_MINUTES.A2` is 15, i.e. per task (the exam gives 30 min for both).
 - `api/_writing.js` `writingEvalUser()` prepends a Formular note (A1 + `tipoId === 'formular'`): grade data accuracy, no greeting/closing required.
 - A1 `guia` allows only a very simple Perfekt; no Nebensätze/Präteritum/Konjunktiv.

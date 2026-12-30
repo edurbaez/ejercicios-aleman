@@ -1,4 +1,4 @@
-const CACHE = "plan30-v5";
+const CACHE = "plan30-v6";
 
 // Installing the plan PWA precaches every learning app so opening one from the
 // plan (e.g. chat-voz) is instant; same scope "/" covers all these pages.

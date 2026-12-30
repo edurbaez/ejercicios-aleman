@@ -3,7 +3,7 @@
 // accent mark = stressed syllable, "h" = soft aspirated h (air only, not a rasping j), "ç" = Ich-Laut (very soft "sh"),
 // "j" = Spanish j (only for the Ach-Laut), "sch" = "sh".
 window.AUSSPRACHE_CATEGORIAS = [
-  { id: 'alfabeto', label: 'Alfabeto' },
+  { id: 'alfabeto', label: 'Alfabeto y primeras frases' },
   { id: 'vocales', label: 'Vocales y diptongos' },
   { id: 'umlaute', label: 'Umlaute' },
   { id: 'consonantes', label: 'Consonantes' },
@@ -17,9 +17,9 @@ window.AUSSPRACHE = [
     id: 'abc-vocales', categoria: 'alfabeto', grafia: 'A · E · I · O · U', suenaComo: 'aa, ee, ii, oo, uu',
     explicacion: 'Las vocales se llaman como suenan, pero largas. Cuidado al deletrear: la «E» alemana es muy cerrada y puede parecerte una «i».',
     ejemplos: [
-      { palabra: '[A]', aproximacion: 'aa', traduccion: 'como en Apfel (manzana)' },
-      { palabra: '[E]', aproximacion: 'ee', traduccion: 'como en Essen (comida)' },
-      { palabra: '[I]', aproximacion: 'ii', traduccion: 'como en Insel (isla)' },
+      { palabra: '[A]', aproximacion: 'aa', traduccion: 'como en Abend (noche)' },
+      { palabra: '[E]', aproximacion: 'ee', traduccion: 'como en Tee (té)' },
+      { palabra: '[I]', aproximacion: 'ii', traduccion: 'como en Igel (erizo)' },
       { palabra: '[O]', aproximacion: 'oo', traduccion: 'como en Obst (fruta)' },
       { palabra: '[U]', aproximacion: 'uu', traduccion: 'como en Uhr (reloj)' },
     ],
@@ -61,7 +61,7 @@ window.AUSSPRACHE = [
     id: 'abc-especiales', categoria: 'alfabeto', grafia: 'Ä · Ö · Ü · ß', suenaComo: 'letras propias del alemán',
     explicacion: 'Las tres vocales con puntos se nombran con su propio sonido (mira la categoría Umlaute). La «ß» se llama «es-tset», nunca va al principio de palabra y suena como una «s» normal.',
     ejemplos: [
-      { palabra: '[Ä]', aproximacion: 'ää (e abierta)', traduccion: 'como en Äpfel (manzanas)' },
+      { palabra: '[Ä]', aproximacion: 'ää (e abierta)', traduccion: 'como en Käse (queso)' },
       { palabra: '[Ö]', aproximacion: 'öö', traduccion: 'como en Öl (aceite)' },
       { palabra: '[Ü]', aproximacion: 'üü', traduccion: 'como en Übung (ejercicio)' },
       { palabra: '[ß]', aproximacion: 'es-tsét', traduccion: 'como en Straße (calle)' },
@@ -74,6 +74,25 @@ window.AUSSPRACHE = [
       { palabra: 'Wie schreibt man das?', aproximacion: 'vii schraipt man das', traduccion: '¿cómo se escribe eso?' },
       { palabra: '[Doppel]-N', aproximacion: 'dópel en', traduccion: 'doble n' },
       { palabra: '[Punkt]', aproximacion: 'punkt', traduccion: 'punto' },
+    ],
+  },
+  {
+    id: 'abc-auxilio', categoria: 'alfabeto', grafia: 'frases de auxilio', suenaComo: 'cuando no entiendes',
+    explicacion: 'Apréndelas de memoria, sin analizarlas: te sirven desde la primera clase.',
+    ejemplos: [
+      { palabra: 'Ich verstehe nicht.', aproximacion: 'iç fea-schtée-e niçt', traduccion: 'no entiendo' },
+      { palabra: 'Noch einmal, bitte.', aproximacion: 'noj áinmaal, bíte', traduccion: 'otra vez, por favor' },
+      { palabra: 'Wie bitte?', aproximacion: 'vii bíte', traduccion: '¿cómo dice?' },
+    ],
+  },
+  {
+    id: 'abc-du', categoria: 'alfabeto', grafia: 'preguntar de tú', suenaComo: 'du',
+    explicacion: 'Con compañeros, amigos y niños se usa «du» (tú). Con adultos que no conoces se usa «Sie» (usted): «Wie heißen Sie?».',
+    ejemplos: [
+      { palabra: 'Wie heißt [du]?', aproximacion: 'vii haist duu', traduccion: '¿cómo te llamas?' },
+      { palabra: 'Woher kommst [du]?', aproximacion: 'vohéa komst duu', traduccion: '¿de dónde vienes?' },
+      { palabra: 'Wo wohnst [du]?', aproximacion: 'voo voonst duu', traduccion: '¿dónde vives?' },
+      { palabra: 'Wie alt bist [du]?', aproximacion: 'vii alt bist duu', traduccion: '¿cuántos años tienes?' },
     ],
   },
   // ── Vocales y diptongos ──

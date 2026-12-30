@@ -11,7 +11,7 @@ Detail doc split out of the root `CLAUDE.md` (which keeps a one-line index entry
 
 ## A0 plan
 
-`PLANS.a0` is a 10-day pre-A1 ramp (≈15 min/day: sounds, alphabet, numbers 0–100, set phrases, first look at sein/haben), not a CEFR level: no other app or API knows `A0`. It reuses the A1 lists `expresiones` (first 50 entries), `esenciales` (first 20) and `tema: números y hora` (first 20), whose order the labels rely on: **reordering those blocks in `DataA1.json` breaks the labels**. Unlocked blocks and SRS therefore carry over to A1. `plan.html` derives every length from `planLength(level)`; on finishing A0 it shows `#plan-next` (button to A1) instead of the testimonial prompt. `PLANS.a1` and its class mapping are unaffected.
+`PLANS.a0` is a 10-day pre-A1 ramp (≈15 min/day: sounds, alphabet, numbers 0–100, set phrases, first look at sein/haben), not a CEFR level: no other app or API knows `A0`. It reuses the A1 lists `expresiones` (first 50 entries), `esenciales` (first 20) and `tema: números y hora` (first 20), whose order the labels rely on: **reordering those blocks in `DataA1.json` breaks the labels**. Unlocked blocks and SRS therefore carry over to A1 (the finish notice tells the student to skip the A1 vocabulary pre-test). Max 10 new entries per day; days 3, 6 and 8 review with 🎧 Escuchar. `plan.html` derives every length from `planLength(level)`; on finishing A0 it shows `#plan-next` (button to A1) instead of the testimonial prompt. `PLANS.a1` and its class mapping are unaffected.
 
 ## PWA files
 

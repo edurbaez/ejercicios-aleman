@@ -12,7 +12,7 @@ Detail doc split out of the root `CLAUDE.md` (which keeps a one-line index entry
 
 ## Alphabet and deep link
 
-Category `alfabeto` (first chip): five cards `abc-*` with the letter names (`palabra` is the letter itself, so 🔊 says its name) and spelling phrases. `?cat=<categoria>` opens the page with that chip selected; used by the A0 plan.
+Category `alfabeto` (first chip): cards `abc-*` with the letter names (`palabra` is the letter itself, so 🔊 says its name; example words use the long vowel), spelling phrases, help phrases (`abc-auxilio`) and du-questions (`abc-du`, not in `DataA1.json`). `?cat=<categoria>` opens the page with that chip selected; used by the A0 plan.
 
 ## Adding a rule
 

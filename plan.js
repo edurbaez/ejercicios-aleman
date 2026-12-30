@@ -13,20 +13,21 @@ window.PLANS = {
     },
     {
       day: 2, week: 1,
-      focus: "Puedo dar las gracias y pedir disculpas, y conozco la primera mitad del alfabeto",
+      focus: "Puedo dar las gracias, pedir disculpas y decir que no entiendo",
       tasks: [
         { app: "A1.html?set=expresiones", label: "Repaso: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
-        { app: "aussprache.html?cat=alfabeto", label: "Alfabeto: escucha y repite las vocales y las letras de la B a la M", minutes: 6 },
+        { app: "aussprache.html?cat=alfabeto", label: "Alfabeto: escucha y repite las vocales, las letras de la B a la M y la ficha «frases de auxilio» (Ich verstehe nicht…)", minutes: 7 },
         { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones», siguiente bloque de 10 (Bitte, Danke, Entschuldigung…). Pulsa Leer para oírlas", minutes: 7 }
       ]
     },
     {
       day: 3, week: 1,
-      focus: "Puedo deletrear mi nombre en alemán",
+      focus: "Puedo deletrear mi nombre y contar del 0 al 9",
       tasks: [
-        { app: "A1.html?set=expresiones", label: "Repaso: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
-        { app: "aussprache.html?cat=alfabeto", label: "Alfabeto: escucha y repite las letras de la N a la Z y la ficha «deletrear»", minutes: 7 },
-        { app: "timer.html", label: "Habla: pon 2 minutos y deletrea tu nombre y tu apellido en voz alta, primero despacio y luego sin mirar", minutes: 3 }
+        { app: "A1.html?set=expresiones", label: "Repaso de oído: abre «expresiones», pulsa SRS y activa 🎧 Escuchar: oyes la palabra y eliges qué significa. Al terminar, desactívalo", minutes: 4 },
+        { app: "aussprache.html?cat=alfabeto", label: "Alfabeto: escucha y repite las letras de la N a la Z y la ficha «deletrear»", minutes: 6 },
+        { app: "A1.html?set=esenciales", label: "Palabras nuevas: «esenciales», primer bloque de 10 (null, eins, zwei… neun). Pulsa Leer para oírlas", minutes: 6 },
+        { app: "timer.html", label: "Habla: pon 2 minutos y deletrea tu nombre y tu apellido en voz alta, primero despacio y luego sin mirar", minutes: 2 }
       ]
     },
     {
@@ -40,11 +41,11 @@ window.PLANS = {
     },
     {
       day: 5, week: 1,
-      focus: "🎯 Etapa 2: números y datos personales. Hoy puedo contar del 0 al 9 y decir mi teléfono",
+      focus: "🎯 Etapa 2: números y datos personales. Hoy puedo decir mi teléfono y pronunciar «ich»",
       tasks: [
         { app: "A1.html?set=expresiones", label: "Repaso: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
-        { app: "A1.html?set=esenciales", label: "Palabras nuevas: «esenciales», primer bloque de 10 (null, eins, zwei… neun). Pulsa Leer para oírlas", minutes: 7 },
-        { app: "aussprache.html?cat=consonantes", label: "Sonidos: mira solo z, w, v y sch, y repite los ejemplos (zwei, vier…)", minutes: 5 },
+        { app: "aussprache.html?cat=consonantes", label: "Sonidos: mira solo las dos fichas de ch (ich, acht) y las de sp- / st-. Repite los ejemplos: la ch de «ich» es suave, no es una j", minutes: 5 },
+        { app: "A1.html?set=esenciales", label: "Palabras nuevas: «esenciales», siguiente bloque de 10 (zehn, zwanzig, hundert… y los pronombres ich, du, er…)", minutes: 7 },
         { app: "timer.html", label: "Habla: pon 1 minuto y di tu número de teléfono cifra por cifra, tres veces", minutes: 2 }
       ]
     },
@@ -52,35 +53,36 @@ window.PLANS = {
       day: 6, week: 1,
       focus: "Puedo contar hasta 20",
       tasks: [
-        { app: "A1.html?set=esenciales", label: "Repaso: abre «esenciales», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
-        { app: "A1.html?set=esenciales", label: "Palabras nuevas: «esenciales», siguiente bloque de 10 (zehn, zwanzig, hundert… y los pronombres ich, du, er…)", minutes: 7 },
+        { app: "A1.html?set=esenciales", label: "Repaso de oído: abre «esenciales», pulsa SRS y activa 🎧 Escuchar: oyes la palabra y eliges qué significa. Al terminar, desactívalo", minutes: 4 },
+        { app: "aussprache.html?cat=consonantes", label: "Sonidos: mira solo z, w, v y sch, y repite los ejemplos. Los necesitas hoy para zwölf y vierzehn", minutes: 5 },
         { app: "A1.html?set=tema%3A%20n%C3%BAmeros%20y%20hora", label: "Palabras nuevas: «tema: números y hora», primer bloque de 10 (elf, zwölf, dreizehn…). Pulsa Leer para oírlas", minutes: 7 }
       ]
     },
     {
       day: 7, week: 1,
-      focus: "Puedo contar hasta 100 y decir mi edad: «Ich bin … Jahre alt»",
+      focus: "Puedo contar hasta 100",
       tasks: [
         { app: "aussprache.html?cat=finales", label: "Sonidos: mira solo -ig y -er al final de palabra, y repite los ejemplos (zwanzig…)", minutes: 4 },
         { app: "A1.html?set=tema%3A%20n%C3%BAmeros%20y%20hora", label: "Palabras nuevas: «tema: números y hora», siguiente bloque de 10 (dreißig, vierzig, fünfzig…). Ojo: 21 es einundzwanzig, «uno y veinte»", minutes: 8 },
-        { app: "timer.html", label: "Habla: pon 2 minutos, di tu edad con «Ich bin … Jahre alt» y luego la de tres personas que conozcas (solo el número)", minutes: 3 }
+        { app: "timer.html", label: "Habla: pon 2 minutos y di en alemán diez números que veas a tu alrededor (precios, la hora, páginas), todos menores de 100", minutes: 3 }
       ]
     },
     {
       day: 8, week: 2,
-      focus: "Puedo decir cómo me llamo, de dónde vengo y dónde vivo. Apréndelo como frases hechas, sin gramática",
+      focus: "Puedo decir mi nombre, mi país, mi ciudad y mi edad, y preguntarlo de tú. Apréndelo como frases hechas, sin gramática",
       tasks: [
-        { app: "A1.html?set=tema%3A%20n%C3%BAmeros%20y%20hora", label: "Repaso: abre «tema: números y hora», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
-        { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones», siguiente bloque de 10 (Ich heiße…, Ich komme aus…, Ich wohne in…). Pulsa Leer para oírlas", minutes: 8 },
-        { app: "timer.html", label: "Habla: pon 2 minutos y di las tres frases con tus datos: Ich heiße… Ich komme aus… Ich wohne in…", minutes: 3 }
+        { app: "A1.html?set=tema%3A%20n%C3%BAmeros%20y%20hora", label: "Repaso de oído: abre «tema: números y hora», pulsa SRS y activa 🎧 Escuchar: oyes la palabra y eliges qué significa. Al terminar, desactívalo", minutes: 4 },
+        { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones», siguiente bloque de 10 (Ich heiße…, Ich komme aus…, Ich bin … Jahre alt). Aquí las preguntas son de usted", minutes: 8 },
+        { app: "aussprache.html?cat=alfabeto", label: "Escucha y repite la ficha «preguntar de tú»: Wie heißt du?, Woher kommst du?… Es lo que usarás con tus compañeros", minutes: 3 },
+        { app: "timer.html", label: "Habla: pon 2 minutos y di cuatro frases con tus datos: Ich heiße… Ich komme aus… Ich wohne in… Ich bin … Jahre alt", minutes: 3 }
       ]
     },
     {
       day: 9, week: 2,
-      focus: "Puedo decir que no entiendo y pedir que me repitan. Primera mirada a «ich bin» y «ich habe»",
+      focus: "Puedo pedir que me repitan o que hablen más despacio. Primera mirada a «ich bin» y «ich habe»",
       tasks: [
         { app: "A1.html?set=expresiones", label: "Repaso: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 4 },
-        { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones», siguiente bloque de 10 (Ich verstehe nicht, Bitte sprechen Sie langsamer…). Pulsa Leer para oírlas", minutes: 8 },
+        { app: "A1.html?set=expresiones", label: "Palabras nuevas: «expresiones», siguiente bloque de 10 (Bitte sprechen Sie langsamer, Ich habe Hunger…). Pulsa Leer para oírlas", minutes: 8 },
         { app: "gramatica.html#a1-03", label: "Gramática: verbos sein y haben. Mira solo la fila de «ich» (ich bin, ich habe); el resto de la tabla llega en el A1", minutes: 5 }
       ]
     },

@@ -99,7 +99,9 @@
       sel.appendChild(og);
     }
     const prev = loadPrefs().lista;
-    if (prev && listsById.has(prev)) sel.value = prev;
+    const linked = `${link.get('nivel')}:${link.get('lista')}`;
+    if (listsById.has(linked)) sel.value = linked;
+    else if (prev && listsById.has(prev)) sel.value = prev;
     updateListaInfo();
   }
 
@@ -120,13 +122,18 @@
 
   let draft = null; // { nivel, tema, lista, items: [...] }
 
+  // Deep link from plan.js: ?nivel=A1&lista=…&tema=…&n=8&reglas=a1-02,a1-03 (rules already taught).
+  const link = new URLSearchParams(location.search);
+  const linkRules = (link.get('reglas') || '').split(',').filter(Boolean);
+  const rulesFor = nivel => linkRules.filter(id => id.startsWith(nivel.toLowerCase() + '-'));
+
   async function callApi(level, tema, words) {
     const token = typeof window.getAuthToken === 'function' ? window.getAuthToken() : null;
     if (!token) throw new Error('Inicia sesión para generar oraciones.');
     const resp = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ action: 'generate-sentences', level, tema, words }),
+      body: JSON.stringify({ action: 'generate-sentences', level, tema, words, ruleIds: rulesFor(level) }),
     });
     const raw = await resp.text();
     let data;
@@ -596,6 +603,16 @@
     if (p.cantidad) $('or-cantidad').value = p.cantidad;
     if (p.aleatorio === false) $('or-aleatorio').checked = false;
 
+    if (LEVELS.includes(link.get('nivel'))) $('or-nivel').value = link.get('nivel');
+    if (parseInt(link.get('n'), 10) > 0) $('or-cantidad').value = parseInt(link.get('n'), 10);
+    if (link.get('tema')) $('or-tema').value = link.get('tema');
+    const showRulesHint = () => {
+      const n = rulesFor($('or-nivel').value).length;
+      $('or-reglas').textContent = n ? `Solo se usarán las ${n} reglas que ya viste en tu plan.` : '';
+    };
+    $('or-nivel').addEventListener('change', showRulesHint);
+    showRulesHint();
+
     const chips = $('or-temas');
     for (const t of TEMAS) {
       const c = document.createElement('button');
@@ -617,7 +634,7 @@
 
     bindRep();
     applyRepPrefs(p);
-    showTab(['crear', 'sets', 'repetir'].includes(p.tab) ? p.tab : 'crear');
+    showTab(!link.has('lista') && ['crear', 'sets', 'repetir'].includes(p.tab) ? p.tab : 'crear');
     refreshSets();
     loadSourceLists();
   }

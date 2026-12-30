@@ -9395,12 +9395,14 @@
       "explanation": "Irse a la cama temprano es una condición que ocurre cada vez que se está cansado, por lo que se usa 'wenn'."
     },
     {
-      "source": "Als ich klein war, hatte ich einen Hund.",
+      "source": "Bei jedem Besuch meiner Oma gab es Kuchen.",
       "instruction": "Reescribe la frase usando 'wenn'.",
       "solutions": [
-        "Wenn ich klein war, hatte ich einen Hund."
+        "Wenn ich meine Oma besuchte, gab es Kuchen.",
+        "Immer wenn ich meine Oma besuchte, gab es Kuchen.",
+        "Jedes Mal, wenn ich meine Oma besuchte, gab es Kuchen."
       ],
-      "explanation": "Tener un perro durante la infancia es una acción repetida en el pasado, por lo que se usa 'wenn'."
+      "explanation": "Las visitas a la abuela se repitieron en el pasado, por lo que se usa 'wenn'."
     },
     {
       "source": "Wenn ich die Wahrheit sage, fühle ich mich besser.",
@@ -9451,12 +9453,12 @@
       "explanation": "Escuchar la mala noticia es un evento único en el pasado, por lo que se usa 'als'."
     },
     {
-      "source": "Wenn ich jung war, spielte ich Fußball.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "In meiner Jugend spielte ich Fußball.",
+      "instruction": "Reescribe la frase usando 'als' y el adjetivo 'jung'.",
       "solutions": [
-        "Immer wenn ich jung war, spielte ich Fußball."
+        "Als ich jung war, spielte ich Fußball."
       ],
-      "explanation": "Jugar al fútbol durante la juventud es una acción repetida, por lo que se usa 'wenn'."
+      "explanation": "La juventud es una etapa única del pasado, por lo que se usa 'als', aunque jugar al fútbol se repitiera."
     },
     {
       "source": "Ich habe ihn gesehen, als er den Raum betrat.",

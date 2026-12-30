@@ -1,4 +1,4 @@
-const CACHE = "palabrasc2-v4";
+const CACHE = "palabrasc2-v5";
 const ASSETS = [
   "/C2.html",
   "/styles.css",

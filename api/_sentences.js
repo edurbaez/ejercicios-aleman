@@ -10,6 +10,7 @@ export const SENTENCES_MODEL = 'gpt-6-luna';
 export const SENTENCES_REVIEW_MODEL = 'gpt-6-luna';
 const MAX_WORD_LEN = 60;
 const MAX_TEMA_LEN = 80;
+const MAX_RULE_IDS = 40;
 
 const LEVEL_LENGTH = {
     A1: '5–8 palabras, frases principales simples',
@@ -66,19 +67,23 @@ export function normalizeSentenceRequest(body) {
         .filter(w => w && w.length <= MAX_WORD_LEN)
         .slice(0, MAX_WORDS_PER_CALL);
     if (!words.length) return { error: 'words inválido' };
-    return { level, tema, words };
+    const ruleIds = Array.isArray(body.ruleIds) ? body.ruleIds.slice(0, MAX_RULE_IDS).map(String) : [];
+    return { level, tema, words, ruleIds };
 }
 
 // Rotates through a shuffled copy of the level's rules so a batch covers as many
-// distinct rules as possible.
-export function assignRules(level, count) {
-    const rules = levelRules(level);
+// distinct rules as possible. `ruleIds` limits them to what the student has already seen.
+export function assignRules(level, count, ruleIds = []) {
+    const all = levelRules(level);
+    const seen = all.filter(r => ruleIds.includes(r.id));
+    const rules = seen.length ? seen : all;
     if (!rules.length) return [];
     const shuffled = [...rules].sort(() => Math.random() - 0.5);
     return Array.from({ length: count }, (_, i) => shuffled[i % shuffled.length]);
 }
 
-export function buildSentencesPrompt(level, tema, words, assigned) {
+export function buildSentencesPrompt(level, tema, words, assigned, ruleIds = []) {
+    const seen = levelRules(level).filter(r => ruleIds.includes(r.id)).map(r => r.titulo);
     const lines = words.map((w, i) => {
         const r = assigned[i];
         return `${i}. "${w}" → ${r.titulo}: ${r.regla_base || r.subtitulo || ''}`;
@@ -87,6 +92,7 @@ export function buildSentencesPrompt(level, tema, words, assigned) {
         'Nivel: ' + level + '\n' +
         'Longitud orientativa: ' + LEVEL_LENGTH[level] + '\n' +
         'Tema: ' + tema + '\n\n' +
+        (seen.length ? 'El estudiante solo ha visto estas reglas: ' + seen.join('; ') + '. No uses tiempos, casos ni estructuras que no estén en esa lista.\n\n' : '') +
         'Palabras (índice. "palabra" → regla asignada):\n' + lines.join('\n') + '\n\n' +
         'Escribe exactamente ' + words.length + ' oraciones, una por palabra, en el mismo orden.'
     );

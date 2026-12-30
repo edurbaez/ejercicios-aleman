@@ -1006,12 +1006,18 @@
           store.put(card);
         }
       }
+      updateSRSBtnUI();
     } catch {}
   }
 
   function localDayKey() {
     const d = new Date();
     return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  }
+
+  // Due by calendar day, not by hour: a word studied at 20:00 is already due the next morning.
+  function isDue(card) {
+    return card.due <= new Date().setHours(23, 59, 59, 999);
   }
 
   // srsV2: a correct answer only advances a card that is new or due (repeat hits in the same
@@ -1027,7 +1033,7 @@
       card.due = now + 86_400_000;
       return true;
     }
-    if (card.reps > 0 && card.due > now) return false;
+    if (card.reps > 0 && !isDue(card)) return false;
     card.reps++;
     if (recall) {
       if (card.reps === 1)      card.interval = 1;
@@ -1087,12 +1093,12 @@
     } catch {}
   }
 
+  // Words never answered have no card: they are learned through the unlock blocks, not reviewed here.
   function srsDueIndices() {
-    const now = Date.now();
     const due = [];
     for (let i = 0; i < State.de.length; i++) {
       const card = _srsCache.get(State.de[i]);
-      if (!card || card.due <= now) due.push(i);
+      if (card && isDue(card)) due.push(i);
     }
     return due;
   }

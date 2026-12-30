@@ -652,16 +652,16 @@ async function generateKasus(req, res) {
 async function generateSentences(req, res) {
     const reqData = normalizeSentenceRequest(req.body || {});
     if (reqData.error) return res.status(400).json({ error: reqData.error });
-    const { level, tema, words } = reqData;
+    const { level, tema, words, ruleIds } = reqData;
     if (!process.env.OPENAI_API_KEY) {
         return res.status(500).json({ error: 'OPENAI_API_KEY no configurada en Vercel' });
     }
     let assigned;
-    try { assigned = assignRules(level, words.length); } catch { return res.status(500).json({ error: 'Datos de gramática no disponibles' }); }
+    try { assigned = assignRules(level, words.length, ruleIds); } catch { return res.status(500).json({ error: 'Datos de gramática no disponibles' }); }
     if (!assigned.length) return res.status(500).json({ error: 'Datos de gramática no disponibles' });
 
     try {
-        const parsed = await sentencesCall(SENTENCES_MODEL, 0.8, SENTENCES_SYSTEM_PROMPT, buildSentencesPrompt(level, tema, words, assigned));
+        const parsed = await sentencesCall(SENTENCES_MODEL, 0.8, SENTENCES_SYSTEM_PROMPT, buildSentencesPrompt(level, tema, words, assigned, ruleIds));
         if (!parsed) return res.status(502).json({ error: 'No se pudieron generar las oraciones' });
         let oraciones = validateSentences(parsed, words, assigned);
         // Best-effort: if the correction pass fails, the unreviewed sentences are still returned.

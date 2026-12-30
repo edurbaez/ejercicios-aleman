@@ -177,17 +177,17 @@ window.GRAMMAR_DATA.B1 = [
       id: 'b1-12',
       titulo: 'Wenn vs. als (repaso ampliado)',
       subtitulo: 'condición/repetición vs. momento único pasado',
-      regla_base: '"als" solo para un evento único y concreto en el pasado. "wenn" para todo lo demás: condiciones (cualquier tiempo) y acciones repetidas (incluido el pasado).',
-      tabla: { headers: ['Situación', 'Conector', 'Ejemplo'], rows: [['Condición (presente/futuro)', 'wenn', 'Wenn es regnet, bleibe ich zu Hause.'], ['Repetición en pasado', 'wenn', 'Wenn ich Kind war, spielte ich viel.'], ['Momento único en pasado', 'als', 'Als ich 18 war, zog ich um.']] },
-      excepciones: 'La trampa más común: con acciones repetidas en pasado se usa "wenn" (no "als"), aunque toda la frase esté en pasado — el criterio no es el tiempo verbal sino si el evento fue único o repetido.',
-      explicacion: 'Esta regla amplía `b1-06`, donde "wenn" y "als" se presentaron por primera vez. La distinción real no depende del tiempo verbal, sino de si la acción fue un evento único o uno repetido/habitual. "Als" se usa exclusivamente para un momento concreto y no repetible en el pasado ("Als ich sie kennenlernte…" — el día en que la conocí, solo pasó una vez). "Wenn" cubre todo lo demás: condiciones en cualquier tiempo ("Wenn ich Zeit habe…") y acciones habituales o repetidas, incluso en pasado ("Wenn ich Kind war, spielte ich jeden Tag draußen" — pasaba muchas veces, no una sola).',
+      regla_base: '"als" para algo que ocurrió una sola vez en el pasado: un momento concreto o una etapa única (la infancia, una edad). "wenn" para todo lo demás: condiciones (cualquier tiempo) y situaciones que se repitieron en el pasado.',
+      tabla: { headers: ['Situación', 'Conector', 'Ejemplo'], rows: [['Condición (presente/futuro)', 'wenn', 'Wenn es regnet, bleibe ich zu Hause.'], ['Repetición en pasado', 'wenn', 'Wenn wir Oma besuchten, gab es Kuchen.'], ['Momento único en pasado', 'als', 'Als ich 18 war, zog ich um.'], ['Etapa única en pasado', 'als', 'Als ich Kind war, spielte ich viel.']] },
+      excepciones: 'La trampa más común: con acciones repetidas en pasado se usa "wenn" (no "als"), aunque toda la frase esté en pasado — el criterio no es el tiempo verbal sino si la situación de la subordinada ocurrió una vez o varias. Ojo: la infancia es una etapa única, por eso se dice "Als ich Kind war, spielte ich jeden Tag draußen", aunque jugar se repitiera.',
+      explicacion: 'Esta regla amplía `b1-06`, donde "wenn" y "als" se presentaron por primera vez. La distinción real no depende del tiempo verbal, sino de si la acción fue un evento único o uno repetido/habitual. "Als" se usa para un momento concreto ("Als ich sie kennenlernte…" — el día en que la conocí, solo pasó una vez) o una etapa única del pasado ("Als ich Kind war…" — solo se es niño una vez, aunque dure años). "Wenn" cubre todo lo demás: condiciones en cualquier tiempo ("Wenn ich Zeit habe…") y acciones habituales o repetidas, incluso en pasado ("Wenn wir Oma besuchten, gab es immer Kuchen" — hubo muchas visitas, no una sola).',
       ejemplos: [
         { de: 'Als ich sie kennenlernte, war ich 20.', es: 'Cuando la conocí, tenía 20 años. (único, pasado)' },
-        { de: 'Wenn ich Kind war, spielte ich viel draußen.', es: 'Cuando era niño, jugaba mucho fuera. (repetido, pasado)' },
+        { de: 'Als ich Kind war, spielte ich viel draußen.', es: 'Cuando era niño, jugaba mucho fuera. (etapa única, pasado)' },
         { de: 'Wenn du Zeit hast, ruf mich an.', es: 'Cuando tengas tiempo, llámame. (condición)' },
         { de: 'Immer wenn es regnete, blieben wir zu Hause.', es: 'Siempre que llovía, nos quedábamos en casa. (repetido)' }
       ],
-      tip: 'Pregúntate: ¿pasó una sola vez en el pasado? → als. ¿Pasó varias veces, o no es pasado? → wenn. "Immer wenn…" (siempre que…) es una señal clara de que toca "wenn", nunca "als".'
+      tip: 'Pregúntate: ¿la situación de la subordinada se dio una sola vez en el pasado (un momento o una etapa)? → als. ¿Pasó varias veces, o no es pasado? → wenn. "Immer wenn…" (siempre que…) es una señal clara de que toca "wenn", nunca "als".'
     },
     {
       id: 'b1-13',

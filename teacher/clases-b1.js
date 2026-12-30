@@ -341,13 +341,13 @@ window.TEACHER_CLASES.b1 = [
             ruleId: 'b1-12',
             intro: 'Esta clase amplía lo visto el martes con "wenn" y "als" (b1-06): el criterio real no es el tiempo verbal, sino si el evento fue único o repetido. Es la trampa más frecuente en B1 para hispanohablantes.',
             practica: [
-              { incorrecto: 'Als ich Kind war, spielte ich jeden Tag draußen.', correcto: 'Wenn ich Kind war, spielte ich jeden Tag draußen.' },
+              { incorrecto: 'Wenn ich Kind war, spielte ich jeden Tag draußen.', correcto: 'Als ich Kind war, spielte ich jeden Tag draußen.' },
               { incorrecto: 'Wenn ich sie kennenlernte, war ich 20.', correcto: 'Als ich sie kennenlernte, war ich 20.' },
               { incorrecto: 'Immer als es regnete, blieben wir zu Hause.', correcto: 'Immer wenn es regnete, blieben wir zu Hause.' }
             ],
             pasos: [
               { titulo: '🟦 1. El criterio real', texto: 'No es si la frase está en pasado o no — es si el evento fue único e irrepetible, o si se repitió / es una condición.' },
-              { titulo: '🟩 2. Als = evento único en pasado', texto: '"Als ich sie kennenlernte…" — el día en que la conoció, ocurrió una sola vez.' },
+              { titulo: '🟩 2. Als = momento o etapa única en pasado', texto: '"Als ich sie kennenlernte…" — el día en que la conoció, ocurrió una sola vez. También las etapas únicas: "Als ich Kind war, spielte ich jeden Tag draußen" — jugar se repetía, pero la infancia es una sola.' },
               {
                 titulo: '🟧 3. Wenn = condición o repetición',
                 texto: 'Cubre condiciones en cualquier tiempo y acciones repetidas, incluso en pasado.',
@@ -355,14 +355,15 @@ window.TEACHER_CLASES.b1 = [
                   headers: ['Situación', 'Conector', 'Ejemplo'],
                   rows: [
                     ['Condición (presente/futuro)', 'wenn', 'Wenn es regnet, bleibe ich zu Hause.'],
-                    ['Repetición en pasado', 'wenn', 'Wenn ich Kind war, spielte ich viel.'],
-                    ['Momento único en pasado', 'als', 'Als ich 18 war, zog ich um.']
+                    ['Repetición en pasado', 'wenn', 'Wenn wir Oma besuchten, gab es Kuchen.'],
+                    ['Momento único en pasado', 'als', 'Als ich 18 war, zog ich um.'],
+                    ['Etapa única en pasado', 'als', 'Als ich Kind war, spielte ich viel.']
                   ]
                 }
               },
               { titulo: '🟨 4. Señal clara', texto: '"Immer wenn…" (siempre que…) nunca lleva "als" — si hay repetición explícita, es garantía de "wenn".' }
             ],
-            resumen: 'La pregunta clave es: ¿pasó una sola vez en el pasado? → als. ¿Se repitió, o no es pasado? → wenn. "Immer wenn" es la señal más clara de que toca "wenn".'
+            resumen: 'La pregunta clave es: ¿la situación de la subordinada se dio una sola vez en el pasado (momento o etapa)? → als. ¿Se repitió, o no es pasado? → wenn. "Immer wenn" es la señal más clara de que toca "wenn".'
           }
         ]
       }
@@ -1643,19 +1644,19 @@ window.TEACHER_CLASES.b1 = [
       },
       {
         ruleId: 'b1-12',
-        intro: 'Repaso ampliado de wenn vs. als: no se trata solo de repetir la regla, sino de blindarla contra las frases-trampa que más fallan — sobre todo cuando "immer" u otro adverbio de repetición aparece lejos del conector, o cuando la frase mezcla un momento único con una descripción de fondo repetida.',
+        intro: 'Repaso ampliado de wenn vs. als: no se trata solo de repetir la regla, sino de blindarla contra las frases-trampa que más fallan — sobre todo cuando la principal lleva "oft" o "jeden Tag" pero la subordinada describe una etapa única (als ich klein war).',
         practica: [
           { incorrecto: 'Jedes Mal, als ich ihn traf, hatte er schlechte Laune.', correcto: 'Jedes Mal, wenn ich ihn traf, hatte er schlechte Laune.' },
           { incorrecto: 'Wenn ich zum ersten Mal nach Deutschland kam, konnte ich kein Wort Deutsch.', correcto: 'Als ich zum ersten Mal nach Deutschland kam, konnte ich kein Wort Deutsch.' },
-          { incorrecto: 'Als ich klein war, hatte ich oft Angst im Dunkeln.', correcto: 'Wenn ich klein war, hatte ich oft Angst im Dunkeln.' }
+          { incorrecto: 'Wenn ich klein war, hatte ich oft Angst im Dunkeln.', correcto: 'Als ich klein war, hatte ich oft Angst im Dunkeln.' }
         ],
         pasos: [
-          { titulo: '🟦 1. Frases-trampa: señales de repetición escondidas', texto: '"Jedes Mal", "immer", "oft", "jeden Tag", "damals immer" son marcadores de repetición aunque estén lejos del conector o al principio de la frase — cualquiera de ellos exige "wenn", nunca "als", por muy pasado que suene el resto de la frase.' },
+          { titulo: '🟦 1. Frases-trampa: señales de repetición escondidas', texto: '"Jedes Mal, wenn…" e "immer wenn…" indican que la situación de la subordinada se repitió → siempre "wenn". Pero "oft", "immer" o "jeden Tag" dentro de la principal no deciden nada: "Als ich klein war, hatte ich oft Angst" lleva "als", porque la infancia es una etapa única.' },
           { titulo: '🟩 2. "Zum ersten Mal" es la señal contraria', texto: '"Zum ersten Mal" (por primera vez), "einmal" (una vez), "an jenem Tag" (aquel día) marcan un evento único e irrepetible → siempre "als", aunque describan un estado o proceso más largo.' },
           { titulo: '🟧 3. Micro-dictado de corrección', texto: 'Ejercicio de clase: leer en voz alta 6-8 frases con wenn/als mezclados (algunas correctas, otras no) y que los alumnos solo digan "correcto" o corrijan en el acto — fuerza el reconocimiento auditivo rápido, no solo la producción escrita.' },
           { titulo: '🟨 4. Diferencia con el "wenn" condicional', texto: 'No confundir con el "wenn" de condición pura (Wenn es regnet, bleibe ich zu Hause) — ese no compite nunca con "als", porque "als" jamás se usa para condiciones, solo para pasado. La confusión wenn/als solo existe dentro del terreno del pasado.' }
         ],
-        resumen: 'Blindaje del criterio único vs. repetido: marcadores como "jedes Mal", "immer", "oft" exigen wenn aunque estén lejos del conector; "zum ersten Mal", "einmal", "an jenem Tag" exigen als. El "wenn" condicional (presente/futuro) nunca compite con "als" — la duda solo existe en pasado.'
+        resumen: 'Blindaje del criterio único vs. repetido: "jedes Mal, wenn" e "immer wenn" exigen wenn; "zum ersten Mal", "an jenem Tag" y las etapas únicas (als ich klein war) exigen als. Un "oft" o "jeden Tag" en la principal no cambia el conector. El "wenn" condicional (presente/futuro) nunca compite con "als" — la duda solo existe en pasado.'
       }
     ] } },
     { day: 22, semana: 4, focus: 'Repaso: da-/wo-Präpositionaladverbien + preposiciones con Genitiv', ruleIds: ['b1-19', 'b1-20'], esClaseEnVivo: false, contenido: { reglas: [

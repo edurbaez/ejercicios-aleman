@@ -128,7 +128,7 @@ window.PLANS = {
         { app: "A1.html?set=expresiones", label: "Calentamiento SRS: abre «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "chat-voz.html", label: "Escucha: chat de voz en A1, escenario 💬 Libre — dile «Stell dich bitte vor» y escucha cómo se presenta (las palabras nuevas te las explica en español)", minutes: 7 },
         { app: "A1.html?set=tema%3A%20datos%20personales", label: "Palabras nuevas: «tema: datos personales» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
-        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: datos personales», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "oraciones.html?nivel=A1&lista=tema%3A%20datos%20personales&tema=presentarme&n=8&reglas=a1-02,a1-03", label: "Repite en voz alta: 8 oraciones con «tema: datos personales», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
         { app: "gramatica.html#a1-04", label: "Gramática nueva: Presente verbos regulares — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-03", label: "Repaso espaciado — 🎯 Practicar en cada una: Verbos sein y haben (ayer)", minutes: 4 },
         { app: "escritura.html?level=A1&tipo=formular", label: "Escritura: 📋 Formular (Schreiben Teil 1) — lee el texto corto y rellena los 5 datos: Name, Wohnort, Telefonnummer… (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
@@ -166,7 +166,7 @@ window.PLANS = {
         { app: "A1.html?set=esenciales", label: "Calentamiento SRS: abre «esenciales», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20trabajo%20y%20servicios", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: trabajo y servicios» y léelo mientras lo escuchas con 🔊", minutes: 7 },
         { app: "A1.html?set=tema%3A%20trabajo%20y%20servicios", label: "Palabras nuevas: «tema: trabajo y servicios» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
-        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: trabajo y servicios», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "oraciones.html?nivel=A1&lista=tema%3A%20trabajo%20y%20servicios&tema=mi%20trabajo&n=8&reglas=a1-02,a1-03,a1-04,a1-07,a1-27", label: "Repite en voz alta: 8 oraciones con «tema: trabajo y servicios», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
         { app: "gramatica.html#a1-08", label: "Gramática nueva: Orden de palabras — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-27", label: "Repaso espaciado — 🎯 Practicar en cada una: Ja/Nein-Fragen y doch (ayer) · Presente verbos regulares (hace 3 días)", minutes: 4 },
         { app: "escritura.html?level=A1&tipo=email&tema=contarle%20a%20un%20amigo%20nuevo%20qui%C3%A9n%20eres%20y%20a%20qu%C3%A9%20te%20dedicas", label: "Escritura: e-mail breve sobre ti y tu trabajo o estudios (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
@@ -190,7 +190,7 @@ window.PLANS = {
         { app: "A1.html?set=tema%3A%20trabajo%20y%20servicios", label: "Calentamiento SRS: abre «tema: trabajo y servicios», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20comida%20y%20bebida", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: comida y bebida» y léelo mientras lo escuchas con 🔊", minutes: 7 },
         { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Palabras nuevas: «tema: comida y bebida» — siguiente bloque de 10, pulsa Leer para oírlas (fíjate en el artículo de cada palabra)", minutes: 7 },
-        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: comida y bebida», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "oraciones.html?nivel=A1&lista=tema%3A%20comida%20y%20bebida&tema=la%20comida%20que%20me%20gusta&n=8&reglas=a1-02,a1-03,a1-04,a1-07,a1-27,a1-08", label: "Repite en voz alta: 8 oraciones con «tema: comida y bebida», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
         { app: "gramatica.html#a1-01", label: "Gramática nueva: Artículos definidos — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-27", label: "Repaso espaciado — 🎯 Practicar en cada una: Ja/Nein-Fragen y doch (hace 3 días) · Pronombres personales (hace 1 semana)", minutes: 4 },
         { app: "escritura.html?level=A1&tipo=sms&tema=decirle%20a%20un%20amigo%20qu%C3%A9%20comes%20y%20bebes%20normalmente", label: "Escritura: mensaje corto sobre lo que comes y bebes (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
@@ -214,8 +214,8 @@ window.PLANS = {
       tasks: [
         { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Calentamiento SRS: abre «tema: comida y bebida», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "lectura veloz.html?level=A1", label: "Lectura A1 (Leseverstehen): obtén un texto y resuélvelo — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
-        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Palabras nuevas: «tema: comida y bebida» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
-        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: comida y bebida», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "A1.html?set=tema%3A%20n%C3%BAmeros%20y%20hora", label: "Palabras nuevas: «tema: números y hora» — siguiente bloque de 10, pulsa Leer para oírlas (del 11 al 21, para entender los precios). Si ya los aprendiste en el plan A0, sigue con «tema: comida y bebida»", minutes: 7 },
+        { app: "oraciones.html?nivel=A1&lista=tema%3A%20comida%20y%20bebida&tema=en%20la%20cafeter%C3%ADa&n=8&reglas=a1-02,a1-03,a1-04,a1-07,a1-27,a1-08,a1-01,a1-10", label: "Repite en voz alta: 8 oraciones con «tema: comida y bebida», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
         { app: "gramatica.html#a1-06", label: "Gramática nueva: Acusativo básico — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-10", label: "Repaso espaciado — 🎯 Practicar en cada una: Artículo indefinido y su negación (ayer) · Presente verbos regulares (hace 1 semana)", minutes: 4 },
         { app: "kasus.html?nivel=a1&caso=Akkusativ&relleno=articulo", label: "Práctica aplicada: kasus A1, Akkusativ, artículos (der → den, ein → einen)", minutes: 4 }
@@ -225,7 +225,7 @@ window.PLANS = {
       day: 11, week: 2,
       focus: "Puedo pedir con cortesía: Ich möchte…, Kann ich…?, Ich muss… Día de clase",
       tasks: [
-        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Calentamiento SRS: abre «tema: comida y bebida», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "A1.html?set=tema%3A%20n%C3%BAmeros%20y%20hora", label: "Calentamiento SRS: abre «tema: números y hora», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "chat-voz.html", label: "Escucha y pide: chat de voz A1, ☕ Cafetería — pide algo con «Ich möchte…, bitte»", minutes: 7 },
         { app: "A1.html?set=tema%3A%20ropa%20y%20compras", label: "Palabras nuevas: «tema: ropa y compras» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
         { app: "gramatica.html#a1-22", label: "Gramática nueva: Modalverben y möchte — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
@@ -239,8 +239,8 @@ window.PLANS = {
       tasks: [
         { app: "A1.html?set=tema%3A%20ropa%20y%20compras", label: "Calentamiento SRS: abre «tema: ropa y compras», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20ropa%20y%20compras", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: ropa y compras» y léelo mientras lo escuchas con 🔊", minutes: 7 },
-        { app: "A1.html?set=tema%3A%20ropa%20y%20compras", label: "Palabras nuevas: «tema: ropa y compras» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
-        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: ropa y compras», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "A1.html?set=tema%3A%20n%C3%BAmeros%20y%20hora", label: "Palabras nuevas: «tema: números y hora» — siguiente bloque de 10, pulsa Leer para oírlas (las decenas hasta 90: hoy preguntas precios). Si ya los aprendiste en el plan A0, sigue con «tema: comida y bebida»", minutes: 7 },
+        { app: "oraciones.html?nivel=A1&lista=tema%3A%20ropa%20y%20compras&tema=comprar%20ropa&n=8&reglas=a1-02,a1-03,a1-04,a1-07,a1-27,a1-08,a1-01,a1-10,a1-06,a1-22", label: "Repite en voz alta: 8 oraciones con «tema: ropa y compras», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
         { app: "gramatica.html#a1-05", label: "Gramática nueva: Negación: nicht y kein — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-22", label: "Repaso espaciado — 🎯 Practicar en cada una: Modalverben y möchte (ayer) · Artículo indefinido y su negación (hace 3 días) · Ja/Nein-Fragen y doch (hace 1 semana)", minutes: 4 },
         { app: "chat-voz.html", label: "Roleplay: chat de voz A1, escenario 🛒 Supermercado — pregunta «Was kostet…?» y di qué no necesitas", minutes: 8 }
@@ -250,9 +250,9 @@ window.PLANS = {
       day: 13, week: 2,
       focus: "Puedo hablar de varias cosas (plurales) y preguntar precios: Was kosten die Äpfel?",
       tasks: [
-        { app: "A1.html?set=tema%3A%20ropa%20y%20compras", label: "Calentamiento SRS: abre «tema: ropa y compras», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "A1.html?set=tema%3A%20n%C3%BAmeros%20y%20hora", label: "Calentamiento SRS: abre «tema: números y hora», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "lectura veloz.html?level=A1", label: "Lectura A1 (Leseverstehen): obtén un texto y resuélvelo — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
-        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Palabras nuevas: «tema: comida y bebida» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20ropa%20y%20compras", label: "Palabras nuevas: «tema: ropa y compras» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
         { app: "gramatica.html#a1-09", label: "Gramática nueva: Plurales — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-05", label: "Repaso espaciado — 🎯 Practicar en cada una: Negación: nicht y kein (ayer) · Acusativo básico (hace 3 días) · Orden de palabras (hace 1 semana)", minutes: 4 },
         { app: "escritura.html?level=A1&tipo=email&tema=invitar%20a%20un%20amigo%20a%20comer%20en%20tu%20casa%20y%20decirle%20qu%C3%A9%20hay%20de%20comer", label: "Escritura: e-mail de invitación a comer (práctica: la nota no cuenta todavía, fíjate en los ✅)", minutes: 8 }
@@ -263,7 +263,7 @@ window.PLANS = {
       focus: "🔄 Día de recuperación (sin regla nueva). Kann-Check semana 2: ¿puedo pedir en una cafetería, preguntar un precio y decir qué no quiero?",
       tasks: [
         { app: "plan.html", label: "Ponte al día: vuelve a los días 8–13 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 8 },
-        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Repaso SRS grande: abre «tema: comida y bebida», añade «tema: ropa y compras», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "A1.html?set=tema%3A%20comida%20y%20bebida", label: "Repaso SRS grande: abre «tema: comida y bebida», añade «tema: ropa y compras» y «tema: números y hora», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
         { app: "gramatica.html#a1-09", label: "Repaso espaciado — 🎯 Practicar en cada una: Plurales (ayer) · Modalverben y möchte (hace 3 días)", minutes: 4 },
         { app: "gramatica.html#a1-19", label: "💡 Consejo opcional: Genusregeln — trucos para adivinar der/die/das (no hace falta memorizarlo)", minutes: 3 },
         { app: "lectura veloz.html?level=A1", label: "Lectura A1 (Leseverstehen): obtén un texto y resuélvelo — 🧪 mini-simulacro Lesen: ahora sí con ⏱️ Modo examen activado", minutes: 8 }
@@ -276,8 +276,8 @@ window.PLANS = {
       tasks: [
         { app: "A1.html?set=tema%3A%20ropa%20y%20compras", label: "Calentamiento SRS: abre «tema: ropa y compras», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "chat-voz.html", label: "Escucha horas: en el chat de voz A1 pídele «Sag mir bitte fünf Uhrzeiten» y anótalas", minutes: 7 },
-        { app: "A1.html?set=tema%3A%20hora%20y%20calendario", label: "Palabras nuevas: «tema: hora y calendario» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
-        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: hora y calendario», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "A1.html?set=tema%3A%20hora%20y%20calendario", label: "Palabras nuevas: «tema: hora y calendario» — siguiente bloque de 10, pulsa Leer para oírlas (los días de la semana y los primeros meses)", minutes: 7 },
+        { app: "oraciones.html?nivel=A1&lista=tema%3A%20hora%20y%20calendario&tema=mi%20semana&n=8&reglas=a1-02,a1-03,a1-04,a1-07,a1-27,a1-08,a1-01,a1-10,a1-06,a1-22,a1-05,a1-09", label: "Repite en voz alta: 8 oraciones con «tema: hora y calendario», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
         { app: "gramatica.html#a1-23", label: "Gramática nueva: Die Uhrzeit — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-05", label: "Repaso espaciado — 🎯 Practicar en cada una: Negación: nicht y kein (hace 3 días) · Artículos definidos (hace 1 semana)", minutes: 4 },
         { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche Teil 2: pregunta y responde con las tarjetas; usa Wann…? / Um wie viel Uhr…? (desde esta semana ya puedes mirar la nota)", minutes: 8 }
@@ -289,7 +289,7 @@ window.PLANS = {
       tasks: [
         { app: "A1.html?set=tema%3A%20hora%20y%20calendario", label: "Calentamiento SRS: abre «tema: hora y calendario», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20hora%20y%20calendario", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: hora y calendario» y léelo mientras lo escuchas con 🔊", minutes: 7 },
-        { app: "A1.html?set=tema%3A%20hora%20y%20calendario", label: "Palabras nuevas: «tema: hora y calendario» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "A1.html?set=tema%3A%20hora%20y%20calendario", label: "Palabras nuevas: «tema: hora y calendario» — siguiente bloque de 10, pulsa Leer para oírlas (el resto de los meses)", minutes: 7 },
         { app: "gramatica.html#a1-15", label: "Gramática nueva: Temporale Präpositionen — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-23", label: "Repaso espaciado — 🎯 Practicar en cada una: Die Uhrzeit (ayer) · Plurales (hace 3 días) · Artículo indefinido y su negación (hace 1 semana)", minutes: 4 },
         { app: "escritura.html?level=A1&tipo=sms&tema=proponerle%20a%20un%20amigo%20una%20cita%3A%20qu%C3%A9%20d%C3%ADa%20y%20a%20qu%C3%A9%20hora", label: "Escritura: mensaje corto para quedar con un amigo (día y hora)", minutes: 8 }
@@ -302,7 +302,7 @@ window.PLANS = {
         { app: "A1.html?set=tema%3A%20hora%20y%20calendario", label: "Calentamiento SRS: abre «tema: hora y calendario», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "chat-voz.html", label: "Escucha: chat de voz A1, 💬 Libre — pídele «Erzähl mir bitte deinen Tag» y escucha su rutina", minutes: 7 },
         { app: "A1.html?set=verbos%20separables", label: "Palabras nuevas: «verbos separables» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
-        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «verbos separables», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "oraciones.html?nivel=A1&lista=verbos%20separables&tema=mi%20rutina&n=8&reglas=a1-02,a1-03,a1-04,a1-07,a1-27,a1-08,a1-01,a1-10,a1-06,a1-22,a1-05,a1-09,a1-23,a1-15", label: "Repite en voz alta: 8 oraciones con «verbos separables», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
         { app: "gramatica.html#a1-20", label: "Gramática nueva: Verbos separables — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-15", label: "Repaso espaciado — 🎯 Practicar en cada una: Temporale Präpositionen (ayer) · Acusativo básico (hace 1 semana)", minutes: 4 },
         { app: "escritura.html?level=A1&tipo=email&tema=contarle%20a%20un%20amigo%20tu%20rutina%20de%20un%20d%C3%ADa%20normal", label: "Escritura: e-mail sobre tu rutina diaria (solo presente)", minutes: 8 }
@@ -326,8 +326,8 @@ window.PLANS = {
       tasks: [
         { app: "A1.html?set=tema%3A%20tiempo%20libre", label: "Calentamiento SRS: abre «tema: tiempo libre», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "chat-voz.html", label: "Escucha: chat de voz A1, 💬 Libre — pídele que te hable de su familia", minutes: 7 },
-        { app: "A1.html?set=sustantivos", label: "Palabras nuevas: «sustantivos» — siguiente bloque de 10, pulsa Leer para oírlas (personas y familia)", minutes: 7 },
-        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: tiempo libre», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "A1.html?set=sustantivos", label: "Palabras nuevas: «sustantivos» — siguiente bloque de 10, pulsa Leer para oírlas (la familia: Mutter, Bruder, Schwester…)", minutes: 7 },
+        { app: "oraciones.html?nivel=A1&lista=tema%3A%20tiempo%20libre&tema=mi%20tiempo%20libre&n=8&reglas=a1-02,a1-03,a1-04,a1-07,a1-27,a1-08,a1-01,a1-10,a1-06,a1-22,a1-05,a1-09,a1-23,a1-15,a1-20,a1-11", label: "Repite en voz alta: 8 oraciones con «tema: tiempo libre», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
         { app: "gramatica.html#a1-12", label: "Gramática nueva: Possessivartikel — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-11", label: "Repaso espaciado — 🎯 Practicar en cada una: Verben mit Vokalwechsel (ayer) · Temporale Präpositionen (hace 3 días) · Negación: nicht y kein (hace 1 semana)", minutes: 4 },
         { app: "mundliche.html?level=A1&teil=vorstellung", label: "Mündliche Teil 1: preséntate y presenta también a tu familia (mein Mann, meine Schwester…)", minutes: 8 }
@@ -340,7 +340,7 @@ window.PLANS = {
         { app: "A1.html?set=sustantivos", label: "Calentamiento SRS: abre «sustantivos», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "lectura veloz.html?level=A1", label: "Lectura A1 (Leseverstehen): obtén un texto y resuélvelo — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
         { app: "A1.html?set=tema%3A%20tiempo%20libre", label: "Palabras nuevas: «tema: tiempo libre» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
-        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: tiempo libre», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "oraciones.html?nivel=A1&lista=tema%3A%20tiempo%20libre&tema=planes%20con%20amigos&n=8&reglas=a1-02,a1-03,a1-04,a1-07,a1-27,a1-08,a1-01,a1-10,a1-06,a1-22,a1-05,a1-09,a1-23,a1-15,a1-20,a1-11,a1-12", label: "Repite en voz alta: 8 oraciones con «tema: tiempo libre», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
         { app: "gramatica.html#a1-16", label: "Gramática nueva: Hauptsätze verbinden: Position 0 — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-12", label: "Repaso espaciado — 🎯 Practicar en cada una: Possessivartikel (ayer) · Verbos separables (hace 3 días) · Plurales (hace 1 semana)", minutes: 4 },
         { app: "escritura.html?level=A1&tipo=sms&tema=cancelar%20una%20cita%20con%20un%20amigo%20y%20explicar%20por%20qu%C3%A9", label: "Escritura: mensaje corto cancelando una cita (usa denn / aber)", minutes: 8 }
@@ -365,7 +365,7 @@ window.PLANS = {
         { app: "A1.html?set=tema%3A%20tiempo%20libre", label: "Calentamiento SRS: abre «tema: tiempo libre», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "lectura veloz.html?modo=mitexto&level=A1&lista=tema%3A%20vivienda", label: "Lectura con audio: ✨ genera un texto A1 con la lista «tema: vivienda» y léelo mientras lo escuchas con 🔊", minutes: 7 },
         { app: "A1.html?set=tema%3A%20vivienda", label: "Palabras nuevas: «tema: vivienda» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
-        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «tema: vivienda», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "oraciones.html?nivel=A1&lista=tema%3A%20vivienda&tema=mi%20casa&n=8&reglas=a1-02,a1-03,a1-04,a1-07,a1-27,a1-08,a1-01,a1-10,a1-06,a1-22,a1-05,a1-09,a1-23,a1-15,a1-20,a1-11,a1-12,a1-16", label: "Repite en voz alta: 8 oraciones con «tema: vivienda», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
         { app: "gramatica.html#a1-28", label: "Gramática nueva: es gibt + Akkusativ — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-12", label: "Repaso espaciado — 🎯 Practicar en cada una: Possessivartikel (hace 3 días) · Die Uhrzeit (hace 1 semana)", minutes: 4 },
         { app: "mundliche.html?level=A1&teil=frage-antwort", label: "Mündliche Teil 2: pregunta y responde con las tarjetas; usa Gibt es…? / Es gibt…", minutes: 8 }
@@ -402,7 +402,7 @@ window.PLANS = {
       tasks: [
         { app: "A1.html?set=tema%3A%20transporte%20y%20viajes", label: "Calentamiento SRS: abre «tema: transporte y viajes», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "lectura veloz.html?level=A1", label: "Lectura A1 (Leseverstehen): obtén un texto y resuélvelo — desactiva ⏱️ Modo examen y lee sin prisa", minutes: 8 },
-        { app: "A1.html?set=verbos", label: "Palabras nuevas: «verbos» — siguiente bloque de 10, pulsa Leer para oírlas (los más frecuentes en Perfekt: machen, arbeiten, fahren, essen…)", minutes: 7 },
+        { app: "A1.html?set=verbos", label: "Palabras nuevas: «verbos» — siguiente bloque de 10, pulsa Leer para oírlas (los más frecuentes en Perfekt: machen, gehen, kommen, fahren…)", minutes: 7 },
         { app: "gramatica.html#a1-25", label: "Gramática nueva: Perfekt (básico) — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-21", label: "Repaso espaciado — 🎯 Practicar en cada una: Imperativo (ayer) · es gibt + Akkusativ (hace 3 días) · Verben mit Vokalwechsel (hace 1 semana)", minutes: 4 },
         { app: "mundliche.html?level=A1&teil=bitte-formulieren", label: "Mündliche Teil 3: pide cosas y reacciona (Können Sie bitte…? / Ja, gern. / Tut mir leid…)", minutes: 8 }
@@ -415,7 +415,7 @@ window.PLANS = {
         { app: "A1.html?set=verbos", label: "Calentamiento SRS: abre «verbos», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
         { app: "lectura veloz.html?modo=mitexto&level=A1&lista=verbos", label: "Lectura con audio: ✨ genera un texto A1 con la lista «verbos» y léelo mientras lo escuchas con 🔊", minutes: 7 },
         { app: "A1.html?set=verbos", label: "Palabras nuevas: «verbos» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
-        { app: "oraciones.html", label: "Repite en voz alta: elige la lista «verbos», nivel A1, genera las oraciones y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
+        { app: "oraciones.html?nivel=A1&lista=verbos&tema=mi%20fin%20de%20semana&n=8&reglas=a1-02,a1-03,a1-04,a1-07,a1-27,a1-08,a1-01,a1-10,a1-06,a1-22,a1-05,a1-09,a1-23,a1-15,a1-20,a1-11,a1-12,a1-16,a1-28,a1-24,a1-21,a1-25", label: "Repite en voz alta: 8 oraciones con «verbos», solo con reglas que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una (velocidad 0.8)", minutes: 5 },
         { app: "gramatica.html#a1-14", label: "Gramática nueva: Personalpronomen: Akkusativ und Dativ — lee la ficha y pulsa 🎯 Practicar", minutes: 6 },
         { app: "gramatica.html#a1-25", label: "Repaso espaciado — 🎯 Practicar en cada una: Perfekt (básico) (ayer) · Präpositionen mit Dativ (hace 3 días) · Possessivartikel (hace 1 semana)", minutes: 4 },
         { app: "escritura.html?level=A1&tipo=postal&tema=contar%20un%20fin%20de%20semana%20o%20un%20viaje%20corto", label: "Escritura: postal breve contando tu fin de semana (Ich habe… / Ich bin…)", minutes: 8 }
@@ -751,7 +751,7 @@ window.PLANS = {
     },
     {
       day: 24, week: 4,
-      focus: "Repaso final: Zwei feste Positionen, Verben mit Akkusativ und Dativ y Verben mit Dativ",
+      focus: "Repaso final: comparativo y superlativo, verbos reflexivos y Zwei feste Positionen",
       tasks: [
         { app: "gramatica.html#a2-09", label: "Gramática: Comparativo y superlativo", minutes: 5 },
         { app: "gramatica.html#a2-10", label: "Gramática: Verbos reflexivos", minutes: 5 },
@@ -820,7 +820,7 @@ window.PLANS = {
     },
     {
       day: 30, week: 4,
-      focus: "Simulacro final A2 (día 2/2): los 3 Teile orales completos, puntuación 0-100",
+      focus: "Simulacro final A2 (día 2/2): Teile 2 y 3 orales, puntuación 0-100",
       tasks: [
         { app: "gramatica.html#a2-06", label: "Repaso: Wechselpräpositionen", minutes: 5 },
         { app: "mundliche.html?level=A2&teil=thema-erzaehlen", label: "🎤 Simulacro oral: Teil 2 Über ein Thema sprechen", minutes: 10 },
@@ -1206,7 +1206,7 @@ window.PLANS = {
         { app: "gramatica.html#b1-02", label: "Repaso ligero: Konjunktiv II", minutes: 5 },
         { app: "gramatica.html#b1-06", label: "Repaso ligero: Conectores subordinantes", minutes: 5 },
         { app: "B1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=foro", label: "Simulacro examen: Opinión en foro (evaluación completa, activar Modo examen)", minutes: 20 },
+        { app: "escritura.html?level=B1&tipo=foro", label: "Simulacro examen: Opinión en foro (evaluación completa, activar Modo examen: 30 min)", minutes: 30 },
         { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
         { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]

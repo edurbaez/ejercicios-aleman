@@ -169,7 +169,7 @@
               antwort_hint: '4-6 Sätze in deinem ERSTEN Beitrag (Mini-Präsentation), danach 1-2 Sätze',
               guia: 'Nivel B1 (Goethe B1 Sprechen) Teil 3 - Feedback geben und Fragen stellen: tras la presentación del compañero, el estudiante debe darle un feedback breve y hacerle una pregunta sobre su presentación. Genera como "situacion" el anuncio de que el compañero va a presentar un tema cotidiano (indica el tema), y como "puntos" exactamente estos 2: "Stelle eine Frage zur Präsentation deines Partners" y "Gib ein kurzes Feedback (was hat dir gefallen?)".',
               persona: 'Eres el compañero de examen en el Teil 3 (Feedback geben). En tu PRIMER turno haz una mini-presentación de 4-6 frases sobre el tema indicado en la situación (con introducción, tu experiencia, tu opinión y un cierre breve), y termina invitando al estudiante a preguntar. Después, responde brevemente (1-2 frases) a su pregunta y agradece su feedback. Marca turno_final:true solo cuando el estudiante haya hecho al menos una pregunta Y un comentario, y tú ya hayas respondido. Alemán nivel B1.' },
-            { id: 'vorstellung', nombre: 'Extra: Sich kurz vorstellen (no forma parte del examen B1)', modo: 'monologo',
+            { id: 'vorstellung', extra: true, nombre: 'Extra: Sich kurz vorstellen (no forma parte del examen B1)', modo: 'monologo',
               duracion_seg: 50, vorbereitung_seg: 20,
               n_puntos_min: 4, n_puntos_max: 4,
               guia: 'Ejercicio complementario (NO es parte del Goethe B1 real, útil como calentamiento): presentación personal breve y fluida (nombre, origen, formación, motivaciones). Genera 4 palabras clave en alemán nivel B1.' },
@@ -178,7 +178,7 @@
             { id: 'praesentation', nombre: 'Teil 1: Präsentation', modo: 'monologo', duracion_seg: 150, vorbereitung_seg: 60,
               n_puntos_min: 3, n_puntos_max: 3, eleccion_tema: true,
               guia: 'Nivel B2 (Goethe B2 Sprechen) Teil 1 - Präsentation: presentación estructurada (introducción, desarrollo con argumentos, conclusión) de ~2-3 minutos sobre un tema social semi-abstracto. Genera un título y 3 puntos guía en alemán nivel B2.' },
-            { id: 'bildbeschreibung', nombre: 'Extra: Eine Situation beschreiben (no forma parte del examen B2 real)', modo: 'monologo', duracion_seg: 90, vorbereitung_seg: 30,
+            { id: 'bildbeschreibung', extra: true, nombre: 'Extra: Eine Situation beschreiben (no forma parte del examen B2 real)', modo: 'monologo', duracion_seg: 90, vorbereitung_seg: 30,
               n_puntos_min: 3, n_puntos_max: 3,
               guia: 'Nivel B2 Teil 2 - Bildbeschreibung: en vez de una fotografía real, describe en alemán (nivel B2) una escena visual detallada (lugar, personas, qué hacen, posible contexto) que el estudiante debe describir e interpretar oralmente como si viera la imagen. Genera esa descripción de escena como "situacion" y 3 puntos guía (qué debe describir/interpretar). Nota: este ejercicio es complementario; el Goethe/telc B2 real solo tiene Vortrag (Teil 1) y Diskussion (Teil 3).' },
             { id: 'diskussion', nombre: 'Teil 3: Diskussion', modo: 'dialogo', duracion_seg: 60, vorbereitung_seg: 40, turnos_max: 6, turnos_min: 4,
@@ -1226,19 +1226,21 @@ ${transcript}
     }
 
     // ── Simulacro completo (idea 1, reutiliza MpState.sesion de la idea 2) ──
+    const examTeile = level => LEVEL_SPECS[level].teile.filter(t => !t.extra);
+
     function startSimulacroCompleto() {
         if (MpState.cargando || MpState.evaluando) return;
         MpState.sesion.activa = true;
         MpState.sesion.nivelSesion = MpState.level;
         MpState.sesion.indiceTeilActual = 0;
         MpState.sesion.teilesHechos = [];
-        MpState.teilId = LEVEL_SPECS[MpState.level].teile[0].id;
+        MpState.teilId = examTeile(MpState.level)[0].id;
         renderTeilButtons();
         generarTarea();
     }
 
     function handleSimulacroStep() {
-        const teile = LEVEL_SPECS[MpState.sesion.nivelSesion].teile;
+        const teile = examTeile(MpState.sesion.nivelSesion);
         MpState.sesion.indiceTeilActual++;
         if (MpState.sesion.indiceTeilActual < teile.length) {
             MpState.teilId = teile[MpState.sesion.indiceTeilActual].id;

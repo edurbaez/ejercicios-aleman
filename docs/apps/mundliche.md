@@ -18,3 +18,5 @@ Detail doc split out of the root `CLAUDE.md` (which keeps a one-line index entry
 
 - A1 tasks request two extra JSON fields (`consigna_es` in Venezuelan Spanish, `modelo` = short German model answer/example; `buildTaskPrompt()` via `objetoTareaFinal`, max_tokens 1000). `renderTarea()` shows them with `a1AyudaHtml()` (open `<details>`) above the Redemittel panel, i.e. before Vorbereitung/recording. Gated to level A1.
 - `REDEMITTEL.A1` in `redemittel-data.js` covers `vorstellung`, `frage-antwort`, `bitte-formulieren` (shown by the existing `redemittelHtml()`).
+
+- **Simulacro completo** only chains the real exam Teile: `examTeile(level)` skips the entries flagged `extra: true` in `LEVEL_SPECS` (B1 `vorstellung`, B2 `bildbeschreibung`), which stay available as single exercises.

@@ -171,9 +171,9 @@
         B1: {
             palabras: [70, 100],
             tipos: [
-                { id: 'email-informal', nombre: '📧 E-Mail informal',    desc: 'e-mail a un amigo contando y proponiendo algo', registro: 'informal' },
-                { id: 'foro',           nombre: '💬 Opinión en foro',    desc: 'aportación de opinión sobre un tema de actualidad', registro: 'neutral' },
-                { id: 'email-formal',   nombre: '🏢 E-Mail semi-formal', desc: 'disculparse, pedir información o cancelar una cita', registro: 'formal' },
+                { id: 'email-informal', nombre: '📧 E-Mail informal',    desc: 'e-mail a un amigo contando y proponiendo algo', registro: 'informal', minutos: 20 },
+                { id: 'foro',           nombre: '💬 Opinión en foro',    desc: 'aportación de opinión sobre un tema de actualidad', registro: 'neutral', minutos: 25 },
+                { id: 'email-formal',   nombre: '🏢 E-Mail semi-formal', desc: 'e-mail muy breve: disculparse, pedir información o cancelar una cita', registro: 'formal', palabras: [35, 50], minutos: 15 },
             ],
             guia: 'Nivel B1 (Goethe B1 Schreiben): texto de ~80 palabras que cubre 3 puntos guía (Leitpunkte). Conectores variados (weil, deshalb, trotzdem, obwohl), Konjunktiv II de cortesía en registro formal, estructura con introducción y cierre.',        },
         B2: {
@@ -399,7 +399,7 @@ Devuelve SOLO JSON sin texto adicional, sin markdown ni fences, con esta estruct
             clearFoto();
             hideWarn();
             updateWordCount();
-            if (document.getElementById('esc-exam-toggle').checked) startExamTimer(tarea.level);
+            if (document.getElementById('esc-exam-toggle').checked) startExamTimer(tarea.level, tarea.tipoId);
             else stopExamTimer();
             if (typeof window.logEvent === 'function') {
                 window.logEvent('escritura', 'task_generated', { level: EscState.level, tipo: tarea.tipoId });
@@ -764,9 +764,10 @@ Devuelve SOLO JSON sin texto adicional, sin markdown ni fences, con esta estruct
     const EXAM_MINUTES = { A1: 15, A2: 15, B1: 30, B2: 45, C1: 60, C2: 80 };
     let _examInterval = null;
 
-    function startExamTimer(level) {
+    function startExamTimer(level, tipoId) {
         stopExamTimer();
-        let remaining = (EXAM_MINUTES[level] || 30) * 60;
+        const tipo = LEVEL_SPECS[level]?.tipos.find(t => t.id === tipoId);
+        let remaining = (tipo?.minutos || EXAM_MINUTES[level] || 30) * 60;
         const el = document.getElementById('esc-exam-timer');
         const tick = () => {
             if (remaining <= 0) {
@@ -800,7 +801,7 @@ Devuelve SOLO JSON sin texto adicional, sin markdown ni fences, con esta estruct
         cb.checked = localStorage.getItem('esc_exam') === 'true';
         cb.addEventListener('change', () => {
             localStorage.setItem('esc_exam', cb.checked);
-            if (cb.checked && EscState.tarea) startExamTimer(EscState.tarea.level || EscState.level);
+            if (cb.checked && EscState.tarea) startExamTimer(EscState.tarea.level || EscState.level, EscState.tarea.tipoId);
             else stopExamTimer();
         });
     })();

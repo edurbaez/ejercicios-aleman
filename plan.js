@@ -832,398 +832,409 @@ window.PLANS = {
   ],
 
   b1: [
-    // Semana 1 (días 1-7): primera pasada de gramática, 3 reglas/día (b1-01…b1-21)
+    // Semana 1 (días 1-7): historias, razones y cortesía. Máx. 2 reglas nuevas/día (1 si es pesada); repaso D+1/D+7 en la ficha y D+3 aplicado
     {
       day: 1, week: 1,
-      focus: "Präteritum + Konjunktiv II + oraciones de relativo",
+      focus: "🎯 Semana 1 — Puedo contar una historia, dar razones y pedir algo con cortesía. Hoy: entender y contar historias en Präteritum (sin nota: grabación de partida)",
       tasks: [
-        { app: "gramatica.html#b1-01", label: "Gramática: Präteritum", minutes: 5 },
-        { app: "gramatica.html#b1-02", label: "Gramática: Konjunktiv II", minutes: 5 },
-        { app: "gramatica.html#b1-03", label: "Gramática: Oraciones de relativo", minutes: 5 },
-        { app: "B1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20cultura%20y%20ocio", label: "Palabras nuevas: «tema: cultura y ocio» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 1 (Texto y preguntas) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "gramatica.html#b1-01", label: "Gramática nueva: Präteritum — lee la ficha y pulsa 🎯 Practicar", minutes: 10 },
+        { app: "timer.html", label: "🎙️ Grabación de partida (sin nota): pon 2 minutos y graba con tu celular una experiencia de un viaje y tu opinión sobre viajar solo. Guárdala: la compararás el día 30", minutes: 4 },
+        { app: "escritura.html?level=B1&tipo=email-informal&tema=contarle%20a%20una%20amiga%20algo%20divertido%20que%20te%20pas%C3%B3%20en%20un%20viaje", label: "Escritura Aufgabe 1: 📧 e-mail informal (≈80 palabras) sobre una experiencia de viaje", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20cultura%20y%20ocio", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: cultura y ocio» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 2, week: 1,
-      focus: "Genitivo + declinación de adjetivos + conectores subordinantes",
+      focus: "Puedo unir ideas: obwohl, sobald, seitdem… y contrastar con trotzdem / deswegen. Día de clase",
       tasks: [
-        { app: "gramatica.html#b1-04", label: "Gramática: Genitivo", minutes: 5 },
-        { app: "gramatica.html#b1-05", label: "Gramática: Declinación de adjetivos", minutes: 5 },
-        { app: "gramatica.html#b1-06", label: "Gramática: Conectores subordinantes", minutes: 5 },
-        { app: "B1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20cultura%20y%20ocio", label: "Calentamiento SRS: abre «tema: cultura y ocio», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=conectores", label: "Palabras nuevas: «conectores» — siguiente bloque de 10, pulsa Leer para oírlas (obwohl, sobald, seitdem, falls…)", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, 💬 Libre — pídele que te cuente cómo aprendió un idioma y anota tres razones", minutes: 8 },
+        { app: "gramatica.html#b1-06", label: "Gramática nueva: Conectores subordinantes — lee la ficha y pulsa 🎯 Practicar", minutes: 10 },
+        { app: "gramatica.html#b1-01", label: "Repaso espaciado — 🎯 Practicar en cada una: Präteritum (ayer)", minutes: 4 },
+        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche Teil 1 (planear): planea una salida al teatro o a un concierto; abre 🗒️ Redemittel antes de empezar", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=conectores", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «conectores» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 3, week: 1,
-      focus: "Verbos con preposición fija + infinitivo con zu + pasiva básica",
+      focus: "Puedo elegir entre wenn y als, y decir noch nicht / nicht mehr: Als ich Kind war…",
       tasks: [
-        { app: "gramatica.html#b1-07", label: "Gramática: Verbos con preposición fija", minutes: 5 },
-        { app: "gramatica.html#b1-08", label: "Gramática: Infinitivo con \"zu\"", minutes: 5 },
-        { app: "gramatica.html#b1-09", label: "Gramática: Pasiva básica", minutes: 5 },
-        { app: "B1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=conectores", label: "Calentamiento SRS: abre «conectores», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20cultura%20y%20ocio", label: "Palabras nuevas: «tema: cultura y ocio» — siguiente bloque de 10, pulsa Leer para oírlas (Roman, Märchen, Schriftsteller…)", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 2 (Personas y anuncios) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "gramatica.html#b1-12", label: "Gramática nueva: Wenn vs. als — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-25", label: "Gramática nueva: Negationswörter — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-06", label: "Repaso espaciado — 🎯 Practicar en cada una: Conectores subordinantes (ayer)", minutes: 4 },
+        { app: "escritura.html?level=B1&tipo=foro&tema=aprender%20idiomas%3A%20%C2%BFen%20un%20curso%20o%20por%20tu%20cuenta%3F", label: "Escritura Aufgabe 2: 💬 opinión en foro — da tu opinión, dos razones y un ejemplo con «Als ich…»", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20cultura%20y%20ocio", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: cultura y ocio» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 4, week: 1,
-      focus: "Futuro + Plusquamperfekt + wenn vs. als",
+      focus: "Puedo contar qué había pasado antes: Nachdem ich angekommen war… Día de clase",
       tasks: [
-        { app: "gramatica.html#b1-10", label: "Gramática: Futuro", minutes: 5 },
-        { app: "gramatica.html#b1-11", label: "Gramática: Plusquamperfekt", minutes: 5 },
-        { app: "gramatica.html#b1-12", label: "Gramática: Wenn vs. als", minutes: 5 },
-        { app: "B1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20cultura%20y%20ocio", label: "Calentamiento SRS: abre «tema: cultura y ocio», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20tr%C3%A1fico%20y%20transporte", label: "Palabras nuevas: «tema: tráfico y transporte» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, 🚉 Estación — tu tren se canceló: escucha las alternativas y anota horas y andenes sin leer el texto", minutes: 8 },
+        { app: "gramatica.html#b1-11", label: "Gramática nueva: Plusquamperfekt — lee la ficha y pulsa 🎯 Practicar", minutes: 10 },
+        { app: "chat-reformulaciones.html?rule=b1-01", label: "Práctica aplicada (hace 3 días): reformula frases con Präteritum", minutes: 5 },
+        { app: "gramatica.html#b1-12", label: "Repaso espaciado — 🎯 Practicar en cada una: Wenn vs. als (ayer) · Negationswörter (ayer)", minutes: 6 },
+        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche Teil 3 (feedback): escucha la mini-presentación, da un feedback positivo y haz una pregunta; mira 🗒️ Redemittel", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20tr%C3%A1fico%20y%20transporte", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: tráfico y transporte» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 5, week: 1,
-      focus: "Preguntas indirectas + infinitivo sin zu + relativas con preposición",
+      focus: "Puedo preguntar con cortesía: Könnten Sie mir sagen, ob…? y decir seit / vor / ab wann",
       tasks: [
-        { app: "gramatica.html#b1-13", label: "Gramática: Preguntas indirectas", minutes: 5 },
-        { app: "gramatica.html#b1-14", label: "Gramática: Infinitivo sin \"zu\"", minutes: 5 },
-        { app: "gramatica.html#b1-15", label: "Gramática: Relativsätze mit Präposition", minutes: 5 },
-        { app: "B1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20tr%C3%A1fico%20y%20transporte", label: "Calentamiento SRS: abre «tema: tráfico y transporte», añade «conectores», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20tr%C3%A1fico%20y%20transporte", label: "Palabras nuevas: «tema: tráfico y transporte» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 3 (Foro de opiniones) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "gramatica.html#b1-13", label: "Gramática nueva: Preguntas indirectas — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-21", label: "Gramática nueva: Temporale Präpositionen — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "chat-reformulaciones.html?rule=b1-06", label: "Práctica aplicada (hace 3 días): reformula frases con Conectores subordinantes", minutes: 5 },
+        { app: "gramatica.html#b1-11", label: "Repaso espaciado — 🎯 Practicar en cada una: Plusquamperfekt (ayer)", minutes: 4 },
+        { app: "escritura.html?level=B1&tipo=email-formal&tema=pedir%20informaci%C3%B3n%20sobre%20un%20curso%20de%20alem%C3%A1n%3A%20horarios%2C%20precio%20e%20inscripci%C3%B3n", label: "Escritura Aufgabe 3: 🏢 e-mail semiformal (≈40 palabras) — pide información con 2 preguntas indirectas", minutes: 12 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20tr%C3%A1fico%20y%20transporte", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: tráfico y transporte» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 6, week: 1,
-      focus: "je…desto + n-Deklination + Adjektive als Nomen",
+      focus: "Puedo expresar deseos, consejos e hipótesis: Ich würde gern…, Du solltest…, Wenn ich Zeit hätte…",
       tasks: [
-        { app: "gramatica.html#b1-16", label: "Gramática: Vergleichssätze je…desto", minutes: 5 },
-        { app: "gramatica.html#b1-17", label: "Gramática: n-Deklination", minutes: 5 },
-        { app: "gramatica.html#b1-18", label: "Gramática: Adjektive als Nomen", minutes: 5 },
-        { app: "B1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20tr%C3%A1fico%20y%20transporte", label: "Calentamiento SRS: abre «tema: tráfico y transporte», añade «tema: cultura y ocio», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=expresiones", label: "Palabras nuevas: «expresiones» — siguiente bloque de 10, pulsa Leer para oírlas (para opinar: Da hast du völlig recht, Das sehe ich anders…)", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, 💬 Libre — pregúntale «Was würdest du mit viel Geld machen?» y anota sus ideas", minutes: 8 },
+        { app: "gramatica.html#b1-02", label: "Gramática nueva: Konjunktiv II — lee la ficha y pulsa 🎯 Practicar", minutes: 10 },
+        { app: "gramatica.html#b1-13", label: "Repaso espaciado — 🎯 Practicar en cada una: Preguntas indirectas (ayer) · Temporale Präpositionen (ayer) · Wenn vs. als (hace 3 días) · Negationswörter (hace 3 días)", minutes: 10 },
+        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche Teil 2 (presentar): presenta un tema con las 5 Folien (tema, experiencia, tu país, ventajas y desventajas, cierre)", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 7, week: 1,
-      focus: "da-/wo-Präpositionaladverbien + preposiciones con Genitiv + preposiciones temporales",
+      focus: "🔄 Día de recuperación (sin regla nueva). Kann-Check semana 1: ¿puedo contar una experiencia, dar razones y pedir información con cortesía? Si no, repite la tarea de ese día",
       tasks: [
-        { app: "gramatica.html#b1-19", label: "Gramática: Präpositionaladverbien da-/wo-", minutes: 5 },
-        { app: "gramatica.html#b1-20", label: "Gramática: Präpositionen mit Genitiv", minutes: 5 },
-        { app: "gramatica.html#b1-21", label: "Gramática: Temporale Präpositionen", minutes: 5 },
-        { app: "B1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 1–6 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 10 },
+        { app: "B1.html?set=tema%3A%20cultura%20y%20ocio", label: "Repaso SRS grande: abre «tema: cultura y ocio», añade «conectores», «tema: tráfico y transporte», «expresiones», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=b1-11", label: "Práctica aplicada (hace 3 días): reformula frases con Plusquamperfekt", minutes: 5 },
+        { app: "gramatica.html#b1-02", label: "Repaso espaciado — 🎯 Practicar en cada una: Konjunktiv II (ayer)", minutes: 4 },
+        { app: "chat-voz.html", label: "Conversación libre (sin presión): chat de voz B1, 💬 Libre — cuenta una anécdota y deja que te haga preguntas", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1", label: "Lectura extensiva: ✨ genera un texto B1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
-    // Semana 2 (días 8-14): termina primera pasada (b1-22…b1-31) + repaso
+    // Semana 2 (días 8-14): personas, casa y salud (relativas, Genitiv, adjetivos)
     {
       day: 8, week: 2,
-      focus: "Funciones de werden + verbos separables/inseparables + reflexivos ampliado",
+      focus: "🎯 Semana 2 — Puedo describir personas, casas y objetos con detalle y hablar de mi salud. Hoy: die Wohnung, die mir gefällt",
       tasks: [
-        { app: "gramatica.html#b1-22", label: "Gramática: Funktionen von werden", minutes: 5 },
-        { app: "gramatica.html#b1-23", label: "Gramática: Trennbare vs. untrennbare Verben", minutes: 5 },
-        { app: "gramatica.html#b1-24", label: "Gramática: Reflexivpronomen (ampliado)", minutes: 5 },
-        { app: "B1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=expresiones", label: "Calentamiento SRS: abre «expresiones», añade «tema: tráfico y transporte», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20vivienda%20y%20hogar", label: "Palabras nuevas: «tema: vivienda y hogar» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 4 (Richtig oder falsch) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "gramatica.html#b1-03", label: "Gramática nueva: Oraciones de relativo — lee la ficha y pulsa 🎯 Practicar", minutes: 10 },
+        { app: "chat-reformulaciones.html?rule=b1-13,b1-21", label: "Práctica aplicada (hace 3 días): reformula frases con Preguntas indirectas y Temporale Präpositionen", minutes: 5 },
+        { app: "gramatica.html#b1-01", label: "Repaso espaciado — 🎯 Practicar en cada una: Präteritum (hace 1 semana)", minutes: 4 },
+        { app: "escritura.html?level=B1&tipo=email-informal&tema=contarle%20a%20un%20amigo%20c%C3%B3mo%20es%20tu%20nuevo%20apartamento%20y%20qui%C3%A9nes%20son%20tus%20vecinos", label: "Escritura Aufgabe 1: 📧 e-mail informal — describe el apartamento y a los vecinos con 3 oraciones de relativo", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20vivienda%20y%20hogar", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: vivienda y hogar» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 9, week: 2,
-      focus: "Negationswörter + adverbios locales + verbos de posición/dirección",
+      focus: "Puedo decir de quién es algo: das Auto meines Bruders. Día de clase",
       tasks: [
-        { app: "gramatica.html#b1-25", label: "Gramática: Negationswörter", minutes: 5 },
-        { app: "gramatica.html#b1-26", label: "Gramática: Lokale Adverbien (Position/Direktion)", minutes: 5 },
-        { app: "gramatica.html#b1-27", label: "Gramática: Positions- und Direktionsverben", minutes: 5 },
-        { app: "B1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20vivienda%20y%20hogar", label: "Calentamiento SRS: abre «tema: vivienda y hogar», añade «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20comida%20y%20compras", label: "Palabras nuevas: «tema: comida y compras» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, ☕ Cafetería — pregunta por los platos del día y anota ingredientes y precios sin leer el texto", minutes: 8 },
+        { app: "gramatica.html#b1-04", label: "Gramática nueva: Genitivo — lee la ficha y pulsa 🎯 Practicar", minutes: 10 },
+        { app: "chat-reformulaciones.html?rule=b1-02", label: "Práctica aplicada (hace 3 días): reformula frases con Konjunktiv II", minutes: 5 },
+        { app: "gramatica.html#b1-03", label: "Repaso espaciado — 🎯 Practicar en cada una: Oraciones de relativo (ayer) · Conectores subordinantes (hace 1 semana)", minutes: 6 },
+        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche Teil 1 (planear): planea una cena para el grupo: menú, compras, precio; haz al menos 2 contrapropuestas", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20comida%20y%20compras", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: comida y compras» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 10, week: 2,
-      focus: "lassen + Finalsätze um…zu/damit + Doppelkonnektoren",
+      focus: "Puedo decir por qué, durante qué y dónde pongo las cosas: wegen des Regens, ich stelle… / es steht…",
       tasks: [
-        { app: "gramatica.html#b1-28", label: "Gramática: Das Verb lassen", minutes: 5 },
-        { app: "gramatica.html#b1-29", label: "Gramática: Finalsätze um…zu / damit", minutes: 5 },
-        { app: "gramatica.html#b1-30", label: "Gramática: Doppelkonnektoren", minutes: 5 },
-        { app: "B1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20comida%20y%20compras", label: "Calentamiento SRS: abre «tema: comida y compras», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20vivienda%20y%20hogar", label: "Palabras nuevas: «tema: vivienda y hogar» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 5 (Situaciones y reglas) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "gramatica.html#b1-20", label: "Gramática nueva: Präpositionen mit Genitiv — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-27", label: "Gramática nueva: Positions- und Direktionsverben — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-04", label: "Repaso espaciado — 🎯 Practicar en cada una: Genitivo (ayer) · Wenn vs. als (hace 1 semana) · Negationswörter (hace 1 semana)", minutes: 8 },
+        { app: "escritura.html?level=B1&tipo=foro&tema=vivir%20en%20la%20ciudad%20o%20en%20el%20campo", label: "Escritura Aufgabe 2: 💬 opinión en foro — compara las dos opciones y usa wegen y trotzdem", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20vivienda%20y%20hogar", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: vivienda y hogar» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 11, week: 2,
-      focus: "Partizip I als Adjektiv + repaso Präteritum/Konjunktiv II",
+      focus: "Puedo describir con adjetivos: ein ruhiges Zimmer, mit netten Nachbarn. Día de clase",
       tasks: [
-        { app: "gramatica.html#b1-31", label: "Gramática: Partizip I als Adjektiv", minutes: 5 },
-        { app: "gramatica.html#b1-01", label: "Repaso: Präteritum", minutes: 5 },
-        { app: "gramatica.html#b1-02", label: "Repaso: Konjunktiv II", minutes: 5 },
-        { app: "B1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20vivienda%20y%20hogar", label: "Calentamiento SRS: abre «tema: vivienda y hogar», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=adjetivos", label: "Palabras nuevas: «adjetivos» — siguiente bloque de 10, pulsa Leer para oírlas (angenehm, anstrengend, abwesend…)", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, 🏠 Piso — pide la descripción de una vivienda y anota cinco adjetivos con su sustantivo", minutes: 8 },
+        { app: "gramatica.html#b1-05", label: "Gramática nueva: Declinación de adjetivos — lee la ficha y pulsa 🎯 Practicar", minutes: 10 },
+        { app: "chat-reformulaciones.html?rule=b1-03", label: "Práctica aplicada (hace 3 días): reformula frases con Oraciones de relativo", minutes: 5 },
+        { app: "gramatica.html#b1-20", label: "Repaso espaciado — 🎯 Practicar en cada una: Präpositionen mit Genitiv (ayer) · Positions- und Direktionsverben (ayer) · Plusquamperfekt (hace 1 semana)", minutes: 8 },
+        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche Teil 3 (feedback): da feedback sobre la presentación: algo que te gustó y por qué, más una pregunta", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 12, week: 2,
-      focus: "Repaso: oraciones de relativo + Genitiv + declinación de adjetivos",
+      focus: "Puedo hablar de personas: der Patient, den Patienten, die Jugendlichen, etwas Neues",
       tasks: [
-        { app: "gramatica.html#b1-03", label: "Repaso: Oraciones de relativo", minutes: 5 },
-        { app: "kasus.html?nivel=b1&caso=Genitiv&relleno=articulo", label: "Repaso: Entrenador de casos Genitiv", minutes: 5 },
-        { app: "kasus.html?nivel=b1&relleno=adjetivo", label: "Repaso: Entrenador de declinación de adjetivos", minutes: 5 },
-        { app: "B1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=adjetivos", label: "Calentamiento SRS: abre «adjetivos», añade «tema: comida y compras», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20salud%20y%20medicina", label: "Palabras nuevas: «tema: salud y medicina» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 1 (Texto y preguntas) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "gramatica.html#b1-17", label: "Gramática nueva: n-Deklination — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-18", label: "Gramática nueva: Adjektive als Nomen — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "kasus.html?nivel=b1&caso=Genitiv&relleno=articulo", label: "Práctica aplicada (hace 3 días): entrenador de casos, Genitivo", minutes: 5 },
+        { app: "gramatica.html#b1-05", label: "Repaso espaciado — 🎯 Practicar en cada una: Declinación de adjetivos (ayer) · Preguntas indirectas (hace 1 semana) · Temporale Präpositionen (hace 1 semana)", minutes: 8 },
+        { app: "escritura.html?level=B1&tipo=email-formal&tema=cancelar%20una%20cita%20con%20el%20m%C3%A9dico%2C%20explicar%20por%20qu%C3%A9%20y%20pedir%20otra", label: "Escritura Aufgabe 3: 🏢 e-mail semiformal (≈40 palabras) — cancela, da la razón y pide otra cita", minutes: 12 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20salud%20y%20medicina", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: salud y medicina» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 13, week: 2,
-      focus: "Repaso: conectores subordinantes + verbos con preposición fija + infinitivo con zu",
+      focus: "Puedo decir de qué me ocupo y en qué pienso: Ich kümmere mich um…, ich denke an…",
       tasks: [
-        { app: "gramatica.html#b1-06", label: "Repaso: Conectores subordinantes", minutes: 5 },
-        { app: "gramatica.html#b1-07", label: "Repaso: Verbos con preposición fija", minutes: 5 },
-        { app: "gramatica.html#b1-08", label: "Repaso: Infinitivo con \"zu\"", minutes: 5 },
-        { app: "B1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche: Feedback geben", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20salud%20y%20medicina", label: "Calentamiento SRS: abre «tema: salud y medicina», añade «tema: vivienda y hogar», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=verbos-prep", label: "Palabras nuevas: «verbos-prep» — siguiente bloque de 10, pulsa Leer para oírlas (apréndelos con su preposición: denken an, achten auf…)", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, 🏥 Médico — explica un problema y anota los consejos que te da", minutes: 8 },
+        { app: "gramatica.html#b1-07", label: "Gramática nueva: Verbos con preposición fija — lee la ficha y pulsa 🎯 Practicar", minutes: 10 },
+        { app: "chat-reformulaciones.html?rule=b1-20", label: "Práctica aplicada (hace 3 días): reformula frases con Präpositionen mit Genitiv", minutes: 5 },
+        { app: "kasus.html?nivel=b1&caso=Wechsel&relleno=articulo", label: "Práctica aplicada (hace 3 días): entrenador de casos, Positions- und Direktionsverben", minutes: 5 },
+        { app: "gramatica.html#b1-17", label: "Repaso espaciado — 🎯 Practicar en cada una: n-Deklination (ayer) · Adjektive als Nomen (ayer) · Konjunktiv II (hace 1 semana)", minutes: 8 },
+        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche Teil 2 (presentar): presenta un tema de salud o alimentación con las 5 Folien; usa 4 verbos con preposición", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos-prep", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «verbos-prep» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 14, week: 2,
-      focus: "Repaso: pasiva básica + futuro",
+      focus: "🔄 Día de recuperación (sin regla nueva) + control a mitad de camino. Kann-Check semana 2: ¿puedo describir a una persona y una casa y explicar un problema de salud?",
       tasks: [
-        { app: "gramatica.html#b1-09", label: "Repaso: Pasiva básica", minutes: 5 },
-        { app: "gramatica.html#b1-10", label: "Repaso: Futuro", minutes: 5 },
-        { app: "B1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 8–13 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 10 },
+        { app: "B1.html?set=tema%3A%20vivienda%20y%20hogar", label: "Repaso SRS grande: abre «tema: vivienda y hogar», añade «tema: comida y compras», «adjetivos», «tema: salud y medicina», «verbos-prep», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "kasus.html?nivel=b1&caso=Todos&relleno=adjetivo", label: "Práctica aplicada (hace 3 días): entrenador de casos, Declinación de adjetivos", minutes: 5 },
+        { app: "gramatica.html#b1-07", label: "Repaso espaciado — 🎯 Practicar en cada una: Verbos con preposición fija (ayer)", minutes: 4 },
+        { app: "gramatica.html#b1", label: "📝 Control: pulsa 📝 Examen (5 reglas al azar del nivel; pueden salir algunas que aún no viste) y apunta tu resultado", minutes: 10 },
+        { app: "escritura.html?level=B1&tipo=foro", label: "🧪 Mini-simulacro Schreiben Aufgabe 2 (25 min): 💬 opinión en foro con Modo examen", minutes: 25 }
       ]
     },
-    // Semana 3 (días 15-21): consolidación con chat-reformulaciones.html (b1-01…b1-10) y kasus.html
+    // Semana 3 (días 15-21): trabajo, trámites y tecnología (infinitivos, pasiva, werden)
     {
       day: 15, week: 3,
-      focus: "Consolidación: Präteritum + Konjunktiv II",
+      focus: "🎯 Semana 3 — Puedo moverme en el trabajo, los trámites y la tecnología. Hoy: Worauf freust du dich? — Darauf!",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=b1-01", label: "Reformulación: Präteritum", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=b1-02", label: "Reformulación: Konjunktiv II", minutes: 5 },
-        { app: "B1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=verbos-prep", label: "Calentamiento SRS: abre «verbos-prep», añade «tema: salud y medicina», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=verbos%20reflexivos", label: "Palabras nuevas: «verbos reflexivos» — siguiente bloque de 10, pulsa Leer para oírlas (sich aufregen, sich bemühen, sich irren…)", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 2 (Personas y anuncios) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "gramatica.html#b1-19", label: "Gramática nueva: Präpositionaladverbien: da- und wo- — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-24", label: "Gramática nueva: Reflexivpronomen: Erweiterung — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "kasus.html?nivel=b1&caso=Todos&relleno=ndekl", label: "Práctica aplicada (hace 3 días): entrenador de casos, n-Deklination", minutes: 5 },
+        { app: "gramatica.html#b1-18", label: "Repaso espaciado — 🎯 Practicar en cada una: Adjektive als Nomen (hace 3 días) · Oraciones de relativo (hace 1 semana)", minutes: 6 },
+        { app: "escritura.html?level=B1&tipo=email-informal&tema=contarle%20a%20un%20amigo%20c%C3%B3mo%20te%20va%20en%20tu%20nuevo%20trabajo", label: "Escritura Aufgabe 1: 📧 e-mail informal — cuenta de qué te ocupas, qué te alegra y qué te molesta", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos%20reflexivos", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «verbos reflexivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 16, week: 3,
-      focus: "Consolidación: oraciones de relativo + verbos con preposición fija",
+      focus: "Puedo hablar de planes y esfuerzos: Ich habe vor, … zu machen. Día de clase",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=b1-03", label: "Reformulación: Oraciones de relativo", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=b1-07", label: "Reformulación: Verbos con preposición fija", minutes: 5 },
-        { app: "B1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=verbos%20reflexivos", label: "Calentamiento SRS: abre «verbos reflexivos», añade «verbos-prep», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20trabajo%20y%20empresa", label: "Palabras nuevas: «tema: trabajo y empresa» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, 💼 Entrevista — responde a tres preguntas y anota las condiciones del puesto", minutes: 8 },
+        { app: "gramatica.html#b1-08", label: "Gramática nueva: Infinitivo con \"zu\" — lee la ficha y pulsa 🎯 Practicar", minutes: 10 },
+        { app: "chat-reformulaciones.html?rule=b1-07", label: "Práctica aplicada (hace 3 días): reformula frases con Verbos con preposición fija", minutes: 5 },
+        { app: "gramatica.html#b1-19", label: "Repaso espaciado — 🎯 Practicar en cada una: Präpositionaladverbien: da- und wo- (ayer) · Reflexivpronomen: Erweiterung (ayer) · Genitivo (hace 1 semana)", minutes: 8 },
+        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche Teil 1 (planear): planea la despedida de un colega: regalo, lugar, quién hace qué", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20trabajo%20y%20empresa", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: trabajo y empresa» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 17, week: 3,
-      focus: "Genitiv (kasus.html) + repaso n-Deklination",
+      focus: "Puedo decir qué hago yo y qué mando a hacer: Ich lasse mein Visum verlängern",
       tasks: [
-        { app: "kasus.html?nivel=b1&caso=Genitiv&relleno=articulo", label: "Entrenador de casos: Genitiv", minutes: 5 },
-        { app: "gramatica.html#b1-17", label: "Repaso: n-Deklination", minutes: 5 },
-        { app: "kasus.html?nivel=b1&caso=Todos&relleno=ndekl", label: "Entrenador: n-Deklination", minutes: 5 },
-        { app: "B1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20trabajo%20y%20empresa", label: "Calentamiento SRS: abre «tema: trabajo y empresa», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20tr%C3%A1mites%20y%20oficinas", label: "Palabras nuevas: «tema: trámites y oficinas» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 3 (Foro de opiniones) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "gramatica.html#b1-14", label: "Gramática nueva: Infinitivo sin \"zu\" — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-28", label: "Gramática nueva: Das Verb lassen — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-08", label: "Repaso espaciado — 🎯 Practicar en cada una: Infinitivo con \"zu\" (ayer) · Präpositionen mit Genitiv (hace 1 semana) · Positions- und Direktionsverben (hace 1 semana)", minutes: 8 },
+        { app: "escritura.html?level=B1&tipo=email-formal&tema=preguntar%20en%20una%20oficina%20qu%C3%A9%20documentos%20necesitas%20para%20la%20permanencia", label: "Escritura Aufgabe 3: 🏢 e-mail semiformal (≈40 palabras) — preséntate, explica y pregunta por los documentos", minutes: 12 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20tr%C3%A1mites%20y%20oficinas", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: trámites y oficinas» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 18, week: 3,
-      focus: "Declinación de adjetivos (kasus.html) + repaso Adjektive als Nomen",
+      focus: "Puedo explicar cómo se hace algo: Das Gerät wird repariert. Día de clase",
       tasks: [
-        { app: "kasus.html?nivel=b1&relleno=adjetivo", label: "Entrenador: declinación de adjetivos", minutes: 5 },
-        { app: "gramatica.html#b1-18", label: "Repaso: Adjektive als Nomen", minutes: 5 },
-        { app: "B1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20tr%C3%A1mites%20y%20oficinas", label: "Calentamiento SRS: abre «tema: trámites y oficinas», añade «verbos reflexivos», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20medios%20y%20tecnolog%C3%ADa", label: "Palabras nuevas: «tema: medios y tecnología» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, 💬 Libre — pídele que te explique paso a paso cómo se instala un programa y ordena los pasos", minutes: 8 },
+        { app: "gramatica.html#b1-09", label: "Gramática nueva: Pasiva básica — lee la ficha y pulsa 🎯 Practicar", minutes: 10 },
+        { app: "chat-reformulaciones.html?rule=b1-19", label: "Práctica aplicada (hace 3 días): reformula frases con Präpositionaladverbien: da- und wo-", minutes: 5 },
+        { app: "gramatica.html#b1-14", label: "Repaso espaciado — 🎯 Practicar en cada una: Infinitivo sin \"zu\" (ayer) · Das Verb lassen (ayer) · Reflexivpronomen: Erweiterung (hace 3 días) · Declinación de adjetivos (hace 1 semana)", minutes: 10 },
+        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche Teil 3 (feedback): da feedback y haz dos preguntas con Worüber…? / Wofür…?", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20medios%20y%20tecnolog%C3%ADa", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: medios y tecnología» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 19, week: 3,
-      focus: "Contraste: infinitivo con zu vs. sin zu",
+      focus: "Puedo hablar del futuro y de cambios: Ich werde Ärztin / Es wird regnen",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=b1-08", label: "Reformulación: Infinitivo con \"zu\"", minutes: 5 },
-        { app: "chat-reformulaciones.html?rule=b1-14", label: "Reformulación: Infinitivo sin \"zu\"", minutes: 5 },
-        { app: "B1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche: Feedback geben", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20medios%20y%20tecnolog%C3%ADa", label: "Calentamiento SRS: abre «tema: medios y tecnología», añade «tema: trabajo y empresa», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20estudios%20y%20formaci%C3%B3n", label: "Palabras nuevas: «tema: estudios y formación» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 4 (Richtig oder falsch) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "gramatica.html#b1-10", label: "Gramática nueva: Futuro — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-22", label: "Gramática nueva: Funktionen von werden — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "chat-reformulaciones.html?rule=b1-08", label: "Práctica aplicada (hace 3 días): reformula frases con Infinitivo con \"zu\"", minutes: 5 },
+        { app: "gramatica.html#b1-09", label: "Repaso espaciado — 🎯 Practicar en cada una: Pasiva básica (ayer) · n-Deklination (hace 1 semana) · Adjektive als Nomen (hace 1 semana)", minutes: 8 },
+        { app: "escritura.html?level=B1&tipo=foro&tema=estudiar%20en%20l%C3%ADnea%20o%20en%20un%20sal%C3%B3n%20de%20clases", label: "Escritura Aufgabe 2: 💬 opinión en foro — opina y haz una predicción con werden", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20estudios%20y%20formaci%C3%B3n", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: estudios y formación» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 20, week: 3,
-      focus: "Pasiva básica + funciones de werden",
+      focus: "Puedo precisar de quién hablo: der Kollege, mit dem ich arbeite",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=b1-09", label: "Reformulación: Pasiva básica", minutes: 5 },
-        { app: "gramatica.html#b1-22", label: "Repaso: Funktionen von werden", minutes: 5 },
-        { app: "B1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20estudios%20y%20formaci%C3%B3n", label: "Calentamiento SRS: abre «tema: estudios y formación», añade «tema: trámites y oficinas», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=expresiones", label: "Palabras nuevas: «expresiones» — siguiente bloque de 10, pulsa Leer para oírlas (para planear: Ich schlage vor, dass…, Was hältst du davon, wenn…?)", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, 💼 Entrevista — esta vez tú preguntas por los colegas y el horario; anota las respuestas", minutes: 8 },
+        { app: "gramatica.html#b1-15", label: "Gramática nueva: Relativsätze mit Präposition — lee la ficha y pulsa 🎯 Practicar", minutes: 10 },
+        { app: "chat-reformulaciones.html?rule=b1-14,b1-28", label: "Práctica aplicada (hace 3 días): reformula frases con Infinitivo sin \"zu\" y Das Verb lassen", minutes: 5 },
+        { app: "gramatica.html#b1-10", label: "Repaso espaciado — 🎯 Practicar en cada una: Futuro (ayer) · Funktionen von werden (ayer) · Verbos con preposición fija (hace 1 semana)", minutes: 8 },
+        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche Teil 2 (presentar): presenta un tema de trabajo o estudios con las 5 Folien; usa 2 oraciones de relativo", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 21, week: 3,
-      focus: "Conectores subordinantes + wenn vs. als (ampliado)",
+      focus: "🔄 Día de recuperación (sin regla nueva). Kann-Check semana 3: ¿puedo escribir a una oficina, explicar un proceso y hablar de mi trabajo?",
       tasks: [
-        { app: "chat-reformulaciones.html?rule=b1-06", label: "Reformulación: Conectores subordinantes", minutes: 5 },
-        { app: "gramatica.html#b1-12", label: "Repaso: Wenn vs. als", minutes: 5 },
-        { app: "B1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 15–20 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 10 },
+        { app: "B1.html?set=tema%3A%20trabajo%20y%20empresa", label: "Repaso SRS grande: abre «tema: trabajo y empresa», añade «tema: trámites y oficinas», «tema: medios y tecnología», «tema: estudios y formación», «verbos reflexivos», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=b1-09", label: "Práctica aplicada (hace 3 días): reformula frases con Pasiva básica", minutes: 5 },
+        { app: "gramatica.html#b1-15", label: "Repaso espaciado — 🎯 Practicar en cada una: Relativsätze mit Präposition (ayer)", minutes: 4 },
+        { app: "chat-voz.html", label: "🎧 Mini-simulacro Hören (sustituto, aún no hay herramienta Hören): chat de voz B1, 💬 Libre — pídele un anuncio de radio y una visita guiada, escucha sin leer el texto y anota 5 datos de cada uno", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1", label: "Lectura extensiva: ✨ genera un texto B1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
-    // Semana 4 (días 22-30): repaso cruzado final + simulacro
+    // Semana 4 (días 22-27): sociedad y medio ambiente; 25-27 sin reglas nuevas; 28-30 simulacro Goethe B1
     {
       day: 22, week: 4,
-      focus: "Repaso: da-/wo-Präpositionaladverbien + preposiciones con Genitiv",
+      focus: "🎯 Semana 4 — Puedo debatir sobre sociedad y medio ambiente. Hoy: ¿para qué? um … zu / damit",
       tasks: [
-        { app: "gramatica.html#b1-19", label: "Repaso: Präpositionaladverbien da-/wo-", minutes: 5 },
-        { app: "gramatica.html#b1-20", label: "Repaso: Präpositionen mit Genitiv", minutes: 5 },
-        { app: "B1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=expresiones", label: "Calentamiento SRS: abre «expresiones», añade «tema: estudios y formación», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=verbos%20separables", label: "Palabras nuevas: «verbos separables» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 5 (Situaciones y reglas) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "gramatica.html#b1-29", label: "Gramática nueva: Finalsätze: um...zu / damit — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-23", label: "Gramática nueva: Trennbare vs. untrennbare Verben — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "chat-reformulaciones.html?rule=b1-10,b1-22", label: "Práctica aplicada (hace 3 días): reformula frases con Futuro y Funktionen von werden", minutes: 5 },
+        { app: "gramatica.html#b1-19", label: "Repaso espaciado — 🎯 Practicar en cada una: Präpositionaladverbien: da- und wo- (hace 1 semana) · Reflexivpronomen: Erweiterung (hace 1 semana)", minutes: 6 },
+        { app: "escritura.html?level=B1&tipo=email-informal&tema=invitar%20a%20un%20amigo%20a%20participar%20en%20un%20proyecto%20del%20barrio", label: "Escritura Aufgabe 1: 📧 e-mail informal — invita, explica para qué sirve el proyecto y propón una fecha", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos%20separables", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «verbos separables» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 23, week: 4,
-      focus: "Repaso: preposiciones temporales + verbos de posición/dirección",
+      focus: "Puedo comparar y matizar: je mehr…, desto besser; sowohl … als auch. Día de clase",
       tasks: [
-        { app: "gramatica.html#b1-21", label: "Repaso: Temporale Präpositionen", minutes: 5 },
-        { app: "gramatica.html#b1-27", label: "Repaso: Positions- und Direktionsverben", minutes: 5 },
-        { app: "B1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=verbos%20separables", label: "Calentamiento SRS: abre «verbos separables», añade «expresiones», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20sociedad%20y%20pol%C3%ADtica", label: "Palabras nuevas: «tema: sociedad y política» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, 💬 Libre — pregúntale por ventajas y desventajas de vivir en Alemania y anota dos de cada una", minutes: 8 },
+        { app: "gramatica.html#b1-16", label: "Gramática nueva: Vergleichssätze: je...desto — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-30", label: "Gramática nueva: Doppelkonnektoren — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "chat-reformulaciones.html?rule=b1-15", label: "Práctica aplicada (hace 3 días): reformula frases con Relativsätze mit Präposition", minutes: 5 },
+        { app: "gramatica.html#b1-29", label: "Repaso espaciado — 🎯 Practicar en cada una: Finalsätze: um...zu / damit (ayer) · Trennbare vs. untrennbare Verben (ayer) · Infinitivo con \"zu\" (hace 1 semana)", minutes: 8 },
+        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche Teil 1 (planear): organiza una actividad para el barrio; usa entweder … oder y sowohl … als auch", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20sociedad%20y%20pol%C3%ADtica", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: sociedad y política» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 24, week: 4,
-      focus: "Repaso: verbos separables/inseparables + reflexivos ampliado",
+      focus: "Puedo describir lo que está pasando: das steigende Wasser. Últimas reglas nuevas del nivel",
       tasks: [
-        { app: "gramatica.html#b1-23", label: "Repaso: Trennbare vs. untrennbare Verben", minutes: 5 },
-        { app: "gramatica.html#b1-24", label: "Repaso: Reflexivpronomen (ampliado)", minutes: 5 },
-        { app: "B1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20sociedad%20y%20pol%C3%ADtica", label: "Calentamiento SRS: abre «tema: sociedad y política», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20naturaleza%20y%20medio%20ambiente", label: "Palabras nuevas: «tema: naturaleza y medio ambiente» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 1 (Texto y preguntas) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "gramatica.html#b1-31", label: "Gramática nueva: Partizip I als Adjektiv — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-26", label: "Gramática nueva: Lokale Adverbien: Position und Direktion — lee la ficha y pulsa 🎯 Practicar", minutes: 7 },
+        { app: "gramatica.html#b1-16", label: "Repaso espaciado — 🎯 Practicar en cada una: Vergleichssätze: je...desto (ayer) · Doppelkonnektoren (ayer) · Infinitivo sin \"zu\" (hace 1 semana) · Das Verb lassen (hace 1 semana)", minutes: 10 },
+        { app: "escritura.html?level=B1&tipo=foro&tema=qu%C3%A9%20puede%20hacer%20cada%20persona%20por%20el%20medio%20ambiente", label: "Escritura Aufgabe 2: 💬 opinión en foro — usa je … desto y um … zu", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20naturaleza%20y%20medio%20ambiente", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: naturaleza y medio ambiente» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 25, week: 4,
-      focus: "Repaso: Negationswörter + lassen",
+      focus: "Puedo reaccionar a una presentación y hacer buenas preguntas. Sin regla nueva: consolidamos. Día de clase",
       tasks: [
-        { app: "gramatica.html#b1-25", label: "Repaso: Negationswörter", minutes: 5 },
-        { app: "gramatica.html#b1-28", label: "Repaso: Das Verb lassen", minutes: 5 },
-        { app: "B1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche: Feedback geben", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20naturaleza%20y%20medio%20ambiente", label: "Calentamiento SRS: abre «tema: naturaleza y medio ambiente», añade «verbos separables», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=expresiones", label: "Palabras nuevas: «expresiones» — siguiente bloque de 10, pulsa Leer para oírlas (para presentar: In meiner Präsentation geht es um…, Damit komme ich zum Schluss…)", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, 💬 Libre — pídele una mini-presentación sobre el transporte público y anota la estructura", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=b1-29", label: "Práctica aplicada (hace 3 días): reformula frases con Finalsätze: um...zu / damit", minutes: 5 },
+        { app: "gramatica.html#b1-31", label: "Repaso espaciado — 🎯 Practicar en cada una: Partizip I als Adjektiv (ayer) · Lokale Adverbien: Position und Direktion (ayer) · Trennbare vs. untrennbare Verben (hace 3 días) · Pasiva básica (hace 1 semana)", minutes: 10 },
+        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Mündliche Teil 3 (feedback): da un feedback completo: agradece, valora, comenta tu experiencia y pregunta", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 26, week: 4,
-      focus: "Repaso: Finalsätze um…zu/damit + Doppelkonnektoren",
+      focus: "Puedo resolver un asunto por escrito en 15 minutos. Sin regla nueva: consolidamos",
       tasks: [
-        { app: "gramatica.html#b1-29", label: "Repaso: Finalsätze um…zu / damit", minutes: 5 },
-        { app: "gramatica.html#b1-30", label: "Repaso: Doppelkonnektoren", minutes: 5 },
-        { app: "B1.html?set=esenciales", label: "Vocabulario: esenciales", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=foro", label: "Escritura: Opinión en foro", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche: Präsentation", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=esenciales", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=expresiones", label: "Calentamiento SRS: abre «expresiones», añade «tema: sociedad y política», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20banco%20y%20dinero", label: "Palabras nuevas: «tema: banco y dinero» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "lectura veloz.html?level=B1", label: "Lectura B1 (Leseverstehen): obtén un texto y resuelve solo el Teil 2 (Personas y anuncios) — desactiva ⏱️ Modo examen", minutes: 10 },
+        { app: "chat-reformulaciones.html?rule=b1-16,b1-30", label: "Práctica aplicada (hace 3 días): reformula frases con Vergleichssätze: je...desto y Doppelkonnektoren", minutes: 5 },
+        { app: "gramatica.html#b1-10", label: "Repaso espaciado — 🎯 Practicar en cada una: Futuro (hace 1 semana) · Funktionen von werden (hace 1 semana) · Pasiva básica (repaso clave) · Declinación de adjetivos (repaso clave)", minutes: 10 },
+        { app: "escritura.html?level=B1&tipo=email-formal&tema=reclamar%20al%20banco%20por%20un%20cobro%20que%20no%20reconoces", label: "Escritura Aufgabe 3: 🏢 e-mail semiformal con Modo examen (15 min) — explica el problema y pide una solución", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20banco%20y%20dinero", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: banco y dinero» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 27, week: 4,
-      focus: "Repaso general: Plusquamperfekt + Partizip I als Adjektiv",
+      focus: "Puedo presentar un tema durante 3 minutos y responder preguntas. Kann-Check semana 4",
       tasks: [
-        { app: "gramatica.html#b1-11", label: "Repaso: Plusquamperfekt", minutes: 5 },
-        { app: "gramatica.html#b1-31", label: "Repaso: Partizip I als Adjektiv", minutes: 5 },
-        { app: "B1.html?set=verbos", label: "Vocabulario: verbos", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=email-formal", label: "Escritura: E-Mail semi-formal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=verbos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20banco%20y%20dinero", label: "Calentamiento SRS: abre «tema: banco y dinero», añade «tema: naturaleza y medio ambiente», pulsa el botón SRS y repasa las palabras pendientes", minutes: 5 },
+        { app: "B1.html?set=tema%3A%20delitos%20y%20justicia", label: "Palabras nuevas: «tema: delitos y justicia» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en B1, 💬 Libre — pídele una noticia sobre un robo, escucha una vez y cuenta con tus palabras quién, qué y dónde", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=b1-31,b1-26", label: "Práctica aplicada (hace 3 días): reformula frases con Partizip I als Adjektiv y Lokale Adverbien: Position und Direktion", minutes: 5 },
+        { app: "gramatica.html#b1-15", label: "Repaso espaciado — 🎯 Practicar en cada una: Relativsätze mit Präposition (hace 1 semana) · Konjunktiv II (repaso clave)", minutes: 6 },
+        { app: "mundliche.html?level=B1&teil=praesentation", label: "Mündliche Teil 2 (presentar): ensayo con Modo examen — prepara las 5 Folien, habla 3 minutos y compara con 📖 Ver respuesta modelo", minutes: 20 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=tema%3A%20delitos%20y%20justicia", label: "Lectura extensiva: ✨ genera un texto B1 con la lista «tema: delitos y justicia» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 28, week: 4,
-      focus: "Repaso libre: preguntas indirectas + je…desto + preposiciones con Genitiv",
+      focus: "🎓 Simulacro Goethe B1 (1/3): Lesen completo (65 min) + repaso ligero",
       tasks: [
-        { app: "gramatica.html#b1-13", label: "Repaso: Preguntas indirectas", minutes: 5 },
-        { app: "gramatica.html#b1-16", label: "Repaso: Vergleichssätze je…desto", minutes: 5 },
-        { app: "gramatica.html#b1-20", label: "Repaso: Präpositionen mit Genitiv", minutes: 5 },
-        { app: "B1.html?set=sustantivos", label: "Vocabulario: sustantivos", minutes: 5 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "escritura.html?level=B1&tipo=email-informal", label: "Escritura: E-Mail informal", minutes: 15 },
-        { app: "mundliche.html?level=B1&teil=vorstellung", label: "Mündliche: Sich vorstellen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=sustantivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "B1.html?set=tema%3A%20sociedad%20y%20pol%C3%ADtica", label: "Repaso SRS grande: abre «tema: sociedad y política», añade «tema: naturaleza y medio ambiente», «tema: banco y dinero», «tema: delitos y justicia», «verbos separables», «expresiones», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
+        { app: "gramatica.html#b1-29", label: "Repaso espaciado — 🎯 Practicar en cada una: Finalsätze: um...zu / damit (repaso clave) · Vergleichssätze: je...desto (repaso clave) · Partizip I als Adjektiv (repaso clave)", minutes: 8 },
+        { app: "lectura veloz.html?level=B1", label: "📖 Lesen (65 min): Comprensión B1 con ⏱️ Modo examen activado — haz los 5 Teile seguidos", minutes: 65 }
       ]
     },
     {
       day: 29, week: 4,
-      focus: "Simulacro final (1/2): escritura evaluada + repaso ligero",
+      focus: "🎓 Simulacro Goethe B1 (2/3): Hören + Schreiben con las 3 tareas (≈80 min)",
       tasks: [
-        { app: "gramatica.html#b1-02", label: "Repaso ligero: Konjunktiv II", minutes: 5 },
-        { app: "gramatica.html#b1-06", label: "Repaso ligero: Conectores subordinantes", minutes: 5 },
-        { app: "B1.html?set=adjetivos", label: "Vocabulario: adjetivos", minutes: 5 },
-        { app: "escritura.html?level=B1&tipo=foro", label: "Simulacro examen: Opinión en foro (evaluación completa, activar Modo examen: 30 min)", minutes: 30 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Mündliche: Gemeinsam planen", minutes: 10 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=adjetivos", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "chat-voz.html", label: "🎧 Hören (≈20 min, sustituto: aún no hay herramienta Hören): chat de voz B1, 🚉 Estación y 💬 Libre — escucha sin leer el texto y anota. Mejor aún: haz el Hören (40 min) del modelo oficial Goethe-Zertifikat B1, gratis en goethe.de", minutes: 20 },
+        { app: "escritura.html?level=B1&tipo=email-informal", label: "✍️ Schreiben Aufgabe 1 (20 min, ≈80 palabras): 📧 e-mail informal con Modo examen y nota", minutes: 20 },
+        { app: "escritura.html?level=B1&tipo=foro", label: "✍️ Schreiben Aufgabe 2 (25 min, ≈80 palabras): 💬 opinión en foro con Modo examen y nota", minutes: 25 },
+        { app: "escritura.html?level=B1&tipo=email-formal", label: "✍️ Schreiben Aufgabe 3 (15 min, ≈40 palabras): 🏢 e-mail semiformal con Modo examen y nota", minutes: 15 }
       ]
     },
     {
       day: 30, week: 4,
-      focus: "Simulacro final (2/2): mündliche evaluada, los 3 Teile reales del examen",
+      focus: "🎓 Simulacro Goethe B1 (3/3): Sprechen (3 Teile) + examen de gramática + comparación con el día 1. Kann-Check final: ¿qué puedo hacer hoy que el día 1 no podía?",
       tasks: [
-        { app: "gramatica.html#b1-09", label: "Repaso ligero: Pasiva básica", minutes: 5 },
-        { app: "B1.html?set=expresiones", label: "Vocabulario: expresiones", minutes: 5 },
-        { app: "mundliche.html?level=B1&teil=gemeinsam-planen", label: "Simulacro examen Teil 1: Gemeinsam etwas planen (activar Modo examen)", minutes: 10 },
-        { app: "mundliche.html?level=B1&teil=praesentation", label: "Simulacro examen Teil 2: Präsentation (activar Modo examen)", minutes: 20 },
-        { app: "mundliche.html?level=B1&teil=feedback-geben", label: "Simulacro examen Teil 3: Feedback geben (activar Modo examen)", minutes: 10 },
-        { app: "lectura veloz.html?level=B1", label: "Lectura: Comprensión B1 (Leseverstehen)", minutes: 15 },
-        { app: "lectura veloz.html?modo=mitexto&level=B1&lista=expresiones", label: "Lectura extensiva: ✨ Generar texto B1 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
+        { app: "mundliche.html?level=B1", label: "🎤 Sprechen: pulsa 🎓 Simulacro completo (Teil 1 + 2 + 3, con nota)", minutes: 35 },
+        { app: "gramatica.html#b1", label: "📝 Examen B1: pulsa 📝 Examen (5 reglas al azar del nivel) y compara con el control del día 14", minutes: 10 },
+        { app: "timer.html", label: "🎙️ Grabación final: pon 2 minutos, cuenta otra vez tu experiencia y tu opinión, y escúchala junto a la del día 1", minutes: 6 },
+        { app: "lectura veloz.html?modo=mitexto&level=B1", label: "Lectura extensiva: ✨ genera un texto B1 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     }
   ],

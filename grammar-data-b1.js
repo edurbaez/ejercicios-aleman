@@ -83,16 +83,18 @@ window.GRAMMAR_DATA.B1 = [
     {
       id: 'b1-06',
       titulo: 'Conectores subordinantes',
-      subtitulo: 'weil, dass, obwohl, wenn, als, bevor, nachdem',
+      subtitulo: 'weil, dass, obwohl, wenn, als, bevor, nachdem, seitdem, sobald',
       regla_base: 'Estos conectores mandan el verbo conjugado al final de la subordinada. Si la subordinada va primera, la principal empieza directamente con el verbo (V2 global).',
-      tabla: { headers: ['Conector', 'Significado', 'Uso'], rows: [['weil / da', 'porque', 'causa'], ['damit', 'para que', 'finalidad'], ['dass', 'que', 'contenido indirecto'], ['obwohl', 'aunque', 'concesión'], ['wenn', 'cuando / si', 'condición o hábito (cualquier tiempo)'], ['als', 'cuando', 'momento único pasado'], ['bevor', 'antes de que', 'temporal'], ['nachdem', 'después de que', 'temporal']] },
-      excepciones: 'wenn vs. als: wenn para condiciones y acciones habituales en cualquier tiempo; als exclusivamente para un momento único y concreto en el pasado.',
-      explicacion: 'Estos conectores introducen oraciones subordinadas (Nebensätze) en las que el verbo conjugado va obligatoriamente AL FINAL. "Weil/da" expresan causa (porque); "damit" expresa finalidad; "dass" introduce contenido (que); "obwohl" expresa concesión (aunque); "wenn" introduce condiciones o acciones habituales en cualquier tiempo; "als" se usa exclusivamente para un momento único en el pasado; "bevor" y "nachdem" indican relación temporal. ("um…zu" también expresa finalidad, pero no es un conector subordinante: no lleva verbo conjugado, es una construcción de infinitivo.) Si la subordinada precede a la principal, la principal comienza directamente con el verbo (V2 global se mantiene).',
+      tabla: { headers: ['Conector', 'Significado', 'Uso'], rows: [['weil / da', 'porque', 'causa'], ['damit', 'para que', 'finalidad'], ['dass', 'que', 'contenido indirecto'], ['obwohl', 'aunque', 'concesión'], ['wenn', 'cuando / si', 'condición o hábito (cualquier tiempo)'], ['als', 'cuando', 'momento único pasado'], ['bevor', 'antes de que', 'temporal'], ['nachdem', 'después de que', 'temporal'], ['seitdem', 'desde que', 'temporal'], ['sobald', 'en cuanto', 'temporal'], ['während', 'mientras', 'temporal'], ['falls', 'en caso de que', 'condición']] },
+      excepciones: 'wenn vs. als: wenn para condiciones y acciones habituales en cualquier tiempo; als para un momento o una etapa única del pasado. Ojo: trotzdem (sin embargo) y deswegen / deshalb (por eso) NO mandan el verbo al final: empiezan una oración principal y el verbo va justo después (Es regnet. Trotzdem gehe ich raus).',
+      explicacion: 'Estos conectores introducen oraciones subordinadas (Nebensätze) en las que el verbo conjugado va obligatoriamente AL FINAL. "Weil/da" expresan causa (porque); "damit" expresa finalidad; "dass" introduce contenido (que); "obwohl" expresa concesión (aunque); "wenn" introduce condiciones o acciones habituales en cualquier tiempo; "als" se usa para un momento o una etapa única del pasado; "bevor", "nachdem", "seitdem" (desde que), "sobald" (en cuanto) y "während" (mientras) indican relación temporal; "falls" (en caso de que) introduce una condición. ("um…zu" también expresa finalidad, pero no es un conector subordinante: no lleva verbo conjugado, es una construcción de infinitivo.) Si la subordinada precede a la principal, la principal comienza directamente con el verbo (V2 global se mantiene).',
       ejemplos: [
         { de: 'Ich lerne, weil ich eine Prüfung habe.', es: 'Estudio porque tengo un examen.' },
         { de: 'Ich glaube, dass er kommt.', es: 'Creo que él viene.' },
         { de: 'Obwohl es regnet, gehe ich raus.', es: 'Aunque llueve, salgo.' },
-        { de: 'Als ich jung war, lebte ich in Berlin.', es: 'Cuando era joven vivía en Berlín.' }
+        { de: 'Als ich jung war, lebte ich in Berlin.', es: 'Cuando era joven vivía en Berlín.' },
+        { de: 'Sobald ich zu Hause bin, rufe ich dich an.', es: 'En cuanto llegue a casa, te llamo.' },
+        { de: 'Ich war krank. Trotzdem bin ich zur Arbeit gegangen.', es: 'Estaba enfermo. Sin embargo, fui al trabajo. (trotzdem + verbo)' }
       ],
       tip: '"Wenn" para condiciones y acciones repetidas en cualquier tiempo; "als" para UN momento concreto en el pasado. Mezclarlos es el error más frecuente en B1.'
     },

@@ -1329,7 +1329,8 @@ window.PLANS = {
       tasks: [
         { app: "plan.html", label: "Ponte al día: vuelve a los días 1–6 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 10 },
         { app: "B2.html?set=expresiones", label: "Repaso SRS grande: abre «expresiones», añade «conectores», «tema: medios e internet», «tema: trabajo y carrera», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
-        { app: "gramatica.html#b2-16", label: "Repaso espaciado — 🎯 Practicar en cada una: Nominalizaciones (ayer) · Konsekutive Nebensätze (hace 3 días)", minutes: 6 },
+        { app: "chat-reformulaciones.html?rule=b2-12", label: "Práctica aplicada (hace 3 días): reformula frases con Konsekutive Nebensätze", minutes: 5 },
+        { app: "gramatica.html#b2-16", label: "Repaso espaciado — 🎯 Practicar en cada una: Nominalizaciones (ayer)", minutes: 4 },
         { app: "chat-voz.html", label: "Conversación libre (sin presión): chat de voz B2, 💬 Libre — defiende una opinión y deja que te lleve la contraria", minutes: 12 },
         { app: "lectura veloz.html?modo=mitexto&level=B2", label: "Lectura extensiva: ✨ genera un texto B2 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
@@ -1343,7 +1344,8 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B2", label: "Lectura B2 (Leseverstehen): obtén un texto y resuelve solo el Teil 4 (Opiniones y titulares) — desactiva ⏱️ Modo examen", minutes: 12 },
         { app: "B2.html?set=tema%3A%20ciencia%20y%20tecnolog%C3%ADa", label: "Palabras nuevas: «tema: ciencia y tecnología» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
         { app: "gramatica.html#b2-04", label: "Gramática nueva: Pasiva con agente — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
-        { app: "gramatica.html#b2-14", label: "Repaso espaciado — 🎯 Practicar en cada una: Relativpronomen mit was und wo(r)- (hace 3 días) · Concesión y adversación (hace 1 semana)", minutes: 6 },
+        { app: "chat-reformulaciones.html?rule=b2-14", label: "Práctica aplicada (hace 3 días): reformula frases con Relativpronomen mit was und wo(r)-", minutes: 5 },
+        { app: "gramatica.html#b2-11", label: "Repaso espaciado — 🎯 Practicar en cada una: Concesión y adversación (hace 1 semana)", minutes: 4 },
         { app: "escritura.html?level=B2&tipo=foro&tema=la%20inteligencia%20artificial%20en%20la%20vida%20diaria", label: "Schreiben Teil 1: 💬 Forumsbeitrag (mínimo 150 palabras) — compara ventajas y desventajas con 2 oraciones en pasiva", minutes: 25 },
         { app: "lectura veloz.html?modo=mitexto&level=B2&lista=tema%3A%20ciencia%20y%20tecnolog%C3%ADa", label: "Lectura extensiva: ✨ genera un texto B2 con la lista «tema: ciencia y tecnología» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
@@ -1398,7 +1400,8 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B2", label: "Lectura B2 (Leseverstehen): obtén un texto y resuelve solo el Teil 1 (Personas y afirmaciones) — desactiva ⏱️ Modo examen", minutes: 12 },
         { app: "B2.html?set=tema%3A%20medio%20ambiente", label: "Palabras nuevas: «tema: medio ambiente» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
         { app: "gramatica.html#b2-03", label: "Gramática nueva: Comparaciones y consecuencias irreales — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
-        { app: "gramatica.html#b2-02", label: "Repaso espaciado — 🎯 Practicar en cada una: Konjunktiv II pasado (ayer) · Pasiva con verbos modales (hace 3 días) · Relativpronomen mit was und wo(r)- (hace 1 semana)", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=b2-05", label: "Práctica aplicada (hace 3 días): reformula frases con Pasiva con verbos modales", minutes: 5 },
+        { app: "gramatica.html#b2-02", label: "Repaso espaciado — 🎯 Practicar en cada una: Konjunktiv II pasado (ayer) · Relativpronomen mit was und wo(r)- (hace 1 semana)", minutes: 6 },
         { app: "escritura.html?level=B2&tipo=foro&tema=comprar%20en%20l%C3%ADnea%20o%20en%20las%20tiendas%20del%20barrio", label: "Schreiben Teil 1: 💬 Forumsbeitrag (mínimo 150 palabras) — usa «sonst» + Konjunktiv II y «als ob»", minutes: 25 },
         { app: "lectura veloz.html?modo=mitexto&level=B2&lista=tema%3A%20medio%20ambiente", label: "Lectura extensiva: ✨ genera un texto B2 con la lista «tema: medio ambiente» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
@@ -1412,7 +1415,8 @@ window.PLANS = {
         { app: "B2.html?set=tema%3A%20salud%20y%20mente", label: "Palabras nuevas: «tema: salud y mente» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
         { app: "oraciones.html?nivel=B2&lista=tema%3A%20medio%20ambiente&tema=proteger%20el%20clima&n=8&reglas=b2-11,b2-15,b2-10,b2-12,b2-14,b2-16,b2-04,b2-05,b2-06,b2-02,b2-03", label: "Repite en voz alta: 8 oraciones con «tema: medio ambiente», solo con reglas B2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
         { app: "gramatica.html#b2-13", label: "Gramática nueva: Relativsätze im Genitiv — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
-        { app: "gramatica.html#b2-03", label: "Repaso espaciado — 🎯 Practicar en cada una: Comparaciones y consecuencias irreales (ayer) · Passivsätze ohne Subjekt (hace 3 días) · Nominalizaciones (hace 1 semana)", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=b2-06", label: "Práctica aplicada (hace 3 días): reformula frases con Passivsätze ohne Subjekt", minutes: 5 },
+        { app: "gramatica.html#b2-03", label: "Repaso espaciado — 🎯 Practicar en cada una: Comparaciones y consecuencias irreales (ayer) · Nominalizaciones (hace 1 semana)", minutes: 6 },
         { app: "mundliche.html?level=B2&teil=diskussion", label: "Sprechen Teil 2 (Diskussion, en la app «Teil 3»): defiende tu postura; interrumpe con cortesía («Darf ich Sie kurz unterbrechen?») y usa «sonst» + Konjunktiv II", minutes: 15 },
         { app: "lectura veloz.html?modo=mitexto&level=B2&lista=tema%3A%20salud%20y%20mente", label: "Lectura extensiva: ✨ genera un texto B2 con la lista «tema: salud y mente» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
@@ -1438,7 +1442,8 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B2", label: "Lectura B2 (Leseverstehen): obtén un texto y resuelve solo el Teil 2 (Texto con huecos) — desactiva ⏱️ Modo examen", minutes: 12 },
         { app: "B2.html?set=tema%3A%20sociedad%20y%20familia", label: "Palabras nuevas: «tema: sociedad y familia» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
         { app: "gramatica.html#b2-01", label: "Gramática nueva: Konjunktiv I — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
-        { app: "gramatica.html#b2-03", label: "Repaso espaciado — 🎯 Practicar en cada una: Comparaciones y consecuencias irreales (hace 3 días) · Pasiva con agente (hace 1 semana)", minutes: 6 },
+        { app: "chat-reformulaciones.html?rule=b2-03", label: "Práctica aplicada (hace 3 días): reformula frases con Comparaciones y consecuencias irreales", minutes: 5 },
+        { app: "gramatica.html#b2-04", label: "Repaso espaciado — 🎯 Practicar en cada una: Pasiva con agente (hace 1 semana)", minutes: 4 },
         { app: "escritura.html?level=B2&tipo=email-trabajo&tema=informar%20a%20tu%20jefe%20de%20lo%20que%20dijo%20un%20cliente%20en%20una%20reuni%C3%B3n", label: "Schreiben Teil 2: 🏢 e-mail formal (≈100 palabras) — reporta sus palabras en Konjunktiv I", minutes: 20 },
         { app: "lectura veloz.html?modo=mitexto&level=B2&lista=tema%3A%20sociedad%20y%20familia", label: "Lectura extensiva: ✨ genera un texto B2 con la lista «tema: sociedad y familia» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
@@ -1452,7 +1457,8 @@ window.PLANS = {
         { app: "B2.html?set=tema%3A%20migraci%C3%B3n%20e%20identidad", label: "Palabras nuevas: «tema: migración e identidad» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
         { app: "oraciones.html?nivel=B2&lista=tema%3A%20migraci%C3%B3n%20e%20identidad&tema=vivir%20en%20otro%20pa%C3%ADs&n=8&reglas=b2-11,b2-15,b2-10,b2-12,b2-14,b2-16,b2-04,b2-05,b2-06,b2-02,b2-03,b2-13,b2-01", label: "Repite en voz alta: 8 oraciones con «tema: migración e identidad», solo con reglas B2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
         { app: "gramatica.html#b2-07", label: "Gramática nueva: Partizip I como adjetivo — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
-        { app: "gramatica.html#b2-01", label: "Repaso espaciado — 🎯 Practicar en cada una: Konjunktiv I (ayer) · Relativsätze im Genitiv (hace 3 días) · Pasiva con verbos modales (hace 1 semana)", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=b2-13", label: "Práctica aplicada (hace 3 días): reformula frases con Relativsätze im Genitiv", minutes: 5 },
+        { app: "gramatica.html#b2-01", label: "Repaso espaciado — 🎯 Practicar en cada una: Konjunktiv I (ayer) · Pasiva con verbos modales (hace 1 semana)", minutes: 6 },
         { app: "mundliche.html?level=B2&teil=praesentation", label: "Sprechen Teil 1 (Vortrag): elige uno de los dos temas, anota 3 ideas y habla unos 2 minutos y medio; describe la situación con dos participios (die steigende Zahl, die wachsende Nachfrage)", minutes: 15 },
         { app: "lectura veloz.html?modo=mitexto&level=B2&lista=tema%3A%20migraci%C3%B3n%20e%20identidad", label: "Lectura extensiva: ✨ genera un texto B2 con la lista «tema: migración e identidad» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
@@ -1519,7 +1525,7 @@ window.PLANS = {
       tasks: [
         { app: "plan.html", label: "Ponte al día: vuelve a los días 15–20 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 10 },
         { app: "B2.html?set=tema%3A%20migraci%C3%B3n%20e%20identidad", label: "Repaso SRS grande: abre «tema: migración e identidad», añade «verbos-prep», «tema: salud y mente», «expresiones», «tema: estudios y formación», pulsa SRS y repasa todo lo pendiente", minutes: 8 },
-        { app: "gramatica.html#b2-09", label: "Repaso espaciado — 🎯 Practicar en cada una: Futur II (hace 3 días)", minutes: 4 },
+        { app: "chat-reformulaciones.html?rule=b2-09", label: "Práctica aplicada (hace 3 días): reformula frases con Futur II", minutes: 5 },
         { app: "chat-voz.html", label: "🎧 Mini-simulacro Hören (sustituto, aún no hay herramienta Hören): chat de voz B2, 💬 Libre — pídele una entrevista de radio y una charla breve, escucha sin leer el texto y anota 5 datos de cada una", minutes: 15 },
         { app: "lectura veloz.html?modo=mitexto&level=B2", label: "Lectura extensiva: ✨ genera un texto B2 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]

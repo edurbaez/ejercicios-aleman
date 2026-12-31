@@ -7257,6 +7257,1176 @@
       "explanation": "La estructura 'zwar...aber' se usa para coordinar dos ideas contrastantes."
     }
   ],
+  "b2-03": [
+    {
+      "source": "Er lebt wie ein reicher Mann, ist es aber nicht.",
+      "instruction": "Expresa la comparación irreal con 'als ob' + Konjunktiv II y 'reich sein'. Empieza con 'Er lebt'.",
+      "solutions": [
+        "Er lebt, als ob er reich wäre.",
+        "Er lebt so, als ob er reich wäre."
+      ],
+      "explanation": "No es rico, solo lo parece → Konjunktiv II. Con 'als ob' el verbo va al final: 'wäre'."
+    },
+    {
+      "source": "Sie tut ahnungslos, kennt aber die ganze Wahrheit.",
+      "instruction": "Expresa la comparación irreal con 'als ob' + Konjunktiv II y 'nichts wissen'. Empieza con 'Sie tut'.",
+      "solutions": [
+        "Sie tut, als ob sie nichts wüsste.",
+        "Sie tut so, als ob sie nichts wüsste."
+      ],
+      "explanation": "Finge no saber nada: 'wissen' → 'wüsste', al final de la subordinada."
+    },
+    {
+      "source": "Mein Chef behandelt mich wie ein Kind, dabei bin ich erwachsen.",
+      "instruction": "Expresa la comparación irreal con 'als ob' + Konjunktiv II y 'ein Kind sein'. Empieza con 'Mein Chef behandelt mich'.",
+      "solutions": [
+        "Mein Chef behandelt mich, als ob ich ein Kind wäre.",
+        "Mein Chef behandelt mich so, als ob ich ein Kind wäre."
+      ],
+      "explanation": "El sujeto de la comparación es 'ich': 'als ob ich ein Kind wäre'."
+    },
+    {
+      "source": "Der Hund frisst wie ausgehungert, dabei hat er heute schon zwei Portionen bekommen.",
+      "instruction": "Expresa la comparación irreal con 'als ob' + Konjunktiv II y 'seit Tagen nichts gefressen haben'. Empieza con 'Der Hund frisst'.",
+      "solutions": [
+        "Der Hund frisst, als ob er seit Tagen nichts gefressen hätte.",
+        "Der Hund frisst so, als ob er seit Tagen nichts gefressen hätte."
+      ],
+      "explanation": "Lo comparado es anterior a la acción principal → Konjunktiv II pasado: 'gefressen hätte'."
+    },
+    {
+      "source": "Nach dem Streit begrüßte sie ihn ganz normal.",
+      "instruction": "Expresa la comparación irreal con 'als ob' + Konjunktiv II y 'nichts passiert sein'. Empieza con 'Nach dem Streit'.",
+      "solutions": [
+        "Nach dem Streit begrüßte sie ihn, als ob nichts passiert wäre.",
+        "Nach dem Streit begrüßte sie ihn so, als ob nichts passiert wäre."
+      ],
+      "explanation": "'passieren' forma el pasado con 'sein' → 'passiert wäre'."
+    },
+    {
+      "source": "Du sprichst Deutsch wie ein Muttersprachler, kommst aber aus Caracas.",
+      "instruction": "Expresa la comparación irreal con 'als ob' + Konjunktiv II y 'in Deutschland aufgewachsen sein'. Empieza con 'Du sprichst Deutsch'.",
+      "solutions": [
+        "Du sprichst Deutsch, als ob du in Deutschland aufgewachsen wärst.",
+        "Du sprichst Deutsch, als ob du in Deutschland aufgewachsen wärest.",
+        "Du sprichst Deutsch so, als ob du in Deutschland aufgewachsen wärst.",
+        "Du sprichst Deutsch so, als ob du in Deutschland aufgewachsen wärest."
+      ],
+      "explanation": "Crecer es anterior a hablar → Konjunktiv II pasado con 'sein': 'aufgewachsen wärst'."
+    },
+    {
+      "source": "Sie sieht krank aus, ist aber völlig gesund.",
+      "instruction": "Expresa la comparación irreal con 'als' (sin 'ob') + Konjunktiv II y 'krank sein'. Empieza con 'Sie sieht'.",
+      "solutions": [
+        "Sie sieht aus, als wäre sie krank.",
+        "Sie sieht so aus, als wäre sie krank."
+      ],
+      "explanation": "Con 'als' sin 'ob' el verbo va justo detrás: 'als wäre sie…'."
+    },
+    {
+      "source": "Er redet wie ein Experte, hat aber keine Ahnung.",
+      "instruction": "Expresa la comparación irreal con 'als' (sin 'ob') + Konjunktiv II y 'alles wissen'. Empieza con 'Er redet'.",
+      "solutions": [
+        "Er redet, als wüsste er alles.",
+        "Er redet so, als wüsste er alles."
+      ],
+      "explanation": "'als' + verbo + sujeto: 'als wüsste er alles'."
+    },
+    {
+      "source": "Die Kollegin behandelt mich wie einen Fremden, obwohl wir uns seit Jahren kennen.",
+      "instruction": "Expresa la comparación irreal con 'als' (sin 'ob') + Konjunktiv II y 'mich nicht kennen'. Empieza con 'Die Kollegin behandelt mich'.",
+      "solutions": [
+        "Die Kollegin behandelt mich, als würde sie mich nicht kennen.",
+        "Die Kollegin behandelt mich so, als würde sie mich nicht kennen.",
+        "Die Kollegin behandelt mich, als kennte sie mich nicht.",
+        "Die Kollegin behandelt mich so, als kennte sie mich nicht."
+      ],
+      "explanation": "Con 'kennen' lo habitual es 'würde … kennen'; 'kennte' es correcto, pero poco usado."
+    },
+    {
+      "source": "Er schreit mich an, dabei höre ich sehr gut.",
+      "instruction": "Expresa la comparación irreal con 'als' (sin 'ob') + Konjunktiv II y 'taub sein'. Empieza con 'Er schreit mich'.",
+      "solutions": [
+        "Er schreit mich an, als wäre ich taub.",
+        "Er schreit mich so an, als wäre ich taub."
+      ],
+      "explanation": "No soy sordo → comparación irreal: 'als wäre ich taub'."
+    },
+    {
+      "source": "Sie hat nur drei Stunden geschlafen, wirkt aber völlig ausgeruht.",
+      "instruction": "Expresa la comparación irreal con 'als' (sin 'ob') + Konjunktiv II y 'die ganze Nacht geschlafen haben'. Empieza con 'Sie wirkt'.",
+      "solutions": [
+        "Sie wirkt, als hätte sie die ganze Nacht geschlafen.",
+        "Sie wirkt so, als hätte sie die ganze Nacht geschlafen."
+      ],
+      "explanation": "Dormir es anterior a la impresión que da → Konjunktiv II pasado: 'hätte … geschlafen'."
+    },
+    {
+      "source": "Es war erst Oktober, fühlte sich aber wie Winter an.",
+      "instruction": "Expresa la comparación irreal con 'als' (sin 'ob') + Konjunktiv II y 'schon Winter sein'. Empieza con 'Es fühlte sich'.",
+      "solutions": [
+        "Es fühlte sich an, als wäre es schon Winter.",
+        "Es fühlte sich so an, als wäre es schon Winter.",
+        "Es fühlte sich an, als wäre schon Winter.",
+        "Es fühlte sich so an, als wäre schon Winter."
+      ],
+      "explanation": "Aunque la frase principal esté en pasado, lo simultáneo se expresa con 'wäre', no con 'gewesen wäre'."
+    },
+    {
+      "source": "Ich habe mich beeilt. Nur deshalb habe ich den Zug nicht verpasst.",
+      "instruction": "Une las ideas en una sola frase: tras la coma, empieza con 'sonst' y di en Konjunktiv II pasado qué habría ocurrido de lo contrario.",
+      "solutions": [
+        "Ich habe mich beeilt, sonst hätte ich den Zug verpasst."
+      ],
+      "explanation": "'sonst' ocupa la posición 1 y el verbo va detrás: 'sonst hätte ich…'. La consecuencia irreal ya no lleva 'nicht'."
+    },
+    {
+      "source": "Er hat den Wecker gehört. Nur deshalb hat er nicht verschlafen.",
+      "instruction": "Une las ideas en una sola frase: tras la coma, empieza con 'sonst' y di en Konjunktiv II pasado qué habría ocurrido de lo contrario.",
+      "solutions": [
+        "Er hat den Wecker gehört, sonst hätte er verschlafen."
+      ],
+      "explanation": "No se quedó dormido; con 'sonst' se dice lo que habría pasado: 'hätte er verschlafen'."
+    },
+    {
+      "source": "Wir hatten ein Navi dabei. Nur deshalb haben wir uns nicht verfahren.",
+      "instruction": "Une las ideas en una sola frase: tras la coma, empieza con 'sonst' y di en Konjunktiv II pasado qué habría ocurrido de lo contrario.",
+      "solutions": [
+        "Wir hatten ein Navi dabei, sonst hätten wir uns verfahren."
+      ],
+      "explanation": "'sich verfahren' forma el pasado con 'haben' → 'hätten wir uns verfahren'."
+    },
+    {
+      "source": "Zum Glück hast du mich angerufen. Nur deshalb habe ich den Termin nicht vergessen.",
+      "instruction": "Une las ideas en una sola frase: tras la coma, empieza con 'sonst' y di en Konjunktiv II pasado qué habría ocurrido de lo contrario.",
+      "solutions": [
+        "Zum Glück hast du mich angerufen, sonst hätte ich den Termin vergessen."
+      ],
+      "explanation": "La primera parte es real (Indikativ); solo la consecuencia va en Konjunktiv II."
+    },
+    {
+      "source": "Die Feuerwehr kam schnell. Nur deshalb ist das Haus nicht abgebrannt.",
+      "instruction": "Une las ideas en una sola frase: tras la coma, empieza con 'andernfalls' y di en Konjunktiv II pasado qué habría ocurrido de lo contrario.",
+      "solutions": [
+        "Die Feuerwehr kam schnell, andernfalls wäre das Haus abgebrannt."
+      ],
+      "explanation": "'andernfalls' es más formal que 'sonst' y funciona igual. 'abbrennen' va aquí con 'sein' → 'wäre … abgebrannt'."
+    },
+    {
+      "source": "Wenn ihr mir nicht geholfen hättet, wäre ich mit dem Umzug nicht fertig geworden.",
+      "instruction": "Sustituye la condición por el hecho real en Perfekt y une la consecuencia con 'sonst'. Empieza con 'Ihr habt'.",
+      "solutions": [
+        "Ihr habt mir geholfen, sonst wäre ich mit dem Umzug nicht fertig geworden."
+      ],
+      "explanation": "'sonst' resume la condición negativa: 'si no me hubieran ayudado'."
+    },
+    {
+      "source": "Wenn die Firma keinen Kredit bekommen hätte, hätte sie schließen müssen.",
+      "instruction": "Sustituye la condición por el hecho real en Perfekt y une la consecuencia con 'andernfalls'. Empieza con 'Die Firma hat'.",
+      "solutions": [
+        "Die Firma hat einen Kredit bekommen, andernfalls hätte sie schließen müssen."
+      ],
+      "explanation": "El hecho real es que sí recibió el crédito. Con modal, el pasado irreal es 'hätte' + infinitivo + 'müssen'."
+    },
+    {
+      "source": "Ich habe leider keine Zeit. Deshalb komme ich nicht mit.",
+      "instruction": "Une las ideas en una sola frase: tras la coma, empieza con 'sonst' y di en Konjunktiv II presente qué harías de lo contrario.",
+      "solutions": [
+        "Ich habe leider keine Zeit, sonst würde ich mitkommen.",
+        "Ich habe leider keine Zeit, sonst käme ich mit."
+      ],
+      "explanation": "La situación es actual → Konjunktiv II presente: 'würde … mitkommen' o 'käme … mit'."
+    }
+  ],
+  "b2-05": [
+    {
+      "source": "Man muss die Rechnung bis Montag bezahlen.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Die Rechnung'.",
+      "solutions": [
+        "Die Rechnung muss bis Montag bezahlt werden."
+      ],
+      "explanation": "El objeto pasa a sujeto y al final van Partizip II + 'werden': 'bezahlt werden'."
+    },
+    {
+      "source": "Man kann das Handy noch reparieren.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Das Handy'.",
+      "solutions": [
+        "Das Handy kann noch repariert werden."
+      ],
+      "explanation": "Los verbos en '-ieren' forman el Partizip II sin 'ge-': 'repariert werden'."
+    },
+    {
+      "source": "Man darf die Tiere im Zoo nicht füttern.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Die Tiere'.",
+      "solutions": [
+        "Die Tiere im Zoo dürfen nicht gefüttert werden.",
+        "Die Tiere dürfen im Zoo nicht gefüttert werden."
+      ],
+      "explanation": "El nuevo sujeto 'die Tiere' es plural → 'dürfen'."
+    },
+    {
+      "source": "Wir sollen das Formular online ausfüllen.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Das Formular'.",
+      "solutions": [
+        "Das Formular soll online ausgefüllt werden."
+      ],
+      "explanation": "El modal concuerda con 'das Formular': 'soll'. 'ausfüllen' es separable → 'ausgefüllt'."
+    },
+    {
+      "source": "Sie müssen die Bewerbung spätestens am Freitag abschicken.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Die Bewerbung'.",
+      "solutions": [
+        "Die Bewerbung muss spätestens am Freitag abgeschickt werden."
+      ],
+      "explanation": "'die Bewerbung' es singular → 'muss'. 'abschicken' → 'abgeschickt'."
+    },
+    {
+      "source": "Man kann die Karten auch an der Abendkasse kaufen.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Die Karten'.",
+      "solutions": [
+        "Die Karten können auch an der Abendkasse gekauft werden."
+      ],
+      "explanation": "'die Karten' es plural → 'können … gekauft werden'."
+    },
+    {
+      "source": "Hier darf man keine Fotos machen.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Hier'.",
+      "solutions": [
+        "Hier dürfen keine Fotos gemacht werden."
+      ],
+      "explanation": "El sujeto es 'keine Fotos' (plural), aunque vaya detrás del verbo → 'dürfen'."
+    },
+    {
+      "source": "Der Arzt muss den Patienten sofort operieren.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Der Patient'.",
+      "solutions": [
+        "Der Patient muss sofort operiert werden."
+      ],
+      "explanation": "El acusativo 'den Patienten' pasa a nominativo: 'der Patient'."
+    },
+    {
+      "source": "Im Notfall muss man zuerst die Polizei anrufen.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Im Notfall'.",
+      "solutions": [
+        "Im Notfall muss zuerst die Polizei angerufen werden.",
+        "Im Notfall muss die Polizei zuerst angerufen werden."
+      ],
+      "explanation": "'Im Notfall' ocupa la posición 1, el modal la 2 y el sujeto 'die Polizei' va después."
+    },
+    {
+      "source": "Die Stadt will das alte Theater abreißen.",
+      "instruction": "Pon la frase en pasiva sin decir quién lo hace. El plan de otros ('wollen') se expresa en pasiva con 'sollen'. Empieza con 'Das alte Theater'.",
+      "solutions": [
+        "Das alte Theater soll abgerissen werden."
+      ],
+      "explanation": "El teatro no 'quiere' nada: en pasiva, la intención de otros se expresa con 'sollen'."
+    },
+    {
+      "source": "Man musste das Spiel wegen des Regens abbrechen.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Das Spiel'.",
+      "solutions": [
+        "Das Spiel musste wegen des Regens abgebrochen werden."
+      ],
+      "explanation": "En Präteritum solo cambia el modal: 'musste'. El final sigue igual: 'abgebrochen werden'."
+    },
+    {
+      "source": "Die Ärzte konnten das Kind retten.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Das Kind'.",
+      "solutions": [
+        "Das Kind konnte gerettet werden."
+      ],
+      "explanation": "Präteritum de 'können' en singular: 'konnte', con 'gerettet werden' al final."
+    },
+    {
+      "source": "Während der Prüfung durfte man keine Wörterbücher benutzen.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Während der Prüfung'.",
+      "solutions": [
+        "Während der Prüfung durften keine Wörterbücher benutzt werden."
+      ],
+      "explanation": "El sujeto 'keine Wörterbücher' es plural → 'durften'."
+    },
+    {
+      "source": "Vor dem Sturm mussten wir alle Fenster schließen.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Vor dem Sturm'.",
+      "solutions": [
+        "Vor dem Sturm mussten alle Fenster geschlossen werden."
+      ],
+      "explanation": "'alle Fenster' es ahora el sujeto: 'mussten … geschlossen werden'."
+    },
+    {
+      "source": "Die Techniker konnten den Fehler nicht finden.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Der Fehler'.",
+      "solutions": [
+        "Der Fehler konnte nicht gefunden werden."
+      ],
+      "explanation": "'den Fehler' (acusativo) pasa a 'der Fehler' (nominativo) y el modal va en singular."
+    },
+    {
+      "source": "Die Bauarbeiter sollten die Brücke schon im Mai fertigstellen.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Die Brücke'.",
+      "solutions": [
+        "Die Brücke sollte schon im Mai fertiggestellt werden."
+      ],
+      "explanation": "'sollte' expresa lo que estaba previsto. 'fertigstellen' es separable → 'fertiggestellt'."
+    },
+    {
+      "source": "Man sollte das Medikament nicht mit Alkohol einnehmen.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Das Medikament'.",
+      "solutions": [
+        "Das Medikament sollte nicht mit Alkohol eingenommen werden."
+      ],
+      "explanation": "'sollte' es aquí un consejo (Konjunktiv II) y se conserva en la pasiva."
+    },
+    {
+      "source": "Man müsste die Straße dringend sanieren.",
+      "instruction": "Pon la frase en pasiva con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Die Straße'.",
+      "solutions": [
+        "Die Straße müsste dringend saniert werden."
+      ],
+      "explanation": "'müsste' (Konjunktiv II) se conserva: 'habría que renovarla'."
+    },
+    {
+      "source": "Ich weiß, dass man den Vertrag jederzeit kündigen kann.",
+      "instruction": "Pon la oración con 'dass' en pasiva, con el mismo verbo modal y sin 'man'. Empieza con 'Ich weiß, dass'.",
+      "solutions": [
+        "Ich weiß, dass der Vertrag jederzeit gekündigt werden kann."
+      ],
+      "explanation": "En la subordinada, el modal conjugado cierra la frase: 'gekündigt werden kann'."
+    },
+    {
+      "source": "Es ist ärgerlich, dass wir den Flug umbuchen müssen.",
+      "instruction": "Pon la oración con 'dass' en pasiva, con el mismo verbo modal y sin decir quién lo hace. Empieza con 'Es ist ärgerlich, dass'.",
+      "solutions": [
+        "Es ist ärgerlich, dass der Flug umgebucht werden muss."
+      ],
+      "explanation": "Orden en la subordinada: Partizip II + 'werden' + modal → 'umgebucht werden muss'."
+    }
+  ],
+  "b2-06": [
+    {
+      "source": "Hier lachen alle viel.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Hier'.",
+      "solutions": [
+        "Hier wird viel gelacht."
+      ],
+      "explanation": "'lachen' no tiene objeto directo: la pasiva queda sin sujeto y el verbo va en 3.ª persona singular."
+    },
+    {
+      "source": "Am Sonntag arbeitet man nicht.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Am Sonntag'.",
+      "solutions": [
+        "Am Sonntag wird nicht gearbeitet."
+      ],
+      "explanation": "'Am Sonntag' ocupa la posición 1, por eso no aparece 'es'."
+    },
+    {
+      "source": "Auf der Party tanzten die Gäste bis zum Morgen.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Auf der Party'.",
+      "solutions": [
+        "Auf der Party wurde bis zum Morgen getanzt."
+      ],
+      "explanation": "Präteritum: 'wurde' + Partizip II. 'die Gäste' desaparece."
+    },
+    {
+      "source": "Die Leute diskutieren zurzeit viel über die Mieten.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Es'.",
+      "solutions": [
+        "Es wird zurzeit viel über die Mieten diskutiert."
+      ],
+      "explanation": "'Es' solo rellena la posición 1; no es el sujeto."
+    },
+    {
+      "source": "Über dieses Thema spricht man zu wenig.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Über dieses Thema'.",
+      "solutions": [
+        "Über dieses Thema wird zu wenig gesprochen."
+      ],
+      "explanation": "El complemento con preposición no cambia: 'über dieses Thema' no puede ser sujeto."
+    },
+    {
+      "source": "Man half den Opfern sofort.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Den Opfern'.",
+      "solutions": [
+        "Den Opfern wurde sofort geholfen."
+      ],
+      "explanation": "'helfen' rige dativo, que se conserva: 'den Opfern'. El verbo sigue en singular: 'wurde'."
+    },
+    {
+      "source": "Man dankte den Helfern mit einem kleinen Fest.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Den Helfern'.",
+      "solutions": [
+        "Den Helfern wurde mit einem kleinen Fest gedankt."
+      ],
+      "explanation": "'danken' rige dativo: 'den Helfern' no pasa a nominativo y el verbo va en singular."
+    },
+    {
+      "source": "Niemand hat mir geantwortet.",
+      "instruction": "Pon la frase en pasiva impersonal en Perfekt: en lugar de 'niemand', usa 'nicht'. Empieza con 'Mir'.",
+      "solutions": [
+        "Mir ist nicht geantwortet worden."
+      ],
+      "explanation": "Perfekt de la pasiva: 'ist' + Partizip II + 'worden'. El dativo 'mir' se conserva."
+    },
+    {
+      "source": "Auf Beschwerden reagiert man hier sehr schnell.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Auf Beschwerden'.",
+      "solutions": [
+        "Auf Beschwerden wird hier sehr schnell reagiert."
+      ],
+      "explanation": "'reagieren auf' no tiene objeto directo → pasiva sin sujeto."
+    },
+    {
+      "source": "In Spanien isst man spät zu Abend.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'In Spanien'.",
+      "solutions": [
+        "In Spanien wird spät zu Abend gegessen."
+      ],
+      "explanation": "'zu Abend essen' no lleva objeto directo: 'wird … gegessen'."
+    },
+    {
+      "source": "Vor dem Rathaus demonstrierten die Leute gestern gegen die hohen Mieten.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Vor dem Rathaus'.",
+      "solutions": [
+        "Vor dem Rathaus wurde gestern gegen die hohen Mieten demonstriert."
+      ],
+      "explanation": "'die hohen Mieten' depende de 'gegen' y no es sujeto: el verbo va en singular, 'wurde'."
+    },
+    {
+      "source": "Nach der Feier räumten wir noch zwei Stunden auf.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Nach der Feier'.",
+      "solutions": [
+        "Nach der Feier wurde noch zwei Stunden aufgeräumt."
+      ],
+      "explanation": "'zwei Stunden' indica duración, no es sujeto → 'wurde', no 'wurden'."
+    },
+    {
+      "source": "Nach dem Konzert klatschte das Publikum lange.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Nach dem Konzert'.",
+      "solutions": [
+        "Nach dem Konzert wurde lange geklatscht."
+      ],
+      "explanation": "Se destaca la actividad, no quién la realiza: 'das Publikum' desaparece."
+    },
+    {
+      "source": "In der Pause redeten die Kollegen nur über Fußball.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'In der Pause'.",
+      "solutions": [
+        "In der Pause wurde nur über Fußball geredet."
+      ],
+      "explanation": "Präteritum: 'wurde … geredet'. 'über Fußball' se mantiene igual."
+    },
+    {
+      "source": "In unserer Firma streikt die Belegschaft seit Montag.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'In unserer Firma'.",
+      "solutions": [
+        "In unserer Firma wird seit Montag gestreikt."
+      ],
+      "explanation": "La huelga continúa → presente: 'wird … gestreikt'."
+    },
+    {
+      "source": "Im Treppenhaus darf man nicht rauchen.",
+      "instruction": "Pon la frase en pasiva impersonal, con el mismo verbo modal y sin 'man'. Empieza con 'Im Treppenhaus'.",
+      "solutions": [
+        "Im Treppenhaus darf nicht geraucht werden."
+      ],
+      "explanation": "Con modal: 'darf' en posición 2 y 'geraucht werden' al final, sin sujeto."
+    },
+    {
+      "source": "Im Lesesaal muss man leise sprechen.",
+      "instruction": "Pon la frase en pasiva impersonal, con el mismo verbo modal y sin 'man'. Empieza con 'Im Lesesaal'.",
+      "solutions": [
+        "Im Lesesaal muss leise gesprochen werden."
+      ],
+      "explanation": "Sin sujeto, el modal va en 3.ª persona singular: 'muss … gesprochen werden'."
+    },
+    {
+      "source": "Man feiert heute Abend im Garten.",
+      "instruction": "Pon la frase en pasiva impersonal, sin decir quién lo hace. Empieza con 'Es'.",
+      "solutions": [
+        "Es wird heute Abend im Garten gefeiert."
+      ],
+      "explanation": "'Es' ocupa la posición 1. Con 'Heute Abend' delante desaparecería: 'Heute Abend wird … gefeiert'."
+    },
+    {
+      "source": "Gestern haben die Nachbarn bis Mitternacht gefeiert.",
+      "instruction": "Pon la frase en pasiva impersonal en Perfekt, sin decir quién lo hace. Empieza con 'Gestern'.",
+      "solutions": [
+        "Gestern ist bis Mitternacht gefeiert worden."
+      ],
+      "explanation": "La pasiva forma el Perfekt con 'sein' y 'worden': 'ist … gefeiert worden'."
+    },
+    {
+      "source": "Mich stört, dass die Leute hier so viel rauchen.",
+      "instruction": "Pon la oración con 'dass' en pasiva impersonal, sin decir quién lo hace. Empieza con 'Mich stört, dass'.",
+      "solutions": [
+        "Mich stört, dass hier so viel geraucht wird."
+      ],
+      "explanation": "En la subordinada 'wird' va al final y no hace falta 'es'."
+    }
+  ],
+  "b2-09": [
+    {
+      "source": "Er hat wahrscheinlich den Zug genommen.",
+      "instruction": "Expresa la suposición solo con Futur II, sin adverbio de probabilidad. Empieza con 'Er'.",
+      "solutions": [
+        "Er wird den Zug genommen haben."
+      ],
+      "explanation": "El Futur II ya expresa la suposición sobre el pasado: 'wird' + Partizip II + 'haben'."
+    },
+    {
+      "source": "Sie ist bestimmt schon zu Hause angekommen.",
+      "instruction": "Expresa la suposición solo con Futur II, sin adverbio de probabilidad. Empieza con 'Sie'.",
+      "solutions": [
+        "Sie wird schon zu Hause angekommen sein."
+      ],
+      "explanation": "'ankommen' forma el Perfekt con 'sein' → 'angekommen sein'."
+    },
+    {
+      "source": "Vermutlich hat er den Termin vergessen.",
+      "instruction": "Expresa la suposición con Futur II + 'wohl'. Empieza con 'Er'.",
+      "solutions": [
+        "Er wird den Termin wohl vergessen haben.",
+        "Er wird wohl den Termin vergessen haben."
+      ],
+      "explanation": "'wohl' refuerza la suposición: 'se le habrá olvidado'."
+    },
+    {
+      "source": "Ich nehme an, dass die Kinder schon eingeschlafen sind.",
+      "instruction": "Expresa la suposición solo con Futur II, sin adverbio de probabilidad. Empieza con 'Die Kinder'.",
+      "solutions": [
+        "Die Kinder werden schon eingeschlafen sein."
+      ],
+      "explanation": "'einschlafen' es un cambio de estado → 'sein': 'eingeschlafen sein'."
+    },
+    {
+      "source": "Vermutlich haben die Nachbarn den Lärm gehört.",
+      "instruction": "Expresa la suposición con Futur II + 'wohl'. Empieza con 'Die Nachbarn'.",
+      "solutions": [
+        "Die Nachbarn werden den Lärm wohl gehört haben.",
+        "Die Nachbarn werden wohl den Lärm gehört haben."
+      ],
+      "explanation": "'werden' concuerda con 'die Nachbarn'; al final, 'gehört haben'."
+    },
+    {
+      "source": "Ich vermute, dass sie meine Nachricht nicht gelesen hat.",
+      "instruction": "Expresa la suposición solo con Futur II, sin adverbio de probabilidad. Empieza con 'Sie'.",
+      "solutions": [
+        "Sie wird meine Nachricht nicht gelesen haben."
+      ],
+      "explanation": "La negación queda delante del Partizip II: 'nicht gelesen haben'."
+    },
+    {
+      "source": "Wahrscheinlich ist er direkt nach Hause gegangen.",
+      "instruction": "Expresa la suposición solo con Futur II, sin adverbio de probabilidad. Empieza con 'Er'.",
+      "solutions": [
+        "Er wird direkt nach Hause gegangen sein."
+      ],
+      "explanation": "'gehen' es un verbo de movimiento → 'gegangen sein'."
+    },
+    {
+      "source": "Du hast dich sicher verhört.",
+      "instruction": "Expresa la suposición con Futur II y conserva 'sicher'. Empieza con 'Du'.",
+      "solutions": [
+        "Du wirst dich sicher verhört haben."
+      ],
+      "explanation": "'sicher' puede acompañar al Futur II. El reflexivo 'dich' va detrás de 'wirst'."
+    },
+    {
+      "source": "Vermutlich hat sie die Stelle bekommen.",
+      "instruction": "Expresa la suposición con Futur II + 'wohl'. Empieza con 'Sie'.",
+      "solutions": [
+        "Sie wird die Stelle wohl bekommen haben.",
+        "Sie wird wohl die Stelle bekommen haben."
+      ],
+      "explanation": "'bekommen' no lleva 'ge-' añadido: 'bekommen haben'."
+    },
+    {
+      "source": "Ich bin mir sicher, dass Sie von dem Unfall gehört haben.",
+      "instruction": "Expresa la suposición con Futur II y 'sicher'. Empieza con 'Sie'.",
+      "solutions": [
+        "Sie werden sicher von dem Unfall gehört haben.",
+        "Sie werden von dem Unfall sicher gehört haben."
+      ],
+      "explanation": "Con 'Sie' formal el auxiliar es 'werden': 'Sie werden … gehört haben'."
+    },
+    {
+      "source": "Vermutlich war sie gestern krank.",
+      "instruction": "Expresa la suposición solo con Futur II, sin adverbio de probabilidad. Empieza con 'Sie'.",
+      "solutions": [
+        "Sie wird gestern krank gewesen sein."
+      ],
+      "explanation": "'war' es pasado → Futur II de 'sein': 'gewesen sein'."
+    },
+    {
+      "source": "Vermutlich hatte er keine Zeit.",
+      "instruction": "Expresa la suposición con Futur II + 'wohl'. Empieza con 'Er'.",
+      "solutions": [
+        "Er wird wohl keine Zeit gehabt haben."
+      ],
+      "explanation": "'hatte' es pasado → Futur II de 'haben': 'gehabt haben'."
+    },
+    {
+      "source": "Bestimmt hat jemand die Tür offen gelassen.",
+      "instruction": "Expresa la suposición solo con Futur II, sin adverbio de probabilidad. Empieza con 'Jemand'.",
+      "solutions": [
+        "Jemand wird die Tür offen gelassen haben.",
+        "Jemand wird die Tür offengelassen haben."
+      ],
+      "explanation": "'lassen' es aquí verbo principal → Partizip II 'gelassen'. 'offen lassen' también se escribe junto."
+    },
+    {
+      "source": "Ich nehme an, dass ihr euch im Urlaub gut erholt habt.",
+      "instruction": "Expresa la suposición solo con Futur II, sin adverbio de probabilidad. Empieza con 'Ihr'.",
+      "solutions": [
+        "Ihr werdet euch im Urlaub gut erholt haben."
+      ],
+      "explanation": "Con 'ihr': 'werdet'. El reflexivo 'euch' va justo después del verbo."
+    },
+    {
+      "source": "Vermutlich ist das Paket schon gestern angekommen.",
+      "instruction": "Expresa la suposición con Futur II + 'wohl'. Empieza con 'Das Paket'.",
+      "solutions": [
+        "Das Paket wird wohl schon gestern angekommen sein."
+      ],
+      "explanation": "Aunque haya un auxiliar de futuro, se habla del pasado: 'schon gestern'."
+    },
+    {
+      "source": "Bis morgen hat er den Bericht zu Ende geschrieben.",
+      "instruction": "Pon la frase en Futur II: la acción estará terminada en ese momento futuro. Empieza con 'Bis morgen'.",
+      "solutions": [
+        "Bis morgen wird er den Bericht zu Ende geschrieben haben."
+      ],
+      "explanation": "'Bis morgen' marca el límite futuro: aquí el Futur II es un futuro anterior real."
+    },
+    {
+      "source": "Nächstes Jahr um diese Zeit habe ich mein Studium abgeschlossen.",
+      "instruction": "Pon la frase en Futur II: la acción estará terminada en ese momento futuro. Empieza con 'Nächstes Jahr um diese Zeit'.",
+      "solutions": [
+        "Nächstes Jahr um diese Zeit werde ich mein Studium abgeschlossen haben."
+      ],
+      "explanation": "La expresión de tiempo ocupa la posición 1 y 'werde' la 2; al final, 'abgeschlossen haben'."
+    },
+    {
+      "source": "Bis zum Sommer sind wir in die neue Wohnung umgezogen.",
+      "instruction": "Pon la frase en Futur II: la acción estará terminada en ese momento futuro. Empieza con 'Bis zum Sommer'.",
+      "solutions": [
+        "Bis zum Sommer werden wir in die neue Wohnung umgezogen sein."
+      ],
+      "explanation": "'umziehen' (mudarse) va con 'sein' → 'umgezogen sein'."
+    },
+    {
+      "source": "Bis Freitag haben Sie unsere Antwort erhalten.",
+      "instruction": "Pon la frase en Futur II: la acción estará terminada en ese momento futuro. Empieza con 'Bis Freitag'.",
+      "solutions": [
+        "Bis Freitag werden Sie unsere Antwort erhalten haben."
+      ],
+      "explanation": "'erhalten' tiene prefijo inseparable: su Partizip II también es 'erhalten'."
+    },
+    {
+      "source": "In zehn Jahren haben sich viele Berufe völlig verändert.",
+      "instruction": "Pon la frase en Futur II: la acción estará terminada en ese momento futuro. Empieza con 'In zehn Jahren'.",
+      "solutions": [
+        "In zehn Jahren werden sich viele Berufe völlig verändert haben."
+      ],
+      "explanation": "El reflexivo 'sich' va detrás de 'werden', y 'verändert haben' cierra la frase."
+    }
+  ],
+  "b2-12": [
+    {
+      "source": "Es regnete stark. Deshalb wurde das Konzert abgesagt.",
+      "instruction": "Une las dos frases con 'sodass' en lugar de 'deshalb'.",
+      "solutions": [
+        "Es regnete stark, sodass das Konzert abgesagt wurde.",
+        "Es regnete stark, so dass das Konzert abgesagt wurde."
+      ],
+      "explanation": "'sodass' introduce la consecuencia y manda el verbo al final. También se escribe 'so dass'."
+    },
+    {
+      "source": "Der Bus hatte Verspätung. Deshalb verpassten wir den Anschluss.",
+      "instruction": "Une las dos frases con 'sodass' en lugar de 'deshalb'.",
+      "solutions": [
+        "Der Bus hatte Verspätung, sodass wir den Anschluss verpassten.",
+        "Der Bus hatte Verspätung, so dass wir den Anschluss verpassten."
+      ],
+      "explanation": "Consecuencia neutra → 'sodass' + verbo al final."
+    },
+    {
+      "source": "Weil er die Adresse falsch notiert hatte, kam der Brief nie an.",
+      "instruction": "Expresa la consecuencia con 'sodass' en lugar de la causa con 'weil'. Empieza con 'Er hatte'.",
+      "solutions": [
+        "Er hatte die Adresse falsch notiert, sodass der Brief nie ankam.",
+        "Er hatte die Adresse falsch notiert, so dass der Brief nie ankam."
+      ],
+      "explanation": "'weil' introduce la causa y 'sodass' la consecuencia. En la subordinada 'ankommen' no se separa: 'ankam'."
+    },
+    {
+      "source": "Weil die Straße gesperrt ist, müssen wir einen Umweg fahren.",
+      "instruction": "Expresa la consecuencia con 'sodass' en lugar de la causa con 'weil'. Empieza con 'Die Straße'.",
+      "solutions": [
+        "Die Straße ist gesperrt, sodass wir einen Umweg fahren müssen.",
+        "Die Straße ist gesperrt, so dass wir einen Umweg fahren müssen."
+      ],
+      "explanation": "La causa pasa a oración principal; en la consecuencia el modal va al final: 'fahren müssen'."
+    },
+    {
+      "source": "Sie hat das ganze Jahr gespart. Deshalb kann sie sich jetzt eine Reise leisten.",
+      "instruction": "Une las dos frases con 'sodass' en lugar de 'deshalb'.",
+      "solutions": [
+        "Sie hat das ganze Jahr gespart, sodass sie sich jetzt eine Reise leisten kann.",
+        "Sie hat das ganze Jahr gespart, so dass sie sich jetzt eine Reise leisten kann."
+      ],
+      "explanation": "El reflexivo 'sich' va detrás del sujeto y 'kann' cierra la frase."
+    },
+    {
+      "source": "Der Koffer war sehr schwer. Ich konnte ihn nicht tragen.",
+      "instruction": "Une las frases con 'so …, dass' en lugar de 'sehr'.",
+      "solutions": [
+        "Der Koffer war so schwer, dass ich ihn nicht tragen konnte."
+      ],
+      "explanation": "La consecuencia depende del grado del adjetivo → 'so schwer, dass …'."
+    },
+    {
+      "source": "Er spricht sehr leise. Man versteht ihn kaum.",
+      "instruction": "Une las frases con 'so …, dass' en lugar de 'sehr'.",
+      "solutions": [
+        "Er spricht so leise, dass man ihn kaum versteht."
+      ],
+      "explanation": "'so' también intensifica adverbios: 'so leise, dass …'."
+    },
+    {
+      "source": "Weil der Film sehr langweilig war, sind wir früher gegangen.",
+      "instruction": "Exprésalo con 'so …, dass' en lugar de 'weil' y 'sehr'. Empieza con 'Der Film'.",
+      "solutions": [
+        "Der Film war so langweilig, dass wir früher gegangen sind."
+      ],
+      "explanation": "La causa pasa a oración principal con 'so' + adjetivo, y la consecuencia va con 'dass'."
+    },
+    {
+      "source": "Sie hat sehr viel zu tun. Deshalb isst sie oft am Schreibtisch.",
+      "instruction": "Une las frases con 'so …, dass' en lugar de 'sehr' y 'deshalb'.",
+      "solutions": [
+        "Sie hat so viel zu tun, dass sie oft am Schreibtisch isst."
+      ],
+      "explanation": "'sehr viel' → 'so viel'. 'deshalb' sobra porque 'dass' ya marca la consecuencia."
+    },
+    {
+      "source": "Es war ein sehr schöner Abend. Niemand wollte nach Hause gehen.",
+      "instruction": "Une las frases con 'so …, dass' en lugar de 'sehr'.",
+      "solutions": [
+        "Es war ein so schöner Abend, dass niemand nach Hause gehen wollte.",
+        "Es war so ein schöner Abend, dass niemand nach Hause gehen wollte."
+      ],
+      "explanation": "Con adjetivo ante sustantivo: 'ein so schöner Abend'; al hablar es muy común 'so ein schöner Abend'."
+    },
+    {
+      "source": "Das Restaurant ist sehr beliebt. Deshalb muss man Wochen vorher reservieren.",
+      "instruction": "Une las frases con 'so …, dass' en lugar de 'sehr' y 'deshalb'.",
+      "solutions": [
+        "Das Restaurant ist so beliebt, dass man Wochen vorher reservieren muss."
+      ],
+      "explanation": "'so beliebt' anuncia la consecuencia; el modal 'muss' va al final."
+    },
+    {
+      "source": "Er war sehr nervös. Er vergaß seinen eigenen Namen.",
+      "instruction": "Une las frases con 'dermaßen …, dass' en lugar de 'sehr'.",
+      "solutions": [
+        "Er war dermaßen nervös, dass er seinen eigenen Namen vergaß."
+      ],
+      "explanation": "'dermaßen' es una variante más enfática de 'so'."
+    },
+    {
+      "source": "Die Mieten sind sehr stark gestiegen. Viele Familien müssen wegziehen.",
+      "instruction": "Une las frases con 'derart …, dass' en lugar de 'sehr'.",
+      "solutions": [
+        "Die Mieten sind derart stark gestiegen, dass viele Familien wegziehen müssen."
+      ],
+      "explanation": "'derart' es formal y sustituye a 'so': 'derart stark gestiegen, dass …'."
+    },
+    {
+      "source": "Die Musik war sehr laut. Die Nachbarn riefen die Polizei.",
+      "instruction": "Une las frases con 'dermaßen …, dass' en lugar de 'sehr'.",
+      "solutions": [
+        "Die Musik war dermaßen laut, dass die Nachbarn die Polizei riefen."
+      ],
+      "explanation": "'dermaßen laut' subraya el grado; 'riefen' va al final."
+    },
+    {
+      "source": "Weil die Aufgabe sehr kompliziert war, konnte niemand sie lösen.",
+      "instruction": "Exprésalo con 'derart …, dass' en lugar de 'weil' y 'sehr'. Empieza con 'Die Aufgabe'.",
+      "solutions": [
+        "Die Aufgabe war derart kompliziert, dass niemand sie lösen konnte.",
+        "Die Aufgabe war derart kompliziert, dass sie niemand lösen konnte."
+      ],
+      "explanation": "'derart' + adjetivo + 'dass'. El pronombre 'sie' puede ir antes o después de 'niemand'."
+    },
+    {
+      "source": "Der Strom fiel aus. Deshalb konnten wir nicht weiterarbeiten.",
+      "instruction": "Une las dos frases con 'weshalb' en lugar de 'deshalb'.",
+      "solutions": [
+        "Der Strom fiel aus, weshalb wir nicht weiterarbeiten konnten."
+      ],
+      "explanation": "'weshalb' retoma toda la oración anterior como causa y manda el verbo al final."
+    },
+    {
+      "source": "Sie hat lange in Wien gelebt. Deshalb kennt sie die Stadt sehr gut.",
+      "instruction": "Une las dos frases con 'weshalb' en lugar de 'deshalb'.",
+      "solutions": [
+        "Sie hat lange in Wien gelebt, weshalb sie die Stadt sehr gut kennt."
+      ],
+      "explanation": "'deshalb' abre una oración principal; 'weshalb', una subordinada con el verbo al final."
+    },
+    {
+      "source": "Mein Vater spricht kein Deutsch. Deshalb muss ich für ihn übersetzen.",
+      "instruction": "Une las dos frases con 'weswegen' en lugar de 'deshalb'.",
+      "solutions": [
+        "Mein Vater spricht kein Deutsch, weswegen ich für ihn übersetzen muss."
+      ],
+      "explanation": "'weswegen' equivale a 'weshalb': causa delante, consecuencia detrás."
+    },
+    {
+      "source": "Weil der Projektleiter krank ist, wird die Besprechung verschoben.",
+      "instruction": "Expresa la consecuencia con 'weswegen' en lugar de la causa con 'weil'. Empieza con 'Der Projektleiter'.",
+      "solutions": [
+        "Der Projektleiter ist krank, weswegen die Besprechung verschoben wird."
+      ],
+      "explanation": "La causa pasa a oración principal y 'weswegen' introduce la consecuencia: 'verschoben wird'."
+    },
+    {
+      "source": "Das Unternehmen hat den Auftrag verloren, weil die Preise zu hoch waren.",
+      "instruction": "Expresa la consecuencia con 'weshalb' en lugar de la causa con 'weil'. Empieza con 'Die Preise'.",
+      "solutions": [
+        "Die Preise waren zu hoch, weshalb das Unternehmen den Auftrag verloren hat."
+      ],
+      "explanation": "Se invierte el orden: primero la causa y luego 'weshalb' + consecuencia. Se conserva el Perfekt."
+    }
+  ],
+  "b2-13": [
+    {
+      "source": "Die Nachbarin ist sehr nett. Ihr Sohn geht mit mir zur Schule.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Die Nachbarin'.",
+      "solutions": [
+        "Die Nachbarin, deren Sohn mit mir zur Schule geht, ist sehr nett."
+      ],
+      "explanation": "El antecedente 'die Nachbarin' es femenino → 'deren', aunque 'Sohn' sea masculino."
+    },
+    {
+      "source": "Der Schriftsteller lebt heute in Berlin. Seine Romane wurden in viele Sprachen übersetzt.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Der Schriftsteller'.",
+      "solutions": [
+        "Der Schriftsteller, dessen Romane in viele Sprachen übersetzt wurden, lebt heute in Berlin."
+      ],
+      "explanation": "Antecedente masculino → 'dessen'. 'Romane' va sin artículo."
+    },
+    {
+      "source": "Das Kind weint. Sein Ball ist weggerollt.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Das Kind'.",
+      "solutions": [
+        "Das Kind, dessen Ball weggerollt ist, weint."
+      ],
+      "explanation": "Antecedente neutro → 'dessen'. En la relativa, el verbo conjugado va al final."
+    },
+    {
+      "source": "Die Leute warten auf die Polizei. Ihr Auto wurde aufgebrochen.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Die Leute'.",
+      "solutions": [
+        "Die Leute, deren Auto aufgebrochen wurde, warten auf die Polizei."
+      ],
+      "explanation": "Antecedente plural → 'deren'. 'wurde' concuerda con 'Auto', no con 'Leute'."
+    },
+    {
+      "source": "Ich habe eine Kollegin. Ihre Eltern kommen aus Kolumbien.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Ich habe'.",
+      "solutions": [
+        "Ich habe eine Kollegin, deren Eltern aus Kolumbien kommen."
+      ],
+      "explanation": "'eine Kollegin' es femenino → 'deren'. El verbo concuerda con 'Eltern': 'kommen'."
+    },
+    {
+      "source": "Wir wohnen in einem Haus. Sein Dach muss erneuert werden.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Wir wohnen'.",
+      "solutions": [
+        "Wir wohnen in einem Haus, dessen Dach erneuert werden muss."
+      ],
+      "explanation": "'Haus' es neutro → 'dessen'. También se usa con cosas, no solo con personas."
+    },
+    {
+      "source": "Die Firma sucht neue Mitarbeiter. Ihre Produkte sind weltweit bekannt.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Die Firma'.",
+      "solutions": [
+        "Die Firma, deren Produkte weltweit bekannt sind, sucht neue Mitarbeiter."
+      ],
+      "explanation": "'die Firma' es femenino → 'deren Produkte', sin artículo."
+    },
+    {
+      "source": "Kennst du das Café? Seine Besitzerin kommt aus Venezuela.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Kennst du'.",
+      "solutions": [
+        "Kennst du das Café, dessen Besitzerin aus Venezuela kommt?"
+      ],
+      "explanation": "'das Café' es neutro → 'dessen', aunque 'Besitzerin' sea femenino."
+    },
+    {
+      "source": "Studierende können ein Stipendium beantragen. Ihre Eltern verdienen wenig.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Studierende'.",
+      "solutions": [
+        "Studierende, deren Eltern wenig verdienen, können ein Stipendium beantragen."
+      ],
+      "explanation": "Antecedente plural → 'deren'. La relativa concreta qué estudiantes pueden pedirlo."
+    },
+    {
+      "source": "Das sind die Patienten. Ihre Termine wurden verschoben.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Das sind'.",
+      "solutions": [
+        "Das sind die Patienten, deren Termine verschoben wurden."
+      ],
+      "explanation": "Antecedente plural → 'deren'; 'wurden' va al final."
+    },
+    {
+      "source": "Der Mann hat sich bei mir bedankt. Ich habe seinen Hund gefunden.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Der Mann'.",
+      "solutions": [
+        "Der Mann, dessen Hund ich gefunden habe, hat sich bei mir bedankt."
+      ],
+      "explanation": "'Hund' es objeto directo de 'finden', pero el relativo sigue siendo 'dessen' por 'der Mann'."
+    },
+    {
+      "source": "Die Sängerin gibt morgen ein Konzert. Ich höre ihre Lieder jeden Tag.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Die Sängerin'.",
+      "solutions": [
+        "Die Sängerin, deren Lieder ich jeden Tag höre, gibt morgen ein Konzert."
+      ],
+      "explanation": "'deren Lieder' es el objeto directo y va al principio de la relativa, delante del sujeto 'ich'."
+    },
+    {
+      "source": "Das ist der Professor. Wir haben sein Buch im Seminar gelesen.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Das ist'.",
+      "solutions": [
+        "Das ist der Professor, dessen Buch wir im Seminar gelesen haben."
+      ],
+      "explanation": "Masculino → 'dessen'. 'dessen Buch' abre la relativa y 'gelesen haben' la cierra."
+    },
+    {
+      "source": "Die Künstler kommen aus ganz Europa. Das Museum zeigt ihre Werke.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Die Künstler'.",
+      "solutions": [
+        "Die Künstler, deren Werke das Museum zeigt, kommen aus ganz Europa."
+      ],
+      "explanation": "Antecedente plural → 'deren'. El sujeto de la relativa es 'das Museum'."
+    },
+    {
+      "source": "Das Unternehmen hat noch einmal angerufen. Ich habe das Angebot des Unternehmens abgelehnt.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Das Unternehmen'.",
+      "solutions": [
+        "Das Unternehmen, dessen Angebot ich abgelehnt habe, hat noch einmal angerufen."
+      ],
+      "explanation": "'dessen' sustituye al genitivo 'des Unternehmens' y va delante de 'Angebot', sin artículo."
+    },
+    {
+      "source": "Meine Freundin zieht nach Wien. Ich passe oft auf ihre Katze auf.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Meine Freundin'.",
+      "solutions": [
+        "Meine Freundin, auf deren Katze ich oft aufpasse, zieht nach Wien."
+      ],
+      "explanation": "La preposición de 'aufpassen auf' va delante del relativo: 'auf deren Katze'."
+    },
+    {
+      "source": "Der Kollege ist heute krank. Ich arbeite in seinem Büro.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Der Kollege'.",
+      "solutions": [
+        "Der Kollege, in dessen Büro ich arbeite, ist heute krank."
+      ],
+      "explanation": "La preposición abre la relativa: 'in dessen Büro'. 'dessen' no cambia aunque 'in' rija dativo."
+    },
+    {
+      "source": "Unsere Freunde ziehen im Mai um. Wir waren mit ihren Kindern im Urlaub.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Unsere Freunde'.",
+      "solutions": [
+        "Unsere Freunde, mit deren Kindern wir im Urlaub waren, ziehen im Mai um."
+      ],
+      "explanation": "'mit' rige dativo: se nota en 'Kindern', no en 'deren'."
+    },
+    {
+      "source": "Der Politiker ist zurückgetreten. Viele hatten an seiner Ehrlichkeit gezweifelt.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Der Politiker'.",
+      "solutions": [
+        "Der Politiker, an dessen Ehrlichkeit viele gezweifelt hatten, ist zurückgetreten."
+      ],
+      "explanation": "'zweifeln an' → 'an dessen Ehrlichkeit'. Se conserva el Plusquamperfekt."
+    },
+    {
+      "source": "Das ist die Lehrerin. Mit ihrer Hilfe habe ich die Prüfung bestanden.",
+      "instruction": "Une las frases con un relativo en genitivo ('dessen' o 'deren'). Empieza con 'Das ist'.",
+      "solutions": [
+        "Das ist die Lehrerin, mit deren Hilfe ich die Prüfung bestanden habe."
+      ],
+      "explanation": "Femenino → 'mit deren Hilfe' (con cuya ayuda)."
+    }
+  ],
+  "b2-14": [
+    {
+      "source": "Sie hat die Prüfung bestanden. Das freut mich sehr.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Sie hat die Prüfung bestanden, was mich sehr freut."
+      ],
+      "explanation": "'was' retoma toda la oración anterior (lo cual) y el verbo va al final."
+    },
+    {
+      "source": "Mein Nachbar übt jeden Abend Trompete. Das stört das ganze Haus.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Mein Nachbar übt jeden Abend Trompete, was das ganze Haus stört."
+      ],
+      "explanation": "Lo que molesta es el hecho completo, no 'Trompete' → 'was'."
+    },
+    {
+      "source": "Der Zug fiel aus. Damit hatte niemand gerechnet.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Der Zug fiel aus, womit niemand gerechnet hatte."
+      ],
+      "explanation": "'rechnen mit' → 'womit', nunca 'mit was'."
+    },
+    {
+      "source": "Sie hat mir beim Umzug geholfen. Dafür bin ich ihr sehr dankbar.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Sie hat mir beim Umzug geholfen, wofür ich ihr sehr dankbar bin."
+      ],
+      "explanation": "'dankbar für' → 'wofür', que retoma toda la oración anterior."
+    },
+    {
+      "source": "Er hat sich nicht entschuldigt. Darüber habe ich mich sehr geärgert.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Er hat sich nicht entschuldigt, worüber ich mich sehr geärgert habe."
+      ],
+      "explanation": "'sich ärgern über' → 'worüber': se añade 'r' porque 'über' empieza por vocal."
+    },
+    {
+      "source": "Unser Sohn hat einen Studienplatz bekommen. Darauf sind wir sehr stolz.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Unser Sohn hat einen Studienplatz bekommen, worauf wir sehr stolz sind."
+      ],
+      "explanation": "'stolz auf' → 'worauf', con 'r' ante vocal."
+    },
+    {
+      "source": "Morgen fällt der Unterricht aus. Darüber freuen sich die Schüler.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Morgen fällt der Unterricht aus, worüber sich die Schüler freuen.",
+        "Morgen fällt der Unterricht aus, worüber die Schüler sich freuen."
+      ],
+      "explanation": "'sich freuen über' → 'worüber'. 'sich' puede ir antes o después del sujeto."
+    },
+    {
+      "source": "Die Firma will hundert Stellen streichen. Dagegen protestieren die Beschäftigten.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Die Firma will hundert Stellen streichen, wogegen die Beschäftigten protestieren."
+      ],
+      "explanation": "'protestieren gegen' → 'wogegen', sin 'r' porque 'gegen' empieza por consonante."
+    },
+    {
+      "source": "Viele Menschen arbeiten heute von zu Hause aus. Das war früher kaum möglich.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Viele Menschen arbeiten heute von zu Hause aus, was früher kaum möglich war."
+      ],
+      "explanation": "'was' se refiere a toda la oración anterior y es el sujeto de 'war'."
+    },
+    {
+      "source": "Er hat etwas erzählt. Das habe ich nicht geglaubt.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Er hat etwas erzählt, was ich nicht geglaubt habe."
+      ],
+      "explanation": "Tras 'etwas' se usa 'was'; aquí es el objeto directo de 'glauben'."
+    },
+    {
+      "source": "Es gibt etwas. Darüber möchte ich mit dir sprechen.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Es gibt etwas, worüber ich mit dir sprechen möchte."
+      ],
+      "explanation": "'etwas' + 'sprechen über' → 'etwas, worüber …'."
+    },
+    {
+      "source": "Ich interessiere mich für alles. Es hat mit Geschichte zu tun.",
+      "instruction": "Une las frases con una oración de relativo: elige 'was' o 'wo(r)-' + preposición.",
+      "solutions": [
+        "Ich interessiere mich für alles, was mit Geschichte zu tun hat."
+      ],
+      "explanation": "Tras 'alles' se usa 'was'. La preposición 'mit' depende de 'Geschichte', no del relativo."
+    },
+    {
+      "source": "In diesem Geschäft hat mir nichts gefallen.",
+      "instruction": "Reescribe la frase con 'nichts' + oración de relativo en Perfekt. Empieza con 'In diesem Geschäft gab es nichts'.",
+      "solutions": [
+        "In diesem Geschäft gab es nichts, was mir gefallen hat."
+      ],
+      "explanation": "Tras 'nichts' se usa 'was', aquí como sujeto de 'gefallen'."
+    },
+    {
+      "source": "Du musst dich für nichts entschuldigen.",
+      "instruction": "Reescribe la frase con 'nichts' + oración de relativo. Empieza con 'Es gibt nichts'.",
+      "solutions": [
+        "Es gibt nichts, wofür du dich entschuldigen musst.",
+        "Es gibt nichts, wofür du dich entschuldigen müsstest."
+      ],
+      "explanation": "'sich entschuldigen für' → 'wofür', nunca 'für was'."
+    },
+    {
+      "source": "Sie glaubt ihm jedes Wort.",
+      "instruction": "Sustituye 'jedes Wort' por 'alles' + oración de relativo en presente con 'er' y 'sagen'.",
+      "solutions": [
+        "Sie glaubt ihm alles, was er sagt."
+      ],
+      "explanation": "Tras 'alles' se usa 'was', no 'das'."
+    },
+    {
+      "source": "Bei dem Brand verlor die Familie ihren gesamten Besitz.",
+      "instruction": "Sustituye 'ihren gesamten Besitz' por 'alles' + oración de relativo en Präteritum con 'sie' y 'besitzen'.",
+      "solutions": [
+        "Bei dem Brand verlor die Familie alles, was sie besaß."
+      ],
+      "explanation": "'alles, was sie besaß' = todo lo que poseía. Präteritum de 'besitzen': 'besaß'."
+    },
+    {
+      "source": "Das war mein schönstes Erlebnis.",
+      "instruction": "Reescribe la frase con un superlativo + oración de relativo en Perfekt con 'ich', 'je' y 'erleben'. Empieza con 'Das war das Schönste'.",
+      "solutions": [
+        "Das war das Schönste, was ich je erlebt habe."
+      ],
+      "explanation": "Tras un superlativo neutro sustantivado ('das Schönste') se usa 'was'."
+    },
+    {
+      "source": "Seine Worte haben mich verletzt.",
+      "instruction": "Sustituye 'Seine Worte' por 'das' + oración de relativo en Perfekt con 'er' y 'sagen'. Empieza con 'Das, was'.",
+      "solutions": [
+        "Das, was er gesagt hat, hat mich verletzt."
+      ],
+      "explanation": "Tras el demostrativo 'das' se usa 'was'. La relativa va entre comas y luego sigue 'hat mich verletzt'."
+    },
+    {
+      "source": "Genau davon habe ich immer geträumt.",
+      "instruction": "Reescribe la frase con una oración de relativo. Empieza con 'Das ist genau das'.",
+      "solutions": [
+        "Das ist genau das, wovon ich immer geträumt habe."
+      ],
+      "explanation": "'träumen von' → 'wovon' tras el demostrativo 'das'."
+    },
+    {
+      "source": "An vieles aus meiner Kindheit erinnere ich mich gern.",
+      "instruction": "Reescribe la frase con una oración de relativo. Empieza con 'Es gibt vieles aus meiner Kindheit'.",
+      "solutions": [
+        "Es gibt vieles aus meiner Kindheit, woran ich mich gern erinnere.",
+        "Es gibt vieles aus meiner Kindheit, woran ich mich gerne erinnere."
+      ],
+      "explanation": "'sich erinnern an' → 'woran'. 'vieles' funciona como 'alles' o 'etwas'."
+    }
+  ],
   "c1-01": [
     {
       "source": "Die Wissenschaftler sind überzeugt, dass man die Auswirkungen des Klimawandels auf die Biodiversität nicht vollständig verstehen kann.",

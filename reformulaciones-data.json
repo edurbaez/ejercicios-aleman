@@ -5505,7 +5505,8 @@
       "source": "Er sagte, dass er krank ist.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Er sagte, er sei krank."
+        "Er sagte, er sei krank.",
+        "Er sagte, dass er krank sei."
       ],
       "explanation": "Se utiliza el Konjunktiv I para el discurso indirecto, eliminando 'dass' y cambiando 'ist' por 'sei'."
     },
@@ -5513,7 +5514,8 @@
       "source": "Sie behauptet, dass das Auto schnell fährt.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Sie behauptet, das Auto fahre schnell."
+        "Sie behauptet, das Auto fahre schnell.",
+        "Sie behauptet, dass das Auto schnell fahre."
       ],
       "explanation": "El Konjunktiv I se usa para el discurso indirecto, eliminando 'dass' y cambiando 'fährt' por 'fahre'."
     },
@@ -5521,7 +5523,8 @@
       "source": "Der Lehrer sagt, dass die Prüfung schwierig ist.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Der Lehrer sagt, die Prüfung sei schwierig."
+        "Der Lehrer sagt, die Prüfung sei schwierig.",
+        "Der Lehrer sagt, dass die Prüfung schwierig sei."
       ],
       "explanation": "Se elimina 'dass' y 'ist' se transforma en 'sei' para el discurso indirecto."
     },
@@ -5529,7 +5532,8 @@
       "source": "Er erklärt, dass er keine Zeit hat.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Er erklärt, er habe keine Zeit."
+        "Er erklärt, er habe keine Zeit.",
+        "Er erklärt, dass er keine Zeit habe."
       ],
       "explanation": "Para el discurso indirecto, se elimina 'dass' y 'hat' se convierte en 'habe'."
     },
@@ -5537,7 +5541,8 @@
       "source": "Sie sagt, dass sie müde ist.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Sie sagt, sie sei müde."
+        "Sie sagt, sie sei müde.",
+        "Sie sagt, dass sie müde sei."
       ],
       "explanation": "El verbo 'ist' se cambia a 'sei' en Konjunktiv I, eliminando 'dass'."
     },
@@ -5545,7 +5550,8 @@
       "source": "Der Arzt meint, dass die Behandlung erfolgreich war.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Der Arzt meint, die Behandlung sei erfolgreich gewesen."
+        "Der Arzt meint, die Behandlung sei erfolgreich gewesen.",
+        "Der Arzt meint, dass die Behandlung erfolgreich gewesen sei."
       ],
       "explanation": "Se elimina 'dass' y 'war' se transforma en 'sei gewesen' en Konjunktiv I."
     },
@@ -5553,7 +5559,8 @@
       "source": "Sie berichtet, dass das Konzert ausverkauft ist.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Sie berichtet, das Konzert sei ausverkauft."
+        "Sie berichtet, das Konzert sei ausverkauft.",
+        "Sie berichtet, dass das Konzert ausverkauft sei."
       ],
       "explanation": "Se utiliza 'sei' en lugar de 'ist' para el discurso indirecto, eliminando 'dass'."
     },
@@ -5561,7 +5568,8 @@
       "source": "Er sagt, dass er die Wahrheit gesagt hat.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Er sagt, er habe die Wahrheit gesagt."
+        "Er sagt, er habe die Wahrheit gesagt.",
+        "Er sagt, dass er die Wahrheit gesagt habe."
       ],
       "explanation": "Se cambia 'hat' por 'habe' en Konjunktiv I, eliminando 'dass'."
     },
@@ -5569,7 +5577,8 @@
       "source": "Der Chef meint, dass die Firma erfolgreich ist.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Der Chef meint, die Firma sei erfolgreich."
+        "Der Chef meint, die Firma sei erfolgreich.",
+        "Der Chef meint, dass die Firma erfolgreich sei."
       ],
       "explanation": "Se transforma 'ist' en 'sei' y se elimina 'dass' para el discurso indirecto."
     },
@@ -5577,7 +5586,8 @@
       "source": "Sie erklärt, dass sie nach Berlin fährt.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Sie erklärt, sie fahre nach Berlin."
+        "Sie erklärt, sie fahre nach Berlin.",
+        "Sie erklärt, dass sie nach Berlin fahre."
       ],
       "explanation": "Se cambia 'fährt' a 'fahre' y se elimina 'dass' para el discurso indirecto."
     },
@@ -5585,7 +5595,8 @@
       "source": "Er behauptet, dass er die Prüfung bestanden hat.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Er behauptet, er habe die Prüfung bestanden."
+        "Er behauptet, er habe die Prüfung bestanden.",
+        "Er behauptet, dass er die Prüfung bestanden habe."
       ],
       "explanation": "Se utiliza 'habe' en lugar de 'hat' y se elimina 'dass' para el discurso indirecto."
     },
@@ -5593,7 +5604,8 @@
       "source": "Sie sagt, dass das Wetter schön ist.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Sie sagt, das Wetter sei schön."
+        "Sie sagt, das Wetter sei schön.",
+        "Sie sagt, dass das Wetter schön sei."
       ],
       "explanation": "El verbo 'ist' se transforma en 'sei' y se elimina 'dass' para el discurso indirecto."
     },
@@ -5601,7 +5613,8 @@
       "source": "Er erklärt, dass er die Aufgabe erledigt hat.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Er erklärt, er habe die Aufgabe erledigt."
+        "Er erklärt, er habe die Aufgabe erledigt.",
+        "Er erklärt, dass er die Aufgabe erledigt habe."
       ],
       "explanation": "Se transforma 'hat' en 'habe' y se elimina 'dass' para el discurso indirecto."
     },
@@ -5609,7 +5622,8 @@
       "source": "Sie berichtet, dass der Film spannend war.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Sie berichtet, der Film sei spannend gewesen."
+        "Sie berichtet, der Film sei spannend gewesen.",
+        "Sie berichtet, dass der Film spannend gewesen sei."
       ],
       "explanation": "Se cambia 'war' a 'sei gewesen' y se elimina 'dass' para el discurso indirecto."
     },
@@ -5617,7 +5631,8 @@
       "source": "Er sagt, dass er das Buch gelesen hat.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Er sagt, er habe das Buch gelesen."
+        "Er sagt, er habe das Buch gelesen.",
+        "Er sagt, dass er das Buch gelesen habe."
       ],
       "explanation": "Se utiliza 'habe' en lugar de 'hat' y se elimina 'dass' para el discurso indirecto."
     },
@@ -5625,7 +5640,8 @@
       "source": "Der Direktor meint, dass das Projekt erfolgreich ist.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Der Direktor meint, das Projekt sei erfolgreich."
+        "Der Direktor meint, das Projekt sei erfolgreich.",
+        "Der Direktor meint, dass das Projekt erfolgreich sei."
       ],
       "explanation": "Se transforma 'ist' en 'sei' y se elimina 'dass' para el discurso indirecto."
     },
@@ -5633,7 +5649,8 @@
       "source": "Sie erklärt, dass sie die Wahrheit sagt.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Sie erklärt, sie sage die Wahrheit."
+        "Sie erklärt, sie sage die Wahrheit.",
+        "Sie erklärt, dass sie die Wahrheit sage."
       ],
       "explanation": "Se cambia 'sagt' a 'sage' y se elimina 'dass' para el discurso indirecto."
     },
@@ -5641,7 +5658,8 @@
       "source": "Er behauptet, dass er nach Hause geht.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Er behauptet, er gehe nach Hause."
+        "Er behauptet, er gehe nach Hause.",
+        "Er behauptet, dass er nach Hause gehe."
       ],
       "explanation": "Se utiliza 'gehe' en lugar de 'geht' y se elimina 'dass' para el discurso indirecto."
     },
@@ -5649,7 +5667,8 @@
       "source": "Sie sagt, dass das Essen lecker ist.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Sie sagt, das Essen sei lecker."
+        "Sie sagt, das Essen sei lecker.",
+        "Sie sagt, dass das Essen lecker sei."
       ],
       "explanation": "El verbo 'ist' se transforma en 'sei' y se elimina 'dass' para el discurso indirecto."
     },
@@ -5657,7 +5676,8 @@
       "source": "Er erklärt, dass er die Stadt besucht hat.",
       "instruction": "Reescribe la frase en Konjunktiv I.",
       "solutions": [
-        "Er erklärt, er habe die Stadt besucht."
+        "Er erklärt, er habe die Stadt besucht.",
+        "Er erklärt, dass er die Stadt besucht habe."
       ],
       "explanation": "Se transforma 'hat' en 'habe' y se elimina 'dass' para el discurso indirecto."
     }
@@ -5988,12 +6008,12 @@
   ],
   "b2-08": [
     {
-      "source": "Das Fenster wurde geöffnet und es ist jetzt offen.",
-      "instruction": "Usa Partizip II como adjetivo para describir el estado del objeto.",
+      "source": "Das Fenster wurde geöffnet und lässt frische Luft herein.",
+      "instruction": "Reescribe la frase usando el Partizip II como adjetivo.",
       "solutions": [
-        "Das geöffnete Fenster ist jetzt offen."
+        "Das geöffnete Fenster lässt frische Luft herein."
       ],
-      "explanation": "El Partizip II 'geöffnete' describe el estado del objeto 'Fenster'."
+      "explanation": "'geöffnete' (öffnen) va delante de 'Fenster' y se declina como un adjetivo."
     },
     {
       "source": "Die Dokumente wurden unterschrieben und liegen auf dem Tisch.",
@@ -6012,12 +6032,12 @@
       "explanation": "El Partizip II 'gebratene' se usa para describir el estado del 'Hähnchen'."
     },
     {
-      "source": "Die Tür ist geschlossen, nachdem sie zugemacht wurde.",
-      "instruction": "Usa Partizip II como adjetivo para describir la puerta.",
+      "source": "Die Tür wurde abgeschlossen und lässt sich nicht öffnen.",
+      "instruction": "Reescribe la frase usando el Partizip II como adjetivo.",
       "solutions": [
-        "Die geschlossene Tür ist zu."
+        "Die abgeschlossene Tür lässt sich nicht öffnen."
       ],
-      "explanation": "El Partizip II 'geschlossene' describe el estado de la 'Tür'."
+      "explanation": "'abgeschlossene' (abschließen) va delante de 'Tür' y se declina como un adjetivo."
     },
     {
       "source": "Die Wäsche wurde gewaschen und hängt jetzt draußen.",
@@ -6044,12 +6064,12 @@
       "explanation": "El Partizip II 'reparierte' describe el estado del 'Auto'."
     },
     {
-      "source": "Die E-Mail wurde gesendet und ist im Postausgang.",
-      "instruction": "Reescribe usando Partizip II como adjetivo para la E-Mail.",
+      "source": "Die E-Mail wurde gelöscht und liegt noch im Papierkorb.",
+      "instruction": "Reescribe la frase usando el Partizip II como adjetivo.",
       "solutions": [
-        "Die gesendete E-Mail ist im Postausgang."
+        "Die gelöschte E-Mail liegt noch im Papierkorb."
       ],
-      "explanation": "El Partizip II 'gesendete' describe el estado de la 'E-Mail'."
+      "explanation": "'gelöschte' (löschen) va delante de 'E-Mail' y se declina como un adjetivo."
     },
     {
       "source": "Der Kuchen wurde gebacken und steht auf dem Tisch.",
@@ -6060,12 +6080,12 @@
       "explanation": "El Partizip II 'gebackene' describe el estado del 'Kuchen'."
     },
     {
-      "source": "Das Bild wurde gemalt und hängt an der Wand.",
-      "instruction": "Usa Partizip II como adjetivo para describir la imagen.",
+      "source": "Das Bild wurde gestohlen und ist wieder aufgetaucht.",
+      "instruction": "Reescribe la frase usando el Partizip II como adjetivo.",
       "solutions": [
-        "Das gemalte Bild hängt an der Wand."
+        "Das gestohlene Bild ist wieder aufgetaucht."
       ],
-      "explanation": "El Partizip II 'gemalte' describe el estado del 'Bild'."
+      "explanation": "'gestohlene' (stehlen) va delante de 'Bild' y se declina como un adjetivo."
     },
     {
       "source": "Der Vertrag wurde unterschrieben und ist gültig.",
@@ -6076,20 +6096,20 @@
       "explanation": "El Partizip II 'unterschriebene' describe el estado del 'Vertrag'."
     },
     {
-      "source": "Die Geschichte wurde erzählt und alle hörten zu.",
-      "instruction": "Transforma la frase usando Partizip II como adjetivo.",
+      "source": "Die Geschichte wurde frei erfunden und klingt trotzdem glaubwürdig.",
+      "instruction": "Reescribe la frase usando el Partizip II como adjetivo.",
       "solutions": [
-        "Die erzählte Geschichte hörten alle zu."
+        "Die frei erfundene Geschichte klingt trotzdem glaubwürdig."
       ],
-      "explanation": "El Partizip II 'erzählte' describe el estado de la 'Geschichte'."
+      "explanation": "El adverbio 'frei' queda delante de 'erfundene' (erfinden), y todo el grupo va antes de 'Geschichte'."
     },
     {
-      "source": "Das Buch wurde gelesen und liegt auf dem Tisch.",
-      "instruction": "Usa Partizip II como adjetivo para describir el libro.",
+      "source": "Das Buch wurde ausgeliehen und muss bis Freitag zurückgegeben werden.",
+      "instruction": "Reescribe la frase usando el Partizip II como adjetivo.",
       "solutions": [
-        "Das gelesene Buch liegt auf dem Tisch."
+        "Das ausgeliehene Buch muss bis Freitag zurückgegeben werden."
       ],
-      "explanation": "El Partizip II 'gelesene' describe el estado del 'Buch'."
+      "explanation": "'ausgeliehene' (ausleihen) va delante de 'Buch' y se declina como un adjetivo."
     },
     {
       "source": "Die Blumen wurden gepflanzt und blühen jetzt.",
@@ -6100,28 +6120,28 @@
       "explanation": "El Partizip II 'gepflanzten' describe el estado de las 'Blumen'."
     },
     {
-      "source": "Der Brief wurde geschrieben und liegt auf dem Tisch.",
-      "instruction": "Transforma la frase usando Partizip II como adjetivo.",
+      "source": "Der Brief wurde falsch adressiert und kam nie an.",
+      "instruction": "Reescribe la frase usando el Partizip II como adjetivo.",
       "solutions": [
-        "Der geschriebene Brief liegt auf dem Tisch."
+        "Der falsch adressierte Brief kam nie an."
       ],
-      "explanation": "El Partizip II 'geschriebene' describe el estado del 'Brief'."
+      "explanation": "El adverbio 'falsch' no se declina; solo lleva terminación 'adressierte'."
     },
     {
-      "source": "Der Film wurde gedreht und ist jetzt im Kino.",
-      "instruction": "Usa Partizip II como adjetivo para describir el film.",
+      "source": "Der Film wurde in Berlin gedreht und läuft jetzt im Kino.",
+      "instruction": "Reescribe la frase usando el Partizip II como adjetivo.",
       "solutions": [
-        "Der gedrehte Film ist jetzt im Kino."
+        "Der in Berlin gedrehte Film läuft jetzt im Kino."
       ],
-      "explanation": "El Partizip II 'gedrehte' describe el estado del 'Film'."
+      "explanation": "El complemento 'in Berlin' va entre el artículo y el participio: 'der in Berlin gedrehte Film'."
     },
     {
-      "source": "Das Problem wurde gelöst und alle sind zufrieden.",
-      "instruction": "Reescribe usando Partizip II como adjetivo para el problema.",
+      "source": "Das Problem wurde schnell gelöst und ist kein Thema mehr.",
+      "instruction": "Reescribe la frase usando el Partizip II como adjetivo.",
       "solutions": [
-        "Das gelöste Problem macht alle zufrieden."
+        "Das schnell gelöste Problem ist kein Thema mehr."
       ],
-      "explanation": "El Partizip II 'gelöste' describe el estado del 'Problem'."
+      "explanation": "El adverbio 'schnell' no se declina; solo lleva terminación 'gelöste'."
     },
     {
       "source": "Der Bericht wurde erstellt und liegt auf dem Schreibtisch.",
@@ -6140,12 +6160,12 @@
       "explanation": "El Partizip II 'vorbereitete' describe el estado de la 'Präsentation'."
     },
     {
-      "source": "Das Projekt wurde abgeschlossen und alle sind erleichtert.",
-      "instruction": "Reescribe usando Partizip II como adjetivo para el proyecto.",
+      "source": "Das Projekt wurde erfolgreich abgeschlossen und dient jetzt als Vorbild.",
+      "instruction": "Reescribe la frase usando el Partizip II como adjetivo.",
       "solutions": [
-        "Das abgeschlossene Projekt macht alle erleichtert."
+        "Das erfolgreich abgeschlossene Projekt dient jetzt als Vorbild."
       ],
-      "explanation": "El Partizip II 'abgeschlossene' describe el estado del 'Projekt'."
+      "explanation": "El adverbio 'erfolgreich' no se declina; solo lleva terminación 'abgeschlossene'."
     }
   ],
   "b2-04": [
@@ -6169,6 +6189,7 @@
       "source": "Die Firma hat das Projekt abgeschlossen.",
       "instruction": "Reescribe la frase en pasiva con agente.",
       "solutions": [
+        "Das Projekt ist von der Firma abgeschlossen worden.",
         "Das Projekt wurde von der Firma abgeschlossen."
       ],
       "explanation": "El agente animado 'die Firma' requiere 'von + Dativo'."
@@ -6185,6 +6206,7 @@
       "source": "Ein Experte hat das Problem gelöst.",
       "instruction": "Reescribe la frase en pasiva con agente.",
       "solutions": [
+        "Das Problem ist von einem Experten gelöst worden.",
         "Das Problem wurde von einem Experten gelöst."
       ],
       "explanation": "El agente animado 'ein Experte' requiere 'von + Dativo'."
@@ -6193,6 +6215,7 @@
       "source": "Die Polizei hat den Fall untersucht.",
       "instruction": "Reescribe la frase en pasiva con agente.",
       "solutions": [
+        "Der Fall ist von der Polizei untersucht worden.",
         "Der Fall wurde von der Polizei untersucht."
       ],
       "explanation": "El agente animado 'die Polizei' requiere 'von + Dativo'."
@@ -6201,6 +6224,7 @@
       "source": "Der Wind hat die Blätter bewegt.",
       "instruction": "Reescribe la frase en pasiva con causa.",
       "solutions": [
+        "Die Blätter sind durch den Wind bewegt worden.",
         "Die Blätter wurden durch den Wind bewegt."
       ],
       "explanation": "La causa impersonal 'der Wind' requiere 'durch + Acusativo'."
@@ -6209,6 +6233,9 @@
       "source": "Das Team hat das Ziel erreicht.",
       "instruction": "Reescribe la frase en pasiva con agente.",
       "solutions": [
+        "Das Ziel ist vom Team erreicht worden.",
+        "Das Ziel ist von dem Team erreicht worden.",
+        "Das Ziel wurde vom Team erreicht.",
         "Das Ziel wurde von dem Team erreicht."
       ],
       "explanation": "El agente animado 'das Team' requiere 'von + Dativo'."
@@ -6217,6 +6244,7 @@
       "source": "Der Regen hat die Veranstaltung gestört.",
       "instruction": "Reescribe la frase en pasiva con causa.",
       "solutions": [
+        "Die Veranstaltung ist durch den Regen gestört worden.",
         "Die Veranstaltung wurde durch den Regen gestört."
       ],
       "explanation": "La causa impersonal 'der Regen' requiere 'durch + Acusativo'."
@@ -6225,6 +6253,7 @@
       "source": "Die Wissenschaftler haben die Entdeckung gemacht.",
       "instruction": "Reescribe la frase en pasiva con agente.",
       "solutions": [
+        "Die Entdeckung ist von den Wissenschaftlern gemacht worden.",
         "Die Entdeckung wurde von den Wissenschaftlern gemacht."
       ],
       "explanation": "El agente animado 'die Wissenschaftler' requiere 'von + Dativo'."
@@ -6233,7 +6262,10 @@
       "source": "Der Lehrer erklärt den Schülern die Aufgabe.",
       "instruction": "Reescribe la frase en pasiva con agente.",
       "solutions": [
-        "Die Aufgabe wird von dem Lehrer den Schülern erklärt."
+        "Die Aufgabe wird den Schülern vom Lehrer erklärt.",
+        "Die Aufgabe wird den Schülern von dem Lehrer erklärt.",
+        "Die Aufgabe wird vom Lehrer den Schülern erklärt.",
+        "Den Schülern wird die Aufgabe vom Lehrer erklärt."
       ],
       "explanation": "El agente animado 'der Lehrer' requiere 'von + Dativo'."
     },
@@ -6249,6 +6281,7 @@
       "source": "Der Autor schreibt das Buch.",
       "instruction": "Reescribe la frase en pasiva con agente.",
       "solutions": [
+        "Das Buch wird vom Autor geschrieben.",
         "Das Buch wird von dem Autor geschrieben."
       ],
       "explanation": "El agente animado 'der Autor' requiere 'von + Dativo'."
@@ -6257,6 +6290,7 @@
       "source": "Der Arzt behandelt den Patienten.",
       "instruction": "Reescribe la frase en pasiva con agente.",
       "solutions": [
+        "Der Patient wird vom Arzt behandelt.",
         "Der Patient wird von dem Arzt behandelt."
       ],
       "explanation": "El agente animado 'der Arzt' requiere 'von + Dativo'."
@@ -6265,6 +6299,7 @@
       "source": "Der Computer hat das Problem gelöst.",
       "instruction": "Reescribe la frase en pasiva con medio.",
       "solutions": [
+        "Das Problem ist durch den Computer gelöst worden.",
         "Das Problem wurde durch den Computer gelöst."
       ],
       "explanation": "El medio 'der Computer' requiere 'durch + Acusativo'."
@@ -6281,6 +6316,9 @@
       "source": "Der Ingenieur hat die Brücke entworfen.",
       "instruction": "Reescribe la frase en pasiva con agente.",
       "solutions": [
+        "Die Brücke ist vom Ingenieur entworfen worden.",
+        "Die Brücke ist von dem Ingenieur entworfen worden.",
+        "Die Brücke wurde vom Ingenieur entworfen.",
         "Die Brücke wurde von dem Ingenieur entworfen."
       ],
       "explanation": "El agente animado 'der Ingenieur' requiere 'von + Dativo'."
@@ -6297,6 +6335,7 @@
       "source": "Der Wind hat die Segel gefüllt.",
       "instruction": "Reescribe la frase en pasiva con causa.",
       "solutions": [
+        "Die Segel sind durch den Wind gefüllt worden.",
         "Die Segel wurden durch den Wind gefüllt."
       ],
       "explanation": "La causa impersonal 'der Wind' requiere 'durch + Acusativo'."
@@ -6305,6 +6344,7 @@
       "source": "Der Mechaniker repariert das Auto.",
       "instruction": "Reescribe la frase en pasiva con agente.",
       "solutions": [
+        "Das Auto wird vom Mechaniker repariert.",
         "Das Auto wird von dem Mechaniker repariert."
       ],
       "explanation": "El agente animado 'der Mechaniker' requiere 'von + Dativo'."
@@ -6315,7 +6355,8 @@
       "source": "Er kommt nicht und sie kommt auch nicht.",
       "instruction": "Usa 'weder...noch' para unir las frases.",
       "solutions": [
-        "Weder er noch sie kommt."
+        "Weder er noch sie kommt.",
+        "Weder er noch sie kommen."
       ],
       "explanation": "Se utiliza 'weder...noch' para negar dos elementos equivalentes en una sola oración."
     },
@@ -6331,12 +6372,17 @@
       "source": "Du kannst bleiben oder du kannst gehen.",
       "instruction": "Usa 'entweder...oder' para unir las frases.",
       "solutions": [
-        "Entweder du kannst bleiben oder du kannst gehen."
+        "Du kannst entweder bleiben oder gehen.",
+        "Entweder du kannst bleiben oder du kannst gehen.",
+        "Entweder du kannst bleiben, oder du kannst gehen.",
+        "Entweder kannst du bleiben oder gehen.",
+        "Entweder kannst du bleiben oder du kannst gehen.",
+        "Entweder kannst du bleiben, oder du kannst gehen."
       ],
       "explanation": "Con 'entweder...oder' se presentan dos opciones excluyentes."
     },
     {
-      "source": "Er ist nicht nur intelligent, er ist auch kreativ.",
+      "source": "Er ist intelligent und außerdem kreativ.",
       "instruction": "Usa 'nicht nur...sondern auch' para unir las frases.",
       "solutions": [
         "Er ist nicht nur intelligent, sondern auch kreativ."
@@ -6355,17 +6401,18 @@
       "source": "Er hat Hunger, aber er isst nicht.",
       "instruction": "Reescribe la frase usando 'zwar...aber'.",
       "solutions": [
-        "Er hat zwar Hunger, aber er isst nicht."
+        "Er hat zwar Hunger, aber er isst nicht.",
+        "Zwar hat er Hunger, aber er isst nicht."
       ],
       "explanation": "Se utiliza 'zwar...aber' para expresar una concesión seguida de una contradicción."
     },
     {
-      "source": "Sie tanzt gut und singt auch gut.",
+      "source": "Sie spricht Englisch und auch Französisch.",
       "instruction": "Reescribe la frase usando 'sowohl...als auch'.",
       "solutions": [
-        "Sie tanzt sowohl gut als auch singt gut."
+        "Sie spricht sowohl Englisch als auch Französisch."
       ],
-      "explanation": "Con 'sowohl...als auch' se enlazan dos habilidades de la misma persona."
+      "explanation": "'sowohl...als auch' enlaza dos elementos del mismo tipo: aquí, dos objetos del mismo verbo."
     },
     {
       "source": "Der Film ist spannend, aber auch traurig.",
@@ -6384,15 +6431,19 @@
       "explanation": "Con 'sowohl...als auch' se enlazan dos actividades realizadas por la misma persona."
     },
     {
-      "source": "Du kannst den Zug nehmen oder du fährst mit dem Bus.",
+      "source": "Du nimmst den Zug oder du fährst mit dem Bus.",
       "instruction": "Usa 'entweder...oder' para unir las frases.",
       "solutions": [
-        "Entweder du nimmst den Zug oder du fährst mit dem Bus."
+        "Entweder du nimmst den Zug oder du fährst mit dem Bus.",
+        "Entweder du nimmst den Zug, oder du fährst mit dem Bus.",
+        "Entweder nimmst du den Zug oder du fährst mit dem Bus.",
+        "Entweder nimmst du den Zug, oder du fährst mit dem Bus.",
+        "Du nimmst entweder den Zug oder fährst mit dem Bus."
       ],
       "explanation": "Con 'entweder...oder' se presentan dos opciones de transporte."
     },
     {
-      "source": "Er ist nicht nur Lehrer, er ist auch Autor.",
+      "source": "Er ist Lehrer und außerdem Autor.",
       "instruction": "Reescribe la frase usando 'nicht nur...sondern auch'.",
       "solutions": [
         "Er ist nicht nur Lehrer, sondern auch Autor."
@@ -6403,17 +6454,18 @@
       "source": "Sie ist müde, aber sie arbeitet weiter.",
       "instruction": "Reescribe la frase usando 'zwar...aber'.",
       "solutions": [
-        "Sie ist zwar müde, aber sie arbeitet weiter."
+        "Sie ist zwar müde, aber sie arbeitet weiter.",
+        "Zwar ist sie müde, aber sie arbeitet weiter."
       ],
       "explanation": "Se utiliza 'zwar...aber' para expresar una concesión seguida de una acción contradictoria."
     },
     {
-      "source": "Er liest Bücher und er schreibt auch Gedichte.",
+      "source": "Er schreibt Romane und auch Gedichte.",
       "instruction": "Reescribe la frase usando 'sowohl...als auch'.",
       "solutions": [
-        "Er liest sowohl Bücher als auch schreibt Gedichte."
+        "Er schreibt sowohl Romane als auch Gedichte."
       ],
-      "explanation": "Con 'sowohl...als auch' se enlazan dos actividades realizadas por la misma persona."
+      "explanation": "'sowohl...als auch' enlaza dos elementos del mismo tipo: aquí, dos objetos del mismo verbo."
     },
     {
       "source": "Der Kuchen ist lecker, aber auch kalorienreich.",
@@ -6432,7 +6484,7 @@
       "explanation": "Con 'sowohl...als auch' se enlazan dos habilidades de la misma persona."
     },
     {
-      "source": "Er ist nicht nur klug, er ist auch lustig.",
+      "source": "Er ist klug und außerdem lustig.",
       "instruction": "Reescribe la frase usando 'nicht nur...sondern auch'.",
       "solutions": [
         "Er ist nicht nur klug, sondern auch lustig."
@@ -6440,10 +6492,14 @@
       "explanation": "Se utiliza 'nicht nur...sondern auch' para añadir una cualidad adicional a la ya mencionada."
     },
     {
-      "source": "Du kannst das Buch lesen oder du kannst den Film schauen.",
+      "source": "Du liest das Buch oder du schaust den Film.",
       "instruction": "Usa 'entweder...oder' para unir las frases.",
       "solutions": [
-        "Entweder du liest das Buch oder du schaust den Film."
+        "Entweder du liest das Buch oder du schaust den Film.",
+        "Entweder du liest das Buch, oder du schaust den Film.",
+        "Entweder liest du das Buch oder du schaust den Film.",
+        "Entweder liest du das Buch, oder du schaust den Film.",
+        "Du liest entweder das Buch oder schaust den Film."
       ],
       "explanation": "Con 'entweder...oder' se presentan dos opciones de entretenimiento."
     },
@@ -6474,164 +6530,178 @@
   ],
   "b2-16": [
     {
-      "source": "Ich finde es interessant, Bücher zu lesen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es ist entspannend, Bücher zu lesen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Lesen von Büchern finde ich interessant."
+        "Das Lesen von Büchern ist entspannend.",
+        "Das Bücherlesen ist entspannend."
       ],
-      "explanation": "El infinitivo 'lesen' se nominaliza a 'das Lesen'."
+      "explanation": "El infinitivo 'lesen' se nominaliza como 'das Lesen' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Er genießt es, im Park zu laufen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es macht ihm Spaß, im Park zu laufen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Laufen im Park genießt er."
+        "Das Laufen im Park macht ihm Spaß."
       ],
-      "explanation": "El infinitivo 'laufen' se nominaliza a 'das Laufen'."
+      "explanation": "El infinitivo 'laufen' se nominaliza como 'das Laufen' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Sie liebt es, zu reisen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es ist teuer geworden, mit dem Zug zu reisen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Reisen liebt sie."
+        "Das Reisen mit dem Zug ist teuer geworden."
       ],
-      "explanation": "El infinitivo 'reisen' se nominaliza a 'das Reisen'."
+      "explanation": "El infinitivo 'reisen' se nominaliza como 'das Reisen' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Er hat die Fähigkeit, schnell zu lernen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es fällt ihm leicht, Sprachen zu lernen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das schnelle Lernen ist seine Fähigkeit."
+        "Das Lernen von Sprachen fällt ihm leicht.",
+        "Das Sprachenlernen fällt ihm leicht."
       ],
-      "explanation": "El infinitivo 'lernen' se nominaliza a 'das Lernen'."
+      "explanation": "El infinitivo 'lernen' se nominaliza como 'das Lernen' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Ich mag es, neue Rezepte zu kochen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es macht mir Freude, neue Rezepte auszuprobieren.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Kochen neuer Rezepte mag ich."
+        "Das Ausprobieren neuer Rezepte macht mir Freude.",
+        "Das Ausprobieren von neuen Rezepten macht mir Freude."
       ],
-      "explanation": "El infinitivo 'kochen' se nominaliza a 'das Kochen'."
+      "explanation": "El infinitivo 'ausprobieren' se nominaliza como 'das Ausprobieren' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Er freut sich darauf, in den Urlaub zu fahren.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Während ich Auto fahre, höre ich Musik.",
+      "instruction": "Reescribe la frase con «beim» + infinitivo nominalizado.",
       "solutions": [
-        "Das Fahren in den Urlaub freut ihn."
+        "Beim Autofahren höre ich Musik.",
+        "Ich höre beim Autofahren Musik."
       ],
-      "explanation": "El infinitivo 'fahren' se nominaliza a 'das Fahren'."
+      "explanation": "'beim Autofahren' (bei + dem) indica que las dos acciones ocurren a la vez."
     },
     {
-      "source": "Er hat die Angewohnheit, spät ins Bett zu gehen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Während sie kocht, hört sie Radio.",
+      "instruction": "Reescribe la frase con «beim» + infinitivo nominalizado.",
       "solutions": [
-        "Das späte Ins-Bett-Gehen ist seine Angewohnheit."
+        "Beim Kochen hört sie Radio.",
+        "Sie hört beim Kochen Radio."
       ],
-      "explanation": "El infinitivo 'gehen' se nominaliza a 'das Ins-Bett-Gehen'."
+      "explanation": "'beim Kochen' (bei + dem) indica que las dos acciones ocurren a la vez."
     },
     {
-      "source": "Wir planen, ein neues Haus zu bauen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es dauert oft Jahre, ein Haus zu bauen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Bauen eines neuen Hauses planen wir."
+        "Das Bauen eines Hauses dauert oft Jahre.",
+        "Das Bauen von einem Haus dauert oft Jahre."
       ],
-      "explanation": "El infinitivo 'bauen' se nominaliza a 'das Bauen'."
+      "explanation": "El infinitivo 'bauen' se nominaliza como 'das Bauen' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Sie genießt es, im Meer zu schwimmen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es ist hier verboten, im See zu schwimmen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Schwimmen im Meer genießt sie."
+        "Das Schwimmen im See ist hier verboten."
       ],
-      "explanation": "El infinitivo 'schwimmen' se nominaliza a 'das Schwimmen'."
+      "explanation": "El infinitivo 'schwimmen' se nominaliza como 'das Schwimmen' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Ich finde es spannend, neue Kulturen zu entdecken.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es ist spannend, neue Kulturen kennenzulernen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Entdecken neuer Kulturen finde ich spannend."
+        "Das Kennenlernen neuer Kulturen ist spannend.",
+        "Das Kennenlernen von neuen Kulturen ist spannend."
       ],
-      "explanation": "El infinitivo 'entdecken' se nominaliza a 'das Entdecken'."
+      "explanation": "El infinitivo 'kennenlernen' se nominaliza como 'das Kennenlernen' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Er hat die Möglichkeit, eine neue Sprache zu lernen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Um zu lesen, braucht er eine Brille.",
+      "instruction": "Reescribe la frase con «zum» + infinitivo nominalizado.",
       "solutions": [
-        "Das Lernen einer neuen Sprache ist seine Möglichkeit."
+        "Zum Lesen braucht er eine Brille.",
+        "Er braucht zum Lesen eine Brille.",
+        "Er braucht eine Brille zum Lesen."
       ],
-      "explanation": "El infinitivo 'lernen' se nominaliza a 'das Lernen'."
+      "explanation": "'zum Lesen' (zu + dem) expresa la finalidad."
     },
     {
-      "source": "Sie genießt es, im Frühling zu wandern.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Als er aufräumte, fand er ein altes Foto.",
+      "instruction": "Reescribe la frase con «beim» + infinitivo nominalizado.",
       "solutions": [
-        "Das Wandern im Frühling genießt sie."
+        "Beim Aufräumen fand er ein altes Foto.",
+        "Er fand beim Aufräumen ein altes Foto."
       ],
-      "explanation": "El infinitivo 'wandern' se nominaliza a 'das Wandern'."
+      "explanation": "'beim Aufräumen' (bei + dem) indica que las dos acciones ocurren a la vez."
     },
     {
-      "source": "Er liebt es, am Wochenende zu malen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es beruhigt mich, am Abend zu malen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Malen am Wochenende liebt er."
+        "Das Malen am Abend beruhigt mich."
       ],
-      "explanation": "El infinitivo 'malen' se nominaliza a 'das Malen'."
+      "explanation": "El infinitivo 'malen' se nominaliza como 'das Malen' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Wir planen, ein neues Projekt zu starten.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es ist schwierig, ein Unternehmen zu gründen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Starten eines neuen Projekts planen wir."
+        "Das Gründen eines Unternehmens ist schwierig.",
+        "Das Gründen von einem Unternehmen ist schwierig."
       ],
-      "explanation": "El infinitivo 'starten' se nominaliza a 'das Starten'."
+      "explanation": "El infinitivo 'gründen' se nominaliza como 'das Gründen' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Sie liebt es, im Wald zu joggen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es hält sie fit, im Wald zu joggen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Joggen im Wald liebt sie."
+        "Das Joggen im Wald hält sie fit."
       ],
-      "explanation": "El infinitivo 'joggen' se nominaliza a 'das Joggen'."
+      "explanation": "El infinitivo 'joggen' se nominaliza como 'das Joggen' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Er hat die Angewohnheit, früh aufzustehen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es fällt ihm schwer, früh aufzustehen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das frühe Aufstehen ist seine Angewohnheit."
+        "Das frühe Aufstehen fällt ihm schwer."
       ],
-      "explanation": "El infinitivo 'aufstehen' se nominaliza a 'das Aufstehen'."
+      "explanation": "'aufstehen' pasa a 'das Aufstehen', y el adverbio 'früh' se convierte en adjetivo declinado: 'das frühe Aufstehen'."
     },
     {
-      "source": "Ich finde es wichtig, gesund zu essen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Während wir essen, sehen wir nicht fern.",
+      "instruction": "Reescribe la frase con «beim» + infinitivo nominalizado.",
       "solutions": [
-        "Das gesunde Essen finde ich wichtig."
+        "Beim Essen sehen wir nicht fern.",
+        "Wir sehen beim Essen nicht fern."
       ],
-      "explanation": "El infinitivo 'essen' se nominaliza a 'das Essen'."
+      "explanation": "'beim Essen' (bei + dem) indica que las dos acciones ocurren a la vez."
     },
     {
-      "source": "Er hat die Möglichkeit, ins Ausland zu reisen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Um zu arbeiten, brauche ich Ruhe.",
+      "instruction": "Reescribe la frase con «zum» + infinitivo nominalizado.",
       "solutions": [
-        "Das Reisen ins Ausland ist seine Möglichkeit."
+        "Zum Arbeiten brauche ich Ruhe.",
+        "Ich brauche zum Arbeiten Ruhe.",
+        "Ich brauche Ruhe zum Arbeiten."
       ],
-      "explanation": "El infinitivo 'reisen' se nominaliza a 'das Reisen'."
+      "explanation": "'zum Arbeiten' (zu + dem) expresa la finalidad."
     },
     {
-      "source": "Sie genießt es, im Sommer zu grillen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es ist in diesem Park erlaubt, zu grillen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Grillen im Sommer genießt sie."
+        "Das Grillen ist in diesem Park erlaubt."
       ],
-      "explanation": "El infinitivo 'grillen' se nominaliza a 'das Grillen'."
+      "explanation": "El infinitivo 'grillen' se nominaliza como 'das Grillen' y pasa a ser el sujeto de la frase."
     },
     {
-      "source": "Ich finde es entspannend, Yoga zu machen.",
-      "instruction": "Transforma la frase usando una nominalización del infinitivo.",
+      "source": "Es ist ungesund, lange zu sitzen.",
+      "instruction": "Convierte el infinitivo en sustantivo y empieza la frase con él (Das …).",
       "solutions": [
-        "Das Yoga-Machen finde ich entspannend."
+        "Das lange Sitzen ist ungesund."
       ],
-      "explanation": "El infinitivo 'machen' se nominaliza a 'das Yoga-Machen'."
+      "explanation": "'sitzen' pasa a 'das Sitzen', y el adverbio 'lange' se convierte en adjetivo declinado: 'das lange Sitzen'."
     }
   ],
   "b2-17": [
@@ -6697,7 +6767,8 @@
       "source": "Du kennst die Antwort.",
       "instruction": "Añade la partícula modal 'ja' para indicar que es información conocida.",
       "solutions": [
-        "Du kennst ja die Antwort."
+        "Du kennst ja die Antwort.",
+        "Du kennst die Antwort ja."
       ],
       "explanation": "'Ja' se usa para enfatizar que la información es conocida por todos los involucrados."
     },
@@ -6746,7 +6817,8 @@
       "source": "So ist das Leben.",
       "instruction": "Añade la partícula modal 'eben' para expresar resignación.",
       "solutions": [
-        "So ist eben das Leben."
+        "So ist eben das Leben.",
+        "So ist das Leben eben."
       ],
       "explanation": "'Eben' se utiliza para aceptar la realidad tal como es, sin poder cambiarla."
     },
@@ -6762,7 +6834,7 @@
       "source": "Du solltest uns besuchen.",
       "instruction": "Añade la partícula modal 'doch' para hacer la sugerencia más amigable.",
       "solutions": [
-        "Du solltest doch uns besuchen."
+        "Du solltest uns doch besuchen."
       ],
       "explanation": "'Doch' aquí refuerza la sugerencia, haciéndola más cálida y persuasiva."
     },
@@ -6779,7 +6851,8 @@
       "source": "Du kennst den Weg.",
       "instruction": "Añade la partícula modal 'ja' para indicar que es información conocida.",
       "solutions": [
-        "Du kennst ja den Weg."
+        "Du kennst ja den Weg.",
+        "Du kennst den Weg ja."
       ],
       "explanation": "'Ja' se usa para enfatizar que la información es conocida por todos los involucrados."
     },
@@ -6866,10 +6939,10 @@
       "explanation": "El sujeto es el mismo en ambas frases, por lo que se utiliza um...zu."
     },
     {
-      "source": "Ich koche gesund, damit wir uns besser fühlen.",
+      "source": "Ich koche gesund, damit ich mich besser fühle.",
       "instruction": "Reescribe la frase usando um...zu.",
       "solutions": [
-        "Ich koche gesund, um uns besser zu fühlen."
+        "Ich koche gesund, um mich besser zu fühlen."
       ],
       "explanation": "El sujeto es el mismo en ambas frases, por lo que se utiliza um...zu."
     },
@@ -6967,7 +7040,8 @@
       "source": "Es ist kalt draußen. Wir gehen trotzdem joggen.",
       "instruction": "Une las dos frases con obwohl.",
       "solutions": [
-        "Obwohl es draußen kalt ist, gehen wir joggen."
+        "Obwohl es draußen kalt ist, gehen wir joggen.",
+        "Wir gehen joggen, obwohl es draußen kalt ist."
       ],
       "explanation": "Se usa 'obwohl' para unir las frases, colocando el verbo al final de la subordinada."
     },
@@ -6975,7 +7049,8 @@
       "source": "Er hat viel zu tun, aber er hilft mir.",
       "instruction": "Reescribe la frase usando zwar...aber.",
       "solutions": [
-        "Er hat zwar viel zu tun, aber er hilft mir."
+        "Er hat zwar viel zu tun, aber er hilft mir.",
+        "Zwar hat er viel zu tun, aber er hilft mir."
       ],
       "explanation": "Se usa 'zwar...aber' para expresar concesión, manteniendo la coordinación."
     },
@@ -6991,7 +7066,8 @@
       "source": "Er ist krank. Er arbeitet trotzdem.",
       "instruction": "Une las frases con obwohl.",
       "solutions": [
-        "Obwohl er krank ist, arbeitet er."
+        "Obwohl er krank ist, arbeitet er.",
+        "Er arbeitet, obwohl er krank ist."
       ],
       "explanation": "Se utiliza 'obwohl' para formar una oración subordinada con el verbo al final."
     },
@@ -6999,7 +7075,8 @@
       "source": "Sie ist müde, aber sie geht zur Party.",
       "instruction": "Reescribe la frase usando zwar...aber.",
       "solutions": [
-        "Sie ist zwar müde, aber sie geht zur Party."
+        "Sie ist zwar müde, aber sie geht zur Party.",
+        "Zwar ist sie müde, aber sie geht zur Party."
       ],
       "explanation": "La estructura 'zwar...aber' se usa para contrastar dos ideas coordinadas."
     },
@@ -7015,7 +7092,8 @@
       "source": "Es regnet stark. Wir machen trotzdem ein Picknick.",
       "instruction": "Une las frases con obwohl.",
       "solutions": [
-        "Obwohl es stark regnet, machen wir ein Picknick."
+        "Obwohl es stark regnet, machen wir ein Picknick.",
+        "Wir machen ein Picknick, obwohl es stark regnet."
       ],
       "explanation": "La conjunción 'obwohl' introduce una subordinada con el verbo al final."
     },
@@ -7023,7 +7101,8 @@
       "source": "Er ist reich, aber er lebt bescheiden.",
       "instruction": "Reescribe la frase usando zwar...aber.",
       "solutions": [
-        "Er ist zwar reich, aber er lebt bescheiden."
+        "Er ist zwar reich, aber er lebt bescheiden.",
+        "Zwar ist er reich, aber er lebt bescheiden."
       ],
       "explanation": "La estructura 'zwar...aber' se utiliza para coordinar dos ideas contrastantes."
     },
@@ -7031,7 +7110,8 @@
       "source": "Das Wetter ist schlecht. Wir gehen dennoch wandern.",
       "instruction": "Une las frases con obwohl.",
       "solutions": [
-        "Obwohl das Wetter schlecht ist, gehen wir wandern."
+        "Obwohl das Wetter schlecht ist, gehen wir wandern.",
+        "Wir gehen wandern, obwohl das Wetter schlecht ist."
       ],
       "explanation": "Se usa 'obwohl' para crear una subordinada con el verbo al final."
     },
@@ -7039,7 +7119,8 @@
       "source": "Er ist verletzt. Er spielt trotzdem Fußball.",
       "instruction": "Une las frases con obwohl.",
       "solutions": [
-        "Obwohl er verletzt ist, spielt er Fußball."
+        "Obwohl er verletzt ist, spielt er Fußball.",
+        "Er spielt Fußball, obwohl er verletzt ist."
       ],
       "explanation": "La conjunción 'obwohl' introduce una subordinada, y el verbo va al final."
     },
@@ -7047,7 +7128,8 @@
       "source": "Sie hat wenig Geld, aber sie kauft ein neues Auto.",
       "instruction": "Reescribe la frase usando zwar...aber.",
       "solutions": [
-        "Sie hat zwar wenig Geld, aber sie kauft ein neues Auto."
+        "Sie hat zwar wenig Geld, aber sie kauft ein neues Auto.",
+        "Zwar hat sie wenig Geld, aber sie kauft ein neues Auto."
       ],
       "explanation": "La estructura 'zwar...aber' permite coordinar dos ideas opuestas."
     },
@@ -7055,7 +7137,8 @@
       "source": "Der Zug hat Verspätung. Ich komme trotzdem pünktlich an.",
       "instruction": "Une las frases con obwohl.",
       "solutions": [
-        "Obwohl der Zug Verspätung hat, komme ich pünktlich an."
+        "Obwohl der Zug Verspätung hat, komme ich pünktlich an.",
+        "Ich komme pünktlich an, obwohl der Zug Verspätung hat."
       ],
       "explanation": "Con 'obwohl', el verbo de la subordinada se coloca al final."
     },
@@ -7063,7 +7146,8 @@
       "source": "Es ist spät. Wir bleiben dennoch wach.",
       "instruction": "Une las frases con obwohl.",
       "solutions": [
-        "Obwohl es spät ist, bleiben wir wach."
+        "Obwohl es spät ist, bleiben wir wach.",
+        "Wir bleiben wach, obwohl es spät ist."
       ],
       "explanation": "La conjunción 'obwohl' introduce una subordinada con el verbo al final."
     },
@@ -7071,7 +7155,8 @@
       "source": "Er ist beschäftigt, aber er nimmt sich Zeit für uns.",
       "instruction": "Reescribe la frase usando zwar...aber.",
       "solutions": [
-        "Er ist zwar beschäftigt, aber er nimmt sich Zeit für uns."
+        "Er ist zwar beschäftigt, aber er nimmt sich Zeit für uns.",
+        "Zwar ist er beschäftigt, aber er nimmt sich Zeit für uns."
       ],
       "explanation": "La estructura 'zwar...aber' se usa para coordinar dos ideas contrastantes."
     },
@@ -7087,7 +7172,8 @@
       "source": "Sie hat keine Lust. Sie geht dennoch ins Kino.",
       "instruction": "Une las frases con obwohl.",
       "solutions": [
-        "Obwohl sie keine Lust hat, geht sie ins Kino."
+        "Obwohl sie keine Lust hat, geht sie ins Kino.",
+        "Sie geht ins Kino, obwohl sie keine Lust hat."
       ],
       "explanation": "La subordinada con 'obwohl' requiere que el verbo esté al final."
     },
@@ -7095,7 +7181,8 @@
       "source": "Er ist hungrig, aber er isst nicht.",
       "instruction": "Reescribe la frase usando zwar...aber.",
       "solutions": [
-        "Er ist zwar hungrig, aber er isst nicht."
+        "Er ist zwar hungrig, aber er isst nicht.",
+        "Zwar ist er hungrig, aber er isst nicht."
       ],
       "explanation": "La estructura 'zwar...aber' permite coordinar dos ideas opuestas."
     },
@@ -7103,7 +7190,8 @@
       "source": "Der Hund bellt laut. Ich schlafe dennoch gut.",
       "instruction": "Une las frases con obwohl.",
       "solutions": [
-        "Obwohl der Hund laut bellt, schlafe ich gut."
+        "Obwohl der Hund laut bellt, schlafe ich gut.",
+        "Ich schlafe gut, obwohl der Hund laut bellt."
       ],
       "explanation": "Con 'obwohl', el verbo de la subordinada se coloca al final."
     },
@@ -7111,7 +7199,8 @@
       "source": "Es ist dunkel. Wir gehen trotzdem spazieren.",
       "instruction": "Une las frases con obwohl.",
       "solutions": [
-        "Obwohl es dunkel ist, gehen wir spazieren."
+        "Obwohl es dunkel ist, gehen wir spazieren.",
+        "Wir gehen spazieren, obwohl es dunkel ist."
       ],
       "explanation": "La conjunción 'obwohl' introduce una subordinada con el verbo al final."
     },
@@ -7119,7 +7208,8 @@
       "source": "Er ist müde, aber er liest weiter.",
       "instruction": "Reescribe la frase usando zwar...aber.",
       "solutions": [
-        "Er ist zwar müde, aber er liest weiter."
+        "Er ist zwar müde, aber er liest weiter.",
+        "Zwar ist er müde, aber er liest weiter."
       ],
       "explanation": "La estructura 'zwar...aber' se usa para coordinar dos ideas contrastantes."
     }

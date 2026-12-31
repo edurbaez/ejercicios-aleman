@@ -2576,650 +2576,693 @@
   ],
   "a2-03": [
     {
-      "source": "Ich gebe das Buch dem Mann.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Ich kaufe Blumen für meine Mutter.",
+      "instruction": "Quita 'für' y expresa la persona con dativo.",
       "solutions": [
-        "Ich gebe dem Mann das Buch."
+        "Ich kaufe meiner Mutter Blumen.",
+        "Meiner Mutter kaufe ich Blumen."
       ],
-      "explanation": "El objeto indirecto 'dem Mann' requiere el artículo dativo 'dem'."
+      "explanation": "La persona que recibe algo va en dativo sin preposición: 'meine Mutter' → 'meiner Mutter', delante del objeto acusativo."
     },
     {
-      "source": "Sie schreibt eine E-Mail zu mir.",
-      "instruction": "Reescribe la frase usando el pronombre dativo correcto.",
+      "source": "Er macht einen Kaffee für seinen Chef.",
+      "instruction": "Quita 'für' y expresa la persona con dativo.",
       "solutions": [
-        "Sie schreibt mir eine E-Mail."
+        "Er macht seinem Chef einen Kaffee.",
+        "Seinem Chef macht er einen Kaffee."
       ],
-      "explanation": "El pronombre 'mir' es la forma dativa de 'ich'."
+      "explanation": "Masculino en dativo: 'sein Chef' → 'seinem Chef'. La cosa ('einen Kaffee') sigue en acusativo."
     },
     {
-      "source": "Er hilft die Frau.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Wir kochen eine Suppe für die Kinder.",
+      "instruction": "Quita 'für' y expresa las personas con dativo.",
       "solutions": [
-        "Er hilft der Frau."
+        "Wir kochen den Kindern eine Suppe.",
+        "Den Kindern kochen wir eine Suppe."
       ],
-      "explanation": "El verbo 'helfen' requiere el uso del dativo, por lo que se usa 'der' para 'die Frau'."
+      "explanation": "En dativo plural el artículo es 'den' y el sustantivo añade -n: 'den Kindern'."
     },
     {
-      "source": "Das Kind gibt die Blumen zu den Lehrer.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Ich mag den Film.",
+      "instruction": "Expresa lo mismo con el verbo 'gefallen'.",
       "solutions": [
-        "Das Kind gibt den Lehrern die Blumen."
+        "Der Film gefällt mir.",
+        "Mir gefällt der Film."
       ],
-      "explanation": "Para el plural, se utiliza 'den' y se añade '-n' al sustantivo: 'den Lehrern'."
+      "explanation": "Con 'gefallen', lo que gusta es el sujeto (nominativo: 'der Film') y la persona va en dativo ('mir')."
     },
     {
-      "source": "Wir danken die Eltern.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Magst du die Schuhe?",
+      "instruction": "Haz la misma pregunta con el verbo 'gefallen'.",
       "solutions": [
-        "Wir danken den Eltern."
+        "Gefallen dir die Schuhe?"
       ],
-      "explanation": "El verbo 'danken' requiere el uso del dativo, por lo que se usa 'den' para el plural 'die Eltern'."
+      "explanation": "El sujeto es 'die Schuhe', por eso el verbo va en plural ('gefallen'); la persona va en dativo: 'du' → 'dir'."
     },
     {
-      "source": "Ich zeige das Bild zu dem Kind.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Das ist das Fahrrad von meinem Bruder.",
+      "instruction": "Expresa lo mismo con el verbo 'gehören'. Empieza con 'Das Fahrrad'.",
       "solutions": [
-        "Ich zeige dem Kind das Bild."
+        "Das Fahrrad gehört meinem Bruder."
       ],
-      "explanation": "El dativo para 'das Kind' es 'dem Kind'."
+      "explanation": "'gehören' (pertenecer) rige dativo: el dueño es 'meinem Bruder'."
     },
     {
-      "source": "Er gratuliert die Schwester.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Das ist mein Schlüssel.",
+      "instruction": "Expresa lo mismo con el verbo 'gehören'. Empieza con 'Der Schlüssel'.",
       "solutions": [
-        "Er gratuliert der Schwester."
+        "Der Schlüssel gehört mir."
       ],
-      "explanation": "El verbo 'gratulieren' requiere el uso del dativo, por lo que se usa 'der' para 'die Schwester'."
+      "explanation": "Con 'gehören' el dueño va en dativo: 'ich' → 'mir'."
     },
     {
-      "source": "Der Lehrer erklärt die Aufgabe zu den Schüler.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Ist das euer Auto?",
+      "instruction": "Haz la misma pregunta con el verbo 'gehören' y el sujeto 'das Auto'.",
       "solutions": [
-        "Der Lehrer erklärt den Schülern die Aufgabe."
+        "Gehört das Auto euch?",
+        "Gehört euch das Auto?"
       ],
-      "explanation": "Para el plural, se utiliza 'den' y se añade '-n' al sustantivo: 'den Schülern'."
+      "explanation": "Con 'gehören' el dueño va en dativo: 'ihr' → 'euch'."
     },
     {
-      "source": "Ich gebe das Geschenk für die Freundin.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Ich schreibe der Lehrerin eine E-Mail.",
+      "instruction": "Sustituye 'der Lehrerin' por un pronombre.",
       "solutions": [
-        "Ich gebe der Freundin das Geschenk."
+        "Ich schreibe ihr eine E-Mail."
       ],
-      "explanation": "El dativo para 'die Freundin' es 'der Freundin'."
+      "explanation": "Pronombre dativo femenino singular: 'ihr'."
     },
     {
-      "source": "Der Hund folgt die Frau.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Der Kellner bringt den Gästen die Speisekarte.",
+      "instruction": "Sustituye 'den Gästen' por un pronombre.",
       "solutions": [
-        "Der Hund folgt der Frau."
+        "Der Kellner bringt ihnen die Speisekarte."
       ],
-      "explanation": "El verbo 'folgen' requiere el uso del dativo, por lo que se usa 'der' para 'die Frau'."
+      "explanation": "Pronombre dativo de la 3.ª persona del plural: 'ihnen' (en minúscula; 'Ihnen' es 'a usted/ustedes')."
     },
     {
-      "source": "Ich kaufe ein Geschenk für den Mann.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Wir zeigen dem Mann den Weg.",
+      "instruction": "Sustituye 'dem Mann' por un pronombre.",
       "solutions": [
-        "Ich kaufe dem Mann ein Geschenk."
+        "Wir zeigen ihm den Weg."
       ],
-      "explanation": "El dativo para 'der Mann' es 'dem Mann'."
+      "explanation": "Pronombre dativo masculino: 'ihm'. ('ihn' sería acusativo.)"
     },
     {
-      "source": "Die Katze bringt die Maus zu das Kind.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Ich schenke meiner Freundin einen Ring.",
+      "instruction": "Cambia 'Freundin' por 'Freund' y adapta el posesivo.",
       "solutions": [
-        "Die Katze bringt dem Kind die Maus."
+        "Ich schenke meinem Freund einen Ring."
       ],
-      "explanation": "El dativo para 'das Kind' es 'dem Kind'."
+      "explanation": "En dativo el femenino termina en -er ('meiner') y el masculino en -em ('meinem')."
     },
     {
-      "source": "Wir senden einen Brief zu die Eltern.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Die Ärztin hilft dem Kind.",
+      "instruction": "Pon 'dem Kind' en plural.",
       "solutions": [
-        "Wir senden den Eltern einen Brief."
+        "Die Ärztin hilft den Kindern."
       ],
-      "explanation": "Para el plural, se utiliza 'den' y se añade '-n' al sustantivo: 'den Eltern'."
+      "explanation": "'helfen' rige dativo. En plural: 'den' + sustantivo con -n → 'den Kindern'."
     },
     {
-      "source": "Er schenkt die Blumen zu seine Mutter.",
-      "instruction": "Reescribe la frase usando el pronombre dativo correcto.",
+      "source": "Ich danke meiner Kollegin.",
+      "instruction": "Pon 'meiner Kollegin' en plural.",
       "solutions": [
-        "Er schenkt seiner Mutter die Blumen."
+        "Ich danke meinen Kolleginnen."
       ],
-      "explanation": "El pronombre posesivo en dativo para 'seine Mutter' es 'seiner Mutter'."
+      "explanation": "'danken' rige dativo. En plural el posesivo termina en -en: 'meinen Kolleginnen'."
     },
     {
-      "source": "Der Junge gibt das Spielzeug zu der Hund.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Meine Schwester unterstützt mich bei den Hausaufgaben.",
+      "instruction": "Sustituye 'unterstützen' por 'helfen'.",
       "solutions": [
-        "Der Junge gibt dem Hund das Spielzeug."
+        "Meine Schwester hilft mir bei den Hausaufgaben."
       ],
-      "explanation": "El dativo para 'der Hund' es 'dem Hund'."
+      "explanation": "'unterstützen' lleva acusativo ('mich'), pero 'helfen' rige dativo ('mir')."
     },
     {
-      "source": "Ich erzähle die Geschichte zu mein Bruder.",
-      "instruction": "Reescribe la frase usando el pronombre dativo correcto.",
+      "source": "Wir finden die Wohnung schön.",
+      "instruction": "Expresa la misma opinión con el verbo 'gefallen' (sin 'schön').",
       "solutions": [
-        "Ich erzähle meinem Bruder die Geschichte."
+        "Die Wohnung gefällt uns.",
+        "Uns gefällt die Wohnung."
       ],
-      "explanation": "El pronombre posesivo en dativo para 'mein Bruder' es 'meinem Bruder'."
+      "explanation": "El sujeto es 'die Wohnung'; la persona a la que le gusta va en dativo: 'wir' → 'uns'."
     },
     {
-      "source": "Er zeigt das Bild zu die Großeltern.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Die Jacke ist zu klein für mich.",
+      "instruction": "Expresa la misma idea con el verbo 'passen' en negativo. Empieza con 'Die Jacke'.",
       "solutions": [
-        "Er zeigt den Großeltern das Bild."
+        "Die Jacke passt mir nicht."
       ],
-      "explanation": "Para el plural, se utiliza 'den' y se añade '-n' al sustantivo: 'den Großeltern'."
+      "explanation": "'passen' (quedar bien de talla) rige dativo: 'mir'. 'nicht' va al final."
     },
     {
-      "source": "Sie gibt das Buch zu ihr Vater.",
-      "instruction": "Reescribe la frase usando el pronombre dativo correcto.",
+      "source": "Er gibt mir das Geld zurück.",
+      "instruction": "Cambia la persona que recibe el dinero: 'wir' en lugar de 'ich'.",
       "solutions": [
-        "Sie gibt ihrem Vater das Buch."
+        "Er gibt uns das Geld zurück."
       ],
-      "explanation": "El pronombre posesivo en dativo para 'ihr Vater' es 'ihrem Vater'."
+      "explanation": "'wir' en dativo es 'uns'."
     },
     {
-      "source": "Ich sende die Einladung zu meine Freunde.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Wie geht es dir heute?",
+      "instruction": "Haz la misma pregunta de manera formal, con 'Sie'.",
       "solutions": [
-        "Ich sende meinen Freunden die Einladung."
+        "Wie geht es Ihnen heute?"
       ],
-      "explanation": "Para el plural, se utiliza 'meinen' y se añade '-n' al sustantivo: 'meinen Freunden'."
+      "explanation": "En 'Wie geht es…?' la persona va en dativo: 'Sie' → 'Ihnen', con mayúscula."
     },
     {
-      "source": "Er erklärt die Regeln zu der Schüler.",
-      "instruction": "Reescribe la frase usando el artículo dativo correcto.",
+      "source": "Der Sohn antwortet seinem Vater.",
+      "instruction": "Cambia 'Vater' por 'Mutter' y adapta el posesivo.",
       "solutions": [
-        "Er erklärt dem Schüler die Regeln."
+        "Der Sohn antwortet seiner Mutter."
       ],
-      "explanation": "El dativo para 'der Schüler' es 'dem Schüler'."
+      "explanation": "'antworten' rige dativo de persona. Femenino en dativo: 'seiner Mutter'."
     }
   ],
   "a2-04": [
     {
-      "source": "Ich gehe ohne mein Handy aus dem Haus.",
-      "instruction": "Reescribe la frase usando 'ohne'.",
+      "source": "Er kommt mit seinem Bruder zur Party.",
+      "instruction": "Di lo contrario: usa 'ohne' en lugar de 'mit'.",
       "solutions": [
-        "Ich gehe ohne mein Handy aus dem Haus."
+        "Er kommt ohne seinen Bruder zur Party."
       ],
-      "explanation": "La preposición 'ohne' siempre lleva acusativo, por eso usamos 'mein Handy'."
+      "explanation": "'mit' rige dativo ('seinem'), pero 'ohne' rige acusativo: 'seinen Bruder'."
     },
     {
-      "source": "Wir fahren durch einen Tunnel.",
-      "instruction": "Reescribe la frase usando 'durch'.",
+      "source": "Sie fährt mit ihrem Hund in den Urlaub.",
+      "instruction": "Di lo contrario: usa 'ohne' en lugar de 'mit'.",
       "solutions": [
-        "Wir fahren durch einen Tunnel."
+        "Sie fährt ohne ihren Hund in den Urlaub."
       ],
-      "explanation": "La preposición 'durch' siempre lleva acusativo, por eso usamos 'einen Tunnel'."
+      "explanation": "'ohne' + acusativo: el masculino es 'ihren Hund'."
     },
     {
-      "source": "Er kauft ein Geschenk für seine Mutter.",
-      "instruction": "Reescribe la frase usando 'für'.",
+      "source": "Ich trinke den Kaffee mit Zucker.",
+      "instruction": "Di lo contrario: usa 'ohne' en lugar de 'mit'.",
       "solutions": [
-        "Er kauft ein Geschenk für seine Mutter."
+        "Ich trinke den Kaffee ohne Zucker."
       ],
-      "explanation": "La preposición 'für' siempre lleva acusativo, por eso usamos 'seine Mutter'."
+      "explanation": "'ohne' suele ir sin artículo cuando se habla de una cantidad indeterminada: 'ohne Zucker'."
     },
     {
-      "source": "Sie kämpft gegen den Wind.",
-      "instruction": "Reescribe la frase usando 'gegen'.",
+      "source": "Wir machen die Reise mit unseren Kindern.",
+      "instruction": "Di lo contrario: usa 'ohne' en lugar de 'mit'.",
       "solutions": [
-        "Sie kämpft gegen den Wind."
+        "Wir machen die Reise ohne unsere Kinder."
       ],
-      "explanation": "La preposición 'gegen' siempre lleva acusativo, por eso usamos 'den Wind'."
+      "explanation": "'ohne' + acusativo plural: 'unsere Kinder' (sin la -n del dativo)."
     },
     {
-      "source": "Wir laufen um den Park.",
-      "instruction": "Reescribe la frase usando 'um'.",
+      "source": "Ich gehe ins Kino. Du kommst nicht mit.",
+      "instruction": "Une las dos ideas en una sola frase con 'ohne' + pronombre. Empieza con 'Ich gehe'.",
       "solutions": [
-        "Wir laufen um den Park."
+        "Ich gehe ohne dich ins Kino.",
+        "Ich gehe ins Kino ohne dich."
       ],
-      "explanation": "La preposición 'um' siempre lleva acusativo, por eso usamos 'den Park'."
+      "explanation": "'ohne' rige acusativo: 'du' → 'dich'."
     },
     {
-      "source": "Das Geschenk ist für den Lehrer.",
-      "instruction": "Reescribe la frase usando 'für'.",
+      "source": "Er hat keinen Führerschein, aber er fährt Auto.",
+      "instruction": "Exprésalo en una sola oración con 'ohne'. Empieza con 'Er fährt'.",
       "solutions": [
-        "Das Geschenk ist für den Lehrer."
+        "Er fährt ohne Führerschein Auto.",
+        "Er fährt Auto ohne Führerschein.",
+        "Er fährt ohne einen Führerschein Auto."
       ],
-      "explanation": "La preposición 'für' siempre lleva acusativo, por eso usamos 'den Lehrer'."
+      "explanation": "'ohne' + acusativo sustituye a 'hat keinen…'. Aquí lo normal es no usar artículo."
     },
     {
-      "source": "Er geht ohne seinen Hund spazieren.",
-      "instruction": "Reescribe la frase usando 'ohne'.",
+      "source": "Meine Schwester bekommt den Brief.",
+      "instruction": "Di para quién es, con 'für'. Empieza con 'Der Brief ist'.",
       "solutions": [
-        "Er geht ohne seinen Hund spazieren."
+        "Der Brief ist für meine Schwester."
       ],
-      "explanation": "La preposición 'ohne' siempre lleva acusativo, por eso usamos 'seinen Hund'."
+      "explanation": "'für' + acusativo: el femenino no cambia, 'meine Schwester'."
     },
     {
-      "source": "Wir fahren um die Stadt herum.",
-      "instruction": "Reescribe la frase usando 'um'.",
+      "source": "Mein Sohn bekommt das Fahrrad.",
+      "instruction": "Di para quién es, con 'für'. Empieza con 'Das Fahrrad ist'.",
       "solutions": [
-        "Wir fahren um die Stadt herum."
+        "Das Fahrrad ist für meinen Sohn."
       ],
-      "explanation": "La preposición 'um' siempre lleva acusativo, por eso usamos 'die Stadt'."
+      "explanation": "'für' + acusativo: el masculino cambia, 'mein Sohn' → 'meinen Sohn'."
     },
     {
-      "source": "Ich habe ein Geschenk für meinen Freund.",
-      "instruction": "Reescribe la frase usando 'für'.",
+      "source": "Ich kaufe meinem Vater ein Buch.",
+      "instruction": "Sustituye el dativo por 'für'. Empieza con 'Ich'.",
       "solutions": [
-        "Ich habe ein Geschenk für meinen Freund."
+        "Ich kaufe ein Buch für meinen Vater.",
+        "Ich kaufe für meinen Vater ein Buch."
       ],
-      "explanation": "La preposición 'für' siempre lleva acusativo, por eso usamos 'meinen Freund'."
+      "explanation": "Sin preposición la persona va en dativo ('meinem Vater'); con 'für' va en acusativo ('meinen Vater')."
     },
     {
-      "source": "Sie fährt gegen einen Baum.",
-      "instruction": "Reescribe la frase usando 'gegen'.",
+      "source": "Sie macht den Kindern einen Kuchen.",
+      "instruction": "Sustituye el dativo por 'für'. Empieza con 'Sie'.",
       "solutions": [
-        "Sie fährt gegen einen Baum."
+        "Sie macht einen Kuchen für die Kinder.",
+        "Sie macht für die Kinder einen Kuchen."
       ],
-      "explanation": "La preposición 'gegen' siempre lleva acusativo, por eso usamos 'einen Baum'."
+      "explanation": "'für' + acusativo plural: 'die Kinder' (en dativo era 'den Kindern')."
     },
     {
-      "source": "Wir gehen durch die Tür.",
-      "instruction": "Reescribe la frase usando 'durch'.",
+      "source": "Ich finde deine Idee gut.",
+      "instruction": "Di que estás a favor: usa 'sein' + 'für'.",
       "solutions": [
-        "Wir gehen durch die Tür."
+        "Ich bin für deine Idee."
       ],
-      "explanation": "La preposición 'durch' siempre lleva acusativo, por eso usamos 'die Tür'."
+      "explanation": "'für etwas sein' significa 'estar a favor de algo' y lleva acusativo."
     },
     {
-      "source": "Er läuft um das Haus.",
-      "instruction": "Reescribe la frase usando 'um'.",
+      "source": "Wir finden den Plan nicht gut.",
+      "instruction": "Expresa que están en contra: usa 'sein' + 'gegen'.",
       "solutions": [
-        "Er läuft um das Haus."
+        "Wir sind gegen den Plan."
       ],
-      "explanation": "La preposición 'um' siempre lleva acusativo, por eso usamos 'das Haus'."
+      "explanation": "'gegen etwas sein' significa 'estar en contra de algo' y lleva acusativo: 'den Plan'. Ya no hace falta 'nicht'."
     },
     {
-      "source": "Ich arbeite ohne eine Pause.",
-      "instruction": "Reescribe la frase usando 'ohne'.",
+      "source": "Ich habe Kopfschmerzen. Der Arzt gibt mir Tabletten.",
+      "instruction": "Une las dos ideas en una sola frase con 'gegen'. Empieza con 'Der Arzt'.",
       "solutions": [
-        "Ich arbeite ohne eine Pause."
+        "Der Arzt gibt mir Tabletten gegen Kopfschmerzen.",
+        "Der Arzt gibt mir Tabletten gegen die Kopfschmerzen.",
+        "Der Arzt gibt mir Tabletten gegen meine Kopfschmerzen."
       ],
-      "explanation": "La preposición 'ohne' siempre lleva acusativo, por eso usamos 'eine Pause'."
+      "explanation": "Un medicamento es 'gegen' (contra) una molestia, con acusativo."
     },
     {
-      "source": "Wir kämpfen gegen die Zeit.",
-      "instruction": "Reescribe la frase usando 'gegen'.",
+      "source": "Der Zug kommt ungefähr um neun Uhr an.",
+      "instruction": "Expresa la hora aproximada con 'gegen' en lugar de 'ungefähr um'.",
       "solutions": [
-        "Wir kämpfen gegen die Zeit."
+        "Der Zug kommt gegen neun Uhr an.",
+        "Der Zug kommt gegen neun an.",
+        "Der Zug kommt gegen 9 Uhr an."
       ],
-      "explanation": "La preposición 'gegen' siempre lleva acusativo, por eso usamos 'die Zeit'."
+      "explanation": "'um' da la hora exacta; 'gegen' la hora aproximada."
     },
     {
-      "source": "Er fährt durch die Stadt.",
-      "instruction": "Reescribe la frase usando 'durch'.",
+      "source": "Jetzt ist es sieben Uhr. Der Film beginnt in einer Stunde.",
+      "instruction": "Di la hora exacta a la que empieza la película, con 'um'. Empieza con 'Der Film'.",
       "solutions": [
-        "Er fährt durch die Stadt."
+        "Der Film beginnt um acht Uhr.",
+        "Der Film beginnt um acht.",
+        "Der Film beginnt um 8 Uhr.",
+        "Der Film beginnt um 20 Uhr.",
+        "Der Film beginnt um zwanzig Uhr."
       ],
-      "explanation": "La preposición 'durch' siempre lleva acusativo, por eso usamos 'die Stadt'."
+      "explanation": "La hora exacta se dice con 'um': 'um acht Uhr'."
     },
     {
-      "source": "Sie geht ohne ihren Bruder.",
-      "instruction": "Reescribe la frase usando 'ohne'.",
+      "source": "Auf allen Seiten vom Haus stehen Bäume.",
+      "instruction": "Expresa lo mismo con la preposición 'um'. Empieza con 'Um'.",
       "solutions": [
-        "Sie geht ohne ihren Bruder."
+        "Um das Haus stehen Bäume.",
+        "Um das Haus herum stehen Bäume.",
+        "Ums Haus stehen Bäume.",
+        "Ums Haus herum stehen Bäume."
       ],
-      "explanation": "La preposición 'ohne' siempre lleva acusativo, por eso usamos 'ihren Bruder'."
+      "explanation": "'um' + acusativo significa 'alrededor de'. 'herum' es opcional."
     },
     {
-      "source": "Wir laufen um das Gebäude.",
-      "instruction": "Reescribe la frase usando 'um'.",
+      "source": "Wir sitzen um das Feuer.",
+      "instruction": "Cambia 'Feuer' por 'Tisch' y adapta el artículo.",
       "solutions": [
-        "Wir laufen um das Gebäude."
+        "Wir sitzen um den Tisch.",
+        "Wir sitzen um den Tisch herum."
       ],
-      "explanation": "La preposición 'um' siempre lleva acusativo, por eso usamos 'das Gebäude'."
+      "explanation": "'um' + acusativo: 'der Tisch' → 'den Tisch'."
     },
     {
-      "source": "Ich mache das für meine Schwester.",
-      "instruction": "Reescribe la frase usando 'für'.",
+      "source": "Wir fahren in den Tunnel hinein und auf der anderen Seite wieder hinaus.",
+      "instruction": "Resume la frase con la preposición 'durch'.",
       "solutions": [
-        "Ich mache das für meine Schwester."
+        "Wir fahren durch den Tunnel."
       ],
-      "explanation": "La preposición 'für' siempre lleva acusativo, por eso usamos 'meine Schwester'."
+      "explanation": "'durch' + acusativo expresa que se atraviesa un lugar: 'durch den Tunnel'."
     },
     {
-      "source": "Er kämpft gegen die Müdigkeit.",
-      "instruction": "Reescribe la frase usando 'gegen'.",
+      "source": "Ich gehe durch die Stadt nach Hause.",
+      "instruction": "Cambia 'Stadt' por 'Park' y adapta el artículo.",
       "solutions": [
-        "Er kämpft gegen die Müdigkeit."
+        "Ich gehe durch den Park nach Hause."
       ],
-      "explanation": "La preposición 'gegen' siempre lleva acusativo, por eso usamos 'die Müdigkeit'."
+      "explanation": "'durch' + acusativo: 'der Park' → 'den Park'."
     },
     {
-      "source": "Wir fahren durch den Wald.",
-      "instruction": "Reescribe la frase usando 'durch'.",
+      "source": "Ich koche heute für meine Eltern.",
+      "instruction": "Sustituye 'meine Eltern' por un pronombre.",
       "solutions": [
-        "Wir fahren durch den Wald."
+        "Ich koche heute für sie."
       ],
-      "explanation": "La preposición 'durch' siempre lleva acusativo, por eso usamos 'den Wald'."
+      "explanation": "'für' + acusativo: el pronombre de 3.ª persona del plural es 'sie' (no 'ihnen')."
     }
   ],
   "a2-05": [
     {
-      "source": "Ich gehe in das Kino.",
-      "instruction": "Reescribe la frase usando 'mit'.",
+      "source": "Meine Eltern haben ein Haus. Ich wohne auch dort.",
+      "instruction": "Di en casa de quién vives, con 'bei'. Empieza con 'Ich wohne'.",
+      "solutions": [
+        "Ich wohne bei meinen Eltern.",
+        "Ich wohne auch bei meinen Eltern."
+      ],
+      "explanation": "'bei' + persona significa 'en casa de'. Dativo plural: 'meinen Eltern'."
+    },
+    {
+      "source": "Ich bin gerade beim Arzt.",
+      "instruction": "Cambia 'Arzt' por 'Ärztin' y adapta el artículo.",
+      "solutions": [
+        "Ich bin gerade bei der Ärztin."
+      ],
+      "explanation": "'beim' = 'bei dem' (masculino). En femenino, el dativo es 'bei der' y no se contrae."
+    },
+    {
+      "source": "Wir fahren zur Arbeit. Wir nehmen das Auto.",
+      "instruction": "Une las dos ideas en una sola frase con 'mit'. Empieza con 'Wir fahren'.",
+      "solutions": [
+        "Wir fahren mit dem Auto zur Arbeit."
+      ],
+      "explanation": "El medio de transporte se expresa con 'mit' + dativo: 'das Auto' → 'mit dem Auto'."
+    },
+    {
+      "source": "Ich nehme jeden Morgen den Bus.",
+      "instruction": "Expresa lo mismo con 'fahren' y 'mit'.",
+      "solutions": [
+        "Ich fahre jeden Morgen mit dem Bus.",
+        "Jeden Morgen fahre ich mit dem Bus."
+      ],
+      "explanation": "'nehmen' lleva acusativo ('den Bus'); 'fahren mit' lleva dativo ('dem Bus')."
+    },
+    {
+      "source": "Er nimmt die U-Bahn.",
+      "instruction": "Expresa lo mismo con 'fahren' y 'mit'.",
+      "solutions": [
+        "Er fährt mit der U-Bahn."
+      ],
+      "explanation": "'mit' + dativo femenino: 'die U-Bahn' → 'mit der U-Bahn'."
+    },
+    {
+      "source": "Ich gehe ohne meinen Freund ins Kino.",
+      "instruction": "Di lo contrario: usa 'mit' en lugar de 'ohne'.",
       "solutions": [
         "Ich gehe mit meinem Freund ins Kino."
       ],
-      "explanation": "La preposición 'mit' requiere el uso del dativo, por lo que 'mein Freund' se transforma en 'meinem Freund'."
+      "explanation": "'ohne' rige acusativo ('meinen'), pero 'mit' rige dativo ('meinem Freund')."
     },
     {
-      "source": "Wir fahren nach Berlin.",
-      "instruction": "Reescribe la frase usando 'von'.",
+      "source": "Wir reisen ohne die Kinder nach Österreich.",
+      "instruction": "Di lo contrario: usa 'mit' en lugar de 'ohne'.",
       "solutions": [
-        "Wir fahren von München nach Berlin."
+        "Wir reisen mit den Kindern nach Österreich."
       ],
-      "explanation": "La preposición 'von' indica el punto de partida y requiere el uso del dativo."
+      "explanation": "'mit' + dativo plural: 'den' y -n en el sustantivo, 'den Kindern'."
     },
     {
-      "source": "Er arbeitet in der Stadt.",
-      "instruction": "Reescribe la frase usando 'bei'.",
+      "source": "Zuerst essen wir, danach gehen wir spazieren.",
+      "instruction": "Exprésalo en una sola oración con 'nach' y el sustantivo 'das Essen'.",
       "solutions": [
-        "Er arbeitet bei einem Unternehmen in der Stadt."
+        "Nach dem Essen gehen wir spazieren.",
+        "Wir gehen nach dem Essen spazieren."
       ],
-      "explanation": "La preposición 'bei' se usa para indicar el lugar de trabajo y requiere el dativo."
+      "explanation": "'nach' + dativo significa 'después de': 'das Essen' → 'nach dem Essen'."
     },
     {
-      "source": "Ich lerne Deutsch seit zwei Jahren.",
-      "instruction": "Reescribe la frase usando 'seit'.",
+      "source": "Zuerst haben wir Kurs, dann trinken wir einen Kaffee.",
+      "instruction": "Exprésalo en una sola oración con 'nach' y el sustantivo 'der Kurs'.",
       "solutions": [
-        "Seit zwei Jahren lerne ich Deutsch."
+        "Nach dem Kurs trinken wir einen Kaffee.",
+        "Wir trinken nach dem Kurs einen Kaffee."
       ],
-      "explanation": "La preposición 'seit' se usa para indicar la duración y requiere el dativo."
+      "explanation": "'nach' + dativo masculino: 'der Kurs' → 'nach dem Kurs'."
     },
     {
-      "source": "Das Geschenk ist für den Lehrer.",
-      "instruction": "Reescribe la frase usando 'von'.",
+      "source": "Vor der Arbeit gehe ich einkaufen.",
+      "instruction": "Di lo contrario: usa 'nach' en lugar de 'vor'.",
       "solutions": [
-        "Das Geschenk ist von dem Schüler für den Lehrer."
+        "Nach der Arbeit gehe ich einkaufen.",
+        "Ich gehe nach der Arbeit einkaufen."
       ],
-      "explanation": "La preposición 'von' indica el origen y requiere el uso del dativo."
+      "explanation": "'nach' + dativo femenino: 'nach der Arbeit' (después del trabajo)."
     },
     {
-      "source": "Wir gehen in das Restaurant.",
-      "instruction": "Reescribe la frase usando 'zu'.",
+      "source": "Ich lerne Deutsch. Ich habe vor einem Jahr angefangen.",
+      "instruction": "Exprésalo en una sola oración en presente con 'seit'.",
       "solutions": [
-        "Wir gehen zu dem Restaurant."
+        "Ich lerne seit einem Jahr Deutsch.",
+        "Seit einem Jahr lerne ich Deutsch.",
+        "Ich lerne Deutsch seit einem Jahr."
       ],
-      "explanation": "La preposición 'zu' se utiliza para indicar dirección y requiere el dativo."
+      "explanation": "Lo que empezó en el pasado y continúa se dice con 'seit' + dativo y el verbo en presente."
     },
     {
-      "source": "Ich komme aus Spanien.",
-      "instruction": "Reescribe la frase usando 'aus'.",
+      "source": "Sie ist vor zwei Monaten nach Köln gekommen und wohnt noch dort.",
+      "instruction": "Di cuánto tiempo lleva viviendo en Köln: usa 'wohnen' en presente y 'seit'.",
       "solutions": [
-        "Ich komme aus dem schönen Spanien."
+        "Sie wohnt seit zwei Monaten in Köln.",
+        "Seit zwei Monaten wohnt sie in Köln."
       ],
-      "explanation": "La preposición 'aus' indica el origen y requiere el uso del dativo."
+      "explanation": "'seit' + dativo plural: 'zwei Monate' → 'seit zwei Monaten'. El verbo va en presente."
     },
     {
-      "source": "Sie reist nach Italien.",
-      "instruction": "Reescribe la frase usando 'mit'.",
+      "source": "Meine Schwester hat ein Auto. Hier steht es.",
+      "instruction": "Di de quién es el auto, con 'von'. Empieza con 'Das ist'.",
       "solutions": [
-        "Sie reist mit ihrer Freundin nach Italien."
+        "Das ist das Auto von meiner Schwester."
       ],
-      "explanation": "La preposición 'mit' se usa para indicar compañía y requiere el dativo."
+      "explanation": "'von' + dativo expresa el dueño: 'meine Schwester' → 'von meiner Schwester'."
     },
     {
-      "source": "Wir wohnen in einem Haus.",
-      "instruction": "Reescribe la frase usando 'bei'.",
+      "source": "Meine Oma hat mir den Pullover geschenkt.",
+      "instruction": "Di de quién viene el regalo, con 'von'. Empieza con 'Der Pullover ist'.",
       "solutions": [
-        "Wir wohnen bei unseren Eltern in einem Haus."
+        "Der Pullover ist von meiner Oma."
       ],
-      "explanation": "La preposición 'bei' se usa para indicar residencia y requiere el dativo."
+      "explanation": "'von' + dativo indica de parte de quién es algo: 'von meiner Oma'."
     },
     {
-      "source": "Er spricht über das Buch.",
-      "instruction": "Reescribe la frase usando 'von'.",
+      "source": "Die Schweiz ist Lauras Heimat.",
+      "instruction": "Expresa el origen de Laura con 'kommen' y 'aus'.",
       "solutions": [
-        "Er spricht von dem Buch."
+        "Laura kommt aus der Schweiz."
       ],
-      "explanation": "La preposición 'von' se usa para indicar el tema de conversación y requiere el dativo."
+      "explanation": "'die Schweiz' lleva siempre artículo. Con 'aus' va en dativo: 'aus der Schweiz'."
     },
     {
-      "source": "Ich gehe in die Schule.",
-      "instruction": "Reescribe la frase usando 'zu'.",
+      "source": "Der Käse ist im Kühlschrank. Ich nehme ihn.",
+      "instruction": "Exprésalo en una sola oración con 'nehmen' y 'aus'. Empieza con 'Ich nehme'.",
       "solutions": [
-        "Ich gehe zu der Schule."
+        "Ich nehme den Käse aus dem Kühlschrank."
       ],
-      "explanation": "La preposición 'zu' se utiliza para indicar dirección y requiere el dativo."
+      "explanation": "'aus' + dativo indica de dónde sale algo: 'der Kühlschrank' → 'aus dem Kühlschrank'."
     },
     {
-      "source": "Sie kommt aus dem Büro.",
-      "instruction": "Reescribe la frase usando 'aus'.",
+      "source": "Ich besuche heute meinen Onkel.",
+      "instruction": "Expresa lo mismo con 'gehen' y 'zu'.",
       "solutions": [
-        "Sie kommt aus dem großen Büro."
+        "Ich gehe heute zu meinem Onkel.",
+        "Heute gehe ich zu meinem Onkel."
       ],
-      "explanation": "La preposición 'aus' indica el origen y requiere el uso del dativo."
+      "explanation": "Para ir a casa de una persona se usa 'zu' + dativo: 'zu meinem Onkel'."
     },
     {
-      "source": "Wir fahren nach Hause.",
-      "instruction": "Reescribe la frase usando 'mit'.",
+      "source": "Wo ist der Bahnhof?",
+      "instruction": "Pregunta cómo llegar, con 'zu'. Empieza con 'Wie komme ich'.",
       "solutions": [
-        "Wir fahren mit dem Auto nach Hause."
+        "Wie komme ich zum Bahnhof?",
+        "Wie komme ich zu dem Bahnhof?"
       ],
-      "explanation": "La preposición 'mit' se usa para indicar el medio de transporte y requiere el dativo."
+      "explanation": "'zu' + dativo: 'zu dem Bahnhof', normalmente contraído en 'zum Bahnhof'."
     },
     {
-      "source": "Ich arbeite in der Firma.",
-      "instruction": "Reescribe la frase usando 'bei'.",
+      "source": "Das Hotel ist auf der einen Straßenseite, die Post ist auf der anderen.",
+      "instruction": "Di dónde está el correo con 'sein' y 'gegenüber'. Empieza con 'Die Post'.",
       "solutions": [
-        "Ich arbeite bei der Firma."
+        "Die Post ist gegenüber dem Hotel.",
+        "Die Post ist dem Hotel gegenüber.",
+        "Die Post ist gegenüber vom Hotel.",
+        "Die Post ist gegenüber von dem Hotel."
       ],
-      "explanation": "La preposición 'bei' se usa para indicar el lugar de trabajo y requiere el dativo."
+      "explanation": "'gegenüber' (frente a) rige dativo y puede ir antes o después: 'gegenüber dem Hotel' / 'dem Hotel gegenüber'."
     },
     {
-      "source": "Sie wohnt in München.",
-      "instruction": "Reescribe la frase usando 'bei'.",
+      "source": "Er kommt gerade vom Arzt.",
+      "instruction": "Cambia 'Arzt' por 'Arbeit' y adapta el artículo.",
       "solutions": [
-        "Sie wohnt bei ihrer Tante in München."
+        "Er kommt gerade von der Arbeit."
       ],
-      "explanation": "La preposición 'bei' se usa para indicar residencia y requiere el dativo."
-    },
-    {
-      "source": "Er kommt aus dem Supermarkt.",
-      "instruction": "Reescribe la frase usando 'aus'.",
-      "solutions": [
-        "Er kommt aus dem großen Supermarkt."
-      ],
-      "explanation": "La preposición 'aus' indica el origen y requiere el uso del dativo."
-    },
-    {
-      "source": "Wir gehen in das Museum.",
-      "instruction": "Reescribe la frase usando 'zu'.",
-      "solutions": [
-        "Wir gehen zu dem Museum."
-      ],
-      "explanation": "La preposición 'zu' se utiliza para indicar dirección y requiere el dativo."
-    },
-    {
-      "source": "Ich fahre nach dem Abendessen.",
-      "instruction": "Reescribe la frase usando 'mit'.",
-      "solutions": [
-        "Ich fahre mit dem Auto nach dem Abendessen."
-      ],
-      "explanation": "La preposición 'mit' se usa para indicar el medio de transporte y requiere el dativo."
-    },
-    {
-      "source": "Sie spricht über den Film.",
-      "instruction": "Reescribe la frase usando 'von'.",
-      "solutions": [
-        "Sie spricht von dem Film."
-      ],
-      "explanation": "La preposición 'von' se usa para indicar el tema de conversación y requiere el dativo."
-    },
-    {
-      "source": "Ich gehe in den Park.",
-      "instruction": "Reescribe la frase usando 'zu'.",
-      "solutions": [
-        "Ich gehe zu dem Park."
-      ],
-      "explanation": "La preposición 'zu' se utiliza para indicar dirección y requiere el dativo."
+      "explanation": "'vom' = 'von dem' (masculino). En femenino es 'von der' y no se contrae."
     }
   ],
   "a2-06": [
     {
-      "source": "Der Hund läuft zur Tür.",
-      "instruction": "Reescribe la frase usando 'an' con el caso correcto.",
+      "source": "Das Buch liegt auf dem Tisch.",
+      "instruction": "Expresa la acción anterior: usa 'legen' y empieza con 'Ich lege'.",
       "solutions": [
-        "Der Hund läuft an die Tür."
+        "Ich lege das Buch auf den Tisch."
       ],
-      "explanation": "La pregunta es '¿adónde?' por lo que se usa el acusativo con 'an'."
+      "explanation": "'legen' responde a ¿adónde? (wohin?) → acusativo: 'auf den Tisch'. 'liegen' responde a ¿dónde? → dativo."
     },
     {
-      "source": "Das Bild ist an der Wand.",
-      "instruction": "Reescribe la frase usando 'hängen' con el caso correcto.",
+      "source": "Die Lampe steht neben dem Sofa.",
+      "instruction": "Expresa la acción anterior: usa 'stellen' y empieza con 'Wir stellen'.",
       "solutions": [
-        "Das Bild hängt an der Wand."
+        "Wir stellen die Lampe neben das Sofa."
       ],
-      "explanation": "La pregunta es '¿dónde?' por lo que se usa el dativo con 'hängen'."
+      "explanation": "'stellen' indica movimiento a un lugar (wohin?) → acusativo: 'neben das Sofa'."
     },
     {
-      "source": "Ich gehe zur Schule.",
-      "instruction": "Reescribe la frase usando 'in' con el caso correcto.",
+      "source": "Das Bild hängt an der Wand.",
+      "instruction": "Expresa la acción anterior: empieza con 'Er hängt'.",
       "solutions": [
-        "Ich gehe in die Schule."
+        "Er hängt das Bild an die Wand."
       ],
-      "explanation": "La pregunta es '¿adónde?' por lo que se usa el acusativo con 'in'."
+      "explanation": "'hängen' sirve para acción y estado. Aquí es una acción (wohin?) → acusativo: 'an die Wand'."
     },
     {
-      "source": "Der Stuhl steht neben dem Tisch.",
-      "instruction": "Reescribe la frase usando 'stellen' con el caso correcto.",
+      "source": "Die Kinder sind im Garten.",
+      "instruction": "Di adónde van: sustituye 'sein' por 'gehen'.",
       "solutions": [
-        "Der Stuhl wird neben den Tisch gestellt."
+        "Die Kinder gehen in den Garten."
       ],
-      "explanation": "La pregunta es '¿adónde?' por lo que se usa el acusativo con 'stellen'."
+      "explanation": "'gehen' responde a wohin? → acusativo: 'im Garten' (dativo) → 'in den Garten'."
     },
     {
-      "source": "Das Auto parkt vor dem Haus.",
-      "instruction": "Reescribe la frase usando 'fahren' con el caso correcto.",
+      "source": "Ich stelle die Flasche in den Kühlschrank.",
+      "instruction": "Di el resultado: usa 'stehen' y empieza con 'Die Flasche'.",
       "solutions": [
-        "Das Auto fährt vor das Haus."
+        "Die Flasche steht im Kühlschrank.",
+        "Die Flasche steht in dem Kühlschrank."
       ],
-      "explanation": "La pregunta es '¿adónde?' por lo que se usa el acusativo con 'fahren'."
+      "explanation": "'stehen' indica posición (wo?) → dativo: 'in dem' = 'im Kühlschrank'."
     },
     {
-      "source": "Wir sitzen zwischen den Bäumen.",
-      "instruction": "Reescribe la frase usando 'setzen' con el caso correcto.",
+      "source": "Sie legt die Zeitung unter den Stuhl.",
+      "instruction": "Di el resultado: usa 'liegen' y empieza con 'Die Zeitung'.",
       "solutions": [
-        "Wir setzen uns zwischen die Bäume."
+        "Die Zeitung liegt unter dem Stuhl."
       ],
-      "explanation": "La pregunta es '¿adónde?' por lo que se usa el acusativo con 'setzen'."
+      "explanation": "'liegen' indica posición (wo?) → dativo: 'unter dem Stuhl'."
     },
     {
-      "source": "Die Katze schläft unter dem Tisch.",
-      "instruction": "Reescribe la frase usando 'legen' con el caso correcto.",
+      "source": "Wir hängen die Lampe über den Tisch.",
+      "instruction": "Di el resultado: empieza con 'Die Lampe hängt'.",
       "solutions": [
-        "Die Katze legt sich unter den Tisch."
+        "Die Lampe hängt über dem Tisch."
       ],
-      "explanation": "La pregunta es '¿adónde?' por lo que se usa el acusativo con 'legen'."
+      "explanation": "Ahora 'hängen' expresa un estado (wo?) → dativo: 'über dem Tisch'."
     },
     {
-      "source": "Der Vogel fliegt über das Haus.",
-      "instruction": "Reescribe la frase usando 'ist' con el caso correcto.",
+      "source": "Ich setze mich neben meine Freundin.",
+      "instruction": "Di el resultado: usa 'sitzen' y empieza con 'Ich'.",
       "solutions": [
-        "Der Vogel ist über dem Haus."
+        "Ich sitze neben meiner Freundin."
       ],
-      "explanation": "La pregunta es '¿dónde?' por lo que se usa el dativo con 'ist'."
+      "explanation": "'sich setzen' es la acción (acusativo); 'sitzen' es la posición (dativo): 'neben meiner Freundin'."
     },
     {
-      "source": "Das Kind spielt hinter dem Sofa.",
-      "instruction": "Reescribe la frase usando 'gehen' con el caso correcto.",
+      "source": "Er sitzt auf dem Sofa.",
+      "instruction": "Expresa la acción anterior: usa 'sich setzen'.",
       "solutions": [
-        "Das Kind geht hinter das Sofa."
+        "Er setzt sich auf das Sofa.",
+        "Er setzt sich aufs Sofa."
       ],
-      "explanation": "La pregunta es '¿adónde?' por lo que se usa el acusativo con 'gehen'."
+      "explanation": "'sich setzen' responde a wohin? → acusativo: 'auf das Sofa' (coloquial: 'aufs Sofa')."
     },
     {
-      "source": "Die Lampe steht auf dem Tisch.",
-      "instruction": "Reescribe la frase usando 'stellen' con el caso correcto.",
+      "source": "Mein Vater ist im Büro.",
+      "instruction": "Di adónde va: sustituye 'sein' por 'fahren'.",
       "solutions": [
-        "Die Lampe wird auf den Tisch gestellt."
+        "Mein Vater fährt ins Büro.",
+        "Mein Vater fährt in das Büro."
       ],
-      "explanation": "La pregunta es '¿adónde?' por lo que se usa el acusativo con 'stellen'."
+      "explanation": "'fahren' expresa dirección (wohin?) → acusativo: 'in das' = 'ins Büro'."
     },
     {
-      "source": "Der Schlüssel liegt in der Schublade.",
-      "instruction": "Reescribe la frase usando 'legen' con el caso correcto.",
+      "source": "Wir fahren ans Meer.",
+      "instruction": "Di dónde están después: sustituye 'fahren' por 'sein'.",
       "solutions": [
-        "Der Schlüssel wird in die Schublade gelegt."
+        "Wir sind am Meer.",
+        "Wir sind an dem Meer."
       ],
-      "explanation": "La pregunta es '¿adónde?' por lo que se usa el acusativo con 'legen'."
+      "explanation": "'sein' indica posición (wo?) → dativo: 'an dem' = 'am Meer'."
     },
     {
-      "source": "Das Bild hängt über dem Sofa.",
-      "instruction": "Reescribe la frase usando 'hängen' con el caso correcto para movimiento.",
+      "source": "Das Auto steht vor der Garage.",
+      "instruction": "Expresa la acción anterior: usa 'stellen' y empieza con 'Ich stelle'.",
       "solutions": [
-        "Das Bild wird über das Sofa gehängt."
+        "Ich stelle das Auto vor die Garage."
       ],
-      "explanation": "La pregunta es '¿adónde?' por lo que se usa el acusativo con 'hängen'."
+      "explanation": "'stellen' responde a wohin? → acusativo: 'vor die Garage'."
     },
     {
-      "source": "Der Ball rollt unter das Bett.",
-      "instruction": "Reescribe la frase usando 'liegen' con el caso correcto.",
+      "source": "Der Teppich liegt zwischen den Betten.",
+      "instruction": "Expresa la acción anterior: usa 'legen' y empieza con 'Ich lege'.",
       "solutions": [
-        "Der Ball liegt unter dem Bett."
+        "Ich lege den Teppich zwischen die Betten."
       ],
-      "explanation": "La pregunta es '¿dónde?' por lo que se usa el dativo con 'liegen'."
+      "explanation": "'legen' → acusativo: 'zwischen die Betten'. El objeto también va en acusativo: 'den Teppich'."
     },
     {
-      "source": "Sie setzt sich neben den Baum.",
-      "instruction": "Reescribe la frase usando 'sitzen' con el caso correcto.",
+      "source": "Die Katze liegt unter dem Bett.",
+      "instruction": "Di adónde va la gata: sustituye 'liegen' por 'laufen'.",
       "solutions": [
-        "Sie sitzt neben dem Baum."
+        "Die Katze läuft unter das Bett.",
+        "Die Katze läuft unters Bett."
       ],
-      "explanation": "La pregunta es '¿dónde?' por lo que se usa el dativo con 'sitzen'."
+      "explanation": "Con movimiento hacia un destino (wohin?), 'unter' lleva acusativo: 'unter das Bett'."
     },
     {
-      "source": "Wir legen die Decke auf das Sofa.",
-      "instruction": "Reescribe la frase usando 'liegen' con el caso correcto.",
+      "source": "Sie stellt das Fahrrad hinter das Haus.",
+      "instruction": "Di el resultado: usa 'stehen' y empieza con 'Das Fahrrad'.",
       "solutions": [
-        "Die Decke liegt auf dem Sofa."
+        "Das Fahrrad steht hinter dem Haus.",
+        "Das Fahrrad steht hinterm Haus."
       ],
-      "explanation": "La pregunta es '¿dónde?' por lo que se usa el dativo con 'liegen'."
+      "explanation": "'stehen' indica posición (wo?) → dativo: 'hinter dem Haus'."
     },
     {
-      "source": "Das Kind läuft in den Garten.",
-      "instruction": "Reescribe la frase usando 'ist' con el caso correcto.",
+      "source": "Wir gehen in die Bibliothek.",
+      "instruction": "Di dónde están después: sustituye 'gehen' por 'sein'.",
       "solutions": [
-        "Das Kind ist im Garten."
+        "Wir sind in der Bibliothek."
       ],
-      "explanation": "La pregunta es '¿dónde?' por lo que se usa el dativo con 'ist'."
+      "explanation": "'sein' responde a wo? → dativo femenino: 'in der Bibliothek'."
     },
     {
-      "source": "Der Vogel sitzt auf dem Ast.",
-      "instruction": "Reescribe la frase usando 'fliegen' con el caso correcto.",
+      "source": "Ich wohne in der Stadt.",
+      "instruction": "Di adónde te mudas: sustituye 'wohnen' por 'ziehen'.",
       "solutions": [
-        "Der Vogel fliegt auf den Ast."
+        "Ich ziehe in die Stadt."
       ],
-      "explanation": "La pregunta es '¿adónde?' por lo que se usa el acusativo con 'fliegen'."
+      "explanation": "'wohnen' responde a wo? (dativo); 'ziehen' (mudarse) responde a wohin? (acusativo): 'in die Stadt'."
     },
     {
-      "source": "Die Katze springt auf den Tisch.",
-      "instruction": "Reescribe la frase usando 'ist' con el caso correcto.",
+      "source": "Die Jacken hängen im Schrank.",
+      "instruction": "Expresa la acción anterior: empieza con 'Ich hänge'.",
       "solutions": [
-        "Die Katze ist auf dem Tisch."
+        "Ich hänge die Jacken in den Schrank."
       ],
-      "explanation": "La pregunta es '¿dónde?' por lo que se usa el dativo con 'ist'."
+      "explanation": "Aquí 'hängen' es una acción (wohin?) → acusativo: 'im Schrank' → 'in den Schrank'."
     },
     {
-      "source": "Er stellt den Stuhl vor die Tür.",
-      "instruction": "Reescribe la frase usando 'stehen' con el caso correcto.",
+      "source": "Das Kind sitzt zwischen den Eltern.",
+      "instruction": "Expresa la acción anterior: usa 'sich setzen'.",
       "solutions": [
-        "Der Stuhl steht vor der Tür."
+        "Das Kind setzt sich zwischen die Eltern."
       ],
-      "explanation": "La pregunta es '¿dónde?' por lo que se usa el dativo con 'stehen'."
+      "explanation": "'sich setzen' responde a wohin? → acusativo plural: 'zwischen die Eltern'."
     },
     {
-      "source": "Der Hund läuft hinter das Haus.",
-      "instruction": "Reescribe la frase usando 'ist' con el caso correcto.",
+      "source": "Der Ball rollt vor das Auto.",
+      "instruction": "Di dónde está el balón después: sustituye 'rollen' por 'liegen'.",
       "solutions": [
-        "Der Hund ist hinter dem Haus."
+        "Der Ball liegt vor dem Auto.",
+        "Der Ball liegt vorm Auto."
       ],
-      "explanation": "La pregunta es '¿dónde?' por lo que se usa el dativo con 'ist'."
+      "explanation": "'liegen' responde a wo? → dativo: 'vor dem Auto'."
     }
   ],
   "a2-07": [
@@ -9405,166 +9448,198 @@
   ],
   "b1-12": [
     {
-      "source": "Ich war überrascht, sie dort zu sehen.",
-      "instruction": "Reescribe la frase usando 'als'.",
+      "source": "In meiner Kindheit spielte ich oft im Wald.",
+      "instruction": "Sustituye 'In meiner Kindheit' por una subordinada con 'als' o 'wenn' y 'Kind sein'. Empieza con la subordinada.",
       "solutions": [
-        "Als ich sie dort sah, war ich überrascht."
+        "Als ich Kind war, spielte ich oft im Wald.",
+        "Als ich ein Kind war, spielte ich oft im Wald."
       ],
-      "explanation": "El evento de ver a alguien allí ocurrió una sola vez en el pasado, por lo que se usa 'als'."
+      "explanation": "La infancia es una etapa única del pasado → 'als', aunque jugar se repitiera."
     },
     {
-      "source": "Du kannst mich anrufen, wenn du Zeit hast.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "In meiner Jugend hörte ich viel Rockmusik.",
+      "instruction": "Sustituye 'In meiner Jugend' por una subordinada con 'als' o 'wenn' y 'jung sein'. Empieza con la subordinada.",
       "solutions": [
-        "Wenn du Zeit hast, kannst du mich anrufen."
+        "Als ich jung war, hörte ich viel Rockmusik."
       ],
-      "explanation": "La frase ya usa 'wenn' correctamente para expresar una condición en el presente."
+      "explanation": "La juventud es una etapa única del pasado → 'als'."
     },
     {
-      "source": "Jedes Mal, wenn ich ihn sah, lächelte er.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "Mit 18 Jahren machte sie den Führerschein.",
+      "instruction": "Sustituye 'Mit 18 Jahren' por una subordinada con 'als' o 'wenn' y 'sein'. Empieza con la subordinada.",
       "solutions": [
-        "Immer wenn ich ihn sah, lächelte er."
+        "Als sie 18 war, machte sie den Führerschein.",
+        "Als sie 18 Jahre alt war, machte sie den Führerschein.",
+        "Als sie achtzehn war, machte sie den Führerschein.",
+        "Als sie achtzehn Jahre alt war, machte sie den Führerschein."
       ],
-      "explanation": "La acción de verlo y sonreír es repetida, por lo que se usa 'wenn'."
+      "explanation": "Una edad concreta en el pasado solo se da una vez → 'als'."
     },
     {
-      "source": "Ich war nervös, als ich die Prüfung machte.",
-      "instruction": "Reescribe la frase usando 'als'.",
+      "source": "Bei jedem Besuch brachte mein Onkel Schokolade mit.",
+      "instruction": "Sustituye 'Bei jedem Besuch' por una subordinada con 'als' o 'wenn', el sujeto 'mein Onkel' y 'uns besuchen'. Empieza con la subordinada.",
       "solutions": [
-        "Als ich die Prüfung machte, war ich nervös."
+        "Wenn mein Onkel uns besuchte, brachte er Schokolade mit.",
+        "Immer wenn mein Onkel uns besuchte, brachte er Schokolade mit.",
+        "Jedes Mal, wenn mein Onkel uns besuchte, brachte er Schokolade mit.",
+        "Jedes Mal wenn mein Onkel uns besuchte, brachte er Schokolade mit.",
+        "Wenn uns mein Onkel besuchte, brachte er Schokolade mit.",
+        "Immer wenn uns mein Onkel besuchte, brachte er Schokolade mit.",
+        "Jedes Mal, wenn uns mein Onkel besuchte, brachte er Schokolade mit.",
+        "Jedes Mal wenn uns mein Onkel besuchte, brachte er Schokolade mit."
       ],
-      "explanation": "El evento de hacer el examen es único en el pasado, por lo que se usa 'als'."
+      "explanation": "'Bei jedem Besuch' indica repetición: aunque sea pasado, se usa 'wenn'."
     },
     {
-      "source": "Wenn ich in Berlin bin, besuche ich immer das Museum.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "Bei Regen fahre ich mit dem Bus zur Arbeit.",
+      "instruction": "Sustituye 'Bei Regen' por una subordinada con 'als' o 'wenn' y 'regnen'. Empieza con la subordinada.",
       "solutions": [
-        "Wenn ich in Berlin bin, besuche ich immer das Museum."
+        "Wenn es regnet, fahre ich mit dem Bus zur Arbeit.",
+        "Immer wenn es regnet, fahre ich mit dem Bus zur Arbeit.",
+        "Jedes Mal, wenn es regnet, fahre ich mit dem Bus zur Arbeit.",
+        "Jedes Mal wenn es regnet, fahre ich mit dem Bus zur Arbeit."
       ],
-      "explanation": "La acción de visitar el museo es repetida cada vez que se está en Berlín, por lo que se usa 'wenn'."
+      "explanation": "Es una condición en presente → 'wenn'. 'als' solo se usa para hechos únicos del pasado."
     },
     {
-      "source": "Ich habe ihn getroffen, als er nach Hause kam.",
-      "instruction": "Reescribe la frase usando 'als'.",
+      "source": "Bei unserer Ankunft in Wien schneite es.",
+      "instruction": "Sustituye 'Bei unserer Ankunft' por una subordinada con 'als' o 'wenn' y 'ankommen'. Fue un único viaje. Empieza con la subordinada.",
       "solutions": [
-        "Als er nach Hause kam, habe ich ihn getroffen."
+        "Als wir in Wien ankamen, schneite es."
       ],
-      "explanation": "El encuentro ocurrió una sola vez en el pasado, por lo que se usa 'als'."
+      "explanation": "Una llegada concreta en el pasado → 'als'. En la subordinada, 'ankommen' no se separa: 'ankamen'."
     },
     {
-      "source": "Ich war glücklich, wenn ich im Urlaub war.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "Während meiner Schulzeit wohnten wir in Bremen.",
+      "instruction": "Sustituye 'Während meiner Schulzeit' por una subordinada con 'als' o 'wenn' y 'zur Schule gehen'. Empieza con la subordinada.",
       "solutions": [
-        "Immer wenn ich im Urlaub war, war ich glücklich."
+        "Als ich zur Schule ging, wohnten wir in Bremen.",
+        "Als ich noch zur Schule ging, wohnten wir in Bremen."
       ],
-      "explanation": "La felicidad en vacaciones es una acción repetida en el pasado, por lo que se usa 'wenn'."
+      "explanation": "La época escolar es una etapa única del pasado → 'als'."
     },
     {
-      "source": "Wenn es regnet, bleibe ich zu Hause.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "Wir fuhren oft ans Meer. Dann aß ich immer ein Eis.",
+      "instruction": "Une las frases con 'als' o 'wenn'. Empieza con la subordinada.",
       "solutions": [
-        "Wenn es regnet, bleibe ich zu Hause."
+        "Wenn wir ans Meer fuhren, aß ich ein Eis.",
+        "Immer wenn wir ans Meer fuhren, aß ich ein Eis.",
+        "Jedes Mal, wenn wir ans Meer fuhren, aß ich ein Eis.",
+        "Jedes Mal wenn wir ans Meer fuhren, aß ich ein Eis.",
+        "Wenn wir ans Meer fuhren, aß ich immer ein Eis."
       ],
-      "explanation": "La acción de quedarse en casa cuando llueve es una condición, por lo que se usa 'wenn'."
+      "explanation": "'oft' e 'immer' muestran que se repetía → 'wenn', aunque esté en pasado."
     },
     {
-      "source": "Ich war überrascht, ihn zu sehen, als er ankam.",
-      "instruction": "Reescribe la frase usando 'als'.",
+      "source": "Ich kam gestern nach Hause. Da klingelte das Telefon.",
+      "instruction": "Une las frases con 'als' o 'wenn'. Empieza con la subordinada.",
       "solutions": [
-        "Als er ankam, war ich überrascht, ihn zu sehen."
+        "Als ich gestern nach Hause kam, klingelte das Telefon."
       ],
-      "explanation": "El evento de su llegada es único en el pasado, por lo que se usa 'als'."
+      "explanation": "Un momento único ('gestern') en el pasado → 'als'. La principal empieza por el verbo."
     },
     {
-      "source": "Wenn ich müde bin, gehe ich früh ins Bett.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "Vielleicht habe ich morgen Zeit. Dann helfe ich dir.",
+      "instruction": "Une las frases con 'als' o 'wenn'. Empieza con la subordinada y elimina 'vielleicht'.",
       "solutions": [
-        "Wenn ich müde bin, gehe ich früh ins Bett."
+        "Wenn ich morgen Zeit habe, helfe ich dir.",
+        "Wenn ich morgen Zeit habe, dann helfe ich dir."
       ],
-      "explanation": "Irse a la cama temprano es una condición que ocurre cada vez que se está cansado, por lo que se usa 'wenn'."
+      "explanation": "Es una condición sobre el futuro → 'wenn'."
     },
     {
-      "source": "Bei jedem Besuch meiner Oma gab es Kuchen.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "Ich lernte meinen Mann kennen. Damals studierte ich noch.",
+      "instruction": "Une las frases con 'als' o 'wenn'. Empieza con la subordinada.",
       "solutions": [
-        "Wenn ich meine Oma besuchte, gab es Kuchen.",
-        "Immer wenn ich meine Oma besuchte, gab es Kuchen.",
-        "Jedes Mal, wenn ich meine Oma besuchte, gab es Kuchen."
+        "Als ich meinen Mann kennenlernte, studierte ich noch."
       ],
-      "explanation": "Las visitas a la abuela se repitieron en el pasado, por lo que se usa 'wenn'."
+      "explanation": "A alguien se le conoce una sola vez → 'als'. Al final de la subordinada, el verbo va unido: 'kennenlernte'."
     },
     {
-      "source": "Wenn ich die Wahrheit sage, fühle ich mich besser.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "Nach dem Ende des Films war es schon Mitternacht.",
+      "instruction": "Sustituye 'Nach dem Ende des Films' por una subordinada con 'als' o 'wenn' y 'zu Ende sein'. Empieza con la subordinada.",
       "solutions": [
-        "Wenn ich die Wahrheit sage, fühle ich mich besser."
+        "Als der Film zu Ende war, war es schon Mitternacht."
       ],
-      "explanation": "Sentirse mejor al decir la verdad es una condición, por lo que se usa 'wenn'."
+      "explanation": "Un momento único del pasado → 'als'. Los dos verbos quedan juntos, separados por la coma: 'war, war'."
     },
     {
-      "source": "Ich war überrascht, als ich die Nachricht hörte.",
-      "instruction": "Reescribe la frase usando 'als'.",
+      "source": "Meine Schwester war manchmal krank. Dann las ich ihr Geschichten vor.",
+      "instruction": "Une las frases con 'als' o 'wenn'. Empieza con la subordinada y elimina 'manchmal'.",
       "solutions": [
-        "Als ich die Nachricht hörte, war ich überrascht."
+        "Wenn meine Schwester krank war, las ich ihr Geschichten vor.",
+        "Immer wenn meine Schwester krank war, las ich ihr Geschichten vor.",
+        "Jedes Mal, wenn meine Schwester krank war, las ich ihr Geschichten vor.",
+        "Jedes Mal wenn meine Schwester krank war, las ich ihr Geschichten vor."
       ],
-      "explanation": "Escuchar la noticia es un evento único en el pasado, por lo que se usa 'als'."
+      "explanation": "'manchmal' indica que ocurrió varias veces → 'wenn'."
     },
     {
-      "source": "Wenn ich nach Hause komme, esse ich immer etwas.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "Bei Müdigkeit trinke ich einen Kaffee.",
+      "instruction": "Sustituye 'Bei Müdigkeit' por una subordinada con 'als' o 'wenn' y 'müde sein'. Empieza con la subordinada.",
       "solutions": [
-        "Immer wenn ich nach Hause komme, esse ich etwas."
+        "Wenn ich müde bin, trinke ich einen Kaffee.",
+        "Immer wenn ich müde bin, trinke ich einen Kaffee.",
+        "Jedes Mal, wenn ich müde bin, trinke ich einen Kaffee.",
+        "Jedes Mal wenn ich müde bin, trinke ich einen Kaffee."
       ],
-      "explanation": "Comer al llegar a casa es una acción repetida, por lo que se usa 'wenn'."
+      "explanation": "Es una condición o costumbre en presente → 'wenn'."
     },
     {
-      "source": "Ich habe sie besucht, als sie krank war.",
-      "instruction": "Reescribe la frase usando 'als'.",
+      "source": "Der Zug fuhr ab. In diesem Moment fing es an zu regnen.",
+      "instruction": "Une las frases con 'als' o 'wenn'. Empieza con la subordinada.",
       "solutions": [
-        "Als sie krank war, habe ich sie besucht."
+        "Als der Zug abfuhr, fing es an zu regnen."
       ],
-      "explanation": "La visita ocurrió una sola vez en el pasado, por lo que se usa 'als'."
+      "explanation": "'In diesem Moment' señala un momento único del pasado → 'als'. El verbo separable se une al final: 'abfuhr'."
     },
     {
-      "source": "Wenn ich Zeit habe, lese ich ein Buch.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "Am Tag unserer Hochzeit schien die Sonne.",
+      "instruction": "Sustituye 'Am Tag unserer Hochzeit' por una subordinada con 'als' o 'wenn' y 'heiraten'. Empieza con la subordinada.",
       "solutions": [
-        "Wenn ich Zeit habe, lese ich ein Buch."
+        "Als wir heirateten, schien die Sonne."
       ],
-      "explanation": "Leer un libro es una acción condicional, por lo que se usa 'wenn'."
+      "explanation": "La boda es un acontecimiento único del pasado → 'als'."
     },
     {
-      "source": "Ich war traurig, als ich die schlechte Nachricht hörte.",
-      "instruction": "Reescribe la frase usando 'als'.",
+      "source": "Ich hatte oft Streit mit meinem Bruder. Dann redeten wir tagelang nicht miteinander.",
+      "instruction": "Une las frases con 'als' o 'wenn'. Empieza con la subordinada y elimina 'oft'.",
       "solutions": [
-        "Als ich die schlechte Nachricht hörte, war ich traurig."
+        "Wenn ich Streit mit meinem Bruder hatte, redeten wir tagelang nicht miteinander.",
+        "Immer wenn ich Streit mit meinem Bruder hatte, redeten wir tagelang nicht miteinander.",
+        "Jedes Mal, wenn ich Streit mit meinem Bruder hatte, redeten wir tagelang nicht miteinander.",
+        "Jedes Mal wenn ich Streit mit meinem Bruder hatte, redeten wir tagelang nicht miteinander.",
+        "Wenn ich mit meinem Bruder Streit hatte, redeten wir tagelang nicht miteinander.",
+        "Immer wenn ich mit meinem Bruder Streit hatte, redeten wir tagelang nicht miteinander.",
+        "Jedes Mal, wenn ich mit meinem Bruder Streit hatte, redeten wir tagelang nicht miteinander.",
+        "Jedes Mal wenn ich mit meinem Bruder Streit hatte, redeten wir tagelang nicht miteinander."
       ],
-      "explanation": "Escuchar la mala noticia es un evento único en el pasado, por lo que se usa 'als'."
+      "explanation": "'oft' indica repetición → 'wenn', aunque la frase esté en pasado."
     },
     {
-      "source": "In meiner Jugend spielte ich Fußball.",
-      "instruction": "Reescribe la frase usando 'als' y el adjetivo 'jung'.",
+      "source": "Mein Großvater war ein kleiner Junge. Damals gab es in seinem Dorf noch keinen Strom.",
+      "instruction": "Une las frases con 'als' o 'wenn'. Empieza con la subordinada.",
       "solutions": [
-        "Als ich jung war, spielte ich Fußball."
+        "Als mein Großvater ein kleiner Junge war, gab es in seinem Dorf noch keinen Strom."
       ],
-      "explanation": "La juventud es una etapa única del pasado, por lo que se usa 'als', aunque jugar al fútbol se repitiera."
+      "explanation": "La niñez es una etapa única del pasado → 'als'."
     },
     {
-      "source": "Ich habe ihn gesehen, als er den Raum betrat.",
-      "instruction": "Reescribe la frase usando 'als'.",
+      "source": "Falls du Hilfe brauchst, ruf mich bitte an.",
+      "instruction": "Sustituye 'falls' por 'als' o 'wenn'.",
       "solutions": [
-        "Als er den Raum betrat, habe ich ihn gesehen."
+        "Wenn du Hilfe brauchst, ruf mich bitte an.",
+        "Wenn du Hilfe brauchst, dann ruf mich bitte an."
       ],
-      "explanation": "El evento de verlo al entrar en la habitación es único en el pasado, por lo que se usa 'als'."
+      "explanation": "'falls' (en caso de que) introduce una condición → 'wenn'. 'als' no puede expresar condiciones."
     },
     {
-      "source": "Wenn ich Hunger habe, esse ich etwas.",
-      "instruction": "Reescribe la frase usando 'wenn'.",
+      "source": "Bei unserem ersten Treffen war ich sehr nervös.",
+      "instruction": "Sustituye 'Bei unserem ersten Treffen' por una subordinada con 'als' o 'wenn', el sujeto 'wir' y 'sich zum ersten Mal treffen'. Empieza con la subordinada.",
       "solutions": [
-        "Wenn ich Hunger habe, esse ich etwas."
+        "Als wir uns zum ersten Mal trafen, war ich sehr nervös."
       ],
-      "explanation": "Comer al tener hambre es una acción condicional, por lo que se usa 'wenn'."
+      "explanation": "La primera vez es, por definición, un momento único → 'als'."
     }
   ],
   "b1-13": [
@@ -10379,164 +10454,166 @@
   ],
   "b1-18": [
     {
-      "source": "Der junge Mann liest ein Buch.",
-      "instruction": "Reescribe la frase usando 'Jugendlicher' como sustantivo.",
+      "source": "Ein Mann, den ich kenne, hat mir das erzählt.",
+      "instruction": "Sustituye 'Ein Mann, den ich kenne' por el adjetivo 'bekannt' sustantivado.",
       "solutions": [
-        "Der Jugendliche liest ein Buch."
+        "Ein Bekannter hat mir das erzählt.",
+        "Ein Bekannter von mir hat mir das erzählt."
       ],
-      "explanation": "El adjetivo 'jung' se sustantiva como 'Jugendlicher' y se declina como un sustantivo masculino definido."
+      "explanation": "Tras 'ein' (masculino, nominativo) el adjetivo termina en -er y se escribe con mayúscula: 'ein Bekannter'."
     },
     {
-      "source": "Sie hat etwas Interessantes im Fernsehen gesehen.",
-      "instruction": "Reescribe la frase usando 'interessant' como sustantivo.",
+      "source": "Eine Frau, die ich kenne, arbeitet im Krankenhaus.",
+      "instruction": "Sustituye 'Eine Frau, die ich kenne' por el adjetivo 'bekannt' sustantivado.",
       "solutions": [
-        "Sie hat etwas Interessantes im Fernsehen gesehen."
+        "Eine Bekannte arbeitet im Krankenhaus.",
+        "Eine Bekannte von mir arbeitet im Krankenhaus."
       ],
-      "explanation": "El adjetivo 'interessant' se sustantiva con 'etwas' y se declina como neutro."
+      "explanation": "Femenino en nominativo: 'eine Bekannte', con mayúscula."
     },
     {
-      "source": "Das ist der beste Kuchen, den ich je gegessen habe.",
-      "instruction": "Reescribe la frase usando 'Beste' como sustantivo.",
+      "source": "Die jungen Leute treffen sich am Bahnhof.",
+      "instruction": "Sustituye 'jungen Leute' por el adjetivo 'jugendlich' sustantivado.",
       "solutions": [
-        "Das ist das Beste, was ich je gegessen habe."
+        "Die Jugendlichen treffen sich am Bahnhof."
       ],
-      "explanation": "El adjetivo 'beste' se sustantiva y se declina como neutro definido."
+      "explanation": "Plural con artículo definido → terminación -en: 'die Jugendlichen'."
     },
     {
-      "source": "Ein alter Freund hat mich besucht.",
-      "instruction": "Reescribe la frase usando 'Bekannter' como sustantivo.",
+      "source": "Der kranke Mann muss im Bett bleiben.",
+      "instruction": "Elimina 'Mann' y convierte el adjetivo en sustantivo.",
       "solutions": [
-        "Ein Bekannter hat mich besucht."
+        "Der Kranke muss im Bett bleiben."
       ],
-      "explanation": "El adjetivo 'bekannt' se sustantiva como 'Bekannter' y se declina como un sustantivo masculino indefinido."
+      "explanation": "Se conserva la terminación del adjetivo y se escribe con mayúscula: 'der kranke Mann' → 'der Kranke'."
     },
     {
-      "source": "Sie hat etwas Schönes gefunden.",
-      "instruction": "Reescribe la frase usando 'schön' como sustantivo.",
+      "source": "Wir helfen dem verletzten Mann.",
+      "instruction": "Elimina 'Mann' y convierte el adjetivo en sustantivo.",
       "solutions": [
-        "Sie hat etwas Schönes gefunden."
+        "Wir helfen dem Verletzten."
       ],
-      "explanation": "El adjetivo 'schön' se sustantiva con 'etwas' y se declina como neutro."
+      "explanation": "'helfen' rige dativo. El adjetivo sustantivado conserva la terminación -en: 'dem Verletzten'."
     },
     {
-      "source": "Der alte Mann erzählt eine Geschichte.",
-      "instruction": "Reescribe la frase usando 'Ältere' como sustantivo.",
+      "source": "Der Arzt spricht mit der kranken Frau.",
+      "instruction": "Elimina 'Frau' y convierte el adjetivo en sustantivo.",
       "solutions": [
-        "Der Ältere erzählt eine Geschichte."
+        "Der Arzt spricht mit der Kranken."
       ],
-      "explanation": "El adjetivo 'alt' se sustantiva como 'Ältere' y se declina como un sustantivo masculino definido."
+      "explanation": "Dativo femenino con artículo definido → -en: 'mit der Kranken'."
     },
     {
-      "source": "Ich habe einen neuen Laptop gekauft.",
-      "instruction": "Reescribe la frase usando 'Neues' como sustantivo.",
+      "source": "Ein deutscher Mann hat mir den Weg gezeigt.",
+      "instruction": "Elimina 'Mann' y convierte el adjetivo en sustantivo.",
       "solutions": [
-        "Ich habe etwas Neues gekauft."
+        "Ein Deutscher hat mir den Weg gezeigt."
       ],
-      "explanation": "El adjetivo 'neu' se sustantiva con 'etwas' y se declina como neutro."
+      "explanation": "'Deutsche(r)' es un adjetivo sustantivado: tras 'ein' (masculino) → 'ein Deutscher'."
     },
     {
-      "source": "Das ist das interessanteste Buch, das ich kenne.",
-      "instruction": "Reescribe la frase usando 'Interessanteste' como sustantivo.",
+      "source": "Im Kurs ist auch eine deutsche Frau.",
+      "instruction": "Elimina 'Frau' y convierte el adjetivo en sustantivo.",
       "solutions": [
-        "Das ist das Interessanteste, das ich kenne."
+        "Im Kurs ist auch eine Deutsche."
       ],
-      "explanation": "El adjetivo 'interessanteste' se sustantiva y se declina como neutro definido."
+      "explanation": "Femenino: 'eine Deutsche'. No existe la forma 'Deutschin'."
     },
     {
-      "source": "Ein netter Kollege hat mir geholfen.",
-      "instruction": "Reescribe la frase usando 'Bekannter' como sustantivo.",
+      "source": "Erwachsene Personen zahlen zehn Euro.",
+      "instruction": "Elimina 'Personen' y convierte el adjetivo en sustantivo.",
       "solutions": [
-        "Ein Bekannter hat mir geholfen."
+        "Erwachsene zahlen zehn Euro."
       ],
-      "explanation": "El adjetivo 'bekannt' se sustantiva como 'Bekannter' y se declina como un sustantivo masculino indefinido."
+      "explanation": "Plural sin artículo → terminación fuerte -e: 'Erwachsene'."
     },
     {
-      "source": "Sie hat etwas Spannendes im Kino gesehen.",
-      "instruction": "Reescribe la frase usando 'spannend' como sustantivo.",
+      "source": "Für arbeitslose Menschen ist der Kurs kostenlos.",
+      "instruction": "Elimina 'Menschen' y convierte el adjetivo en sustantivo.",
       "solutions": [
-        "Sie hat etwas Spannendes im Kino gesehen."
+        "Für Arbeitslose ist der Kurs kostenlos."
       ],
-      "explanation": "El adjetivo 'spannend' se sustantiva con 'etwas' y se declina como neutro."
+      "explanation": "'für' + acusativo plural sin artículo → -e: 'Arbeitslose', con mayúscula."
     },
     {
-      "source": "Der junge Mann ist sehr sportlich.",
-      "instruction": "Reescribe la frase usando 'Jugendlicher' como sustantivo.",
+      "source": "Ich habe heute eine neue Sache gelernt.",
+      "instruction": "Sustituye 'eine neue Sache' por 'etwas' + adjetivo sustantivado.",
       "solutions": [
-        "Der Jugendliche ist sehr sportlich."
+        "Ich habe heute etwas Neues gelernt."
       ],
-      "explanation": "El adjetivo 'jung' se sustantiva como 'Jugendlicher' y se declina como un sustantivo masculino definido."
+      "explanation": "Tras 'etwas' el adjetivo se sustantiva en neutro con -es y mayúscula: 'etwas Neues'."
     },
     {
-      "source": "Das ist das schönste Bild, das ich je gesehen habe.",
-      "instruction": "Reescribe la frase usando 'Schönste' como sustantivo.",
+      "source": "In der Zeitung stand keine interessante Nachricht.",
+      "instruction": "Sustituye 'keine interessante Nachricht' por 'nichts' + adjetivo sustantivado.",
       "solutions": [
-        "Das ist das Schönste, was ich je gesehen habe."
+        "In der Zeitung stand nichts Interessantes."
       ],
-      "explanation": "El adjetivo 'schönste' se sustantiva y se declina como neutro definido."
+      "explanation": "Tras 'nichts' el adjetivo lleva -es y mayúscula: 'nichts Interessantes'."
     },
     {
-      "source": "Ein alter Bekannter hat mich angerufen.",
-      "instruction": "Reescribe la frase usando 'Bekannter' como sustantivo.",
+      "source": "Wir haben im Urlaub viele schöne Dinge gesehen.",
+      "instruction": "Sustituye 'viele schöne Dinge' por 'viel' + adjetivo sustantivado.",
       "solutions": [
-        "Ein Bekannter hat mich angerufen."
+        "Wir haben im Urlaub viel Schönes gesehen."
       ],
-      "explanation": "El adjetivo 'bekannt' se sustantiva como 'Bekannter' y se declina como un sustantivo masculino indefinido."
+      "explanation": "Tras 'viel' (invariable) el adjetivo va en neutro singular con -es: 'viel Schönes'."
     },
     {
-      "source": "Sie hat etwas Leckeres gekocht.",
-      "instruction": "Reescribe la frase usando 'lecker' como sustantivo.",
+      "source": "Auf der Party gab es wenige gesunde Sachen.",
+      "instruction": "Sustituye 'wenige gesunde Sachen' por 'wenig' + adjetivo sustantivado.",
       "solutions": [
-        "Sie hat etwas Leckeres gekocht."
+        "Auf der Party gab es wenig Gesundes."
       ],
-      "explanation": "El adjetivo 'lecker' se sustantiva con 'etwas' y se declina como neutro."
+      "explanation": "Tras 'wenig' (invariable) el adjetivo va en neutro singular con -es: 'wenig Gesundes'."
     },
     {
-      "source": "Der alte Mann ist sehr weise.",
-      "instruction": "Reescribe la frase usando 'Ältere' como sustantivo.",
+      "source": "Die wichtigste Sache ist die Gesundheit.",
+      "instruction": "Elimina 'Sache' y usa el superlativo sustantivado en neutro.",
       "solutions": [
-        "Der Ältere ist sehr weise."
+        "Das Wichtigste ist die Gesundheit."
       ],
-      "explanation": "El adjetivo 'alt' se sustantiva como 'Ältere' y se declina como un sustantivo masculino definido."
+      "explanation": "Los conceptos abstractos van en neutro: 'das Wichtigste' (lo más importante)."
     },
     {
-      "source": "Ich habe einen neuen Freund getroffen.",
-      "instruction": "Reescribe la frase usando 'Neues' como sustantivo.",
+      "source": "Die beste Sache an der Reise war das Essen.",
+      "instruction": "Elimina 'Sache' y usa el superlativo sustantivado en neutro.",
       "solutions": [
-        "Ich habe etwas Neues getroffen."
+        "Das Beste an der Reise war das Essen."
       ],
-      "explanation": "El adjetivo 'neu' se sustantiva con 'etwas' y se declina como neutro."
+      "explanation": "'das Beste' (lo mejor): neutro, con mayúscula y terminación -e."
     },
     {
-      "source": "Das ist das beste Angebot, das wir haben.",
-      "instruction": "Reescribe la frase usando 'Beste' como sustantivo.",
+      "source": "Mein Onkel ist bei einer Bank angestellt.",
+      "instruction": "Usa 'angestellt' como sustantivo sin artículo, después de 'ist'.",
       "solutions": [
-        "Das ist das Beste, was wir haben."
+        "Mein Onkel ist Angestellter bei einer Bank."
       ],
-      "explanation": "El adjetivo 'beste' se sustantiva y se declina como neutro definido."
+      "explanation": "Sin artículo, el masculino en nominativo lleva la terminación fuerte -er: 'Angestellter'."
     },
     {
-      "source": "Ein netter Nachbar hat mir geholfen.",
-      "instruction": "Reescribe la frase usando 'Bekannter' como sustantivo.",
+      "source": "Am Sonntag besuche ich die Leute aus meiner Familie.",
+      "instruction": "Sustituye 'die Leute aus meiner Familie' por 'meine' + el adjetivo 'verwandt' sustantivado en plural.",
       "solutions": [
-        "Ein Bekannter hat mir geholfen."
+        "Am Sonntag besuche ich meine Verwandten."
       ],
-      "explanation": "El adjetivo 'bekannt' se sustantiva como 'Bekannter' y se declina como un sustantivo masculino indefinido."
+      "explanation": "Tras un posesivo en plural el adjetivo termina en -en: 'meine Verwandten'."
     },
     {
-      "source": "Sie hat etwas Lustiges im Internet gefunden.",
-      "instruction": "Reescribe la frase usando 'lustig' como sustantivo.",
+      "source": "Der Jugendliche wartet vor der Schule.",
+      "instruction": "Cambia el artículo definido por el indefinido.",
       "solutions": [
-        "Sie hat etwas Lustiges im Internet gefunden."
+        "Ein Jugendlicher wartet vor der Schule."
       ],
-      "explanation": "El adjetivo 'lustig' se sustantiva con 'etwas' y se declina como neutro."
+      "explanation": "Cambia la terminación, como en cualquier adjetivo: 'der Jugendliche', pero 'ein Jugendlicher'."
     },
     {
-      "source": "Der junge Mann arbeitet hart.",
-      "instruction": "Reescribe la frase usando 'Jugendlicher' como sustantivo.",
+      "source": "Gestern hat ein fremder Mann an der Tür geklingelt.",
+      "instruction": "Elimina 'Mann' y convierte el adjetivo en sustantivo.",
       "solutions": [
-        "Der Jugendliche arbeitet hart."
+        "Gestern hat ein Fremder an der Tür geklingelt."
       ],
-      "explanation": "El adjetivo 'jung' se sustantiva como 'Jugendlicher' y se declina como un sustantivo masculino definido."
+      "explanation": "Tras 'ein' (masculino, nominativo) → -er y mayúscula: 'ein Fremder'."
     }
   ],
   "b1-19": [
@@ -11189,488 +11266,510 @@
   ],
   "b1-23": [
     {
-      "source": "Er besucht seine Großeltern jeden Sonntag.",
-      "instruction": "Reescribe la frase usando el verbo 'anrufen'.",
+      "source": "Ich stehe um sechs Uhr auf.",
+      "instruction": "Pon la frase en Perfekt.",
       "solutions": [
-        "Er ruft seine Großeltern jeden Sonntag an."
+        "Ich bin um sechs Uhr aufgestanden."
       ],
-      "explanation": "El verbo 'anrufen' es separable, por lo que el prefijo 'an-' se coloca al final de la oración."
+      "explanation": "'aufstehen' es separable: 'ge' va entre el prefijo y la raíz, 'aufgestanden'. Forma el Perfekt con 'sein'."
     },
     {
-      "source": "Sie versteht den Text nicht.",
-      "instruction": "Reescribe la frase usando el verbo 'übersetzen'.",
+      "source": "Der Zug kommt pünktlich an.",
+      "instruction": "Pon la frase en Perfekt.",
       "solutions": [
-        "Sie übersetzt den Text nicht."
+        "Der Zug ist pünktlich angekommen."
       ],
-      "explanation": "El verbo 'übersetzen' es inseparable, por lo que el prefijo 'über-' no se separa del verbo."
+      "explanation": "'ankommen' es separable → 'angekommen', con 'sein'."
     },
     {
-      "source": "Wir beginnen das Projekt morgen.",
-      "instruction": "Reescribe la frase usando el verbo 'anfangen'.",
+      "source": "Sie versteht die Frage nicht.",
+      "instruction": "Pon la frase en Perfekt.",
       "solutions": [
-        "Wir fangen das Projekt morgen an."
+        "Sie hat die Frage nicht verstanden."
       ],
-      "explanation": "El verbo 'anfangen' es separable, por lo que el prefijo 'an-' se coloca al final de la oración."
+      "explanation": "'ver-' es inseparable: el Partizip II no lleva 'ge-' → 'verstanden'."
     },
     {
-      "source": "Ich erkenne den Fehler sofort.",
-      "instruction": "Reescribe la frase usando el verbo 'aufdecken'.",
+      "source": "Er bezahlt die Rechnung.",
+      "instruction": "Pon la frase en Perfekt.",
       "solutions": [
-        "Ich decke den Fehler sofort auf."
+        "Er hat die Rechnung bezahlt."
       ],
-      "explanation": "El verbo 'aufdecken' es separable, por lo que el prefijo 'auf-' se coloca al final de la oración."
+      "explanation": "'be-' es inseparable: 'bezahlt', sin 'ge-'."
     },
     {
-      "source": "Sie erklärt die Aufgabe genau.",
-      "instruction": "Reescribe la frase usando el verbo 'beschreiben'.",
+      "source": "Wir laden unsere Nachbarn ein.",
+      "instruction": "Pon la frase en Perfekt.",
       "solutions": [
-        "Sie beschreibt die Aufgabe genau."
+        "Wir haben unsere Nachbarn eingeladen."
       ],
-      "explanation": "El verbo 'beschreiben' es inseparable, por lo que el prefijo 'be-' no se separa del verbo."
+      "explanation": "'einladen' es separable: 'ge' va entre el prefijo y la raíz → 'eingeladen'."
     },
     {
-      "source": "Er bringt das Buch zurück.",
-      "instruction": "Reescribe la frase usando el verbo 'übergeben'.",
+      "source": "Das Kind zerbricht die Tasse.",
+      "instruction": "Pon la frase en Perfekt.",
       "solutions": [
-        "Er übergibt das Buch."
+        "Das Kind hat die Tasse zerbrochen."
       ],
-      "explanation": "El verbo 'übergeben' es inseparable, por lo que el prefijo 'über-' no se separa del verbo."
+      "explanation": "'zer-' es inseparable: 'zerbrochen', sin 'ge-'."
     },
     {
-      "source": "Wir holen die Kinder von der Schule ab.",
-      "instruction": "Reescribe la frase usando el verbo 'abholen'.",
+      "source": "Meine Schwester zieht nach Hamburg um.",
+      "instruction": "Pon la frase en Perfekt.",
       "solutions": [
-        "Wir holen die Kinder von der Schule ab."
+        "Meine Schwester ist nach Hamburg umgezogen."
       ],
-      "explanation": "El verbo 'abholen' es separable, por lo que el prefijo 'ab-' se coloca al final de la oración."
+      "explanation": "'um-' es un prefijo dual. En 'umziehen' (mudarse) es separable → 'umgezogen', con 'sein'."
     },
     {
-      "source": "Sie sieht den Film an.",
-      "instruction": "Reescribe la frase usando el verbo 'ansehen'.",
+      "source": "Ich habe meine Großeltern besucht.",
+      "instruction": "Pon la frase en presente (Präsens).",
       "solutions": [
-        "Sie sieht den Film an."
+        "Ich besuche meine Großeltern."
       ],
-      "explanation": "El verbo 'ansehen' es separable, por lo que el prefijo 'an-' se coloca al final de la oración."
+      "explanation": "'be-' es inseparable: el prefijo no se va al final."
     },
     {
-      "source": "Er verliert oft seine Schlüssel.",
-      "instruction": "Reescribe la frase usando el verbo 'verlegen'.",
+      "source": "Er hat das Fenster aufgemacht.",
+      "instruction": "Pon la frase en presente (Präsens).",
       "solutions": [
-        "Er verlegt oft seine Schlüssel."
+        "Er macht das Fenster auf."
       ],
-      "explanation": "El verbo 'verlegen' es inseparable, por lo que el prefijo 'ver-' no se separa del verbo."
+      "explanation": "'aufmachen' es separable: en presente el prefijo va al final."
     },
     {
-      "source": "Wir machen die Tür zu.",
-      "instruction": "Reescribe la frase usando el verbo 'zumachen'.",
+      "source": "Sie hat den Text ins Spanische übersetzt.",
+      "instruction": "Pon la frase en presente (Präsens).",
       "solutions": [
-        "Wir machen die Tür zu."
+        "Sie übersetzt den Text ins Spanische."
       ],
-      "explanation": "El verbo 'zumachen' es separable, por lo que el prefijo 'zu-' se coloca al final de la oración."
+      "explanation": "'über-' es un prefijo dual. En 'übersetzen' (traducir) es inseparable: el prefijo se queda unido."
     },
     {
-      "source": "Sie verbessert ihre Deutschkenntnisse.",
-      "instruction": "Reescribe la frase usando el verbo 'lernen'.",
+      "source": "Sie hat ihren Schlüssel verloren.",
+      "instruction": "Pon la frase en Präteritum.",
       "solutions": [
-        "Sie lernt Deutsch."
+        "Sie verlor ihren Schlüssel."
       ],
-      "explanation": "El verbo 'lernen' no tiene prefijo, por lo que no se aplica la regla de separación."
+      "explanation": "'ver-' es inseparable: 'verlieren' → 'verlor'."
     },
     {
-      "source": "Er gibt das Geheimnis weiter.",
-      "instruction": "Reescribe la frase usando el verbo 'weitergeben'.",
+      "source": "Er hat den Fernseher ausgeschaltet.",
+      "instruction": "Pon la frase en Präteritum.",
       "solutions": [
-        "Er gibt das Geheimnis weiter."
+        "Er schaltete den Fernseher aus."
       ],
-      "explanation": "El verbo 'weitergeben' es separable, por lo que el prefijo 'weiter-' se coloca al final de la oración."
+      "explanation": "'ausschalten' es separable: también en Präteritum el prefijo va al final."
     },
     {
-      "source": "Sie entwirft ein neues Design.",
-      "instruction": "Reescribe la frase usando el verbo 'zeichnen'.",
+      "source": "Der Film beginnt um acht Uhr.",
+      "instruction": "Sustituye 'beginnen' por su sinónimo 'anfangen'.",
       "solutions": [
-        "Sie zeichnet ein neues Design."
+        "Der Film fängt um acht Uhr an."
       ],
-      "explanation": "El verbo 'zeichnen' no tiene prefijo, por lo que no se aplica la regla de separación."
+      "explanation": "'beginnen' es inseparable, pero 'anfangen' es separable: 'fängt … an'."
     },
     {
-      "source": "Er führt das Team zum Erfolg.",
-      "instruction": "Reescribe la frase usando el verbo 'leiten'.",
+      "source": "Das Geschäft öffnet um neun Uhr.",
+      "instruction": "Sustituye 'öffnen' por su sinónimo 'aufmachen'.",
       "solutions": [
-        "Er leitet das Team zum Erfolg."
+        "Das Geschäft macht um neun Uhr auf."
       ],
-      "explanation": "El verbo 'leiten' no tiene prefijo, por lo que no se aplica la regla de separación."
+      "explanation": "'aufmachen' es separable: el prefijo 'auf' va al final."
     },
     {
-      "source": "Wir verstehen die Aufgabe nicht.",
-      "instruction": "Reescribe la frase usando el verbo 'erklären'.",
+      "source": "Ich bekomme jeden Tag viele E-Mails.",
+      "instruction": "Sustituye 'bekommen' por su sinónimo 'erhalten'.",
       "solutions": [
-        "Wir erklären die Aufgabe nicht."
+        "Ich erhalte jeden Tag viele E-Mails."
       ],
-      "explanation": "El verbo 'erklären' es inseparable, por lo que el prefijo 'er-' no se separa del verbo."
+      "explanation": "'be-' y 'er-' son inseparables: ninguno de los dos verbos se divide."
     },
     {
-      "source": "Sie zerbricht das Glas.",
-      "instruction": "Reescribe la frase usando el verbo 'kaputtmachen'.",
+      "source": "Ich telefoniere heute Abend mit meiner Mutter.",
+      "instruction": "Expresa la misma idea con 'anrufen'. Empieza con 'Ich'.",
       "solutions": [
-        "Sie macht das Glas kaputt."
+        "Ich rufe heute Abend meine Mutter an.",
+        "Ich rufe meine Mutter heute Abend an."
       ],
-      "explanation": "El verbo 'kaputtmachen' es separable, por lo que el prefijo 'kaputt-' se coloca al final de la oración."
+      "explanation": "'anrufen' es separable y lleva acusativo: 'ich rufe meine Mutter an'."
     },
     {
-      "source": "Er empfängt die Gäste herzlich.",
-      "instruction": "Reescribe la frase usando el verbo 'begrüßen'.",
+      "source": "Wir machen bei dem Kurs mit.",
+      "instruction": "Sustituye 'mitmachen bei' por su sinónimo 'teilnehmen an'.",
       "solutions": [
-        "Er begrüßt die Gäste herzlich."
+        "Wir nehmen an dem Kurs teil.",
+        "Wir nehmen am Kurs teil."
       ],
-      "explanation": "El verbo 'begrüßen' es inseparable, por lo que el prefijo 'be-' no se separa del verbo."
+      "explanation": "Los dos verbos son separables: 'machen … mit', 'nehmen … teil'. 'teilnehmen an' lleva dativo."
     },
     {
-      "source": "Ich erhalte die Nachricht später.",
-      "instruction": "Reescribe la frase usando el verbo 'bekommen'.",
+      "source": "Kannst du mich bitte abholen?",
+      "instruction": "Pide lo mismo en imperativo, con 'du' y 'bitte'.",
       "solutions": [
-        "Ich bekomme die Nachricht später."
+        "Hol mich bitte ab!",
+        "Hole mich bitte ab!",
+        "Bitte hol mich ab!",
+        "Bitte hole mich ab!"
       ],
-      "explanation": "El verbo 'bekommen' es inseparable, por lo que el prefijo 'be-' no se separa del verbo."
+      "explanation": "'abholen' es separable: también en imperativo el prefijo va al final."
     },
     {
-      "source": "Wir setzen das Projekt fort.",
-      "instruction": "Reescribe la frase usando el verbo 'weitermachen'.",
+      "source": "Können Sie den Satz bitte wiederholen?",
+      "instruction": "Pide lo mismo en imperativo, con 'Sie' y 'bitte'.",
       "solutions": [
-        "Wir machen mit dem Projekt weiter."
+        "Wiederholen Sie bitte den Satz!",
+        "Wiederholen Sie den Satz bitte!",
+        "Bitte wiederholen Sie den Satz!"
       ],
-      "explanation": "El verbo 'weitermachen' es separable, por lo que el prefijo 'weiter-' se coloca al final de la oración."
+      "explanation": "'wieder-' es un prefijo dual. En 'wiederholen' (repetir) es inseparable: no se divide."
     },
     {
-      "source": "Sie hat die Prüfung bestanden.",
-      "instruction": "Reescribe la frase usando el verbo 'bestehen'.",
+      "source": "Der Bus fährt um das Zentrum herum.",
+      "instruction": "Expresa lo mismo con el verbo 'umfahren' (rodear).",
       "solutions": [
-        "Sie besteht die Prüfung."
+        "Der Bus umfährt das Zentrum."
       ],
-      "explanation": "El verbo 'bestehen' es inseparable, por lo que el prefijo 'be-' no se separa del verbo."
+      "explanation": "'umfahren' con el sentido de rodear es inseparable: 'umfährt'. Separado ('fährt … um') significaría 'atropellar, derribar'."
     }
   ],
   "b1-24": [
     {
-      "source": "Ich mag Musik sehr.",
-      "instruction": "Usa 'sich interessieren für' en la frase.",
+      "source": "Sport interessiert mich nicht.",
+      "instruction": "Expresa lo mismo con 'sich interessieren für'.",
       "solutions": [
-        "Ich interessiere mich sehr für Musik."
+        "Ich interessiere mich nicht für Sport.",
+        "Für Sport interessiere ich mich nicht."
       ],
-      "explanation": "La frase original expresa gusto por la música. Usamos 'sich interessieren für' para mostrar interés."
+      "explanation": "La persona pasa a ser el sujeto y el tema va con 'für' + acusativo: 'ich interessiere mich für…'."
     },
     {
-      "source": "Wir freuen uns auf die Ferien.",
-      "instruction": "Usa 'einander' para expresar reciprocidad.",
+      "source": "Meine Tochter findet Tiere sehr interessant.",
+      "instruction": "Expresa lo mismo con 'sich interessieren für'.",
       "solutions": [
-        "Wir freuen uns aufeinander in den Ferien."
+        "Meine Tochter interessiert sich sehr für Tiere."
       ],
-      "explanation": "La frase original muestra anticipación por las vacaciones. Usamos 'einander' para indicar que se alegran mutuamente."
+      "explanation": "'sich interessieren' + 'für' + acusativo. El reflexivo de 3.ª persona es 'sich'."
     },
     {
-      "source": "Sie sprechen oft über Politik.",
-      "instruction": "Usa 'miteinander' para expresar reciprocidad.",
+      "source": "Ich kann das Konzert am Samstag kaum erwarten.",
+      "instruction": "Expresa la misma ilusión por algo futuro con 'sich freuen' y la preposición adecuada.",
       "solutions": [
-        "Sie sprechen oft miteinander über Politik."
+        "Ich freue mich sehr auf das Konzert am Samstag.",
+        "Ich freue mich auf das Konzert am Samstag.",
+        "Ich freue mich schon auf das Konzert am Samstag.",
+        "Ich freue mich schon sehr auf das Konzert am Samstag."
       ],
-      "explanation": "La frase original indica que hablan de política. Usamos 'miteinander' para expresar que hablan entre sí."
+      "explanation": "'sich freuen auf' + acusativo se usa para algo que todavía no ha ocurrido."
     },
     {
-      "source": "Er hat sie schon lange nicht gesehen.",
-      "instruction": "Usa 'sich freuen auf' para mostrar anticipación.",
+      "source": "Das Geschenk hat ihr große Freude gemacht.",
+      "instruction": "Expresa lo mismo con 'sich freuen' y la preposición adecuada, en Perfekt. Empieza con 'Sie'.",
       "solutions": [
-        "Er freut sich darauf, sie bald zu sehen."
+        "Sie hat sich sehr über das Geschenk gefreut.",
+        "Sie hat sich über das Geschenk sehr gefreut.",
+        "Sie hat sich über das Geschenk gefreut."
       ],
-      "explanation": "La frase original dice que no la ha visto. Usamos 'sich freuen auf' para mostrar que espera verla."
+      "explanation": "'sich freuen über' + acusativo se usa para algo presente o ya ocurrido."
     },
     {
-      "source": "Wir haben uns über das Wetter unterhalten.",
-      "instruction": "Usa 'miteinander' para expresar reciprocidad.",
+      "source": "Der Lärm ärgert mich.",
+      "instruction": "Expresa lo mismo con 'sich ärgern über'. Empieza con 'Ich'.",
       "solutions": [
-        "Wir haben uns miteinander über das Wetter unterhalten."
+        "Ich ärgere mich über den Lärm."
       ],
-      "explanation": "La frase original muestra que hablaron del clima. Usamos 'miteinander' para indicar que la conversación fue recíproca."
+      "explanation": "'sich ärgern über' + acusativo: 'der Lärm' → 'über den Lärm'."
     },
     {
-      "source": "Sie kennen sich seit der Schule.",
-      "instruction": "Usa 'einander' para expresar reciprocidad.",
+      "source": "Paul ist seit Kurzem in Maria verliebt.",
+      "instruction": "Di qué pasó: usa 'sich verlieben in' en Perfekt y 'vor Kurzem'. Empieza con 'Paul'.",
       "solutions": [
-        "Sie kennen einander seit der Schule."
+        "Paul hat sich vor Kurzem in Maria verliebt."
       ],
-      "explanation": "La frase original indica conocimiento mutuo. Usamos 'einander' para enfatizar la reciprocidad."
+      "explanation": "'verliebt sein' es el estado; 'sich verlieben in' + acusativo es el momento en que empieza."
     },
     {
-      "source": "Er hat ein großes Interesse an Kunst.",
-      "instruction": "Usa 'sich interessieren für' para expresar interés.",
+      "source": "Am Abend treffe ich meine Freunde.",
+      "instruction": "Expresa lo mismo con 'sich treffen mit'.",
       "solutions": [
-        "Er interessiert sich sehr für Kunst."
+        "Am Abend treffe ich mich mit meinen Freunden."
       ],
-      "explanation": "La frase original expresa interés en el arte. Usamos 'sich interessieren für' para reformularlo."
+      "explanation": "'jemanden treffen' lleva acusativo; 'sich treffen mit' lleva dativo: 'mit meinen Freunden'."
     },
     {
-      "source": "Die Kinder spielen oft zusammen im Park.",
-      "instruction": "Usa 'miteinander' para expresar reciprocidad.",
+      "source": "Mein Bruder passt auf die Kinder auf.",
+      "instruction": "Expresa la misma idea con 'sich kümmern um'.",
       "solutions": [
-        "Die Kinder spielen oft miteinander im Park."
+        "Mein Bruder kümmert sich um die Kinder."
       ],
-      "explanation": "La frase original muestra que los niños juegan juntos. Usamos 'miteinander' para indicar que juegan entre ellos."
+      "explanation": "'sich kümmern um' (ocuparse de) + acusativo: 'um die Kinder'."
     },
     {
-      "source": "Wir haben uns über die Einladung gefreut.",
-      "instruction": "Usa 'einander' para expresar reciprocidad.",
+      "source": "Ich habe unsere Reise nicht vergessen.",
+      "instruction": "Expresa la misma idea en presente con 'sich erinnern an', sin negación. Empieza con 'Ich'.",
       "solutions": [
-        "Wir haben uns aufeinander über die Einladung gefreut."
+        "Ich erinnere mich an unsere Reise.",
+        "Ich erinnere mich noch an unsere Reise."
       ],
-      "explanation": "La frase original muestra alegría por una invitación. Usamos 'einander' para indicar que la alegría es mutua."
+      "explanation": "'sich erinnern an' (acordarse de) + acusativo: 'an unsere Reise'."
     },
     {
-      "source": "Er hat sich über das Ergebnis gewundert.",
-      "instruction": "Usa 'sich freuen über' para expresar alegría.",
+      "source": "Sie schickt eine Bewerbung für die Stelle.",
+      "instruction": "Expresa lo mismo con el verbo 'sich bewerben um'.",
       "solutions": [
-        "Er hat sich über das Ergebnis gefreut."
+        "Sie bewirbt sich um die Stelle."
       ],
-      "explanation": "La frase original muestra sorpresa. Usamos 'sich freuen über' para mostrar que el resultado le alegra."
+      "explanation": "'sich bewerben um' + acusativo: 'um die Stelle'. El verbo es irregular: 'sie bewirbt sich'."
     },
     {
-      "source": "Sie haben lange über das Problem diskutiert.",
-      "instruction": "Usa 'miteinander' para expresar reciprocidad.",
+      "source": "Anna hilft Tom, und Tom hilft Anna.",
+      "instruction": "Resume con 'einander'. Empieza con 'Anna und Tom'.",
       "solutions": [
-        "Sie haben lange miteinander über das Problem diskutiert."
+        "Anna und Tom helfen einander."
       ],
-      "explanation": "La frase original muestra discusión sobre un problema. Usamos 'miteinander' para indicar que la discusión fue entre ellos."
+      "explanation": "'einander' expresa reciprocidad (el uno al otro) y es invariable. El verbo va en plural."
     },
     {
-      "source": "Er ist sehr gespannt auf die Neuigkeiten.",
-      "instruction": "Usa 'sich freuen auf' para mostrar anticipación.",
+      "source": "Wir kennen uns seit zehn Jahren.",
+      "instruction": "Sustituye el pronombre recíproco por 'einander'.",
       "solutions": [
-        "Er freut sich sehr auf die Neuigkeiten."
+        "Wir kennen einander seit zehn Jahren."
       ],
-      "explanation": "La frase original muestra expectación. Usamos 'sich freuen auf' para indicar que espera con alegría las noticias."
+      "explanation": "'einander' sustituye a 'uns' cuando la acción es mutua; no se usan los dos juntos."
     },
     {
-      "source": "Die Freunde treffen sich jeden Freitag.",
-      "instruction": "Usa 'einander' para expresar reciprocidad.",
+      "source": "Ich schreibe dir oft, und du schreibst mir oft.",
+      "instruction": "Resume con 'einander'. Empieza con 'Wir'.",
       "solutions": [
-        "Die Freunde treffen einander jeden Freitag."
+        "Wir schreiben einander oft."
       ],
-      "explanation": "La frase original muestra un encuentro regular. Usamos 'einander' para enfatizar que el encuentro es mutuo."
+      "explanation": "'ich' + 'du' = 'wir'. 'einander' sustituye a 'dir' y 'mir', sin preposición."
     },
     {
-      "source": "Wir haben uns über den Film unterhalten.",
-      "instruction": "Usa 'miteinander' para expresar reciprocidad.",
+      "source": "Paul spricht mit Lisa, und Lisa spricht mit Paul.",
+      "instruction": "Resume con preposición + 'einander'. Empieza con 'Paul und Lisa'.",
       "solutions": [
-        "Wir haben uns miteinander über den Film unterhalten."
+        "Paul und Lisa sprechen miteinander."
       ],
-      "explanation": "La frase original muestra una conversación sobre una película. Usamos 'miteinander' para indicar que la conversación fue recíproca."
+      "explanation": "La preposición del verbo ('sprechen mit') se une a 'einander': 'miteinander'."
     },
     {
-      "source": "Sie hat großes Interesse an Sprachen.",
-      "instruction": "Usa 'sich interessieren für' para expresar interés.",
+      "source": "Ich bin immer für dich da, und du bist immer für mich da.",
+      "instruction": "Resume con preposición + 'einander'. Empieza con 'Wir'.",
       "solutions": [
-        "Sie interessiert sich sehr für Sprachen."
+        "Wir sind immer füreinander da."
       ],
-      "explanation": "La frase original expresa interés por los idiomas. Usamos 'sich interessieren für' para reformularlo."
+      "explanation": "'da sein für' → 'füreinander da sein' (estar el uno para el otro)."
     },
     {
-      "source": "Die Schüler arbeiten oft zusammen an Projekten.",
-      "instruction": "Usa 'miteinander' para expresar reciprocidad.",
+      "source": "Ich lerne von dir, und du lernst von mir.",
+      "instruction": "Resume con preposición + 'einander'. Empieza con 'Wir'.",
       "solutions": [
-        "Die Schüler arbeiten oft miteinander an Projekten."
+        "Wir lernen voneinander."
       ],
-      "explanation": "La frase original muestra colaboración en proyectos. Usamos 'miteinander' para indicar que trabajan entre ellos."
+      "explanation": "'lernen von' → 'voneinander', en una sola palabra."
     },
     {
-      "source": "Wir haben uns über das Geschenk gefreut.",
-      "instruction": "Usa 'einander' para expresar reciprocidad.",
+      "source": "Er wartet auf sie, und sie wartet auf ihn.",
+      "instruction": "Resume con preposición + 'einander'. Empieza con 'Sie'.",
       "solutions": [
-        "Wir haben uns aufeinander über das Geschenk gefreut."
+        "Sie warten aufeinander."
       ],
-      "explanation": "La frase original muestra alegría por un regalo. Usamos 'einander' para indicar que la alegría es mutua."
+      "explanation": "'warten auf' → 'aufeinander': cada uno espera al otro."
     },
     {
-      "source": "Er hat sich über die Nachricht gewundert.",
-      "instruction": "Usa 'sich freuen über' para expresar alegría.",
+      "source": "Ich denke oft an dich, und du denkst oft an mich.",
+      "instruction": "Resume con preposición + 'einander'. Empieza con 'Wir'.",
       "solutions": [
-        "Er hat sich über die Nachricht gefreut."
+        "Wir denken oft aneinander."
       ],
-      "explanation": "La frase original muestra sorpresa. Usamos 'sich freuen über' para mostrar que la noticia le alegra."
+      "explanation": "'denken an' → 'aneinander', en una sola palabra."
     },
     {
-      "source": "Sie diskutieren oft über Politik.",
-      "instruction": "Usa 'miteinander' para expresar reciprocidad.",
+      "source": "Die Kinder spielen zusammen im Garten.",
+      "instruction": "Sustituye 'zusammen' por preposición + 'einander'.",
       "solutions": [
-        "Sie diskutieren oft miteinander über Politik."
+        "Die Kinder spielen miteinander im Garten.",
+        "Die Kinder spielen im Garten miteinander."
       ],
-      "explanation": "La frase original muestra discusión sobre política. Usamos 'miteinander' para indicar que la discusión es entre ellos."
+      "explanation": "'spielen mit' → 'miteinander' (unos con otros)."
     },
     {
-      "source": "Er ist gespannt auf die Ergebnisse.",
-      "instruction": "Usa 'sich freuen auf' para mostrar anticipación.",
+      "source": "Tim hat sich in Eva verliebt, und Eva hat sich in Tim verliebt.",
+      "instruction": "Resume con preposición + 'einander', manteniendo el Perfekt. Empieza con 'Tim und Eva'.",
       "solutions": [
-        "Er freut sich auf die Ergebnisse."
+        "Tim und Eva haben sich ineinander verliebt."
       ],
-      "explanation": "La frase original muestra expectación. Usamos 'sich freuen auf' para indicar que espera con alegría los resultados."
+      "explanation": "'sich verlieben in' → 'sich ineinander verlieben'. El reflexivo 'sich' se mantiene porque forma parte del verbo."
     }
   ],
   "b1-25": [
     {
-      "source": "Ich gehe jeden Dienstag zum Yoga-Kurs.",
-      "instruction": "Reescribe la frase usando 'nicht mehr'.",
+      "source": "Früher habe ich geraucht, heute nicht.",
+      "instruction": "Di cuál es la situación actual con 'nicht mehr'. Empieza con 'Ich'.",
       "solutions": [
-        "Ich gehe nicht mehr jeden Dienstag zum Yoga-Kurs."
+        "Ich rauche nicht mehr.",
+        "Ich rauche heute nicht mehr."
       ],
-      "explanation": "La acción de ir al curso de yoga era regular, pero ha terminado."
+      "explanation": "Algo que antes era cierto y dejó de serlo → 'nicht mehr' (ya no)."
     },
     {
-      "source": "Er hat die Hausaufgaben noch nicht gemacht.",
-      "instruction": "Reescribe la frase usando 'noch nicht'.",
+      "source": "Früher wohnte sie in Köln, jetzt wohnt sie in Bonn.",
+      "instruction": "Di qué dejó de ser cierto sobre Köln, con 'nicht mehr'. Empieza con 'Sie'.",
       "solutions": [
-        "Er hat die Hausaufgaben noch nicht gemacht."
+        "Sie wohnt nicht mehr in Köln.",
+        "Sie wohnt jetzt nicht mehr in Köln."
       ],
-      "explanation": "La acción de hacer las tareas aún no ha comenzado, pero se espera que ocurra."
+      "explanation": "'nicht mehr' va delante del complemento de lugar: 'nicht mehr in Köln'."
     },
     {
-      "source": "Sie hat nie in einem Restaurant gearbeitet.",
-      "instruction": "Reescribe la frase usando 'noch nie'.",
+      "source": "Bis letztes Jahr arbeitete er bei der Post, jetzt nicht.",
+      "instruction": "Di cuál es la situación actual con 'nicht mehr'. Empieza con 'Er'.",
       "solutions": [
-        "Sie hat noch nie in einem Restaurant gearbeitet."
+        "Er arbeitet nicht mehr bei der Post.",
+        "Er arbeitet jetzt nicht mehr bei der Post."
       ],
-      "explanation": "Hasta ahora, ella nunca ha trabajado en un restaurante."
+      "explanation": "Una situación que terminó → 'nicht mehr' (ya no), con el verbo en presente."
     },
     {
-      "source": "Ich werde das nie wieder tun.",
-      "instruction": "Reescribe la frase usando 'nie mehr'.",
+      "source": "Wir hatten Milch, aber jetzt ist die Flasche leer.",
+      "instruction": "Expresa que ya no queda, con 'kein… mehr'. Empieza con 'Wir'.",
       "solutions": [
-        "Ich werde das nie mehr tun."
+        "Wir haben keine Milch mehr.",
+        "Wir haben jetzt keine Milch mehr."
       ],
-      "explanation": "La acción de hacerlo no ocurrirá más en el futuro."
+      "explanation": "Con un sustantivo sin artículo definido se usa 'kein… mehr': 'keine Milch mehr'."
     },
     {
-      "source": "Wir besuchen unsere Großeltern jeden Sommer.",
-      "instruction": "Reescribe la frase usando 'nicht mehr'.",
+      "source": "Früher hatte ich ein Auto, jetzt habe ich keins.",
+      "instruction": "Exprésalo en presente con 'kein… mehr'. Empieza con 'Ich'.",
       "solutions": [
-        "Wir besuchen unsere Großeltern nicht mehr jeden Sommer."
+        "Ich habe kein Auto mehr.",
+        "Ich habe jetzt kein Auto mehr."
       ],
-      "explanation": "La visita a los abuelos era una actividad regular, pero ha cesado."
+      "explanation": "Con sustantivos, 'ya no' es 'kein… mehr': 'kein Auto mehr'."
     },
     {
-      "source": "Die Lieferung ist noch nicht angekommen.",
-      "instruction": "Reescribe la frase usando 'noch nicht'.",
+      "source": "Früher hatte sie Angst vor Hunden, jetzt nicht.",
+      "instruction": "Di cuál es la situación actual con 'kein… mehr'. Empieza con 'Sie'.",
       "solutions": [
-        "Die Lieferung ist noch nicht angekommen."
+        "Sie hat keine Angst mehr vor Hunden.",
+        "Sie hat keine Angst vor Hunden mehr.",
+        "Sie hat jetzt keine Angst mehr vor Hunden."
       ],
-      "explanation": "La llegada de la entrega aún no ha ocurrido, pero se espera."
+      "explanation": "'Angst' es un sustantivo → 'keine Angst mehr', no 'nicht mehr Angst'."
     },
     {
-      "source": "Er hat nie ein Buch geschrieben.",
-      "instruction": "Reescribe la frase usando 'noch nie'.",
+      "source": "Hast du noch Hunger?",
+      "instruction": "Responde negativamente con una frase completa y 'kein… mehr'. Empieza con 'Nein'.",
       "solutions": [
-        "Er hat noch nie ein Buch geschrieben."
+        "Nein, ich habe keinen Hunger mehr."
       ],
-      "explanation": "Hasta ahora, él nunca ha escrito un libro."
+      "explanation": "La respuesta negativa a 'noch' con sustantivo es 'kein… mehr'. Acusativo masculino: 'keinen Hunger mehr'."
     },
     {
-      "source": "Ich werde nie wieder so spät nach Hause kommen.",
-      "instruction": "Reescribe la frase usando 'nie mehr'.",
+      "source": "Hast du schon gegessen?",
+      "instruction": "Responde negativamente con una frase completa y 'noch nicht'. Empieza con 'Nein'.",
       "solutions": [
-        "Ich werde nie mehr so spät nach Hause kommen."
+        "Nein, ich habe noch nicht gegessen."
       ],
-      "explanation": "La acción de llegar tarde a casa no ocurrirá más en el futuro."
+      "explanation": "La respuesta negativa a 'schon' es 'noch nicht' (todavía no)."
     },
     {
-      "source": "Sie spielt jedes Wochenende Tennis.",
-      "instruction": "Reescribe la frase usando 'nicht mehr'.",
+      "source": "Der Bus kommt erst in zehn Minuten.",
+      "instruction": "Di que ahora no está, con 'da sein' y 'noch nicht'. Empieza con 'Der Bus'.",
       "solutions": [
-        "Sie spielt nicht mehr jedes Wochenende Tennis."
+        "Der Bus ist noch nicht da."
       ],
-      "explanation": "La actividad de jugar al tenis era regular, pero ha terminado."
+      "explanation": "Se espera que llegue, pero aún no ha llegado → 'noch nicht'."
     },
     {
-      "source": "Der Film hat noch nicht begonnen.",
-      "instruction": "Reescribe la frase usando 'noch nicht'.",
+      "source": "Der Film fängt erst in fünf Minuten an.",
+      "instruction": "Expresa la misma situación en Perfekt con 'noch nicht'.",
       "solutions": [
-        "Der Film hat noch nicht begonnen."
+        "Der Film hat noch nicht angefangen."
       ],
-      "explanation": "La proyección de la película aún no ha empezado, pero se espera que lo haga."
+      "explanation": "Algo esperado que aún no ha ocurrido → 'noch nicht', delante del participio."
     },
     {
-      "source": "Er hat nie in den Bergen gewandert.",
-      "instruction": "Reescribe la frase usando 'noch nie'.",
+      "source": "Die Kinder schlafen schon.",
+      "instruction": "Di lo contrario: usa 'noch nicht'.",
       "solutions": [
-        "Er hat noch nie in den Bergen gewandert."
+        "Die Kinder schlafen noch nicht."
       ],
-      "explanation": "Hasta ahora, él nunca ha hecho senderismo en las montañas."
+      "explanation": "Lo contrario de 'schon' (ya) es 'noch nicht' (todavía no)."
     },
     {
-      "source": "Ich werde das nie wieder vergessen.",
-      "instruction": "Reescribe la frase usando 'nie mehr'.",
+      "source": "Das Essen ist schon fertig.",
+      "instruction": "Di lo contrario: usa 'noch nicht'.",
       "solutions": [
-        "Ich werde das nie mehr vergessen."
+        "Das Essen ist noch nicht fertig."
       ],
-      "explanation": "La acción de olvidar no ocurrirá más en el futuro."
+      "explanation": "Lo contrario de 'schon' es 'noch nicht', que va delante del adjetivo."
     },
     {
-      "source": "Wir essen jeden Freitag Pizza.",
-      "instruction": "Reescribe la frase usando 'nicht mehr'.",
+      "source": "Nächste Woche fliegt Jonas zum ersten Mal nach Japan.",
+      "instruction": "Di cuál es su experiencia hasta hoy con 'noch nie'. Empieza con 'Jonas war'.",
       "solutions": [
-        "Wir essen nicht mehr jeden Freitag Pizza."
+        "Jonas war noch nie in Japan."
       ],
-      "explanation": "La acción de comer pizza cada viernes era regular, pero ha terminado."
+      "explanation": "'noch nie' = nunca hasta ahora. Con 'sein' se indica el lugar: 'in Japan'."
     },
     {
-      "source": "Die Ergebnisse sind noch nicht veröffentlicht.",
-      "instruction": "Reescribe la frase usando 'noch nicht'.",
+      "source": "Morgen isst sie zum ersten Mal Sushi.",
+      "instruction": "Di cuál es su experiencia hasta hoy, en Perfekt con 'noch nie'. Empieza con 'Sie'.",
       "solutions": [
-        "Die Ergebnisse sind noch nicht veröffentlicht."
+        "Sie hat noch nie Sushi gegessen."
       ],
-      "explanation": "La publicación de los resultados aún no ha ocurrido, pero se espera."
+      "explanation": "Si mañana será la primera vez, hasta hoy no lo ha hecho nunca → 'noch nie'."
     },
     {
-      "source": "Sie hat nie in einem Flugzeug geflogen.",
-      "instruction": "Reescribe la frase usando 'noch nie'.",
+      "source": "Bist du schon einmal geflogen?",
+      "instruction": "Responde negativamente con una frase completa y 'noch nie'. Empieza con 'Nein'.",
       "solutions": [
-        "Sie hat noch nie in einem Flugzeug geflogen."
+        "Nein, ich bin noch nie geflogen."
       ],
-      "explanation": "Hasta ahora, ella nunca ha volado en un avión."
+      "explanation": "La respuesta negativa a 'schon einmal' (alguna vez) es 'noch nie'."
     },
     {
-      "source": "Ich werde nie wieder so viel arbeiten.",
-      "instruction": "Reescribe la frase usando 'nie mehr'.",
+      "source": "Er hat in seinem ganzen Leben kein Buch gelesen.",
+      "instruction": "Sustituye 'in seinem ganzen Leben kein' por 'noch nie ein'.",
       "solutions": [
-        "Ich werde nie mehr so viel arbeiten."
+        "Er hat noch nie ein Buch gelesen."
       ],
-      "explanation": "La acción de trabajar tanto no ocurrirá más en el futuro."
+      "explanation": "'noch nie' ya contiene la negación, por eso 'kein' pasa a 'ein'."
     },
     {
-      "source": "Er fährt jeden Sommer nach Italien.",
-      "instruction": "Reescribe la frase usando 'nicht mehr'.",
+      "source": "Das war mein letzter Besuch in diesem Restaurant!",
+      "instruction": "Di que no volverás: usa 'gehen' en presente y 'nie mehr'. Empieza con 'Ich'.",
       "solutions": [
-        "Er fährt nicht mehr jeden Sommer nach Italien."
+        "Ich gehe nie mehr in dieses Restaurant."
       ],
-      "explanation": "La acción de viajar a Italia cada verano era regular, pero ha terminado."
+      "explanation": "'nie mehr' = nunca más, mirando al futuro. 'gehen in' + acusativo: 'in dieses Restaurant'."
     },
     {
-      "source": "Das Projekt ist noch nicht abgeschlossen.",
-      "instruction": "Reescribe la frase usando 'noch nicht'.",
+      "source": "Ich werde so etwas nicht noch einmal kaufen.",
+      "instruction": "Sustituye 'nicht noch einmal' por 'nie mehr'.",
       "solutions": [
-        "Das Projekt ist noch nicht abgeschlossen."
+        "Ich werde so etwas nie mehr kaufen."
       ],
-      "explanation": "La finalización del proyecto aún no ha ocurrido, pero se espera."
+      "explanation": "'nie mehr' es una negación definitiva hacia el futuro: nunca más."
     },
     {
-      "source": "Ich habe nie an einem Marathon teilgenommen.",
-      "instruction": "Reescribe la frase usando 'noch nie'.",
+      "source": "Ich lüge dich nicht noch einmal an.",
+      "instruction": "Haz la promesa definitiva: sustituye 'nicht noch einmal' por 'nie mehr'.",
       "solutions": [
-        "Ich habe noch nie an einem Marathon teilgenommen."
+        "Ich lüge dich nie mehr an."
       ],
-      "explanation": "Hasta ahora, nunca he participado en un maratón."
+      "explanation": "'nie mehr' va delante del prefijo separable: 'ich lüge dich nie mehr an'."
     },
     {
-      "source": "Ich werde nie wieder so lange warten.",
-      "instruction": "Reescribe la frase usando 'nie mehr'.",
+      "source": "Seit dem Unfall ist sie kein einziges Mal Motorrad gefahren.",
+      "instruction": "Sustituye 'kein einziges Mal' por 'nie mehr'.",
       "solutions": [
-        "Ich werde nie mehr so lange warten."
+        "Seit dem Unfall ist sie nie mehr Motorrad gefahren."
       ],
-      "explanation": "La acción de esperar tanto tiempo no ocurrirá más en el futuro."
+      "explanation": "'nie mehr' indica que algo que antes ocurría no ha vuelto a ocurrir."
     }
   ],
   "b1-26": [

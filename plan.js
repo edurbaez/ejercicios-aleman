@@ -1303,7 +1303,8 @@ window.PLANS = {
         { app: "lectura veloz.html?level=B2", label: "Lectura B2 (Leseverstehen): obtén un texto y resuelve solo el Teil 3 (Preguntas de comprensión) — desactiva ⏱️ Modo examen", minutes: 12 },
         { app: "B2.html?set=tema%3A%20trabajo%20y%20carrera", label: "Palabras nuevas: «tema: trabajo y carrera» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
         { app: "gramatica.html#b2-14", label: "Gramática nueva: Relativpronomen mit was und wo(r)- — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
-        { app: "gramatica.html#b2-12", label: "Repaso espaciado — 🎯 Practicar en cada una: Konsekutive Nebensätze (ayer) · Conectores de dos partes (hace 3 días)", minutes: 6 },
+        { app: "chat-reformulaciones.html?rule=b2-15", label: "Práctica aplicada (hace 3 días): reformula frases con Conectores de dos partes", minutes: 5 },
+        { app: "gramatica.html#b2-12", label: "Repaso espaciado — 🎯 Practicar en cada una: Konsekutive Nebensätze (ayer)", minutes: 4 },
         { app: "escritura.html?level=B2&tipo=reclamacion&tema=un%20aparato%20comprado%20en%20l%C3%ADnea%20que%20lleg%C3%B3%20da%C3%B1ado", label: "Práctica extra del Teil 2: 📩 reclamación formal — describe el problema y usa «…, was sehr ärgerlich ist»", minutes: 25 },
         { app: "lectura veloz.html?modo=mitexto&level=B2&lista=tema%3A%20trabajo%20y%20carrera", label: "Lectura extensiva: ✨ genera un texto B2 con la lista «tema: trabajo y carrera» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
@@ -1359,7 +1360,8 @@ window.PLANS = {
         { app: "B2.html?set=tema%3A%20medio%20ambiente", label: "Palabras nuevas: «tema: medio ambiente» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
         { app: "oraciones.html?nivel=B2&lista=tema%3A%20ciencia%20y%20tecnolog%C3%ADa&tema=inteligencia%20artificial&n=8&reglas=b2-11,b2-15,b2-10,b2-12,b2-14,b2-16,b2-04", label: "Repite en voz alta: 8 oraciones con «tema: ciencia y tecnología», solo con reglas B2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
         { app: "gramatica.html#b2-05", label: "Gramática nueva: Pasiva con verbos modales — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
-        { app: "gramatica.html#b2-04", label: "Repaso espaciado — 🎯 Practicar en cada una: Pasiva con agente (ayer) · Nominalizaciones (hace 3 días) · Conectores de dos partes (hace 1 semana)", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=b2-16", label: "Práctica aplicada (hace 3 días): reformula frases con Nominalizaciones", minutes: 5 },
+        { app: "gramatica.html#b2-04", label: "Repaso espaciado — 🎯 Practicar en cada una: Pasiva con agente (ayer) · Conectores de dos partes (hace 1 semana)", minutes: 6 },
         { app: "mundliche.html?level=B2&teil=diskussion", label: "Sprechen Teil 2 (Diskussion, en la app «Teil 3»): defiende tu postura; usa «Das sehe ich anders, weil …» y una oración en pasiva", minutes: 15 },
         { app: "lectura veloz.html?modo=mitexto&level=B2&lista=tema%3A%20medio%20ambiente", label: "Lectura extensiva: ✨ genera un texto B2 con la lista «tema: medio ambiente» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]

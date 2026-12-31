@@ -25,7 +25,7 @@ Detail doc split out of the root `CLAUDE.md` (which keeps a one-line index entry
 
 ## A1 engine flags
 
-Optional `window.APP_CONFIG` booleans read by `shared-game.js`. All default to off. `A1.html` sets all of them; `A2.html` and `B1.html` set `srsV2`, `audioOnAnswer` and `listenMode` (their plans need words to come back the next day); B2–C2 keep the original behavior (every flag-gated path is a no-op without its flag).
+Optional `window.APP_CONFIG` booleans read by `shared-game.js`. All default to off. `A1.html` sets all of them; `A2.html`, `B1.html` and `B2.html` set `srsV2`, `audioOnAnswer` and `listenMode` (their plans need words to come back the next day); C1–C2 keep the original behavior (every flag-gated path is a no-op without its flag).
 
 | Flag | Effect |
 |------|--------|

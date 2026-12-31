@@ -228,8 +228,8 @@ window.GRAMMAR_DATA.B2 = [
       subtitulo: 'sowohl…als auch, weder…noch…',
       regla_base: 'Pares de conectores coordinantes que enlazan elementos equivalentes. Cada par tiene un matiz preciso que no puede sustituirse por otro.',
       tabla: { headers: ['Par', 'Significado'], rows: [['sowohl … als auch', 'tanto … como (suma)'], ['weder … noch', 'ni … ni (doble negación)'], ['entweder … oder', 'o … o (alternativa)'], ['nicht nur … sondern auch', 'no solo … sino también'], ['zwar … aber', 'bien es verdad … pero (concesión)']] },
-      excepciones: 'Con weder…noch el verbo concuerda con el sujeto más cercano: "Weder er noch sie hat angerufen." Con sowohl…als auch puede ir en plural.',
-      explicacion: 'Los conectores coordinantes de dos partes (zweiteilige Konjunktionen) enlazan dos elementos equivalentes. "Sowohl…als auch" (tanto…como): suma dos elementos afirmativos. "Weder…noch" (ni…ni): niega ambos. "Entweder…oder" (o…o): presenta alternativa exclusiva. "Nicht nur…sondern auch" (no solo…sino también): suma con énfasis. "Zwar…aber" (bien es cierto que…pero): admite un hecho y lo contrapone. La concordancia verbal es compleja: con "sowohl…als auch" el verbo puede ir en plural; con "weder…noch" se rige por el sujeto más cercano.',
+      excepciones: 'Con dos sujetos en singular, sowohl…als auch lleva normalmente plural (también se admite el singular), y weder…noch admite ambos: "Weder er noch sie hat angerufen" o "haben angerufen".',
+      explicacion: 'Los conectores coordinantes de dos partes (zweiteilige Konjunktionen) enlazan dos elementos equivalentes. "Sowohl…als auch" (tanto…como): suma dos elementos afirmativos. "Weder…noch" (ni…ni): niega ambos. "Entweder…oder" (o…o): presenta alternativa exclusiva. "Nicht nur…sondern auch" (no solo…sino también): suma con énfasis. "Zwar…aber" (bien es cierto que…pero): admite un hecho y lo contrapone. La concordancia verbal es compleja: con dos sujetos en singular, "sowohl…als auch" lleva normalmente el verbo en plural, aunque también se admite el singular; con "weder…noch" son correctos el singular y el plural.',
       ejemplos: [
         { de: 'Sowohl er als auch sie kommen.', es: 'Tanto él como ella vienen.' },
         { de: 'Weder er noch sie hat angerufen.', es: 'Ni él ni ella llamó.' },
@@ -242,9 +242,9 @@ window.GRAMMAR_DATA.B2 = [
       id: 'b2-16',
       titulo: 'Nominalizaciones',
       subtitulo: 'sustantivación de verbos y adjetivos',
-      regla_base: 'Infinitivos sustantivados: siempre neutros (das Lesen), con mayúscula. Adjetivos nominalizados: declinación fuerte (der Kranke, das Gute).',
+      regla_base: 'Infinitivos sustantivados: siempre neutros (das Lesen), con mayúscula. Adjetivos nominalizados: con mayúscula y declinados como adjetivos (der Kranke, ein Kranker, das Gute).',
       excepciones: 'Sufijos muy productivos: -ung → die (die Lösung), -heit/-keit → die (die Freiheit), -schaft → die (die Freundschaft), -tum → das (das Wachstum), -ling → der (der Lehrling).',
-      explicacion: 'El alemán nominaliza con gran frecuencia verbos e infinitivos, especialmente en el registro escrito y formal. Un infinitivo nominalizado es siempre neutro (das Lesen, das Schreiben, das Lernen) y se escribe con mayúscula. Puede ir como sujeto, objeto o en construcciones con preposición (beim Kochen, zum Lernen). Los adjetivos nominalizados siguen la declinación fuerte: "der Kranke" (el enfermo), "die Kranke", "das Gute" (lo bueno). Las nominalizaciones de verbos con sufijos son muy productivas: -ung (die Lösung, die Entscheidung), -heit/-keit (die Gesundheit, die Möglichkeit).',
+      explicacion: 'El alemán nominaliza con gran frecuencia verbos e infinitivos, especialmente en el registro escrito y formal. Un infinitivo nominalizado es siempre neutro (das Lesen, das Schreiben, das Lernen) y se escribe con mayúscula. Puede ir como sujeto, objeto o en construcciones con preposición (beim Kochen, zum Lernen). Los adjetivos nominalizados se declinan como cualquier adjetivo, según lo que haya delante: "der Kranke" (el enfermo), pero "ein Kranker"; "die Kranke", "das Gute" (lo bueno). Las nominalizaciones de verbos con sufijos son muy productivas: -ung (die Lösung, die Entscheidung), -heit/-keit (die Gesundheit, die Möglichkeit).',
       ejemplos: [
         { de: 'Das Lesen macht mir Spaß.', es: 'Leer / La lectura me divierte.' },
         { de: 'Beim Kochen hört er Musik.', es: 'Mientras cocina escucha música.' },

@@ -5,9 +5,9 @@ window.GRAMMAR_DATA.C2 = [
       titulo: 'Registro y variación estilística',
       subtitulo: 'formal / coloquial / científico / burocrático',
       regla_base: 'Dominar múltiples registros y saber elegir conscientemente según la situación comunicativa es la competencia central del nivel C2.',
-      explicacion: 'En C2 el hablante domina múltiples registros y puede cambiar conscientemente entre ellos según la situación comunicativa. El alemán formal y escrito tiende a usar nominalizaciones densas, construcciones pasivas, oraciones largas y Konjunktiv. El coloquial prefiere frases cortas, verbos activos, partículas modales y elipsis. El registro científico se distingue por la impersonalidad (pasiva, "man"), el hedging (mitigación de afirmaciones) y la nominalización. El burocrático y legal recurre a fórmulas fijas, gerundios y estructuras arcaicas.',
+      explicacion: 'En C2 el hablante domina múltiples registros y puede cambiar conscientemente entre ellos según la situación comunicativa. El alemán formal y escrito tiende a usar nominalizaciones densas, construcciones pasivas, oraciones largas y Konjunktiv. El coloquial prefiere frases cortas, verbos activos, partículas modales y elipsis. El registro científico se distingue por la impersonalidad (pasiva, "man"), el hedging (mitigación de afirmaciones) y la nominalización. El burocrático y legal recurre a fórmulas fijas, al Gerundivum ("der zu entrichtende Betrag") y a estructuras arcaicas.',
       ejemplos: [
-        { de: 'Formal: "Die Entscheidung wurde getroffen." / Coloquial: "Wir haben entschieden."', es: 'La decisión fue tomada. / Decidimos.' },
+        { de: 'Formal: "Die Entscheidung wurde getroffen." / Neutro: "Wir haben uns entschieden." / Coloquial: "Die Sache ist durch."', es: 'La decisión fue tomada. / Nos hemos decidido. / El asunto está cerrado.' },
         { de: 'Científico: "Es konnte nachgewiesen werden, dass…"', es: 'Se pudo demostrar que…' },
         { de: 'Burocrático: "Gemäß § 5 Abs. 2 wird hiermit…"', es: 'Conforme al § 5 párr. 2 se dispone…' },
         { de: 'Coloquial: "Das ist halt so, ne?"', es: 'Así son las cosas, ¿no?' }
@@ -23,7 +23,7 @@ window.GRAMMAR_DATA.C2 = [
       ejemplos: [
         { de: 'Das ist nicht mein Bier.', es: 'Eso no es asunto mío.' },
         { de: 'Tomaten auf den Augen haben', es: 'No ver lo obvio (tener tomates en los ojos)' },
-        { de: 'jemandem auf den Zahn fühlen', es: 'sonsacar a alguien / tantear el terreno' },
+        { de: 'jemandem auf den Zahn fühlen', es: 'examinar a alguien a fondo, para ver qué sabe o qué pretende' },
         { de: 'die Katze im Sack kaufen', es: 'comprar algo a ciegas' }
       ],
       tip: 'Aprende los idiomatismos en contexto narrativo o con una frase de ejemplo, no en listas. Cuando escuches o leas uno nuevo, busca su equivalente funcional en tu lengua (no la traducción literal).'
@@ -33,12 +33,12 @@ window.GRAMMAR_DATA.C2 = [
       titulo: 'Figuras retóricas',
       subtitulo: 'Ironie, Euphemismus, Litotes, Hyperbel',
       regla_base: 'Ironía: dice lo contrario. Eufemismo: suaviza. Lítotes: niega el contrario para afirmar (nicht uninteressant). Hipérbole: exagera deliberadamente.',
-      tabla: { headers: ['Figura', 'Definición', 'Ejemplo'], rows: [['Ironie', 'Dice lo contrario de lo pensado', '"Das war ja ein toller Erfolg!" (tras fracaso)'], ['Euphemismus', 'Suaviza realidades duras', '"Er ist von uns gegangen." (= murió)'], ['Litotes', 'Niega el contrario para afirmar', '"nicht uninteressant" = muy interesante'], ['Hyperbel', 'Exageración deliberada', '"Ich habe das tausendmal gesagt!"']] },
-      explicacion: 'En C2 se reconocen y producen figuras retóricas tanto en texto escrito como oral. La ironía dice lo contrario de lo que se piensa, con frecuencia marcada por la entonación o el contexto. El eufemismo suaviza o enmascara realidades duras o tabú. La lítotes niega el contrario para afirmar indirectamente y con mayor elegancia ("nicht uninteressant" en lugar de "sehr interessant"). La hipérbole exagera deliberadamente para enfatizar. El alemán académico y periodístico hace un uso especialmente frecuente de la lítotes.',
+      tabla: { headers: ['Figura', 'Definición', 'Ejemplo'], rows: [['Ironie', 'Dice lo contrario de lo pensado', '"Das war ja ein toller Erfolg!" (tras fracaso)'], ['Euphemismus', 'Suaviza realidades duras', '"Er ist von uns gegangen." (= murió)'], ['Litotes', 'Niega el contrario para afirmar', '"nicht uninteressant" = interesante, a veces incluso muy interesante'], ['Hyperbel', 'Exageración deliberada', '"Ich habe das tausendmal gesagt!"']] },
+      explicacion: 'En C2 se reconocen y producen figuras retóricas tanto en texto escrito como oral. La ironía dice lo contrario de lo que se piensa, con frecuencia marcada por la entonación o el contexto. El eufemismo suaviza o enmascara realidades duras o tabú. La lítotes niega el contrario para afirmar indirectamente y con mayor elegancia ("nicht uninteressant" en lugar de "interessant"); el contexto decide cuánto se afirma. La hipérbole exagera deliberadamente para enfatizar. El alemán académico y periodístico hace un uso especialmente frecuente de la lítotes.',
       ejemplos: [
         { de: 'Ironía: "Das war ja wieder ein toller Erfolg!"', es: '¡Vaya gran éxito de nuevo! (sarcasmo tras un fracaso)' },
         { de: 'Eufemismo: "Er ist von uns gegangen."', es: 'Nos ha dejado. (= ha muerto)' },
-        { de: 'Lítotes: "Das ist nicht uninteressant."', es: 'Eso no carece de interés. (= es interesante)' },
+        { de: 'Lítotes: "Das ist nicht uninteressant."', es: 'Eso no carece de interés. (= es interesante; según el contexto, incluso mucho)' },
         { de: 'Hyperbel: "Ich habe das tausendmal gesagt!"', es: '¡Lo he dicho mil veces!' }
       ],
       tip: 'La lítotes es especialmente típica del alemán académico y de la prensa: "nicht unerheblich" (nada desdeñable), "nicht ohne Interesse" (de cierto interés). No interpretes la doble negación como simple negación.'
@@ -70,16 +70,16 @@ window.GRAMMAR_DATA.C2 = [
         { de: 'Es scheint, als ob… / Es lässt sich vermuten, dass…', es: 'Parece que… / Cabe suponer que…' },
         { de: 'Man geht davon aus, dass…', es: 'Se parte de que… / Se asume generalmente que…' }
       ],
-      tip: 'El hedging mitiga afirmaciones para mostrar rigor científico: "Es wurde beobachtet" suena más objetivo que "Ich sah". Practica estas fórmulas para producciones escritas académicas.'
+      tip: 'El hedging mide la fuerza de una afirmación: "Die Ergebnisse deuten darauf hin, dass…" es más prudente que "Die Ergebnisse beweisen, dass…". No lo confundas con la impersonalidad: "Es wurde nachgewiesen, dass…" es impersonal, pero tajante. Practica estas fórmulas para producciones escritas académicas.'
     },
     {
       id: 'c2-06',
       titulo: 'Arcaísmos y registro literario',
       subtitulo: 'ward, sei, möge — uso estilístico',
       regla_base: 'Formas arcaicas en textos clásicos y bíblicos: ward (Prät. de werden), möge (optativo), sei (Konj.I desiderativo). Reconocerlas es suficiente en C2.',
-      explicacion: 'Ciertas formas gramaticales arcaicas sobreviven en textos literarios clásicos (Goethe, Schiller, Kafka), textos bíblicos, fórmulas jurídicas y usos estilísticos deliberados. "Ward" es el Präteritum arcaico de "werden" (equivalente moderno: wurde). "Sei" como Konjunktiv I de sein en frases formularias ("Gott sei Dank", "Es sei denn"). "Möge" expresa el optativo (deseo solemne). El género literario puede emplear también el Konjunktiv I narrativo como recurso de distancia. Reconocerlos es suficiente en C2; producirlos activamente es opcional.',
+      explicacion: 'Ciertas formas gramaticales arcaicas sobreviven en textos literarios clásicos (Goethe, Schiller, los hermanos Grimm), textos bíblicos, fórmulas jurídicas y usos estilísticos deliberados. "Ward" es el Präteritum arcaico de "werden" (equivalente moderno: wurde). "Sei" es el Konjunktiv I de sein con valor de deseo ("Er sei gesegnet"); también pervive en expresiones hoy del todo normales, que no son arcaísmos ("Gott sei Dank", "es sei denn"). "Möge" expresa el optativo (deseo solemne). El género literario puede emplear también el Konjunktiv I narrativo como recurso de distancia. Reconocerlos es suficiente en C2; producirlos activamente es opcional.',
       ejemplos: [
-        { de: '"Es ward Licht." (Génesis)', es: 'Y hubo luz. (Prät. arcaico de werden)' },
+        { de: '"Und es ward Licht." (Génesis, trad. de Lutero)', es: 'Y hubo luz. (Prät. arcaico de werden)' },
         { de: '"Er sei gesegnet." (fórmula)', es: 'Sea bendecido. (Konj. I desiderativo)' },
         { de: '"Möge er in Frieden ruhen."', es: 'Que descanse en paz.' },
         { de: '"Herr, dein Wille geschehe."', es: 'Señor, hágase tu voluntad.' }
@@ -90,13 +90,13 @@ window.GRAMMAR_DATA.C2 = [
       id: 'c2-07',
       titulo: 'Variantes dialectales',
       subtitulo: 'rasgos bávaros, suizos, austriacos, Plattdeutsch',
-      regla_base: 'Tres macrodialectos principales: bávaro-austriaco, alemánico (suizo) y bajo alemán/Plattdeutsch. Exposición activa es el único método de comprensión.',
-      explicacion: 'El alemán estándar (Hochdeutsch) convive con variantes regionales que tienen vocabulario, pronunciación y en algunos casos gramática propios. Los tres macrodialectos más relevantes son el bávaro-austriaco (sud-este de Alemania, Austria), el alemánico (Suiza, Alsacia, Baden), y el bajo alemán/Plattdeutsch (norte de Alemania). El suizo-alemán oral (Schweizerdeutsch) es prácticamente ininteligible para hablantes de Hochdeutsch sin exposición previa. En Austria las diferencias léxicas son más relevantes que las gramaticales.',
+      regla_base: 'Tres grandes zonas: bajo alemán/Plattdeutsch (norte), alemán central (Hessisch, Sächsisch, Kölsch…) y alemán superior (bávaro-austriaco, alemánico…). Basta con reconocerlas; la exposición activa es la mejor vía para entenderlas.',
+      explicacion: 'El alemán estándar (Hochdeutsch) convive con variantes regionales que tienen vocabulario, pronunciación y en algunos casos gramática propios. Se suelen distinguir tres grandes zonas: el bajo alemán/Plattdeutsch (norte de Alemania), el alemán central o Mitteldeutsch (Hessisch, Sächsisch, Kölsch…) y el alemán superior u Oberdeutsch, al que pertenecen el bávaro-austriaco (sureste de Alemania, casi toda Austria) y el alemánico (Suiza, Vorarlberg, Alsacia, suroeste de Alemania). El suizo-alemán oral (Schweizerdeutsch) es prácticamente ininteligible para hablantes de Hochdeutsch sin exposición previa. No hay que confundir dialecto y estándar nacional: Austria y Suiza tienen su propio alemán estándar, que se distingue del de Alemania sobre todo en el léxico.',
       ejemplos: [
         { de: 'Bávaro/Austriaco: "Servus / Grüß Gott"', es: 'Hola / Buenos días (en lugar de Hallo/Guten Tag)' },
-        { de: 'Austriaco: "Jänner / Paradeiser"', es: 'enero / tomate (vs. Januar, Tomate en estándar)' },
-        { de: 'Suizo: "Ich bin am Essen." (Verlaufsform frecuente)', es: 'Estoy comiendo. (más usado que en el estándar)' },
-        { de: 'Plattdeutsch: "Moin!" / "dat" (= das)', es: '¡Buenos días! / eso, lo' }
+        { de: 'Estándar de Austria: "Jänner / Paradeiser"', es: 'enero / tomate (en Alemania: Januar, Tomate)' },
+        { de: 'Estándar de Suiza: "Velo / parkieren"', es: 'bicicleta / aparcar (en Alemania: Fahrrad, parken)' },
+        { de: 'Norte: "Moin!" / Plattdeutsch: "dat" (= das)', es: '¡Hola! (a cualquier hora del día) / eso, lo (también en Renania y el Ruhr)' }
       ],
       tip: 'Escucha podcasts o radio pública en variantes dialectales (Bayern 1, SRF aus der Schweiz, ORF aus Österreich) para familiarizarte con las diferencias de pronunciación y léxico.'
     },
@@ -113,14 +113,14 @@ window.GRAMMAR_DATA.C2 = [
         { de: 'Abschließend lässt sich sagen, dass…', es: 'A modo de conclusión, cabe decir que…' },
         { de: 'Man könnte einwenden, dass…', es: 'Podría objetarse que…' }
       ],
-      tip: 'Estas fórmulas son imprescindibles en exámenes orales C2 (Goethe-C2, DSH, TestDaF) porque demuestran fluidez discursiva. Incorpóralas en tus producciones escritas primero, luego transfiere su uso al oral.'
+      tip: 'Estas fórmulas son imprescindibles en exámenes orales C2, como el del Goethe-Zertifikat C2, porque demuestran fluidez discursiva. Incorpóralas en tus producciones escritas primero, luego transfiere su uso al oral.'
     },
     {
       id: 'c2-09',
       titulo: 'Modalidad compleja',
       subtitulo: 'müsste eigentlich, dürfte wohl, hätte können',
       regla_base: 'Combinaciones modal+Konjunktiv II+adverbio para matizar probabilidad u obligación. müsste eigentlich = en principio. dürfte wohl = estimación con reserva.',
-      excepciones: '"Eigentlich" con modal: la realidad no corresponde a la expectativa. "Wohl" con modal: suposición probabilística. Combinarlos ("müsste eigentlich wohl") es firma del hablante C2.',
+      excepciones: '"Eigentlich" con modal: lo esperable, con reserva; a menudo insinúa que la realidad es otra. "Wohl" con modal: suposición. No conviene acumularlos: "müsste eigentlich wohl" mezcla expectativa y conjetura y suena forzado.',
       explicacion: 'En C2 se dominan combinaciones de modal + Konjunktiv II + adverbio modal para matizar con precisión grados de probabilidad, obligación, posibilidad o evaluación. "Müsste eigentlich" añade el matiz "en principio / en teoría". "Dürfte wohl" expresa estimación probabilística con cierta reserva. "Hätte… können/müssen/sollen" evalúa retrospectivamente posibilidades u obligaciones no cumplidas. La combinación de dos o más de estos elementos en una sola frase es característica del alemán culto.',
       ejemplos: [
         { de: 'Das müsste eigentlich funktionieren.', es: 'Eso debería funcionar en principio.' },
@@ -128,21 +128,21 @@ window.GRAMMAR_DATA.C2 = [
         { de: 'Er hätte das vermeiden können.', es: 'Podría haberlo evitado.' },
         { de: 'Das sollte doch eigentlich möglich sein.', es: 'Eso sí que debería ser posible en principio.' }
       ],
-      tip: '"Eigentlich" con modal: la realidad no corresponde a la expectativa. "Wohl" con modal: suposición probabilística. Combinarlos ("müsste eigentlich wohl") es firma del hablante C2.'
+      tip: 'Elige una combinación por frase: "müsste eigentlich" para lo esperable, "dürfte wohl" para lo probable. Y recuerda que "kaum" ya niega: "Das dürfte wohl kaum stimmen", sin otro "nicht".'
     },
     {
       id: 'c2-10',
       titulo: 'Características de tipos de texto',
       subtitulo: 'Essay, Gutachten, Leserbrief, Protokoll',
       regla_base: 'Cada tipo de texto tiene convenciones propias de estructura, léxico y registro. Analizar modelos e identificar sus fórmulas de apertura, desarrollo y cierre.',
-      tabla: { headers: ['Tipo', 'Estructura / rasgo clave'], rows: [['Essay', 'Einleitung → Argumentation → Schlussfolgerung'], ['Leserbrief', 'Fórmula apertura + referencia al artículo + cierre'], ['Gutachten', 'Lenguaje formal impersonal; valoración razonada'], ['Protokoll', 'Objetivo, sin opinión, verbo en Konjunktiv I o pasado']] },
-      explicacion: 'Cada tipo de texto tiene convenciones propias de estructura, léxico y registro que deben dominarse en C2. El ensayo argumentativo sigue la estructura Einleitung → Argumentation → Schlussfolgerung con conectores de lógica y concesión. La carta al director (Leserbrief) exige fórmulas de apertura, referencia al artículo y cierre. El informe/dictamen (Gutachten) usa lenguaje formal impersonal. El protocolo (Protokoll) es objetivo, sin opinión, con uso de indirecto. El TestDaF, DSH y Goethe-C2 incluyen producción de varios de estos tipos.',
+      tabla: { headers: ['Tipo', 'Estructura / rasgo clave'], rows: [['Essay', 'Einleitung → Argumentation → Schlussfolgerung'], ['Leserbrief', 'Fórmula apertura + referencia al artículo + cierre'], ['Gutachten', 'Lenguaje formal impersonal; valoración razonada'], ['Protokoll', 'Objetivo, sin opinión; hechos en presente o pasado, lo dicho en Konjunktiv I']] },
+      explicacion: 'Cada tipo de texto tiene convenciones propias de estructura, léxico y registro que deben dominarse en C2. El ensayo argumentativo sigue la estructura Einleitung → Argumentation → Schlussfolgerung con conectores de lógica y concesión. La carta al director (Leserbrief) exige fórmulas de apertura, referencia al artículo y cierre. El informe/dictamen (Gutachten) usa lenguaje formal impersonal. El acta (Protokoll) es objetiva y sin opinión: los hechos van en presente o en pasado, sin alternar, y lo que dice cada persona, en estilo indirecto (Konjunktiv I). El Goethe-Zertifikat C2 puede pedir un Leserbrief; el Gutachten y el Protokoll son propios del ámbito académico y profesional.',
       ejemplos: [
         { de: 'Essay: Einleitung → Argumentation → Schlussfolgerung', es: 'Introducción → Argumentación → Conclusión' },
         { de: '"Zu Ihrem Artikel vom … möchte ich anmerken, dass…"', es: 'Apertura de Leserbrief: Con respecto a su artículo del…' },
         { de: '"Im Folgenden wird beurteilt, ob…"', es: 'Apertura de Gutachten: A continuación se evalúa si…' },
-        { de: 'Protokoll: sachlich, kein ich, Vergangenheit o Präsens', es: 'Objetivo, sin primera persona, en pasado o presente' }
+        { de: 'Protokoll: sachlich, ohne „ich“, im Präsens oder Präteritum', es: 'Acta: objetiva, sin primera persona, en presente o pasado' }
       ],
-      tip: 'Para el examen: analiza modelos de cada tipo de texto e identifica sus fórmulas de apertura, desarrollo y cierre. La estructura formal pesa tanto como el contenido en la puntuación.'
+      tip: 'Para el examen: analiza modelos de cada tipo de texto e identifica sus fórmulas de apertura, desarrollo y cierre. Además del contenido, en la puntuación cuentan la coherencia, el léxico y el registro.'
     }
 ];

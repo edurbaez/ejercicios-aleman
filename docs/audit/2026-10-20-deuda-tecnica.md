@@ -184,4 +184,5 @@ Otros pesos:
    - D2 (baseline del esquema). **Bloqueado:** requiere `pg_dump --schema-only` contra la BD real (MCP de Supabase caído en esta sesión).
    - ✅ Corrección de los docs falsos (sección 7, "Afirmaciones falsas"). Siguen pendientes los puntos "Sin documentar" y "Estructura".
    - ✅ B14 (plan C2). `PLANS.c2` rediseñado el 2027-01-01: introduce y repasa las 10 reglas con enlace directo.
+   - B15 (parcial). `c1-13` corregido el 2027-01-01: `gramaticaC1.html` coincide con `GRAMMAR_DATA.C1`. Queda `b1-04`.
 4. **Mantenimiento:** duplicación (sección 4) y tamaño (sección 5). Ver el informe de arquitectura.

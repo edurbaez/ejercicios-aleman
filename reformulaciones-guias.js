@@ -161,7 +161,7 @@ window.REFORMULACIONES_GUIAS = {
       'c1-10': {
         patrones: [
           'Paraphrase → separable verb given in parentheses, Präsens main clause (prefix at the end)',
-          'Paraphrase → inseparable verb in Perfekt (no ge-: hat verstanden, hat entkommen)',
+          'Paraphrase → inseparable verb in Perfekt (no ge-: hat verstanden, ist entkommen)',
           'Separable verb in Nebensatz or with zu (anzukündigen)',
           'Doppelpartikel (umfahren, übersetzen, durchsetzen): instruction specifies the meaning, student chooses separable vs. inseparable form',
           'Same base verb with two prefixes in one sentence (bekommen vs. ankommen)',
@@ -326,7 +326,7 @@ window.REFORMULACIONES_GUIAS = {
           'Quote in Perfekt/Präteritum → habe/sei + Partizip II',
           'Quote in the future → werde + Infinitiv',
           'Direct question (ja/nein or W-Frage) → indirect question with ob / W-word and Konjunktiv I',
-          'Source introduced with laut/zufolge/nach Angaben + Konjunktiv I in a press-style sentence',
+          'Press-style sentence with the source as subject (Der Sprecher erklärte, …) + Konjunktiv I; not laut/zufolge/nach Angaben, which take the indicative',
         ],
         direccion: 'direkte Rede → indirekte Rede',
         evitar: 'Imperatives (that is c1-08). Sources whose speaker is "ich" talking to "du" in everyday settings — use press, institutional or academic speakers (Ministerin, Studienleiter, Sprecher des Verbandes). The instruction names the introducing verb (betonen, einräumen, bestreiten, versichern…) when it changes; pronouns and time adverbs must shift correctly.',

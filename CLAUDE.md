@@ -93,7 +93,7 @@ Files in `api/`. All require Supabase JWT auth (except cron ones) and are rate l
 | `DataA1.json` … `DataC2.json` (6 files) | Hand-curated vocabulary per level (core lists + extras + `tema: …`); **never regenerate with `generate-vocab.js`**. Detail: `docs/data.md` |
 | `reformulaciones-data.json` / `reformulaciones-guias.js` / `reformulaciones-combos.js` / `reformulaciones-combos-data.json` | Umformung exercise bank, per-rule generator guides (C1), combo catalog, combo bank. Detail: `docs/apps/chat-reformulaciones.md` |
 | `grammar-data.js` + `grammar-data-{a1..c2}.js` | Loader shim (plain blocking `<script>`) + per-level `window.GRAMMAR_DATA`. Detail: `docs/apps/gramatica.md` |
-| `teacher/clases-a1.js` / `-a2` / `-b1` / `-b2` / `-c1` | `window.TEACHER_CLASES[level]` 30-day class mapping. Detail: `teacher/CLAUDE.md` |
+| `teacher/clases-a1.js` / `-a2` / `-b1` / `-b2` / `-c1` / `-c2` | `window.TEACHER_CLASES[level]` 30-day class mapping. Detail: `teacher/CLAUDE.md` |
 | `aussprache-data.js` | `window.AUSSPRACHE` pronunciation rules + `AUSSPRACHE_CATEGORIAS`; `[brackets]` in example words mark the highlighted letters. Detail: `docs/apps/aussprache.md` |
 | `redemittel-data.js` | `window.REDEMITTEL[level][teilId]` (B1 and C1 populated). Detail: `docs/apps/mundliche.md` |
 

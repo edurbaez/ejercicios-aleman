@@ -1997,249 +1997,385 @@ window.PLANS = {
   ],
 
   c2: [
-    // Semana 1: Matices léxicos
     {
       day: 1, week: 1,
-      focus: "Sinónimos con matices: precisión léxica",
+      focus: "🎯 Semana 1 — Puedo elegir el registro y la estructura antes de escribir o hablar. Hoy: Abschließend lässt sich sagen, dass… (sin nota: grabación y texto de partida)",
       tasks: [
-        { app: "C2.html", label: "Vocabulario: sinónimos de alta precisión", minutes: 20 },
-        { app: "chat-voz.html", label: "Conversación: elegir la palabra exacta", minutes: 15 }
+        { app: "lectura veloz.html?level=C2", label: "Lectura C2 (Leseverstehen): obtén un texto y resuelve solo el Teil 4 (Anuncios de empleo) — desactiva ⏱️ Modo examen", minutes: 12 },
+        { app: "C2.html?set=conectores", label: "Palabras nuevas: «conectores» — siguiente bloque de 10, pulsa Leer para oírlas (wenngleich, gleichwohl, mithin…)", minutes: 7 },
+        { app: "gramatica.html#c2-08", label: "Gramática nueva: Metaidioma y fórmulas discursivas — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "timer.html", label: "🎙️ Grabación de partida (sin nota): pon 3 minutos y graba con tu celular tu opinión sobre si la libertad de expresión debe tener límites, con una objeción y tu respuesta. Guárdala: la compararás el día 30", minutes: 5 },
+        { app: "escritura.html?level=C2&tipo=ensayo&tema=la%20libertad%20de%20expresi%C3%B3n%20y%20sus%20l%C3%ADmites", label: "Schreiben Teil 2: 📃 Ensayo — escribe durante 25 minutos lo que puedas, aunque no llegues a 300 palabras; incluye «Man könnte einwenden, dass …». Pulsa Corregir mi texto para guardarlo en 📚 Mis textos, solo en este dispositivo (la nota no cuenta: es tu texto de partida)", minutes: 25 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=conectores", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «conectores» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 2, week: 1,
-      focus: "Registro neutro, culto y coloquial",
+      focus: "Puedo decir lo mismo en tres registros: Das haut nicht hin / Das funktioniert nicht / Die Funktionsfähigkeit ist nicht gegeben. Día de clase",
       tasks: [
-        { app: "C2.html", label: "Vocabulario: variedad de registro C2", minutes: 20 },
-        { app: "chat-reformulaciones.html", label: "Reformulación: cambio de registro", minutes: 15 }
+        { app: "C2.html?set=conectores", label: "Calentamiento SRS: abre «conectores», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en C2, 💬 Libre — pídele la misma noticia contada por un periodista, por un amigo y por un funcionario; anota qué palabras cambian", minutes: 10 },
+        { app: "C2.html?set=adjetivos", label: "Palabras nuevas: «adjetivos» — siguiente bloque de 10, pulsa Leer para oírlas (para valorar un estilo: lapidar, weitschweifig, gestelzt…)", minutes: 7 },
+        { app: "oraciones.html?nivel=C2&lista=conectores&tema=la%20confianza%20en%20los%20medios&n=8&reglas=c2-08", label: "Repite en voz alta: 8 oraciones con «conectores», solo con reglas C2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
+        { app: "gramatica.html#c2-01", label: "Gramática nueva: Registro y variación estilística — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#c2-08", label: "Repaso espaciado — 🎯 Practicar en cada una: Metaidioma y fórmulas discursivas (ayer)", minutes: 4 },
+        { app: "mundliche.html?level=C2&teil=vortrag", label: "Sprechen Teil 1 (Vortrag): elige uno de los dos temas, anota tu estructura y habla hasta 4 minutos; en el Goethe son unos 5, más preguntas. Abre con «Ich möchte Ihnen heute einen Überblick über … geben» y cierra con «Abschließend lässt sich sagen, dass …»", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=adjetivos", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 3, week: 1,
-      focus: "Formación de palabras: composición nominal",
+      focus: "Puedo abrir y cerrar un Leserbrief como corresponde: Zu Ihrem Artikel vom … möchte ich anmerken, dass…",
       tasks: [
-        { app: "gramatica.html", label: "Gramática: Komposita y formación de palabras", minutes: 15 },
-        { app: "C2.html", label: "Vocabulario: palabras compuestas C2", minutes: 20 }
+        { app: "C2.html?set=adjetivos", label: "Calentamiento SRS: abre «adjetivos», añade «conectores», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "C2.html?set=tema%3A%20medios%20y%20opini%C3%B3n%20p%C3%BAblica", label: "Palabras nuevas: «tema: medios y opinión pública» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#c2-10", label: "Gramática nueva: Características de tipos de texto — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#c2-01", label: "Repaso espaciado — 🎯 Practicar en cada una: Registro y variación estilística (ayer)", minutes: 4 },
+        { app: "escritura.html?level=C2&tipo=leserbrief&tema=el%20periodismo%20sensacionalista%20y%20la%20confianza%20en%20los%20medios", label: "Schreiben Teil 2: 📰 Carta al director (300–400 palabras; en el Goethe, unas 350) — cita el artículo al empezar, responde con dos argumentos y termina con una petición concreta", minutes: 40 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=tema%3A%20medios%20y%20opini%C3%B3n%20p%C3%BAblica", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «tema: medios y opinión pública» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 4, week: 1,
-      focus: "Sufijos y prefijos derivativos",
+      focus: "Puedo graduar mis suposiciones: Das dürfte wohl kaum stimmen. Día de clase",
       tasks: [
-        { app: "gramatica.html", label: "Gramática: derivación léxica en alemán", minutes: 15 },
-        { app: "C2.html", label: "Vocabulario: derivaciones frecuentes", minutes: 15 }
+        { app: "C2.html?set=tema%3A%20medios%20y%20opini%C3%B3n%20p%C3%BAblica", label: "Calentamiento SRS: abre «tema: medios y opinión pública», añade «adjetivos», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en C2, 💬 Libre — dile que un museo cerró de un día para otro y pídele que especule por qué; anota cómo gradúa la certeza", minutes: 10 },
+        { app: "C2.html?set=conectores", label: "Palabras nuevas: «conectores» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html?nivel=C2&lista=tema%3A%20medios%20y%20opini%C3%B3n%20p%C3%BAblica&tema=la%20prensa%20y%20la%20pol%C3%ADtica&n=8&reglas=c2-08,c2-01,c2-10", label: "Repite en voz alta: 8 oraciones con «tema: medios y opinión pública», solo con reglas C2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
+        { app: "gramatica.html#c2-09", label: "Gramática nueva: Modalidad compleja — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#c2-08", label: "Práctica aplicada (hace 3 días): Metaidioma y fórmulas discursivas — pulsa 🎯 Practicar y escribe dos frases que mejoren tu ensayo del día 1: una objeción («Man könnte einwenden, dass …») y una aclaración («Mit anderen Worten: …»)", minutes: 5 },
+        { app: "gramatica.html#c2-10", label: "Repaso espaciado — 🎯 Practicar en cada una: Características de tipos de texto (ayer)", minutes: 4 },
+        { app: "mundliche.html?level=C2&teil=diskussion", label: "Sprechen Teil 2 (Diskussion): defiende tu postura; matiza antes de rebatir: «Das dürfte in den meisten Fällen zutreffen, allerdings …»", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=conectores", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «conectores» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 5, week: 1,
-      focus: "Eufemismos, ironía y doble sentido",
+      focus: "Puedo resumir un estudio sin afirmar de más: Es lässt sich vermuten, dass…",
       tasks: [
-        { app: "C2.html", label: "Vocabulario: lenguaje figurado C2", minutes: 20 },
-        { app: "chat-voz.html", label: "Conversación: ironía en contexto", minutes: 15 }
+        { app: "C2.html?set=conectores", label: "Calentamiento SRS: abre «conectores», añade «adjetivos», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=C2", label: "Lectura C2 (Leseverstehen): obtén un texto y resuelve solo el Teil 2 (Artículo por secciones) — desactiva ⏱️ Modo examen", minutes: 16 },
+        { app: "C2.html?set=tema%3A%20ciencia%20y%20academia", label: "Palabras nuevas: «tema: ciencia y academia» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#c2-05", label: "Gramática nueva: Convenciones del texto científico — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=c2-01", label: "Práctica aplicada (hace 3 días): reformula frases con Registro y variación estilística — puede haber más de una respuesta válida", minutes: 5 },
+        { app: "gramatica.html#c2-09", label: "Repaso espaciado — 🎯 Practicar en cada una: Modalidad compleja (ayer)", minutes: 4 },
+        { app: "corrector.html", label: "Escritura breve: redacta un Abstract de unas 120 palabras sobre un estudio que te interese, con pasiva impersonal, una nominalización y dos fórmulas de cautela («Die Ergebnisse legen nahe, dass …»); pégalo en ✏️ Texto y revisa cada error", minutes: 18 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=tema%3A%20ciencia%20y%20academia", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «tema: ciencia y academia» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 6, week: 1,
-      focus: "Tecnicismos: derecho y política",
+      focus: "Puedo usar una Redewendung donde de verdad encaja: etwas auf die lange Bank schieben",
       tasks: [
-        { app: "C2.html", label: "Vocabulario: léxico jurídico-político", minutes: 20 },
-        { app: "chat-reformulaciones.html", label: "Reformulación: texto jurídico", minutes: 15 }
+        { app: "C2.html?set=tema%3A%20ciencia%20y%20academia", label: "Calentamiento SRS: abre «tema: ciencia y academia», añade «tema: medios y opinión pública», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en C2, 💬 Libre — pídele una anécdota de oficina contada con tres Redewendungen; anótalas y deduce qué significan antes de preguntar", minutes: 10 },
+        { app: "C2.html?set=expresiones", label: "Palabras nuevas: «expresiones» — siguiente bloque de 10, pulsa Leer para oírlas (apréndelas dentro de una frase, no sueltas)", minutes: 7 },
+        { app: "oraciones.html?nivel=C2&lista=tema%3A%20ciencia%20y%20academia&tema=un%20estudio%20pol%C3%A9mico&n=8&reglas=c2-08,c2-01,c2-10,c2-09,c2-05", label: "Repite en voz alta: 8 oraciones con «tema: ciencia y academia», solo con reglas C2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
+        { app: "gramatica.html#c2-02", label: "Gramática nueva: Fraseología e idiomatismos — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#c2-10", label: "Práctica aplicada (hace 3 días): Características de tipos de texto — pulsa 🎯 Practicar y escribe la primera frase de un Leserbrief, de un Gutachten («Im Folgenden wird beurteilt, ob …») y de un Protokoll", minutes: 5 },
+        { app: "gramatica.html#c2-05", label: "Repaso espaciado — 🎯 Practicar en cada una: Convenciones del texto científico (ayer)", minutes: 4 },
+        { app: "mundliche.html?level=C2&teil=vortrag", label: "Sprechen Teil 1 (Vortrag): elige uno de los dos temas, anota tu estructura y habla hasta 4 minutos; resume una idea compleja con «Mit anderen Worten: …» e incluye una sola Redewendung que venga al caso", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=expresiones", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 7, week: 1,
-      focus: "Repaso matices léxicos semana 1",
+      focus: "🔄 Día de recuperación (sin regla nueva). Kann-Check semana 1: ¿puedo cambiar de registro, matizar una suposición y resumir con cautela? Si no, repite la tarea de ese día",
       tasks: [
-        { app: "C2.html", label: "Repaso vocabulario semana 1", minutes: 20 },
-        { app: "corrector.html", label: "Corrección: texto con precisión léxica", minutes: 15 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 1–6 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 10 },
+        { app: "C2.html?set=expresiones", label: "Repaso SRS grande: abre «expresiones», añade «conectores», «adjetivos», «tema: medios y opinión pública», «tema: ciencia y academia», pulsa SRS Repaso y repasa todo lo pendiente", minutes: 8 },
+        { app: "gramatica.html#c2-09", label: "Práctica aplicada (hace 3 días): Modalidad compleja — pulsa 🎯 Practicar y escribe tres suposiciones sobre alguien que llega tarde: con müsste eigentlich, con dürfte wohl y con hätte … können", minutes: 5 },
+        { app: "gramatica.html#c2-02", label: "Repaso espaciado — 🎯 Practicar en cada una: Fraseología e idiomatismos (ayer)", minutes: 4 },
+        { app: "chat-voz.html", label: "Conversación libre (sin presión): chat de voz C2, 💬 Libre — cuéntale algo que te indigne y deja que te lleve la contraria", minutes: 12 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2", label: "Lectura extensiva: ✨ genera un texto C2 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
-    // Semana 2: Textos literarios
     {
       day: 8, week: 2,
-      focus: "Análisis de un poema alemán",
+      focus: "🎯 Semana 2 — Puedo leer entre líneas y reconocer el estilo de un texto. Hoy: Es ward Licht (solo para reconocerlo)",
       tasks: [
-        { app: "lectura veloz.html", label: "Lectura: poema alemán clásico", minutes: 15 },
-        { app: "C2.html", label: "Vocabulario: poética y análisis literario", minutes: 15 }
+        { app: "C2.html?set=expresiones", label: "Calentamiento SRS: abre «expresiones», añade «conectores», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "C2.html?set=tema%3A%20literatura", label: "Palabras nuevas: «tema: literatura» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#c2-06", label: "Gramática nueva: Arcaísmos y registro literario — lee la ficha y pulsa 🎯 Practicar (basta con reconocer estas formas al leer)", minutes: 8 },
+        { app: "gramatica.html#c2-05", label: "Práctica aplicada (hace 3 días): Convenciones del texto científico — pulsa 🎯 Practicar y suaviza una afirmación tajante: «Das beweist, dass …» → «Die Ergebnisse deuten darauf hin, dass …»", minutes: 5 },
+        { app: "gramatica.html#c2-08", label: "Repaso espaciado — 🎯 Practicar en cada una: Metaidioma y fórmulas discursivas (hace 1 semana)", minutes: 4 },
+        { app: "escritura.html?level=C2&tipo=resena&tema=una%20novela%20que%20marc%C3%B3%20a%20tu%20generaci%C3%B3n", label: "Schreiben Teil 2: 🎭 Reseña crítica (300–400 palabras) — resume la trama, caracteriza al protagonista y recomienda la obra o no. En el Goethe, la reseña trata de un libro de su lista oficial", minutes: 40 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=tema%3A%20literatura", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «tema: literatura» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 9, week: 2,
-      focus: "Narrativa breve: Kurzgeschichte",
+      focus: "Puedo elogiar o criticar con una lítotes: Das ist nicht unerheblich. Día de clase",
       tasks: [
-        { app: "lectura veloz.html", label: "Lectura RSVP: cuento corto alemán", minutes: 20 },
-        { app: "C2.html", label: "Vocabulario: narración literaria", minutes: 15 }
+        { app: "C2.html?set=tema%3A%20literatura", label: "Calentamiento SRS: abre «tema: literatura», añade «adjetivos», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en C2, 💬 Libre — pídele una reseña irónica de un restaurante pésimo; anota qué dice y qué quiere decir", minutes: 10 },
+        { app: "C2.html?set=tema%3A%20animales%20en%20sentido%20figurado", label: "Palabras nuevas: «tema: animales en sentido figurado» — siguiente bloque de 10, pulsa Leer para oírlas (son metáforas: der Sündenbock, der Angsthase…)", minutes: 7 },
+        { app: "oraciones.html?nivel=C2&lista=expresiones&tema=una%20an%C3%A9cdota%20en%20la%20oficina&n=8&reglas=c2-08,c2-01,c2-10,c2-09,c2-05,c2-02", label: "Repite en voz alta: 8 oraciones con «expresiones», solo con reglas C2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
+        { app: "gramatica.html#c2-03", label: "Gramática nueva: Figuras retóricas — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "gramatica.html#c2-02", label: "Práctica aplicada (hace 3 días): Fraseología e idiomatismos — pulsa 🎯 Practicar y cuenta en voz alta, en un minuto, una anécdota con dos Redewendungen", minutes: 5 },
+        { app: "gramatica.html#c2-06", label: "Repaso espaciado — 🎯 Practicar en cada una: Arcaísmos y registro literario (ayer) · Registro y variación estilística (hace 1 semana)", minutes: 6 },
+        { app: "mundliche.html?level=C2&teil=diskussion", label: "Sprechen Teil 2 (Diskussion): defiende tu postura; critica con elegancia: «Das ist nicht ganz unproblematisch, denn …»", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=tema%3A%20animales%20en%20sentido%20figurado", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «tema: animales en sentido figurado» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 10, week: 2,
-      focus: "Recursos estilísticos: metáfora y metonimia",
+      focus: "Puedo reconocer de dónde es alguien por cómo habla: Servus, Grüezi, Moin (solo comprensión)",
       tasks: [
-        { app: "gramatica.html", label: "Gramática: figuras retóricas en alemán", minutes: 10 },
-        { app: "chat-reformulaciones.html", label: "Reformulación: lenguaje figurado C2", minutes: 20 },
-        { app: "C2.html", label: "Vocabulario: figuras estilísticas", minutes: 10 }
+        { app: "C2.html?set=tema%3A%20animales%20en%20sentido%20figurado", label: "Calentamiento SRS: abre «tema: animales en sentido figurado», añade «tema: medios y opinión pública», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=C2", label: "Lectura C2 (Leseverstehen): obtén un texto y resuelve solo el Teil 1 (Comentario y preguntas) — desactiva ⏱️ Modo examen", minutes: 22 },
+        { app: "C2.html?set=verbos", label: "Palabras nuevas: «verbos» — siguiente bloque de 10, pulsa Leer para oírlas (para juzgar una postura: beschönigen, verharmlosen, untergraben…)", minutes: 7 },
+        { app: "gramatica.html#c2-07", label: "Gramática nueva: Variantes dialectales — lee la ficha y pulsa 🎯 Practicar (solo comprensión: no tienes que hablar ni escribir en dialecto)", minutes: 8 },
+        { app: "gramatica.html#c2-03", label: "Repaso espaciado — 🎯 Practicar en cada una: Figuras retóricas (ayer) · Características de tipos de texto (hace 1 semana)", minutes: 6 },
+        { app: "corrector.html", label: "Escritura breve: redacta un Protokoll de unas 120 palabras sobre una reunión real, sin «ich» y con lo dicho en Konjunktiv I («Frau Krüger wies darauf hin, dass der Zeitplan kaum einzuhalten sei»); pégalo en ✏️ Texto y revisa cada error", minutes: 18 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=verbos", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 11, week: 2,
-      focus: "Escribir un comentario literario",
+      focus: "Puedo entender lo que se insinúa sin decirlo: Es gibt noch Kuchen. Día de clase",
       tasks: [
-        { app: "corrector.html", label: "Corrección: comentario literario C2", minutes: 25 },
-        { app: "C2.html", label: "Vocabulario: crítica literaria", minutes: 10 }
+        { app: "C2.html?set=verbos", label: "Calentamiento SRS: abre «verbos», añade «conectores», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en C2, 💼 Entrevista — responde a tres preguntas y anota qué quiere averiguar de verdad el entrevistador con cada una", minutes: 10 },
+        { app: "C2.html?set=tema%3A%20sociedad", label: "Palabras nuevas: «tema: sociedad» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html?nivel=C2&lista=tema%3A%20animales%20en%20sentido%20figurado&tema=vecinos%20y%20compa%C3%B1eros%20de%20trabajo&n=8&reglas=c2-08,c2-01,c2-10,c2-09,c2-05,c2-02,c2-03", label: "Repite en voz alta: 8 oraciones con «tema: animales en sentido figurado», solo con reglas C2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
+        { app: "gramatica.html#c2-04", label: "Gramática nueva: Ambigüedad pragmática — lee la ficha y pulsa 🎯 Practicar", minutes: 8 },
+        { app: "chat-reformulaciones.html?rule=c2-06", label: "Práctica aplicada (hace 3 días): reformula frases con Arcaísmos y registro literario — el objetivo es reconocerlos al leer, no usarlos", minutes: 5 },
+        { app: "gramatica.html#c2-07", label: "Repaso espaciado — 🎯 Practicar en cada una: Variantes dialectales (ayer) · Modalidad compleja (hace 1 semana)", minutes: 6 },
+        { app: "mundliche.html?level=C2&teil=vortrag", label: "Sprechen Teil 1 (Vortrag): elige uno de los dos temas, anota tu estructura y habla hasta 4 minutos; deja una duda en el aire sin resolverla: «Ob das der Weisheit letzter Schluss ist, sei dahingestellt»", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=tema%3A%20sociedad", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «tema: sociedad» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 12, week: 2,
-      focus: "Texto dramático y diálogo literario",
+      focus: "Puedo sostener una tesis de principio a fin en 350 palabras. Sin regla nueva: consolidamos",
       tasks: [
-        { app: "lectura veloz.html", label: "Lectura: fragmento de obra teatral", minutes: 15 },
-        { app: "chat-voz.html", label: "Conversación: dramatización y análisis", minutes: 20 }
+        { app: "C2.html?set=tema%3A%20sociedad", label: "Calentamiento SRS: abre «tema: sociedad», añade «tema: ciencia y academia», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "C2.html?set=nomen-verb", label: "Palabras nuevas: «nomen-verb» — siguiente bloque de 10, pulsa Leer para oírlas (apréndelos como un bloque: in Zweifel ziehen, in Abrede stellen…)", minutes: 7 },
+        { app: "gramatica.html#c2-03", label: "Práctica aplicada (hace 3 días): Figuras retóricas — pulsa 🎯 Practicar y escribe una lítotes y un eufemismo sobre una película mala («nicht gerade ein Meisterwerk»)", minutes: 5 },
+        { app: "gramatica.html#c2-04", label: "Repaso espaciado — 🎯 Practicar en cada una: Ambigüedad pragmática (ayer) · Convenciones del texto científico (hace 1 semana) · Metaidioma y fórmulas discursivas (repaso clave)", minutes: 8 },
+        { app: "escritura.html?level=C2&tipo=ensayo&tema=la%20tecnolog%C3%ADa%20y%20la%20condici%C3%B3n%20humana", label: "Schreiben Teil 2: 📃 Ensayo (300–400 palabras) — empieza con un Aufhänger, plantea tu tesis, rebate una objeción y cierra con una idea que se recuerde; incluye una lítotes", minutes: 40 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=nomen-verb", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «nomen-verb» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 13, week: 2,
-      focus: "Literatura contemporánea alemana",
+      focus: "Puedo conceder un punto y llevar la discusión a mi terreno. Sin regla nueva: consolidamos",
       tasks: [
-        { app: "C2.html", label: "Vocabulario: autores y corrientes C2", minutes: 15 },
-        { app: "chat-voz.html", label: "Conversación: análisis de obra literaria", minutes: 20 }
+        { app: "C2.html?set=nomen-verb", label: "Calentamiento SRS: abre «nomen-verb», añade «expresiones», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=C2", label: "Lectura C2 (Leseverstehen): obtén un texto y resuelve solo el Teil 3 (Texto con huecos, fragmentos) — desactiva ⏱️ Modo examen", minutes: 16 },
+        { app: "C2.html?set=tema%3A%20artes%20pl%C3%A1sticas", label: "Palabras nuevas: «tema: artes plásticas» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html?nivel=C2&lista=nomen-verb&tema=una%20empresa%20en%20crisis&n=8&reglas=c2-08,c2-01,c2-10,c2-09,c2-05,c2-02,c2-03,c2-04", label: "Repite en voz alta: 8 oraciones con «nomen-verb», solo con reglas C2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
+        { app: "gramatica.html#c2-07", label: "Práctica aplicada (hace 3 días): Variantes dialectales — pulsa 🎯 Practicar, escucha unos minutos de Bayern 1, ORF o SRF y anota dos rasgos que reconozcas (solo comprensión)", minutes: 8 },
+        { app: "gramatica.html#c2-02", label: "Repaso espaciado — 🎯 Practicar en cada una: Fraseología e idiomatismos (hace 1 semana) · Registro y variación estilística (repaso clave)", minutes: 6 },
+        { app: "mundliche.html?level=C2&teil=diskussion", label: "Sprechen Teil 2 (Diskussion): defiende tu postura; concede y desplaza: «Das mag zutreffen, greift aber zu kurz, weil …»; mantén el registro formal hasta el final", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=tema%3A%20artes%20pl%C3%A1sticas", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «tema: artes plásticas» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 14, week: 2,
-      focus: "Repaso textos literarios semana 2",
+      focus: "🔄 Día de recuperación (sin regla nueva) + control a mitad de camino. Kann-Check semana 2: ¿puedo captar la ironía, leer entre líneas y defender una tesis por escrito?",
       tasks: [
-        { app: "C2.html", label: "Repaso vocabulario semana 2", minutes: 20 },
-        { app: "corrector.html", label: "Corrección: ensayo literario C2", minutes: 15 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 8–13 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 10 },
+        { app: "C2.html?set=tema%3A%20literatura", label: "Repaso SRS grande: abre «tema: literatura», añade «tema: animales en sentido figurado», «verbos», «tema: sociedad», «nomen-verb», «tema: artes plásticas», pulsa SRS Repaso y repasa todo lo pendiente", minutes: 8 },
+        { app: "gramatica.html#c2-04", label: "Práctica aplicada (hace 3 días): Ambigüedad pragmática — pulsa 🎯 Practicar y escribe qué insinúan estas dos frases: «Ganz schön kalt hier, oder?» y «Hast du heute schon auf die Uhr geschaut?»", minutes: 5 },
+        { app: "gramatica.html#c2", label: "📝 Control: pulsa 📝 Examen (5 reglas al azar del nivel) y apunta tu resultado", minutes: 10 },
+        { app: "lectura veloz.html?level=C2", label: "🧪 Mini-simulacro Lesen (32 min): obtén un texto y marca solo los Teile 2 y 3, con ⏱️ Modo examen activado", minutes: 32 }
       ]
     },
-    // Semana 3: Producción libre
     {
       day: 15, week: 3,
-      focus: "Redacción libre: columna de opinión",
+      focus: "🎯 Semana 3 — Puedo aplicar el matiz en textos y discursos largos. Hoy: discutir lo que un artículo da por supuesto",
       tasks: [
-        { app: "corrector.html", label: "Corrección: columna de opinión C2", minutes: 25 },
-        { app: "C2.html", label: "Vocabulario: periodismo de opinión", minutes: 10 }
+        { app: "C2.html?set=tema%3A%20artes%20pl%C3%A1sticas", label: "Calentamiento SRS: abre «tema: artes plásticas», añade «tema: literatura», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "C2.html?set=verbos", label: "Palabras nuevas: «verbos» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "chat-reformulaciones.html?rule=c1-18,c1-19", label: "Umformung (como el Schreiben Teil 1 del Goethe, con reglas C1): pasa de verbo a sustantivo y de subordinada a grupo preposicional", minutes: 8 },
+        { app: "gramatica.html#c2-06", label: "Repaso espaciado — 🎯 Practicar en cada una: Arcaísmos y registro literario (hace 1 semana) · Características de tipos de texto (repaso clave)", minutes: 6 },
+        { app: "escritura.html?level=C2&tipo=leserbrief&tema=la%20gentrificaci%C3%B3n%20de%20los%20barrios%20populares", label: "Schreiben Teil 2: 📰 Carta al director (300–400 palabras) — cita al autor en Konjunktiv I y cuestiona lo que da por supuesto («Der Autor setzt stillschweigend voraus, dass …»)", minutes: 40 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=verbos", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «verbos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 16, week: 3,
-      focus: "Debate espontáneo sobre tema complejo",
+      focus: "Puedo dar un Vortrag que no suene plano: figuras retóricas con medida. Día de clase",
       tasks: [
-        { app: "chat-voz.html", label: "Debate: inteligencia artificial y sociedad", minutes: 20 },
-        { app: "C2.html", label: "Vocabulario: filosofía de la tecnología", minutes: 15 }
+        { app: "C2.html?set=verbos", label: "Calentamiento SRS: abre «verbos», añade «tema: animales en sentido figurado», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en C2, 💬 Libre — pídele un discurso político de un minuto y anota qué figuras retóricas usa y para qué", minutes: 10 },
+        { app: "C2.html?set=tema%3A%20pol%C3%ADtica", label: "Palabras nuevas: «tema: política» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html?nivel=C2&lista=verbos&tema=la%20pol%C3%ADtica%20internacional&n=8&reglas=c2-08,c2-01,c2-10,c2-09,c2-05,c2-02,c2-03,c2-04", label: "Repite en voz alta: 8 oraciones con «verbos», solo con reglas C2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
+        { app: "chat-reformulaciones.html?rule=c2-01", label: "Práctica aplicada (mezcla): reformula frases con Registro y variación estilística — puede haber más de una respuesta válida", minutes: 5 },
+        { app: "gramatica.html#c2-03", label: "Repaso espaciado — 🎯 Practicar en cada una: Figuras retóricas (hace 1 semana) · Modalidad compleja (repaso clave)", minutes: 6 },
+        { app: "mundliche.html?level=C2&teil=vortrag", label: "Sprechen Teil 1 (Vortrag): elige uno de los dos temas, anota tu estructura y habla hasta 4 minutos; usa dos figuras retóricas a propósito y engancha al público con «Man stelle sich einmal vor, …»", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=tema%3A%20pol%C3%ADtica", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «tema: política» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 17, week: 3,
-      focus: "Reformulación estilística de textos",
+      focus: "Puedo redactar una valoración impersonal y razonada: Im Folgenden wird beurteilt, ob…",
       tasks: [
-        { app: "chat-reformulaciones.html", label: "Reformulación: estilo elevado C2", minutes: 20 },
-        { app: "C2.html", label: "Vocabulario: estilo culto y literario", minutes: 15 }
+        { app: "C2.html?set=tema%3A%20pol%C3%ADtica", label: "Calentamiento SRS: abre «tema: política», añade «verbos», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=C2", label: "Lectura C2 (Leseverstehen): obtén un texto y resuelve solo el Teil 4 (Anuncios de empleo) — desactiva ⏱️ Modo examen", minutes: 12 },
+        { app: "C2.html?set=sustantivos", label: "Palabras nuevas: «sustantivos» — siguiente bloque de 10, pulsa Leer para oírlas (para analizar argumentos: die Diskrepanz, die Ambivalenz…)", minutes: 7 },
+        { app: "chat-reformulaciones.html?rule=c1-21,c1-12", label: "Umformung (como el Schreiben Teil 1 del Goethe, con reglas C1): expresa causa y finalidad con infolge, zwecks, angesichts y da", minutes: 8 },
+        { app: "gramatica.html#c2-07", label: "Repaso espaciado — 🎯 Practicar en cada una: Variantes dialectales (hace 1 semana) · Convenciones del texto científico (repaso clave)", minutes: 6 },
+        { app: "corrector.html", label: "Escritura breve: redacta un Gutachten de unas 150 palabras sobre una propuesta para tu ciudad: abre con «Im Folgenden wird beurteilt, ob …» y cierra con un dictamen («Die Umsetzung ist daher nur bedingt zu empfehlen»); pégalo en ✏️ Texto y revisa cada error", minutes: 20 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=sustantivos", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «sustantivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 18, week: 3,
-      focus: "Argumentación filosófica oral",
+      focus: "Puedo señalar lo que mi interlocutor da por hecho. Sin regla nueva: consolidamos. Día de clase",
       tasks: [
-        { app: "chat-voz.html", label: "Monólogo filosófico C2", minutes: 20 },
-        { app: "C2.html", label: "Vocabulario: filosofía y pensamiento", minutes: 15 }
+        { app: "C2.html?set=sustantivos", label: "Calentamiento SRS: abre «sustantivos», añade «tema: sociedad», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en C2, 💬 Libre — pídele que te explique el dilema del tranvía (das Trolley-Problem) y anota qué da por supuesto cada postura", minutes: 10 },
+        { app: "C2.html?set=tema%3A%20filosof%C3%ADa", label: "Palabras nuevas: «tema: filosofía» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html?nivel=C2&lista=sustantivos&tema=la%20condici%C3%B3n%20humana&n=8&reglas=c2-08,c2-01,c2-10,c2-09,c2-05,c2-02,c2-03,c2-04", label: "Repite en voz alta: 8 oraciones con «sustantivos», solo con reglas C2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
+        { app: "chat-reformulaciones.html?rule=c1-24,c1-05", label: "Práctica aplicada (mezcla): reformula frases con Uso subjetivo de los modales e Irrealis del pasado con modales (base C1 de la modalidad compleja)", minutes: 5 },
+        { app: "gramatica.html#c2-04", label: "Repaso espaciado — 🎯 Practicar en cada una: Ambigüedad pragmática (hace 1 semana) · Fraseología e idiomatismos (repaso clave)", minutes: 6 },
+        { app: "mundliche.html?level=C2&teil=diskussion", label: "Sprechen Teil 2 (Diskussion): defiende tu postura; saca a la luz un supuesto: «Sie setzen dabei stillschweigend voraus, dass …»", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=tema%3A%20filosof%C3%ADa", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «tema: filosofía» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 19, week: 3,
-      focus: "Escritura creativa: microrrelato",
+      focus: "Puedo escribir una crítica con ironía que se entienda. Sin regla nueva: consolidamos",
       tasks: [
-        { app: "corrector.html", label: "Corrección: microrrelato en alemán", minutes: 25 },
-        { app: "C2.html", label: "Vocabulario: narrativa creativa", minutes: 10 }
+        { app: "C2.html?set=tema%3A%20filosof%C3%ADa", label: "Calentamiento SRS: abre «tema: filosofía», añade «nomen-verb», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "C2.html?set=verbos-prep", label: "Palabras nuevas: «verbos-prep» — siguiente bloque de 10, pulsa Leer para oírlas (apréndelos con su preposición y su caso: hadern mit + D, münden in + A…)", minutes: 7 },
+        { app: "chat-reformulaciones.html?rule=c1-13,c1-19", label: "Umformung (como el Schreiben Teil 1 del Goethe, con reglas C1): alterna «indem» y «dadurch, dass» con grupos preposicionales (durch, bei, vor)", minutes: 8 },
+        { app: "gramatica.html#c2-08", label: "Repaso espaciado — 🎯 Practicar en cada una: Metaidioma y fórmulas discursivas (repaso clave) · Figuras retóricas (repaso clave)", minutes: 6 },
+        { app: "escritura.html?level=C2&tipo=resena&tema=una%20exposici%C3%B3n%20de%20arte%20contempor%C3%A1neo", label: "Schreiben Teil 2: 🎭 Reseña crítica (300–400 palabras) — describe, valora y concluye; permítete una sola ironía («eine Ausstellung der besonderen Art») y apóyala con un dato concreto", minutes: 40 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=verbos-prep", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «verbos-prep» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 20, week: 3,
-      focus: "Análisis de un discurso político",
+      focus: "Puedo mantener el registro culto durante todo un Vortrag. Sin regla nueva: consolidamos",
       tasks: [
-        { app: "lectura veloz.html", label: "Lectura: fragmento de discurso C2", minutes: 15 },
-        { app: "chat-reformulaciones.html", label: "Reformulación: retórica política", minutes: 20 }
+        { app: "C2.html?set=verbos-prep", label: "Calentamiento SRS: abre «verbos-prep», añade «tema: artes plásticas», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en C2, 💬 Libre — pídele una columna de radio sobre por qué aplazamos lo importante; escucha sin leer y resume su tesis en tres frases", minutes: 10 },
+        { app: "lectura veloz.html?level=C2", label: "Lectura C2 (Leseverstehen): obtén un texto y resuelve solo el Teil 2 (Artículo por secciones) — desactiva ⏱️ Modo examen", minutes: 16 },
+        { app: "C2.html?set=adjetivos", label: "Palabras nuevas: «adjetivos» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html?nivel=C2&lista=verbos-prep&tema=la%20ambici%C3%B3n%20y%20el%20estr%C3%A9s&n=8&reglas=c2-08,c2-01,c2-10,c2-09,c2-05,c2-02,c2-03,c2-04", label: "Repite en voz alta: 8 oraciones con «verbos-prep», solo con reglas C2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
+        { app: "gramatica.html#c2-01", label: "Repaso espaciado — 🎯 Practicar en cada una: Registro y variación estilística (repaso clave) · Ambigüedad pragmática (repaso clave)", minutes: 6 },
+        { app: "mundliche.html?level=C2&teil=vortrag", label: "Sprechen Teil 1 (Vortrag): elige uno de los dos temas, anota tu estructura y habla hasta 4 minutos; habla sin leer, con un Aufhänger al principio y una Pointe al final", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=adjetivos", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «adjetivos» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 21, week: 3,
-      focus: "Repaso producción libre semana 3",
+      focus: "🔄 Día de recuperación (sin regla nueva). Kann-Check semana 3: ¿puedo escribir y exponer con estilo propio sin perder el registro?",
       tasks: [
-        { app: "C2.html", label: "Repaso vocabulario semana 3", minutes: 20 },
-        { app: "chat-voz.html", label: "Conversación libre C2", minutes: 15 }
+        { app: "plan.html", label: "Ponte al día: vuelve a los días 15–20 y haz las tareas cuyo punto sigue gris (no abiertas)", minutes: 10 },
+        { app: "C2.html?set=verbos", label: "Repaso SRS grande: abre «verbos», añade «tema: política», «sustantivos», «tema: filosofía», «verbos-prep», «adjetivos», pulsa SRS Repaso y repasa todo lo pendiente", minutes: 8 },
+        { app: "chat-voz.html", label: "🎧 Mini-simulacro Hören (sustituto, aún no hay herramienta Hören): chat de voz C2, 💬 Libre — pídele una entrevista con una experta y una conversación informal entre dos amigos, escucha sin leer el texto y anota 5 datos de cada una", minutes: 15 },
+        { app: "mundliche.html?level=C2&teil=zusammenfassen-kommentieren", label: "Práctica extra (en la app «Teil 3», no forma parte del Goethe C2): resume el texto en dos frases y coméntalo sin repetir sus palabras", minutes: 10 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2", label: "Lectura extensiva: ✨ genera un texto C2 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
-    // Semana 4: Evaluación final
     {
       day: 22, week: 4,
-      focus: "Evaluación: comprensión lectora avanzada",
+      focus: "🎯 Semana 4 — Puedo rendir cada parte del Goethe C2 (GDS). Hoy: un ensayo con tesis matizada",
       tasks: [
-        { app: "lectura veloz.html", label: "Lectura RSVP: texto complejo C2", minutes: 20 },
-        { app: "C2.html", label: "Vocabulario del texto", minutes: 15 }
+        { app: "C2.html?set=adjetivos", label: "Calentamiento SRS: abre «adjetivos», añade «verbos», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "C2.html?set=esenciales", label: "Palabras nuevas: «esenciales» — siguiente bloque de 10, pulsa Leer para oírlas (adverbios de texto culto: mitnichten, schlechthin, gemeinhin…)", minutes: 7 },
+        { app: "chat-reformulaciones.html?rule=c1-22,c1-18", label: "Umformung (como el Schreiben Teil 1 del Goethe, con reglas C1): enlaza argumentos opuestos y condensa frases en grupos nominales", minutes: 8 },
+        { app: "gramatica.html#c2-10", label: "Repaso espaciado — 🎯 Practicar en cada una: Características de tipos de texto (repaso clave) · Modalidad compleja (repaso clave)", minutes: 6 },
+        { app: "escritura.html?level=C2&tipo=ensayo&tema=el%20futuro%20de%20la%20democracia", label: "Schreiben Teil 2: 📃 Ensayo (300–400 palabras) — gradúa tus pronósticos con dürfte y müsste eigentlich y evalúa el pasado con «hätte … müssen»", minutes: 40 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=esenciales", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «esenciales» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 23, week: 4,
-      focus: "Evaluación: producción escrita de nivel nativo",
+      focus: "Puedo rebatir con cautela y con precisión. Sin regla nueva: consolidamos. Día de clase",
       tasks: [
-        { app: "corrector.html", label: "Corrección: ensayo de nivel nativo C2", minutes: 25 },
-        { app: "C2.html", label: "Vocabulario de repaso", minutes: 10 }
+        { app: "C2.html?set=esenciales", label: "Calentamiento SRS: abre «esenciales», añade «tema: política», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en C2, 💬 Libre — pídele una entrevista de radio con un economista sobre la inflación y anota qué afirma con certeza y qué solo supone", minutes: 10 },
+        { app: "C2.html?set=tema%3A%20econom%C3%ADa%20y%20finanzas", label: "Palabras nuevas: «tema: economía y finanzas» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html?nivel=C2&lista=esenciales&tema=la%20econom%C3%ADa%20mundial&n=8&reglas=c2-08,c2-01,c2-10,c2-09,c2-05,c2-02,c2-03,c2-04", label: "Repite en voz alta: 8 oraciones con «esenciales», solo con reglas C2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
+        { app: "chat-reformulaciones.html?rule=c1-23,c1-22", label: "Práctica aplicada (mezcla): reformula frases con Modalpartikeln en la discusión y Konnektoren der Argumentation (reglas C1 para debatir)", minutes: 5 },
+        { app: "gramatica.html#c2-05", label: "Repaso espaciado — 🎯 Practicar en cada una: Convenciones del texto científico (repaso clave) · Figuras retóricas (repaso clave)", minutes: 6 },
+        { app: "mundliche.html?level=C2&teil=diskussion", label: "Sprechen Teil 2 (Diskussion): defiende tu postura; evalúa lo que no se hizo: «Das hätte sich durchaus vermeiden lassen, wenn …»", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=tema%3A%20econom%C3%ADa%20y%20finanzas", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «tema: economía y finanzas» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 24, week: 4,
-      focus: "Evaluación: comprensión oral de nivel nativo",
+      focus: "Puedo trasladar un mismo párrafo de un registro a otro. Sin regla nueva: consolidamos",
       tasks: [
-        { app: "chat-voz.html", label: "Conversación: temática libre avanzada C2", minutes: 25 },
-        { app: "C2.html", label: "Vocabulario para la evaluación", minutes: 10 }
+        { app: "C2.html?set=tema%3A%20econom%C3%ADa%20y%20finanzas", label: "Calentamiento SRS: abre «tema: economía y finanzas», añade «sustantivos», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "lectura veloz.html?level=C2", label: "Lectura C2 (Leseverstehen): obtén un texto y resuelve solo el Teil 3 (Texto con huecos, fragmentos) — desactiva ⏱️ Modo examen", minutes: 16 },
+        { app: "C2.html?set=nomen-verb", label: "Palabras nuevas: «nomen-verb» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "chat-reformulaciones.html?rule=c1-21,c1-13", label: "Umformung (como el Schreiben Teil 1 del Goethe, con reglas C1): cambia la estructura sin cambiar el significado, como pide el examen", minutes: 8 },
+        { app: "gramatica.html#c2-02", label: "Repaso espaciado — 🎯 Practicar en cada una: Fraseología e idiomatismos (repaso clave) · Metaidioma y fórmulas discursivas (repaso clave)", minutes: 6 },
+        { app: "corrector.html", label: "Escritura breve: toma un párrafo de tu ensayo del día 22 y reescríbelo dos veces, como se lo contarías a un amigo y como texto científico; pégalo en ✏️ Texto y revisa cada error", minutes: 20 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=nomen-verb", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «nomen-verb» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 25, week: 4,
-      focus: "Reformulación y paráfrasis de nivel C2",
+      focus: "Puedo discutir sin preparación larga y retomar lo que dijo el otro. Sin regla nueva: consolidamos. Día de clase",
       tasks: [
-        { app: "chat-reformulaciones.html", label: "Reformulación: maestría lingüística C2", minutes: 20 },
-        { app: "C2.html", label: "Vocabulario complementario", minutes: 15 }
+        { app: "C2.html?set=nomen-verb", label: "Calentamiento SRS: abre «nomen-verb», añade «tema: filosofía», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en C2, 💬 Libre — pídele un caso penal ficticio y anota los argumentos de la acusación y de la defensa", minutes: 10 },
+        { app: "C2.html?set=tema%3A%20derecho%20y%20justicia", label: "Palabras nuevas: «tema: derecho y justicia» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "oraciones.html?nivel=C2&lista=nomen-verb&tema=un%20juicio%20pol%C3%A9mico&n=8&reglas=c2-08,c2-01,c2-10,c2-09,c2-05,c2-02,c2-03,c2-04", label: "Repite en voz alta: 8 oraciones con «nomen-verb», solo con reglas C2 que ya viste. Pulsa Generar oraciones, luego Guardar set y en 🔁 Repetición repite cada una", minutes: 5 },
+        { app: "chat-reformulaciones.html?rule=c1-20,c1-08", label: "Práctica aplicada (mezcla): reformula frases con Indirekte Rede: Konjunktiv I completo y Wiedergabe von Aufforderungen und Gerüchten (reglas C1 para retomar lo que dijo otro)", minutes: 5 },
+        { app: "gramatica.html#c2-04", label: "Repaso espaciado — 🎯 Practicar en cada una: Ambigüedad pragmática (repaso clave) · Registro y variación estilística (repaso clave)", minutes: 6 },
+        { app: "mundliche.html?level=C2&teil=diskussion", label: "Sprechen Teil 2 (Diskussion): defiende tu postura; activa 📝 Modo examen y retoma lo dicho antes de responder: «Wenn ich Sie richtig verstehe, geht es Ihnen um …»", minutes: 15 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=tema%3A%20derecho%20y%20justicia", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «tema: derecho y justicia» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 26, week: 4,
-      focus: "Repaso gramática avanzada C2",
+      focus: "Puedo escribir el texto del examen en 60 minutos. Sin regla nueva: consolidamos",
       tasks: [
-        { app: "gramatica.html", label: "Repaso gramática C2 completa", minutes: 20 },
-        { app: "kasus.html?nivel=c2", label: "Práctica de casos en contexto C2", minutes: 15 }
+        { app: "C2.html?set=tema%3A%20derecho%20y%20justicia", label: "Calentamiento SRS: abre «tema: derecho y justicia», añade «verbos-prep», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "gramatica.html#c2-10", label: "Repaso espaciado — 🎯 Practicar en cada una: Características de tipos de texto (repaso clave)", minutes: 4 },
+        { app: "escritura.html?level=C2&tipo=leserbrief", label: "🧪 Schreiben Teil 2 cronometrado (60 min): 📰 Carta al director con ⏱️ Modo examen. El reloj de la app marca 80 min, los del módulo entero (Teil 1: 20, Teil 2: 60): entrega cuando queden 20", minutes: 60 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2", label: "Lectura extensiva: ✨ genera un texto C2 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 27, week: 4,
-      focus: "Debate final: ética, sociedad y futuro",
+      focus: "Puedo exponer un tema y responder a las objeciones sin perder el hilo. Sin regla nueva: consolidamos. Kann-Check semana 4",
       tasks: [
-        { app: "chat-voz.html", label: "Gran debate C2: temas filosóficos", minutes: 25 },
-        { app: "C2.html", label: "Vocabulario: síntesis final", minutes: 10 }
+        { app: "C2.html?set=tema%3A%20derecho%20y%20justicia", label: "Calentamiento SRS: abre «tema: derecho y justicia», añade «adjetivos», pulsa el botón SRS Repaso y repasa las palabras pendientes", minutes: 5 },
+        { app: "chat-voz.html", label: "Escucha: chat de voz en C2, 💬 Libre — pídele una miniconferencia sobre la memoria histórica y anota cómo la estructura", minutes: 10 },
+        { app: "C2.html?set=expresiones", label: "Palabras nuevas: «expresiones» — siguiente bloque de 10, pulsa Leer para oírlas", minutes: 7 },
+        { app: "gramatica.html#c2-09", label: "Repaso espaciado — 🎯 Practicar en cada una: Modalidad compleja (repaso clave) · Convenciones del texto científico (repaso clave) · Figuras retóricas (repaso clave)", minutes: 8 },
+        { app: "mundliche.html?level=C2&teil=vortrag", label: "Sprechen Teil 1 y 2 seguidos: haz el Vortrag con 📝 Modo examen y, sin cerrar la página, pulsa «Teil 2: Diskussion» y genera la tarea: discutirás sobre lo que presentaste", minutes: 25 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2&lista=expresiones", label: "Lectura extensiva: ✨ genera un texto C2 con la lista «expresiones» — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     },
     {
       day: 28, week: 4,
-      focus: "Corrección de producción propia",
+      focus: "🎓 Simulacro Goethe C2 (1/3): Lesen completo (80 min) + repaso ligero",
       tasks: [
-        { app: "corrector.html", label: "Corrección: texto de producción libre C2", minutes: 25 },
-        { app: "C2.html", label: "Vocabulario repaso final", minutes: 10 }
+        { app: "C2.html?set=esenciales", label: "Repaso SRS grande: abre «esenciales», añade «tema: economía y finanzas», «tema: derecho y justicia», «nomen-verb», «sustantivos», «expresiones», pulsa SRS Repaso y repasa todo lo pendiente", minutes: 8 },
+        { app: "gramatica.html#c2-02", label: "Repaso espaciado — 🎯 Practicar en cada una: Fraseología e idiomatismos (repaso clave) · Ambigüedad pragmática (repaso clave) · Arcaísmos y registro literario (repaso clave) · Variantes dialectales (repaso clave)", minutes: 10 },
+        { app: "lectura veloz.html?level=C2", label: "📖 Lesen (80 min): Comprensión C2 con ⏱️ Modo examen activado — haz los 4 Teile seguidos", minutes: 80 }
       ]
     },
     {
       day: 29, week: 4,
-      focus: "Repaso integral C2",
+      focus: "🎓 Simulacro Goethe C2 (2/3): Hören + Schreiben con las 2 partes (≈1 h 40 min)",
       tasks: [
-        { app: "C2.html", label: "Vocabulario completo C2", minutes: 20 },
-        { app: "chat-reformulaciones.html", label: "Reformulación: repaso final C2", minutes: 15 }
+        { app: "chat-voz.html", label: "🎧 Hören (≈20 min, sustituto: aún no hay herramienta Hören): chat de voz C2, 💬 Libre — pídele un reportaje y una entrevista con un experto, escucha sin leer el texto y anota. Mejor aún: haz el Hören (≈35 min) del modelo oficial Goethe-Zertifikat C2, gratis en goethe.de", minutes: 20 },
+        { app: "chat-reformulaciones.html?rule=c1-18,c1-19,c1-21", label: "✍️ Schreiben Teil 1 (20 min, sustituto): reformula con reglas C1 sin cambiar el significado. En el examen reescribes 10 pasajes de un Kurzreferat con una palabra dada", minutes: 20 },
+        { app: "escritura.html?level=C2&tipo=ensayo&tema=la%20libertad%20de%20expresi%C3%B3n%20y%20sus%20l%C3%ADmites", label: "✍️ Schreiben Teil 2 (60 min, unas 350 palabras): 📃 Ensayo con ⏱️ Modo examen y nota, sobre el tema del día 1 y sin releer aquel texto. El reloj marca 80 min: entrega cuando queden 20. En el Goethe el texto es un Leserbrief, un e-mail o una reseña: el Leserbrief lo practicaste el día 26", minutes: 60 }
       ]
     },
     {
       day: 30, week: 4,
-      focus: "Evaluación final C2",
+      focus: "🎓 Simulacro Goethe C2 (3/3): Sprechen (2 partes) + examen de gramática + comparación con el día 1. Kann-Check final: ¿qué puedo hacer hoy que el día 1 no podía?",
       tasks: [
-        { app: "chat-voz.html", label: "Evaluación oral C2: maestría en alemán", minutes: 20 },
-        { app: "corrector.html", label: "Texto de evaluación final C2", minutes: 15 }
+        { app: "mundliche.html?level=C2&teil=vortrag", label: "🎤 Sprechen: Vortrag con 📝 Modo examen y, en la misma página, «Teil 2: Diskussion», los dos con nota. No uses 🎓 Simulacro completo: añade un Teil 3 que el Goethe C2 no tiene", minutes: 25 },
+        { app: "gramatica.html#c2", label: "📝 Examen C2: pulsa 📝 Examen (5 reglas al azar del nivel) y compara con el control del día 14", minutes: 10 },
+        { app: "timer.html", label: "🎙️ Grabación final: pon 3 minutos, vuelve a opinar sobre los límites de la libertad de expresión y escúchala junto a la del día 1", minutes: 8 },
+        { app: "escritura.html?level=C2", label: "Compara tus textos: abre 📚 Mis textos, lee tus ensayos de los días 1 y 29 y anota tres mejoras y un punto pendiente", minutes: 8 },
+        { app: "lectura veloz.html?modo=mitexto&level=C2", label: "Lectura extensiva: ✨ genera un texto C2 (tema automático) — léelo entero sin diccionario y responde las preguntas", minutes: 10 }
       ]
     }
   ]

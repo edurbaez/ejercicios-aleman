@@ -183,4 +183,5 @@ Otros pesos:
    - ✅ B3/B4 (grabación). `cancelRecording()` en mündliche, chat-reformulaciones, chat-voz y chatvoz2 (al cambiar de tarea, regla, nivel o escenario y en `pagehide`). El cupo diario y `audio_sent` se cobran solo si la transcripción responde OK. Falta probarlo en el navegador.
    - D2 (baseline del esquema). **Bloqueado:** requiere `pg_dump --schema-only` contra la BD real (MCP de Supabase caído en esta sesión).
    - ✅ Corrección de los docs falsos (sección 7, "Afirmaciones falsas"). Siguen pendientes los puntos "Sin documentar" y "Estructura".
+   - ✅ B14 (plan C2). `PLANS.c2` rediseñado el 2027-01-01: introduce y repasa las 10 reglas con enlace directo.
 4. **Mantenimiento:** duplicación (sección 4) y tamaño (sección 5). Ver el informe de arquitectura.

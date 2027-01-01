@@ -8834,812 +8834,885 @@
   ],
   "c2-01": [
     {
-      "source": "Die Ergebnisse der Studie sind überraschend.",
-      "instruction": "Exprésalo en un registro científico.",
+      "source": "Habt ihr unsere Einladung schon gekriegt?",
+      "instruction": "Pásalo a registro formal: trata de 'Sie' y cambia 'kriegen' por el verbo más formal, 'erhalten'. Conserva el tiempo y el resto.",
       "solutions": [
-        "Die Resultate der Untersuchung erweisen sich als unerwartet."
+        "Haben Sie unsere Einladung schon erhalten?"
       ],
-      "explanation": "El registro científico requiere un léxico más técnico y preciso."
+      "explanation": "'kriegen' es coloquial, 'bekommen' neutro y 'erhalten' formal. 'erhalten' no lleva 'ge-' en el Partizip II."
     },
     {
-      "source": "Wir haben den Vertrag unterschrieben.",
-      "instruction": "Exprésalo en un registro burocrático.",
+      "source": "Mach mal bitte das Fenster zu!",
+      "instruction": "Pídeselo a una desconocida en el tren: pregunta con 'Würden Sie', verbo 'schließen' en lugar de 'zumachen' y sin la partícula 'mal'. Conserva 'bitte'.",
       "solutions": [
-        "Der Vertrag wurde unterzeichnet."
+        "Würden Sie bitte das Fenster schließen?",
+        "Würden Sie das Fenster bitte schließen?",
+        "Würden Sie das Fenster schließen, bitte?"
       ],
-      "explanation": "El registro burocrático utiliza una estructura más impersonal y formal."
+      "explanation": "Cambian tres cosas a la vez: el trato ('Sie'), la construcción (pregunta con 'würden') y el léxico ('zumachen' → 'schließen')."
     },
     {
-      "source": "Das Wetter war gestern wirklich schlecht.",
-      "instruction": "Exprésalo en un registro coloquial.",
+      "source": "Die Hausverwaltung hat unsere Beschwerde halt einfach abgeschmettert.",
+      "instruction": "Pásalo a registro formal con el verbo 'zurückweisen', en Perfekt. Quita las partículas y conserva el resto.",
       "solutions": [
-        "Gestern war das Wetter echt mies."
+        "Die Hausverwaltung hat unsere Beschwerde zurückgewiesen."
       ],
-      "explanation": "El registro coloquial es más informal y directo, usando expresiones cotidianas."
+      "explanation": "'halt' y 'einfach' son propias de lo hablado y sobran en un escrito. 'abschmettern' es coloquial; lo formal es 'eine Beschwerde zurückweisen'."
     },
     {
-      "source": "Der Antrag wurde genehmigt.",
-      "instruction": "Exprésalo en un registro coloquial.",
+      "source": "Wir haben Ihren Antrag geprüft, können ihn aber nicht bewilligen.",
+      "instruction": "Hazlo impersonal, como en una carta administrativa: pon los dos verbos en pasiva y no digas quién actúa. Empieza con 'Ihr Antrag'.",
       "solutions": [
-        "Der Antrag ist durchgegangen."
+        "Ihr Antrag wurde geprüft, kann aber nicht bewilligt werden.",
+        "Ihr Antrag ist geprüft worden, kann aber nicht bewilligt werden."
       ],
-      "explanation": "El registro coloquial simplifica y usa expresiones más comunes."
+      "explanation": "'Ihr Antrag' es el sujeto de los dos verbos, así que 'ihn' desaparece. Con el modal, la pasiva termina en 'bewilligt werden'."
     },
     {
-      "source": "Es wurde festgestellt, dass die Daten korrekt sind.",
-      "instruction": "Exprésalo en un registro formal.",
+      "source": "Die Veranstaltung entfällt aufgrund einer Erkrankung des Referenten.",
+      "instruction": "Díselo a un compañero en alemán neutro: 'ausfallen' en lugar de 'entfallen' y una oración con 'weil' y 'krank sein' en presente. Empieza con 'Die Veranstaltung'.",
       "solutions": [
-        "Es ist festgestellt worden, dass die Daten korrekt sind."
+        "Die Veranstaltung fällt aus, weil der Referent krank ist."
       ],
-      "explanation": "El registro formal mantiene la estructura pasiva pero con un estilo más cuidado."
+      "explanation": "Al bajar de registro, el sustantivo vuelve a ser verbo: 'aufgrund einer Erkrankung' → 'weil … krank ist'. 'Referent' es n-Deklination: nominativo sin '-en'."
     },
     {
-      "source": "Wir müssen die Kosten reduzieren.",
-      "instruction": "Exprésalo en un registro científico.",
+      "source": "Meld dich einfach bei uns, wenn du noch Fragen hast.",
+      "instruction": "Pásalo a una carta comercial: empieza con 'Bei weiteren Fragen' y usa el imperativo de 'sich wenden an' con 'Sie'.",
       "solutions": [
-        "Es ist notwendig, die Ausgaben zu minimieren."
+        "Bei weiteren Fragen wenden Sie sich bitte an uns.",
+        "Bei weiteren Fragen wenden Sie sich an uns.",
+        "Bei weiteren Fragen wenden Sie sich gern an uns.",
+        "Bei weiteren Fragen wenden Sie sich gerne an uns."
       ],
-      "explanation": "El registro científico utiliza un lenguaje más técnico y preciso."
+      "explanation": "La oración con 'wenn' se condensa en 'bei' + dativo. 'sich wenden an' rige acusativo: 'an uns'."
     },
     {
-      "source": "Das ist nicht mein Problem.",
-      "instruction": "Exprésalo en un registro formal.",
+      "source": "Weil die Stadt die Fahrbahn erneuert, bleibt die Brückenstraße bis Ende Mai gesperrt.",
+      "instruction": "Escríbelo como aviso oficial: cambia la oración con 'weil' por 'wegen' + el sustantivo de 'erneuern', sin nombrar a la ciudad. Empieza con 'Wegen' y conserva el resto.",
       "solutions": [
-        "Das ist nicht mein Anliegen."
+        "Wegen der Erneuerung der Fahrbahn bleibt die Brückenstraße bis Ende Mai gesperrt.",
+        "Wegen Erneuerung der Fahrbahn bleibt die Brückenstraße bis Ende Mai gesperrt."
       ],
-      "explanation": "El registro formal utiliza un léxico más educado y distante."
+      "explanation": "Nominalstil: 'die Fahrbahn erneuern' → 'die Erneuerung der Fahrbahn'. El objeto pasa a genitivo; en los avisos a menudo cae el primer artículo."
     },
     {
-      "source": "Die Maschine funktioniert nicht.",
-      "instruction": "Exprésalo en un registro burocrático.",
+      "source": "Ich bin derzeit nicht in der Lage, die Miete zu begleichen.",
+      "instruction": "Díselo a un buen amigo en tono coloquial: 'gerade' en lugar de 'derzeit', 'blank sein' y, unido con 'und', 'nicht zahlen können'. Empieza con 'Ich'.",
       "solutions": [
-        "Die Maschine ist außer Betrieb."
+        "Ich bin gerade blank und kann die Miete nicht zahlen.",
+        "Ich bin gerade blank und kann meine Miete nicht zahlen."
       ],
-      "explanation": "El registro burocrático emplea términos más técnicos y formales."
+      "explanation": "'blank sein' es estar sin blanca. 'eine Rechnung begleichen' y 'in der Lage sein' suenan a carta, no a charla entre amigos."
     },
     {
-      "source": "Ich habe keine Ahnung, was passiert ist.",
-      "instruction": "Exprésalo en un registro coloquial.",
+      "source": "Von einer Rücksendung der Bewerbungsunterlagen wird abgesehen.",
+      "instruction": "Dilo en alemán neutro y directo a la candidata: frase activa en presente con 'wir', 'Ihre' y 'zurückschicken'. Empieza con 'Wir'.",
       "solutions": [
-        "Ich hab' keinen Plan, was los ist."
+        "Wir schicken Ihre Bewerbungsunterlagen nicht zurück.",
+        "Wir schicken Ihnen Ihre Bewerbungsunterlagen nicht zurück."
       ],
-      "explanation": "El registro coloquial es más relajado y usa expresiones del habla cotidiana."
+      "explanation": "'von etwas absehen' significa no hacerlo: es una negación escondida, y en la versión neutra reaparece como 'nicht'."
     },
     {
-      "source": "Die Daten wurden analysiert.",
-      "instruction": "Exprésalo en un registro científico.",
+      "source": "Die Polizei hat den Typen nach zwei Stunden wieder laufen lassen.",
+      "instruction": "Pásalo a estilo de noticia: pasiva en Präteritum con 'auf freien Fuß setzen'. Empieza con 'Der Mann', conserva el tiempo transcurrido y nombra a la policía con 'von'.",
       "solutions": [
-        "Die Datenanalyse wurde durchgeführt."
+        "Der Mann wurde nach zwei Stunden von der Polizei wieder auf freien Fuß gesetzt.",
+        "Der Mann wurde nach zwei Stunden von der Polizei auf freien Fuß gesetzt.",
+        "Der Mann wurde nach zwei Stunden wieder von der Polizei auf freien Fuß gesetzt.",
+        "Der Mann wurde von der Polizei nach zwei Stunden wieder auf freien Fuß gesetzt.",
+        "Der Mann wurde von der Polizei nach zwei Stunden auf freien Fuß gesetzt."
       ],
-      "explanation": "El registro científico usa un lenguaje técnico y preciso."
+      "explanation": "'der Typ' y 'laufen lassen' son coloquiales. La prensa usa la fórmula fija 'auf freien Fuß setzen', sin artículo y con 'Fuß' en singular."
     },
     {
-      "source": "Der Bericht ist fertiggestellt.",
-      "instruction": "Exprésalo en un registro coloquial.",
+      "source": "Wir bedauern, Ihnen mitteilen zu müssen, dass Ihre Bewerbung nicht berücksichtigt werden konnte.",
+      "instruction": "La candidata se lo cuenta a una amiga: una sola frase en Perfekt con 'ich', 'die Stelle', 'kriegen' y 'leider'.",
       "solutions": [
-        "Der Bericht ist fertig."
+        "Ich habe die Stelle leider nicht gekriegt.",
+        "Ich hab die Stelle leider nicht gekriegt.",
+        "Ich habe leider die Stelle nicht gekriegt.",
+        "Ich hab leider die Stelle nicht gekriegt.",
+        "Leider habe ich die Stelle nicht gekriegt.",
+        "Leider hab ich die Stelle nicht gekriegt."
       ],
-      "explanation": "El registro coloquial simplifica y usa expresiones más directas."
+      "explanation": "Toda la cortesía de la carta ('wir bedauern …') se queda en 'leider', y la pasiva pasa a activa con 'kriegen'."
     },
     {
-      "source": "Die Sitzung wurde verschoben.",
-      "instruction": "Exprésalo en un registro burocrático.",
+      "source": "Der Typ von Ihrer Hotline hat mich total pampig behandelt.",
+      "instruction": "Pásalo a una reclamación formal: pasiva en Präteritum que empiece con 'Ich', 'ein Mitarbeiter' en lugar de 'der Typ', genitivo en lugar de 'von Ihrer Hotline' y 'sehr unhöflich'.",
       "solutions": [
-        "Die Sitzung ist vertagt worden."
+        "Ich wurde von einem Mitarbeiter Ihrer Hotline sehr unhöflich behandelt."
       ],
-      "explanation": "El registro burocrático utiliza un lenguaje más formal y técnico."
+      "explanation": "'pampig' (borde) es coloquial. La pasiva pone el foco en la persona afectada y el genitivo 'Ihrer Hotline' es más formal que 'von Ihrer Hotline'."
     },
     {
-      "source": "Es ist wichtig, die Regeln zu beachten.",
-      "instruction": "Exprésalo en un registro científico.",
+      "source": "Das Arbeitsverhältnis mit Herrn Brandt wurde fristlos beendet.",
+      "instruction": "Cuéntaselo a un colega en tono coloquial: activa en Perfekt con 'rausschmeißen', sujeto 'die' (los de la empresa) y el artículo ante el apellido, sin 'Herr'. Conserva 'fristlos'.",
       "solutions": [
-        "Die Beachtung der Regeln ist von Bedeutung."
+        "Die haben den Brandt fristlos rausgeschmissen."
       ],
-      "explanation": "El registro científico requiere un lenguaje más técnico y preciso."
+      "explanation": "El 'die' sin nombre y el artículo ante el apellido ('den Brandt') son muy coloquiales, como 'rausschmeißen', que significa echar a alguien."
     },
     {
-      "source": "Das ist eine gute Idee.",
-      "instruction": "Exprésalo en un registro formal.",
+      "source": "Bevor Sie das Gerät in Betrieb nehmen, müssen Sie die Anleitung sorgfältig lesen.",
+      "instruction": "Pásalo a estilo de manual técnico: 'vor' + 'Inbetriebnahme' en lugar de la oración con 'bevor', y 'sein' + 'zu' + infinitivo en lugar de 'müssen'. Empieza con 'Vor'.",
       "solutions": [
-        "Das ist ein konstruktiver Vorschlag."
+        "Vor Inbetriebnahme des Geräts ist die Anleitung sorgfältig zu lesen.",
+        "Vor der Inbetriebnahme des Geräts ist die Anleitung sorgfältig zu lesen.",
+        "Vor Inbetriebnahme des Gerätes ist die Anleitung sorgfältig zu lesen.",
+        "Vor der Inbetriebnahme des Gerätes ist die Anleitung sorgfältig zu lesen."
       ],
-      "explanation": "El registro formal utiliza un léxico más sofisticado y educado."
+      "explanation": "'ist … zu lesen' expresa obligación sin decir a quién. 'das Gerät' pasa de objeto a genitivo: 'des Geräts'."
     },
     {
-      "source": "Die Präsentation war erfolgreich.",
-      "instruction": "Exprésalo en un registro burocrático.",
+      "source": "Die Inanspruchnahme der Rechtsberatung ist für Mitglieder kostenfrei.",
+      "instruction": "Dilo en alemán neutro: sujeto 'Mitglieder', 'können', la construcción 'sich … beraten lassen' y 'kostenlos'. Empieza con 'Mitglieder' y recoge 'Rechts-' con el adverbio 'rechtlich'.",
       "solutions": [
-        "Die Präsentation war von Erfolg gekrönt."
+        "Mitglieder können sich kostenlos rechtlich beraten lassen."
       ],
-      "explanation": "El registro burocrático emplea un lenguaje más formal y estructurado."
+      "explanation": "'die Inanspruchnahme' es el sustantivo de 'in Anspruch nehmen' (hacer uso de). En neutro, quien actúa vuelve a ser el sujeto."
     },
     {
-      "source": "Wir haben das Problem gelöst.",
-      "instruction": "Exprésalo en un registro científico.",
+      "source": "Wer zu spät kündigt, muss den Beitrag für ein weiteres Jahr bezahlen.",
+      "instruction": "Pásalo a estilo de condiciones contractuales: 'bei' + 'verspätet' + el sustantivo de 'kündigen', y 'sein' + 'zu' + 'entrichten'. Empieza con 'Bei'.",
       "solutions": [
-        "Das Problem wurde erfolgreich behoben."
+        "Bei verspäteter Kündigung ist der Beitrag für ein weiteres Jahr zu entrichten.",
+        "Bei einer verspäteten Kündigung ist der Beitrag für ein weiteres Jahr zu entrichten."
       ],
-      "explanation": "El registro científico utiliza un léxico más técnico y preciso."
+      "explanation": "Sin artículo, el adjetivo lleva la marca del dativo femenino: 'bei verspäteter Kündigung'. 'entrichten' es el 'bezahlen' de la administración."
     },
     {
-      "source": "Ich bin total müde.",
-      "instruction": "Exprésalo en un registro formal.",
+      "source": "Die Unterlagen, die Sie noch einreichen müssen, sind im Anhang aufgeführt.",
+      "instruction": "Pásalo a estilo administrativo: cambia la oración de relativo por un atributo con 'zu' + Partizip I delante de 'Unterlagen'. Conserva 'noch' y el resto.",
       "solutions": [
-        "Ich fühle mich äußerst erschöpft."
+        "Die noch einzureichenden Unterlagen sind im Anhang aufgeführt.",
+        "Die von Ihnen noch einzureichenden Unterlagen sind im Anhang aufgeführt.",
+        "Die noch von Ihnen einzureichenden Unterlagen sind im Anhang aufgeführt."
       ],
-      "explanation": "El registro formal utiliza un lenguaje más sofisticado y educado."
+      "explanation": "El Gerundivum expresa obligación. En los verbos separables, 'zu' va entre el prefijo y el verbo: 'einzureichend'."
     },
     {
-      "source": "Die Ergebnisse sind eindeutig.",
-      "instruction": "Exprésalo en un registro científico.",
+      "source": "Weil die Leute weniger Fleisch essen, sinken die Emissionen.",
+      "instruction": "Pásalo a estilo de informe, en presente: sujeto 'der Rückgang' + el genitivo de 'Fleischkonsum', verbo 'führen zu' y, como complemento, 'sinkend' + 'Emissionen' bien declinado.",
       "solutions": [
-        "Die Resultate sind klar und unmissverständlich."
+        "Der Rückgang des Fleischkonsums führt zu sinkenden Emissionen."
       ],
-      "explanation": "El registro científico requiere un lenguaje más técnico y preciso."
+      "explanation": "La causa se convierte en sujeto y 'führt zu' sustituye a 'weil'. 'zu' rige dativo: 'zu sinkenden Emissionen'."
     },
     {
-      "source": "Das ist mir egal.",
-      "instruction": "Exprésalo en un registro formal.",
+      "source": "Die Stadt hat beschlossen, das Freibad zu schließen, und viele Leute sind deshalb stinksauer.",
+      "instruction": "Pásalo a estilo de prensa en una sola oración principal, en presente: empieza con 'Der Beschluss der Stadt', conserva el infinitivo con 'zu' y usa 'bei vielen Bürgern' y 'für großen Unmut sorgen'.",
       "solutions": [
-        "Das ist für mich ohne Belang."
+        "Der Beschluss der Stadt, das Freibad zu schließen, sorgt bei vielen Bürgern für großen Unmut.",
+        "Der Beschluss der Stadt, das Freibad zu schließen, sorgt für großen Unmut bei vielen Bürgern."
       ],
-      "explanation": "El registro formal utiliza un léxico más sofisticado y educado."
+      "explanation": "'beschließen' se vuelve 'der Beschluss' y el infinitivo queda entre comas como complemento suyo. 'stinksauer' es coloquial; 'Unmut' es propio de la prensa."
     },
     {
-      "source": "Es war ein langer Tag.",
-      "instruction": "Exprésalo en un registro coloquial.",
+      "source": "Wenn ihr nicht bald zahlt, gehen wir vor Gericht.",
+      "instruction": "Pásalo a una reclamación de pago formal: empieza con 'Sollte Ihre Zahlung' (+ 'nicht in Kürze eingehen') y sigue con 'sich gezwungen sehen' (presente) y 'gerichtliche Schritte einleiten'.",
       "solutions": [
-        "Der Tag war echt lang."
+        "Sollte Ihre Zahlung nicht in Kürze eingehen, sehen wir uns gezwungen, gerichtliche Schritte einzuleiten.",
+        "Sollte Ihre Zahlung nicht in Kürze eingehen, so sehen wir uns gezwungen, gerichtliche Schritte einzuleiten."
       ],
-      "explanation": "El registro coloquial es más relajado y usa expresiones del habla cotidiana."
+      "explanation": "'Sollte' en primera posición sustituye a 'wenn'. La amenaza se presenta como algo inevitable: 'wir sehen uns gezwungen, …'."
     }
   ],
   "c2-02": [
     {
-      "source": "Ich verstehe nicht, warum er sich so verhält.",
-      "instruction": "Reescribe la frase usando la expresión 'Tomaten auf den Augen haben'.",
+      "source": "Mit dieser Bemerkung hast du genau das Richtige gesagt.",
+      "instruction": "Sustituye 'genau das Richtige sagen' por 'den Nagel auf den Kopf treffen'. Conserva el tiempo y el resto.",
       "solutions": [
-        "Er muss Tomaten auf den Augen haben, weil er sich so verhält."
+        "Mit dieser Bemerkung hast du den Nagel auf den Kopf getroffen."
       ],
-      "explanation": "La expresión 'Tomaten auf den Augen haben' se usa para indicar que alguien no ve lo obvio."
+      "explanation": "Equivale a dar en el clavo, pero la imagen alemana es darle en la cabeza: 'auf den Kopf', en acusativo."
     },
     {
-      "source": "Er hat den Vertrag unterschrieben, ohne die Details zu prüfen.",
-      "instruction": "Reescribe la frase usando la expresión 'die Katze im Sack kaufen'.",
+      "source": "Nach drei erfolglosen Anläufen hat die Gründerin aufgegeben.",
+      "instruction": "Sustituye 'aufgeben' por 'das Handtuch werfen'. Conserva el tiempo y el resto.",
       "solutions": [
-        "Er hat die Katze im Sack gekauft, als er den Vertrag unterschrieb."
+        "Nach drei erfolglosen Anläufen hat die Gründerin das Handtuch geworfen."
       ],
-      "explanation": "La expresión 'die Katze im Sack kaufen' significa comprar algo sin saber lo que realmente es."
+      "explanation": "Misma imagen que tirar la toalla: viene del boxeo y significa abandonar. 'werfen' → 'geworfen'."
     },
     {
-      "source": "Er versucht herauszufinden, was sie wirklich denkt.",
-      "instruction": "Reescribe la frase usando la expresión 'jemandem auf den Zahn fühlen'.",
+      "source": "Glaub ihm kein Wort, er macht sich nur über dich lustig.",
+      "instruction": "Sustituye 'sich über jemanden lustig machen' por 'jemanden auf den Arm nehmen'. Conserva el resto.",
       "solutions": [
-        "Er versucht, ihr auf den Zahn zu fühlen, um zu wissen, was sie denkt."
+        "Glaub ihm kein Wort, er nimmt dich nur auf den Arm."
       ],
-      "explanation": "La expresión 'jemandem auf den Zahn fühlen' se utiliza para sonsacar información de alguien."
+      "explanation": "Es tomar el pelo. La persona va en acusativo ('dich') y el pelo no aparece: en alemán se coge a alguien en brazos."
     },
     {
-      "source": "Das ist nicht meine Angelegenheit.",
-      "instruction": "Reescribe la frase usando la expresión 'Das ist nicht mein Bier'.",
+      "source": "Kurz vor der Hochzeit hat er plötzlich Angst bekommen und alles abgesagt.",
+      "instruction": "Sustituye 'Angst bekommen' por 'kalte Füße bekommen'. Conserva el tiempo y el resto.",
       "solutions": [
-        "Das ist nicht mein Bier."
+        "Kurz vor der Hochzeit hat er plötzlich kalte Füße bekommen und alles abgesagt."
       ],
-      "explanation": "La expresión 'Das ist nicht mein Bier' se usa para indicar que algo no es asunto de uno."
+      "explanation": "'kalte Füße bekommen' es echarse atrás por miedo justo antes de un paso importante, no estar nervioso sin más."
     },
     {
-      "source": "Er hat sich in eine schwierige Lage gebracht.",
-      "instruction": "Reescribe la frase usando la expresión 'in die Bredouille geraten'.",
+      "source": "Der Minister verschiebt die Pflegereform seit Jahren.",
+      "instruction": "Sustituye 'verschieben' por 'etwas auf die lange Bank schieben'. Conserva el tiempo y el resto.",
       "solutions": [
-        "Er ist in die Bredouille geraten."
+        "Der Minister schiebt die Pflegereform seit Jahren auf die lange Bank.",
+        "Der Minister schiebt seit Jahren die Pflegereform auf die lange Bank."
       ],
-      "explanation": "La expresión 'in die Bredouille geraten' significa meterse en una situación difícil."
+      "explanation": "Es dar largas a un asunto. Hay movimiento figurado, así que va acusativo: 'auf die lange Bank', no 'auf der langen Bank'."
     },
     {
-      "source": "Sie ist sehr nervös wegen der Prüfung.",
-      "instruction": "Reescribe la frase usando la expresión 'kalte Füße bekommen'.",
+      "source": "Mit der Frage nach ihrem Exmann hat Jonas ungewollt für eine peinliche Situation gesorgt.",
+      "instruction": "Sustituye la parte literal ('hat … gesorgt') por 'ins Fettnäpfchen treten', en Perfekt. Conserva el comienzo.",
       "solutions": [
-        "Sie hat kalte Füße wegen der Prüfung bekommen."
+        "Mit der Frage nach ihrem Exmann ist Jonas ins Fettnäpfchen getreten."
       ],
-      "explanation": "La expresión 'kalte Füße bekommen' se usa para describir a alguien que se pone nervioso o duda."
+      "explanation": "Es meter la pata en el trato social. Aquí 'treten' indica movimiento y forma el Perfekt con 'sein': 'ist … getreten'."
     },
     {
-      "source": "Er hat die Situation nicht unter Kontrolle.",
-      "instruction": "Reescribe la frase usando la expresión 'den Faden verlieren'.",
+      "source": "Die Ärztin hat dem Patienten schonungslos die Wahrheit gesagt.",
+      "instruction": "Sustituye 'schonungslos die Wahrheit sagen' por 'jemandem reinen Wein einschenken'. Conserva el tiempo y el resto.",
       "solutions": [
-        "Er hat den Faden verloren in der Situation."
+        "Die Ärztin hat dem Patienten reinen Wein eingeschenkt."
       ],
-      "explanation": "La expresión 'den Faden verlieren' se refiere a perder el control o la concentración."
+      "explanation": "Significa decirle a alguien la verdad, aunque sea desagradable. 'Wein' va sin artículo y en acusativo: 'reinen Wein'."
     },
     {
-      "source": "Sie hat ihm die Wahrheit gesagt.",
-      "instruction": "Reescribe la frase usando la expresión 'reinen Tisch machen'.",
+      "source": "Nach dem Rücktritt der Direktorin ging im Museum alles drunter und drüber.",
+      "instruction": "Deshaz el modismo: dilo en alemán neutro con 'herrschen' y 'völliges Chaos'. Conserva el comienzo y el tiempo.",
       "solutions": [
-        "Sie hat reinen Tisch gemacht, indem sie ihm die Wahrheit sagte."
+        "Nach dem Rücktritt der Direktorin herrschte im Museum völliges Chaos.",
+        "Nach dem Rücktritt der Direktorin herrschte völliges Chaos im Museum."
       ],
-      "explanation": "La expresión 'reinen Tisch machen' significa aclarar las cosas o ser honesto."
+      "explanation": "'es geht drunter und drüber' es que todo está patas arriba. En neutro, el caos 'herrscht' (reina), igual que en español."
     },
     {
-      "source": "Er ist sehr optimistisch über die Zukunft.",
-      "instruction": "Reescribe la frase usando la expresión 'alles durch die rosarote Brille sehen'.",
+      "source": "Moment, ich stehe gerade auf dem Schlauch: Was meinst du mit Umlage?",
+      "instruction": "Deshaz el modismo y une todo en una sola frase: 'nicht verstehen' + pregunta indirecta. Empieza con 'Moment, ich' y conserva 'gerade'.",
       "solutions": [
-        "Er sieht alles durch die rosarote Brille, wenn es um die Zukunft geht."
+        "Moment, ich verstehe gerade nicht, was du mit Umlage meinst."
       ],
-      "explanation": "La expresión 'alles durch die rosarote Brille sehen' se usa para describir un optimismo excesivo."
+      "explanation": "'auf dem Schlauch stehen' es no caer en algo en ese momento. En la pregunta indirecta, el verbo va al final: 'was du … meinst'."
     },
     {
-      "source": "Sie hat die Kontrolle über das Projekt verloren.",
-      "instruction": "Reescribe la frase usando la expresión 'die Zügel aus der Hand geben'.",
+      "source": "In diesem Krimi beißt der reiche Onkel schon auf der zweiten Seite ins Gras.",
+      "instruction": "Deshaz el modismo: dilo con el verbo neutro más sencillo para ese hecho. Conserva el tiempo, el orden y el resto.",
       "solutions": [
-        "Sie hat die Zügel aus der Hand gegeben beim Projekt."
+        "In diesem Krimi stirbt der reiche Onkel schon auf der zweiten Seite."
       ],
-      "explanation": "La expresión 'die Zügel aus der Hand geben' significa perder el control sobre algo."
+      "explanation": "'ins Gras beißen' no es morder el polvo (ser derrotado), sino morirse, y en tono muy coloquial: no vale para dar un pésame."
     },
     {
-      "source": "Er hat sich sehr stark verändert.",
-      "instruction": "Reescribe la frase usando la expresión 'eine 180-Grad-Wende machen'.",
+      "source": "Die nächtlichen Partys im Park stören die Anwohner schon lange.",
+      "instruction": "Sustituye 'jemanden stören' por 'jemandem ein Dorn im Auge sein'. Empieza igual y conserva el resto.",
       "solutions": [
-        "Er hat eine 180-Grad-Wende gemacht."
+        "Die nächtlichen Partys im Park sind den Anwohnern schon lange ein Dorn im Auge."
       ],
-      "explanation": "La expresión 'eine 180-Grad-Wende machen' se refiere a un cambio completo o radical."
+      "explanation": "La persona pasa de acusativo a dativo plural: 'den Anwohnern'. 'ein Dorn' se queda en singular aunque el sujeto sea plural."
     },
     {
-      "source": "Sie hat ihm die Wahrheit nicht gesagt.",
-      "instruction": "Reescribe la frase usando la expresión 'jemandem einen Bären aufbinden'.",
+      "source": "Im zweiten Gespräch hat die Personalchefin den Bewerber gründlich geprüft.",
+      "instruction": "Sustituye 'jemanden prüfen' por 'jemandem auf den Zahn fühlen'. Conserva el tiempo, 'gründlich' y el resto.",
       "solutions": [
-        "Sie hat ihm einen Bären aufgebunden."
+        "Im zweiten Gespräch hat die Personalchefin dem Bewerber gründlich auf den Zahn gefühlt."
       ],
-      "explanation": "La expresión 'jemandem einen Bären aufbinden' significa engañar a alguien o contarle una mentira."
+      "explanation": "Es examinar a alguien a fondo, no tantear el terreno. La persona va en dativo: 'dem Bewerber'."
     },
     {
-      "source": "Er hat die Situation falsch eingeschätzt.",
-      "instruction": "Reescribe la frase usando la expresión 'auf dem Holzweg sein'.",
+      "source": "Sie hat mir vorsichtig und indirekt gesagt, dass mein Vortrag zu lang war.",
+      "instruction": "Sustituye 'vorsichtig und indirekt' por el modismo 'durch die Blume'. Conserva el resto.",
       "solutions": [
-        "Er ist auf dem Holzweg mit seiner Einschätzung der Situation."
+        "Sie hat mir durch die Blume gesagt, dass mein Vortrag zu lang war."
       ],
-      "explanation": "La expresión 'auf dem Holzweg sein' se usa para indicar que alguien está equivocado."
+      "explanation": "'etwas durch die Blume sagen' es decir algo, sobre todo una crítica, con rodeos amables. Siempre en singular: 'die Blume'."
     },
     {
-      "source": "Sie hat die ganze Nacht gearbeitet.",
-      "instruction": "Reescribe la frase usando la expresión 'die Nacht zum Tag machen'.",
+      "source": "Viele kleine Buchhandlungen haben massive Geldprobleme.",
+      "instruction": "Exprésalo con 'jemandem steht das Wasser bis zum Hals'. Empieza con el mismo grupo de palabras, en el caso que pida el modismo.",
       "solutions": [
-        "Sie hat die Nacht zum Tag gemacht, indem sie die ganze Nacht arbeitete."
+        "Vielen kleinen Buchhandlungen steht das Wasser bis zum Hals."
       ],
-      "explanation": "La expresión 'die Nacht zum Tag machen' significa trabajar o estar activo durante la noche."
+      "explanation": "Es estar con el agua al cuello. El sujeto es 'das Wasser', por eso el verbo va en singular y los afectados en dativo."
     },
     {
-      "source": "Er hat sich nicht um die Details gekümmert.",
-      "instruction": "Reescribe la frase usando la expresión 'über die Stränge schlagen'.",
+      "source": "Dieser Kompromiss ist sicher noch nicht die beste denkbare Lösung.",
+      "instruction": "Sustituye 'die beste denkbare Lösung' por el modismo culto 'der Weisheit letzter Schluss'. Conserva el resto.",
       "solutions": [
-        "Er hat über die Stränge geschlagen, indem er sich nicht um die Details kümmerte."
+        "Dieser Kompromiss ist sicher noch nicht der Weisheit letzter Schluss."
       ],
-      "explanation": "La expresión 'über die Stränge schlagen' se refiere a comportarse de manera irresponsable."
+      "explanation": "'der Weisheit' es un genitivo antepuesto, no el sujeto. Se usa casi siempre negado y encaja incluso en un texto formal."
     },
     {
-      "source": "Sie hat ihm die ganze Wahrheit gesagt.",
-      "instruction": "Reescribe la frase usando la expresión 'mit offenen Karten spielen'.",
+      "source": "Die Geschäftsführung hat die Warnungen des Betriebsrats in den Wind geschlagen.",
+      "instruction": "Estás redactando un informe formal: deshaz el modismo con 'unberücksichtigt lassen', en Perfekt. Conserva el resto.",
       "solutions": [
-        "Sie hat mit offenen Karten gespielt, indem sie ihm die ganze Wahrheit sagte."
+        "Die Geschäftsführung hat die Warnungen des Betriebsrats unberücksichtigt gelassen."
       ],
-      "explanation": "La expresión 'mit offenen Karten spielen' significa ser honesto y transparente."
+      "explanation": "'etwas in den Wind schlagen' es hacer caso omiso de un consejo o aviso. Aquí 'lassen' es verbo pleno, por eso el Partizip es 'gelassen'."
     },
     {
-      "source": "Er hat die Situation nicht richtig eingeschätzt.",
-      "instruction": "Reescribe la frase usando la expresión 'auf dem falschen Dampfer sein'.",
+      "source": "Wir haben mit der Ferienwohnung die Katze im Sack gekauft.",
+      "instruction": "Deshaz el modismo: empieza con 'Wir haben die Ferienwohnung gekauft,' y sigue con 'ohne … zu' y 'sich etwas vorher ansehen'.",
       "solutions": [
-        "Er ist auf dem falschen Dampfer mit seiner Einschätzung der Situation."
+        "Wir haben die Ferienwohnung gekauft, ohne sie uns vorher angesehen zu haben.",
+        "Wir haben die Ferienwohnung gekauft, ohne sie uns vorher anzusehen."
       ],
-      "explanation": "La expresión 'auf dem falschen Dampfer sein' se usa para indicar que alguien está equivocado."
+      "explanation": "Es comprar algo a ciegas. Con dos pronombres, el acusativo va delante del dativo: 'sie uns', al revés que en español."
     },
     {
-      "source": "Sie hat ihm einen großen Gefallen getan.",
-      "instruction": "Reescribe la frase usando la expresión 'jemandem einen Bärendienst erweisen'.",
+      "source": "Die Ministerin redet seit Wochen um den heißen Brei herum.",
+      "instruction": "Deshaz el modismo: usa 'es vermeiden' + infinitivo con 'zu', con 'das eigentliche Problem' y 'ansprechen'. Empieza con 'Die Ministerin' y conserva el resto.",
       "solutions": [
-        "Sie hat ihm einen Bärendienst erwiesen."
+        "Die Ministerin vermeidet es seit Wochen, das eigentliche Problem anzusprechen."
       ],
-      "explanation": "La expresión 'jemandem einen Bärendienst erweisen' significa hacer algo que, aunque bien intencionado, resulta perjudicial."
+      "explanation": "'um den heißen Brei herumreden' es andarse por las ramas. En 'ansprechen', 'zu' va en medio: 'anzusprechen'."
     },
     {
-      "source": "Er hat das Problem nicht gelöst.",
-      "instruction": "Reescribe la frase usando la expresión 'den Kopf in den Sand stecken'.",
+      "source": "Wer wegen einzelner Betrugsfälle das ganze Förderprogramm streicht, gibt mit dem Schlechten auch das Gute auf.",
+      "instruction": "Sustituye la oración principal ('gibt … auf') por 'das Kind mit dem Bade ausschütten'. Conserva la oración con 'wer'.",
       "solutions": [
-        "Er hat den Kopf in den Sand gesteckt, anstatt das Problem zu lösen."
+        "Wer wegen einzelner Betrugsfälle das ganze Förderprogramm streicht, schüttet das Kind mit dem Bade aus.",
+        "Wer wegen einzelner Betrugsfälle das ganze Förderprogramm streicht, der schüttet das Kind mit dem Bade aus."
       ],
-      "explanation": "La expresión 'den Kopf in den Sand stecken' significa ignorar un problema en lugar de enfrentarlo."
+      "explanation": "Es desechar lo bueno junto con lo malo. 'Bade' conserva la antigua '-e' del dativo, que forma parte del modismo."
     },
     {
-      "source": "Sie hat die Situation nicht richtig eingeschätzt.",
-      "instruction": "Reescribe la frase usando la expresión 'auf dem Holzweg sein'.",
+      "source": "Man hat ausgerechnet einen verurteilten Steuerbetrüger zum Finanzvorstand ernannt.",
+      "instruction": "Coméntalo con 'den Bock zum Gärtner machen': empieza con 'Mit der Ernennung' + genitivo, conserva 'zum Finanzvorstand' y deja 'man' como sujeto, en Perfekt. Omite 'ausgerechnet'.",
       "solutions": [
-        "Sie ist auf dem Holzweg mit ihrer Einschätzung der Situation."
+        "Mit der Ernennung eines verurteilten Steuerbetrügers zum Finanzvorstand hat man den Bock zum Gärtner gemacht."
       ],
-      "explanation": "La expresión 'auf dem Holzweg sein' se usa para indicar que alguien está equivocado."
+      "explanation": "Es poner al zorro a cuidar las gallinas: dar un cargo a la persona menos indicada. El nombrado pasa a genitivo y el modismo no cambia."
     }
   ],
   "c2-03": [
     {
-      "source": "Er hat das Projekt nicht erfolgreich abgeschlossen.",
-      "instruction": "Reescribe la frase usando ironía.",
+      "source": "Ihre Kritik am Zeitplan ist berechtigt.",
+      "instruction": "Exprésalo con una lítotes: niega el adjetivo 'unbegründet'. Conserva el resto.",
       "solutions": [
-        "Er hat das Projekt ja wieder mit Bravour abgeschlossen!"
+        "Ihre Kritik am Zeitplan ist nicht unbegründet."
       ],
-      "explanation": "La ironía se utiliza para expresar lo contrario de lo que realmente se quiere decir, en este caso, que el proyecto no fue exitoso."
+      "explanation": "'nicht' + 'un-' afirma con reserva: das la razón sin entusiasmo. Si pierdes el 'un-', dices justo lo contrario."
     },
     {
-      "source": "Er ist arbeitslos geworden.",
-      "instruction": "Reescribe la frase usando un eufemismo.",
+      "source": "Ich habe dich schon sehr oft gebeten, abends leiser zu sein.",
+      "instruction": "Conviértelo en hipérbole con 'tausendmal' en lugar de 'sehr oft'. Conserva el resto.",
       "solutions": [
-        "Er ist beruflich freigestellt worden."
+        "Ich habe dich schon tausendmal gebeten, abends leiser zu sein."
       ],
-      "explanation": "El eufemismo suaviza la expresión de una situación negativa, como perder el empleo."
+      "explanation": "Mismo mecanismo que 'mil veces' en español, pero en una sola palabra: 'tausendmal'. Nadie lo toma como una cifra."
     },
     {
-      "source": "Das Buch ist interessant.",
-      "instruction": "Reescribe la frase usando una lítotes.",
+      "source": "Der Plan birgt ein gewisses Risiko.",
+      "instruction": "Exprésalo con una lítotes: 'sein' + 'nicht ohne' + el mismo sustantivo, sin artículo. Empieza con 'Der Plan'.",
       "solutions": [
-        "Das Buch ist nicht uninteressant."
+        "Der Plan ist nicht ohne Risiko."
       ],
-      "explanation": "La lítotes niega lo contrario para afirmar, en este caso, que el libro es interesante."
+      "explanation": "'nicht ohne' + sustantivo afirma que algo está presente. El sustantivo va sin artículo: 'nicht ohne Risiko'."
     },
     {
-      "source": "Er hat sehr laut gesprochen.",
-      "instruction": "Reescribe la frase usando una hipérbole.",
+      "source": "Das Hotelzimmer war winzig.",
+      "instruction": "Critícalo con ironía suave mediante una lítotes: 'nicht gerade' + 'geräumig'. Conserva el resto.",
       "solutions": [
-        "Er hat so laut gesprochen, dass die Wände wackelten!"
+        "Das Hotelzimmer war nicht gerade geräumig."
       ],
-      "explanation": "La hipérbole exagera deliberadamente para enfatizar la intensidad de la acción."
+      "explanation": "'nicht gerade' + una cualidad positiva equivale a 'no es que fuera muy…': se entiende que la habitación era pequeña."
     },
     {
-      "source": "Er hat viele Male angerufen.",
-      "instruction": "Reescribe la frase usando una hipérbole.",
+      "source": "Unser langjähriger Chorleiter ist gestern Abend gestorben.",
+      "instruction": "Suavízalo con el eufemismo 'für immer die Augen schließen'. Conserva el tiempo y el resto.",
       "solutions": [
-        "Er hat tausendmal angerufen!"
+        "Unser langjähriger Chorleiter hat gestern Abend für immer die Augen geschlossen.",
+        "Unser langjähriger Chorleiter hat gestern Abend die Augen für immer geschlossen."
       ],
-      "explanation": "La hipérbole se utiliza para exagerar la frecuencia de las llamadas."
+      "explanation": "'sterben' forma el Perfekt con 'sein', pero 'schließen' con 'haben'. 'für immer' es lo que convierte la frase en eufemismo."
     },
     {
-      "source": "Das war ein kleiner Fehler.",
-      "instruction": "Reescribe la frase usando ironía.",
+      "source": "Der Umzug nach Zürich hat uns ein Vermögen gekostet.",
+      "instruction": "Deshaz la hipérbole: dilo en claro con 'für uns' y 'sehr teuer sein', en Präteritum. Empieza con 'Der Umzug nach Zürich'.",
       "solutions": [
-        "Das war ja ein riesiger Fehler!"
+        "Der Umzug nach Zürich war für uns sehr teuer.",
+        "Der Umzug nach Zürich war sehr teuer für uns."
       ],
-      "explanation": "La ironía expresa lo contrario de lo que se quiere decir, sugiriendo que fue un error significativo."
+      "explanation": "'ein Vermögen kosten' (costar una fortuna) exagera; en un texto objetivo se dice 'sehr teuer' o se da la cifra."
     },
     {
-      "source": "Er hat nicht viel Geld verloren.",
-      "instruction": "Reescribe la frase usando una lítotes.",
+      "source": "Der Hund war unheilbar krank, deshalb hat die Tierärztin ihn getötet.",
+      "instruction": "Sustituye el verbo crudo por el eufemismo habitual para animales, 'einschläfern'. Conserva el tiempo y el resto.",
       "solutions": [
-        "Er hat nicht wenig Geld verloren."
+        "Der Hund war unheilbar krank, deshalb hat die Tierärztin ihn eingeschläfert.",
+        "Der Hund war unheilbar krank, deshalb hat ihn die Tierärztin eingeschläfert."
       ],
-      "explanation": "La lítotes niega lo contrario para afirmar que en realidad perdió una cantidad considerable de dinero."
+      "explanation": "El español dice sacrificar; el alemán, literalmente, adormecer. Es separable: 'eingeschläfert'."
     },
     {
-      "source": "Er hat das Thema nicht ignoriert.",
-      "instruction": "Reescribe la frase usando una lítotes.",
+      "source": "Die neue Regelung ist ziemlich problematisch.",
+      "instruction": "Critícalo con diplomacia mediante una lítotes: 'nicht ganz' + el adjetivo contrario con 'un-'. Conserva el resto.",
       "solutions": [
-        "Er hat das Thema nicht unbeachtet gelassen."
+        "Die neue Regelung ist nicht ganz unproblematisch."
       ],
-      "explanation": "La lítotes se utiliza para afirmar que el tema fue considerado, negando que fue ignorado."
+      "explanation": "'nicht ganz unproblematisch' es una crítica cortés: señala que hay problemas y deja abierto cuántos."
     },
     {
-      "source": "Er ist sehr alt geworden.",
-      "instruction": "Reescribe la frase usando un eufemismo.",
+      "source": "Vor der mündlichen Prüfung hatte ich wahnsinnige Angst.",
+      "instruction": "Conviértelo en hipérbole con 'tausend Tode sterben', en Perfekt. Conserva el comienzo.",
       "solutions": [
-        "Er ist in die Jahre gekommen."
+        "Vor der mündlichen Prüfung bin ich tausend Tode gestorben."
       ],
-      "explanation": "El eufemismo suaviza la expresión de la vejez, haciéndola más amable."
+      "explanation": "Exagera el miedo o los nervios. 'sterben' lleva 'sein' también aquí, con 'tausend Tode' en acusativo plural: 'bin … gestorben'."
     },
     {
-      "source": "Sie hat das Problem gelöst.",
-      "instruction": "Reescribe la frase usando ironía.",
+      "source": "Es kommt nicht selten vor, dass Verträge ungelesen unterschrieben werden.",
+      "instruction": "Deshaz la lítotes: di en claro lo que afirma, con 'häufig' y en una sola oración principal. Empieza con 'Verträge'.",
       "solutions": [
-        "Sie hat das Problem ja wunderbar gelöst!"
+        "Verträge werden häufig ungelesen unterschrieben."
       ],
-      "explanation": "La ironía se utiliza para expresar que el problema no fue resuelto de manera efectiva."
+      "explanation": "'nicht selten' no es una negación, sino una afirmación: ocurre a menudo."
     },
     {
-      "source": "Das war ein großer Erfolg.",
-      "instruction": "Reescribe la frase usando ironía.",
+      "source": "Zum Jahreswechsel nimmt der Stromversorger eine Preisanpassung um acht Prozent nach oben vor.",
+      "instruction": "Deshaz el eufemismo: dilo en claro con el verbo 'erhöhen' y 'die Preise'. Conserva el comienzo, el sujeto y el porcentaje.",
       "solutions": [
-        "Das war ja ein totaler Misserfolg!"
+        "Zum Jahreswechsel erhöht der Stromversorger die Preise um acht Prozent."
       ],
-      "explanation": "La ironía se emplea para expresar lo contrario, sugiriendo que no fue un éxito."
+      "explanation": "'Preisanpassung' (ajuste de precios) suena neutral, pero casi siempre es una subida. 'um acht Prozent' indica la diferencia."
     },
     {
-      "source": "Er hat nicht wenig gearbeitet.",
-      "instruction": "Reescribe la frase usando una lítotes.",
+      "source": "Durch den Hagel entstand ein beträchtlicher Schaden.",
+      "instruction": "Exprésalo con una lítotes: niega el adjetivo 'unerheblich' en lugar de usar 'beträchtlich', también delante del sustantivo. Conserva el resto.",
       "solutions": [
-        "Er hat nicht wenig gearbeitet."
+        "Durch den Hagel entstand ein nicht unerheblicher Schaden."
       ],
-      "explanation": "La lítotes aquí ya está aplicada, afirmando que trabajó mucho mediante la negación de lo contrario."
+      "explanation": "La lítotes cabe entera delante del sustantivo: 'nicht' no cambia y el adjetivo se declina. 'nicht unerheblich' = considerable."
     },
     {
-      "source": "Er hat nicht wenig Zeit investiert.",
-      "instruction": "Reescribe la frase usando una lítotes.",
+      "source": "Ihr Sohn ist faul und könnte viel mehr leisten.",
+      "instruction": "Díselo al padre con el eufemismo escolar 'hinter seinen Möglichkeiten zurückbleiben', en presente. Empieza con 'Ihr Sohn'.",
       "solutions": [
-        "Er hat nicht wenig Zeit investiert."
+        "Ihr Sohn bleibt hinter seinen Möglichkeiten zurück."
       ],
-      "explanation": "La lítotes ya está presente, indicando que invirtió mucho tiempo mediante la negación de lo contrario."
+      "explanation": "El eufemismo calla el reproche ('faul') y nombra solo el potencial. 'hinter' rige aquí dativo: 'hinter seinen Möglichkeiten'."
     },
     {
-      "source": "Er hat das nicht schlecht gemacht.",
-      "instruction": "Reescribe la frase usando una lítotes.",
+      "source": "Der Torwart ist an der Niederlage nicht ganz unschuldig.",
+      "instruction": "Deshaz la lítotes: di en claro lo que afirma, sin ninguna negación, con el adjetivo 'mitschuldig'. Empieza con 'Der Torwart'.",
       "solutions": [
-        "Er hat das nicht schlecht gemacht."
+        "Der Torwart ist an der Niederlage mitschuldig.",
+        "Der Torwart ist mitschuldig an der Niederlage."
       ],
-      "explanation": "La lítotes ya está presente, afirmando que lo hizo bien mediante la negación de lo contrario."
+      "explanation": "'nicht ganz unschuldig' no lo disculpa: le atribuye parte de la culpa. 'mitschuldig' rige 'an' + dativo."
     },
     {
-      "source": "Er hat das Projekt abgeschlossen.",
-      "instruction": "Reescribe la frase usando ironía.",
+      "source": "Das Unternehmen hat im Herbst zwanzig Beschäftigte freigesetzt.",
+      "instruction": "Deshaz el eufemismo: dilo en claro con el verbo 'kündigen'. Ojo con el caso. Conserva el tiempo y el resto.",
       "solutions": [
-        "Er hat das Projekt ja wunderbar abgeschlossen!"
+        "Das Unternehmen hat im Herbst zwanzig Beschäftigten gekündigt."
       ],
-      "explanation": "La ironía se utiliza para expresar que el proyecto no fue completado de manera satisfactoria."
+      "explanation": "'freisetzen' maquilla un despido. 'kündigen' pide dativo de persona: 'zwanzig Beschäftigten', con '-n'."
     },
     {
-      "source": "Das war ein kleiner Verlust.",
-      "instruction": "Reescribe la frase usando ironía.",
+      "source": "Die Bahn hat schon wieder zwei Stunden Verspätung.",
+      "instruction": "Dilo con ironía: elógiala con la fórmula 'auf … ist wirklich Verlass' y añade, tras dos puntos, el dato que te desmiente: 'schon wieder zwei Stunden Verspätung'. Empieza con 'Auf'.",
       "solutions": [
-        "Das war ja ein riesiger Verlust!"
+        "Auf die Bahn ist wirklich Verlass: schon wieder zwei Stunden Verspätung.",
+        "Auf die Bahn ist ja wirklich Verlass: schon wieder zwei Stunden Verspätung."
       ],
-      "explanation": "La ironía expresa lo contrario, sugiriendo que fue una pérdida significativa."
+      "explanation": "Por escrito la ironía necesita una pista: el retraso desmiente el elogio. La fórmula es 'auf jemanden ist Verlass', con 'Verlass' sin artículo."
     },
     {
-      "source": "Er hat nicht wenig Geld investiert.",
-      "instruction": "Reescribe la frase usando una lítotes.",
+      "source": "Den Kuchen hast du ja toll hingekriegt: außen verkohlt, innen roh.",
+      "instruction": "Deshaz la ironía: di en claro lo que piensa el hablante con 'jemandem gründlich misslingen', en Perfekt. Empieza con 'Der Kuchen' y conserva lo que va tras los dos puntos.",
       "solutions": [
-        "Er hat nicht wenig Geld investiert."
+        "Der Kuchen ist dir gründlich misslungen: außen verkohlt, innen roh."
       ],
-      "explanation": "La lítotes ya está presente, afirmando que invirtió mucho dinero mediante la negación de lo contrario."
+      "explanation": "'ja toll' es burla, y los dos puntos la delatan. Con 'misslingen' el sujeto es el pastel, la persona va en dativo y el Perfekt con 'sein'."
     },
     {
-      "source": "Er hat das Thema nicht ignoriert.",
-      "instruction": "Reescribe la frase usando una lítotes.",
+      "source": "Unser Nachbar ist äußerst unfreundlich: Er grüßt nicht einmal.",
+      "instruction": "Dilo con ironía: sustituye 'äußerst unfreundlich' por el falso elogio 'ein Ausbund an' + el sustantivo de 'höflich'. Conserva el resto como pista.",
       "solutions": [
-        "Er hat das Thema nicht ignoriert."
+        "Unser Nachbar ist ein Ausbund an Höflichkeit: Er grüßt nicht einmal.",
+        "Unser Nachbar ist ja ein Ausbund an Höflichkeit: Er grüßt nicht einmal.",
+        "Unser Nachbar ist wirklich ein Ausbund an Höflichkeit: Er grüßt nicht einmal."
       ],
-      "explanation": "La lítotes ya está aplicada, afirmando que el tema fue considerado mediante la negación de lo contrario."
+      "explanation": "'ein Ausbund an' + sustantivo (un dechado de…) se usa a menudo con ironía. La segunda parte impide que se entienda al pie de la letra."
     },
     {
-      "source": "Er ist nicht dumm.",
-      "instruction": "Reescribe la frase usando una lítotes.",
+      "source": "Im Saal wurde es sehr still.",
+      "instruction": "Conviértelo en hipérbole con 'so …, dass', 'man', 'eine Stecknadel fallen hören' y 'können'. Empieza con 'Im Saal'.",
       "solutions": [
-        "Er ist nicht dumm."
+        "Im Saal wurde es so still, dass man eine Stecknadel hätte fallen hören können.",
+        "Im Saal wurde es so still, dass man eine Stecknadel fallen hören konnte."
       ],
-      "explanation": "La lítotes ya está presente, afirmando que es inteligente mediante la negación de lo contrario."
+      "explanation": "En español se oye volar una mosca; en alemán, caer un alfiler. Con varios infinitivos al final, 'hätte' va delante de ellos."
     },
     {
-      "source": "Er hat nicht wenig gearbeitet.",
-      "instruction": "Reescribe la frase usando una lítotes.",
+      "source": "Mit drei Tippfehlern allein auf dem Umschlag beweist der Verlag einmal mehr seine Liebe zum Detail.",
+      "instruction": "Deshaz la ironía: di en claro lo que se critica. Empieza con 'Drei Tippfehler', usa 'zeigen' en lugar de 'beweisen' y termina con 'wie' + 'nachlässig arbeiten'. Conserva el resto.",
       "solutions": [
-        "Er hat nicht wenig gearbeitet."
+        "Drei Tippfehler allein auf dem Umschlag zeigen einmal mehr, wie nachlässig der Verlag arbeitet."
       ],
-      "explanation": "La lítotes ya está aplicada, afirmando que trabajó mucho mediante la negación de lo contrario."
+      "explanation": "Las tres erratas desmienten el elogio 'Liebe zum Detail': se critica la dejadez. El verbo pasa a plural porque el sujeto es 'drei Tippfehler'."
     }
   ],
   "c2-04": [
     {
-      "source": "Er sagte, dass er keine Zeit habe.",
-      "instruction": "Introduce una implicatura que sugiera que realmente no quiere kommen.",
+      "source": "Zu einer Kollegin: ‚Schick mir das Protokoll bis heute Abend!‘",
+      "instruction": "Convierte la orden en una petición cortés con 'Könntest du' y 'bitte'. Conserva el resto.",
       "solutions": [
-        "Er sagte, dass er keine Zeit habe, aber..."
+        "Könntest du mir bitte das Protokoll bis heute Abend schicken?",
+        "Könntest du mir das Protokoll bitte bis heute Abend schicken?",
+        "Könntest du mir bitte bis heute Abend das Protokoll schicken?",
+        "Könntest du mir das Protokoll bis heute Abend bitte schicken?"
       ],
-      "explanation": "La implicatura 'aber...' sugiere que la razón real es otra, como la falta de ganas."
+      "explanation": "En español 'mándame el acta' pasa entre compañeros; en alemán el imperativo a secas suena a orden. 'Könntest du' pregunta literalmente por la posibilidad, pero se entiende como petición."
     },
     {
-      "source": "Sie hat das Geschenk angenommen.",
-      "instruction": "Reescribe la frase con una implicatura que sugiera desagrado.",
+      "source": "Zu einem Fahrgast im Zug: ‚Stellen Sie Ihren Koffer woandershin!‘",
+      "instruction": "Convierte la orden en una petición cortés. Empieza con 'Würde es Ihnen etwas ausmachen' y sigue con infinitivo con 'zu'. Conserva el resto.",
       "solutions": [
-        "Sie hat das Geschenk angenommen, aber..."
+        "Würde es Ihnen etwas ausmachen, Ihren Koffer woandershin zu stellen?"
       ],
-      "explanation": "El uso de 'aber...' implica que no le gustó el regalo."
+      "explanation": "Literalmente preguntas si le molestaría, así que quien acepta contesta 'Nein, gar nicht'. Ese 'nein' significa que sí lo hará."
     },
     {
-      "source": "Er hat das Buch gelesen.",
-      "instruction": "Introduce una presuposición sobre la calidad del libro.",
+      "source": "Zu einem Freund: ‚Sieh meine Bewerbung noch einmal durch!‘",
+      "instruction": "Convierte la orden en una petición cortés. Empieza con 'Ich wäre dir dankbar, wenn' y usa Konjunktiv II. Conserva el resto.",
       "solutions": [
-        "Er hat das Buch gelesen, obwohl..."
+        "Ich wäre dir dankbar, wenn du meine Bewerbung noch einmal durchsehen würdest.",
+        "Ich wäre dir dankbar, wenn du meine Bewerbung noch einmal durchsehen könntest.",
+        "Ich wäre dir dankbar, wenn du meine Bewerbung noch einmal durchsähest.",
+        "Ich wäre dir dankbar, wenn du meine Bewerbung noch einmal durchsähst."
       ],
-      "explanation": "La presuposición 'obwohl...' sugiere que el libro no era bueno."
+      "explanation": "La petición se disfraza de condición irreal: 'te estaría agradecido si…'. En la subordinada 'durchsehen' no se separa y el verbo conjugado va al final."
     },
     {
-      "source": "Sie ist nach Hause gegangen.",
-      "instruction": "Introduce una implicatura que sugiera que algo no fue bien.",
+      "source": "Zur Assistentin einer Ärztin: ‚Verschieben Sie meinen Termin auf nächste Woche!‘",
+      "instruction": "Convierte la orden en una pregunta impersonal con 'lassen' + 'sich' en Konjunktiv II. Empieza con 'Ließe sich' y no añadas nada más.",
       "solutions": [
-        "Sie ist nach Hause gegangen, nachdem..."
+        "Ließe sich mein Termin auf nächste Woche verschieben?"
       ],
-      "explanation": "La implicatura 'nachdem...' sugiere que algo negativo ocurrió antes de irse."
+      "explanation": "Al desaparecer 'Sie', solo preguntas si el cambio es posible y nadie recibe una orden. El objeto 'meinen Termin' pasa a sujeto: 'mein Termin'."
     },
     {
-      "source": "Er hat das Fenster geöffnet.",
-      "instruction": "Reescribe la frase usando una implicatura de molestia.",
+      "source": "In einer Podiumsdiskussion: ‚Unterbrechen Sie mich nicht ständig!‘",
+      "instruction": "Convierte la orden en una petición formal. Empieza con 'Dürfte ich Sie bitten' y sigue con infinitivo con 'zu'. Conserva el resto.",
       "solutions": [
-        "Er hat das Fenster geöffnet, obwohl..."
+        "Dürfte ich Sie bitten, mich nicht ständig zu unterbrechen?"
       ],
-      "explanation": "El uso de 'obwohl...' implica que abrir la ventana fue molesto para él."
+      "explanation": "Pides permiso para pedir: muy cortés en la forma, firme en el fondo. 'unterbrechen' es inseparable, por eso es 'zu unterbrechen' y no lleva 'zu' en medio."
     },
     {
-      "source": "Sie hat den Kuchen gegessen.",
-      "instruction": "Introduce una implicatura que sugiera que no le gustó.",
+      "source": "Beim Mittagessen sagt die Großmutter zu ihrem Enkel, der seinen Teller leer gegessen hat: ‚Es ist noch Suppe da.‘",
+      "instruction": "Di en claro lo que le ofrece. Empieza con 'Gemeint ist:' y usa el imperativo de 'sich nehmen' con 'ruhig noch etwas'.",
       "solutions": [
-        "Sie hat den Kuchen gegessen, aber..."
+        "Gemeint ist: Nimm dir ruhig noch etwas.",
+        "Gemeint ist: Nimm dir ruhig noch etwas Suppe."
       ],
-      "explanation": "El 'aber...' implica que el pastel no era de su agrado."
+      "explanation": "La abuela no informa sobre la olla: invita a repetir. 'ruhig' con imperativo quita reparos ('sin problema'), no significa 'tranquilamente'."
     },
     {
-      "source": "Er hat den Film gesehen.",
-      "instruction": "Introduce una presuposición sobre su reacción al film.",
+      "source": "Kurz nach Mitternacht gähnt die Gastgeberin und sagt zu ihren Gästen: ‚So, morgen wird ein langer Tag.‘",
+      "instruction": "Di en claro lo que insinúa. Empieza con 'Gemeint ist: Ihr' y usa 'sollen' en Konjunktiv II, 'langsam' y 'nach Hause gehen'.",
       "solutions": [
-        "Er hat den Film gesehen, obwohl..."
+        "Gemeint ist: Ihr solltet langsam nach Hause gehen.",
+        "Gemeint ist: Ihr solltet jetzt langsam nach Hause gehen."
       ],
-      "explanation": "La presuposición 'obwohl...' sugiere que no le gustó la película."
+      "explanation": "Habla de su día siguiente, pero invita a marcharse; el bostezo y la hora son las pistas. Aquí 'langsam' no es 'despacio', sino 'ya va siendo hora'."
     },
     {
-      "source": "Sie hat das Bild gekauft.",
-      "instruction": "Introduce una implicatura que sugiera duda sobre la compra.",
+      "source": "Die Chefin liest den Entwurf und sagt: ‚Daran müssten wir noch ein wenig feilen.‘",
+      "instruction": "Di sin rodeos qué opina la jefa. Empieza con 'Gemeint ist, dass', con 'der Entwurf' como sujeto, y usa 'noch nicht' y 'überzeugen' en Präsens.",
       "solutions": [
-        "Sie hat das Bild gekauft, obwohl..."
+        "Gemeint ist, dass der Entwurf noch nicht überzeugt.",
+        "Gemeint ist, dass der Entwurf sie noch nicht überzeugt.",
+        "Gemeint ist, dass sie der Entwurf noch nicht überzeugt.",
+        "Gemeint ist, dass der Entwurf die Chefin noch nicht überzeugt."
       ],
-      "explanation": "El uso de 'obwohl...' insinúa que no estaba segura de la compra."
+      "explanation": "'ein wenig' y 'wir' suavizan una crítica: el texto todavía no le vale. Quien lo toma al pie de la letra cambia dos comas y se lleva una sorpresa."
     },
     {
-      "source": "Er hat das Problem gelöst.",
-      "instruction": "Introduce una implicatura que sugiera que no fue fácil.",
+      "source": "‚Kann Herr Pohl gut programmieren?‘ – ‚Nun ja, er ist immer pünktlich.‘",
+      "instruction": "Explicita lo que insinúa la respuesta. Empieza con 'Sie sagen damit indirekt, dass' y usa 'nicht besonders gut'. Conserva 'programmieren können'.",
       "solutions": [
-        "Er hat das Problem gelöst, aber..."
+        "Sie sagen damit indirekt, dass Herr Pohl nicht besonders gut programmieren kann.",
+        "Sie sagen damit indirekt, dass er nicht besonders gut programmieren kann."
       ],
-      "explanation": "El 'aber...' implica que la solución fue complicada."
+      "explanation": "Quien elogia otra cosa esquiva la pregunta, y el oyente deduce que la respuesta es negativa. 'Nun ja' ya anuncia la reserva."
     },
     {
-      "source": "Sie hat das Konzert besucht.",
-      "instruction": "Introduce una implicatura que sugiera decepción.",
+      "source": "Einige Abgeordnete haben dem Gesetz zugestimmt.",
+      "instruction": "Explicita lo que sugiere la palabra 'einige'. Empieza con 'Das legt nahe, dass' y usa 'nicht alle'. Conserva el resto.",
       "solutions": [
-        "Sie hat das Konzert besucht, aber..."
+        "Das legt nahe, dass nicht alle Abgeordneten dem Gesetz zugestimmt haben.",
+        "Das legt nahe, dass dem Gesetz nicht alle Abgeordneten zugestimmt haben."
       ],
-      "explanation": "El 'aber...' sugiere que el concierto no fue satisfactorio."
+      "explanation": "Quien dice 'einige' da a entender que no fueron todos, aunque podría retirarlo: 'einige, ja sogar alle'. Ojo con la terminación: 'einige Abgeordnete', pero 'alle Abgeordneten'."
     },
     {
-      "source": "Er hat die Prüfung bestanden.",
-      "instruction": "Introduce una implicatura que sugiera sorpresa.",
+      "source": "In einer Teamsitzung: ‚Ich lehne deinen Vorschlag ab.‘",
+      "instruction": "Ahora al revés: insinúa el rechazo sin decirlo. Empieza con 'Ich bin mir nicht sicher, ob' y usa 'dein Vorschlag' y 'der richtige Weg sein'.",
       "solutions": [
-        "Er hat die Prüfung bestanden, obwohl..."
+        "Ich bin mir nicht sicher, ob dein Vorschlag der richtige Weg ist.",
+        "Ich bin mir nicht sicher, ob dein Vorschlag der richtige Weg wäre."
       ],
-      "explanation": "La presuposición 'obwohl...' implica que no se esperaba que pasara."
+      "explanation": "En una reunión, la duda fingida suele funcionar como un no educado. 'sicher sein' lleva aquí el dativo 'mir', y 'ob' manda el verbo al final."
     },
     {
-      "source": "Sie hat das Auto gekauft.",
-      "instruction": "Introduce una implicatura que sugiera arrepentimiento.",
+      "source": "Eine Journalistin fragt: ‚Warum hat das Ministerium die Mängel so lange verschwiegen?‘",
+      "instruction": "Saca a la luz lo que da por hecho la pregunta. Empieza con 'Die Frage setzt voraus, dass' y conserva el verbo.",
       "solutions": [
-        "Sie hat das Auto gekauft, aber..."
+        "Die Frage setzt voraus, dass das Ministerium die Mängel so lange verschwiegen hat.",
+        "Die Frage setzt voraus, dass das Ministerium die Mängel lange verschwiegen hat.",
+        "Die Frage setzt voraus, dass das Ministerium die Mängel verschwiegen hat."
       ],
-      "explanation": "El 'aber...' insinúa que lamenta haberlo comprado."
+      "explanation": "Con 'warum' solo se pregunta por el motivo; el hecho se cuela como si fuera seguro. 'voraussetzen' es separable: 'setzt voraus'."
     },
     {
-      "source": "Er hat das Buch geschrieben.",
-      "instruction": "Introduce una implicatura que sugiera que no fue fácil.",
+      "source": "Ein Gutachter fragt Sie: ‚Seit wann nehmen Sie Beruhigungsmittel?‘",
+      "instruction": "Protesta contra el supuesto de la pregunta, hablando de ti. Empieza con 'Sie unterstellen mir damit, dass'.",
       "solutions": [
-        "Er hat das Buch geschrieben, aber..."
+        "Sie unterstellen mir damit, dass ich Beruhigungsmittel nehme.",
+        "Sie unterstellen mir damit, dass ich Beruhigungsmittel nähme."
       ],
-      "explanation": "El 'aber...' implica que el proceso de escritura fue difícil."
+      "explanation": "'Seit wann' pregunta por el comienzo y da por hecho que los tomas. 'unterstellen' rige dativo de persona y aquí es inseparable: 'atribuir algo a alguien sin pruebas'."
     },
     {
-      "source": "Sie hat die Wahrheit gesagt.",
-      "instruction": "Introduce una implicatura que sugiera que fue difícil.",
+      "source": "Lena bereut den Abbruch ihres Studiums nicht.",
+      "instruction": "Di qué hecho da por sabido la frase. Empieza con 'Das setzt voraus, dass' y usa el verbo 'abbrechen' en Perfekt.",
       "solutions": [
-        "Sie hat die Wahrheit gesagt, obwohl..."
+        "Das setzt voraus, dass Lena ihr Studium abgebrochen hat.",
+        "Das setzt voraus, dass sie ihr Studium abgebrochen hat.",
+        "Das setzt voraus, dass Lena das Studium abgebrochen hat.",
+        "Das setzt voraus, dass sie das Studium abgebrochen hat."
       ],
-      "explanation": "La presuposición 'obwohl...' indica que decir la verdad fue complicado."
+      "explanation": "La presuposición resiste la negación: lo lamente o no, dejó la carrera. Esa es la prueba para distinguirla de una simple insinuación."
     },
     {
-      "source": "Er hat das Angebot angenommen.",
-      "instruction": "Introduce una implicatura que sugiera duda.",
+      "source": "Der Konzern hat schon wieder Stellen gestrichen.",
+      "instruction": "Di qué da por sabido la palabra 'wieder'. Empieza con 'Das setzt voraus, dass' y usa 'früher schon einmal'. Conserva el verbo.",
       "solutions": [
-        "Er hat das Angebot angenommen, obwohl..."
+        "Das setzt voraus, dass der Konzern früher schon einmal Stellen gestrichen hat.",
+        "Das setzt voraus, dass der Konzern früher schon einmal Stellen gestrichen hatte.",
+        "Das setzt voraus, dass er früher schon einmal Stellen gestrichen hat.",
+        "Das setzt voraus, dass er früher schon einmal Stellen gestrichen hatte."
       ],
-      "explanation": "La presuposición 'obwohl...' sugiere que tenía dudas sobre aceptar."
+      "explanation": "Una sola palabra arrastra el supuesto: 'wieder' exige una vez anterior. El 'schon' de 'schon wieder' añade además la irritación del hablante."
     },
     {
-      "source": "Sie hat die Musik gehört.",
-      "instruction": "Introduce una implicatura que sugiera que no le gustó.",
+      "source": "‚Wäre Herr Seidel ehrlich gewesen, hätte er den Fehler sofort gemeldet.‘",
+      "instruction": "Explicita lo que se da a entender sobre el carácter de Herr Seidel. Empieza con 'Sie unterstellen damit, dass' y usa 'nicht ehrlich sein' en Präteritum.",
       "solutions": [
-        "Sie hat die Musik gehört, aber..."
+        "Sie unterstellen damit, dass Herr Seidel nicht ehrlich war.",
+        "Sie unterstellen damit, dass er nicht ehrlich war."
       ],
-      "explanation": "El 'aber...' implica que la música no fue de su agrado."
+      "explanation": "El Konjunktiv II pasado presenta la condición como no cumplida: la acusación va escondida en la forma verbal. Al explicitarla, la negación vuelve a aparecer."
     },
     {
-      "source": "Er hat den Vortrag gehalten.",
-      "instruction": "Introduce una implicatura que sugiera que no fue bueno.",
+      "source": "Wann ziehen Sie aus der Wohnung aus?",
+      "instruction": "Quita el supuesto: pregunta primero si existe esa intención. Empieza con 'Haben Sie' y usa 'vorhaben' + infinitivo con 'zu'.",
       "solutions": [
-        "Er hat den Vortrag gehalten, obwohl..."
+        "Haben Sie vor, aus der Wohnung auszuziehen?",
+        "Haben Sie überhaupt vor, aus der Wohnung auszuziehen?"
       ],
-      "explanation": "La presuposición 'obwohl...' sugiere que el discurso no fue exitoso."
+      "explanation": "'Wann' da por decidida la mudanza; con 'vorhaben' la dejas abierta. Hay dos separables: 'vor' va al final de su oración y 'zu' se mete dentro de 'auszuziehen'."
     },
     {
-      "source": "Sie hat das Kleid gekauft.",
-      "instruction": "Introduce una implicatura que sugiera arrepentimiento.",
+      "source": "Warum war die Steuerreform ein Fehler?",
+      "instruction": "Formula la pregunta sin dar por hecho que lo fue: pide la opinión con 'halten für' en Präsens. Empieza con 'Halten Sie'.",
       "solutions": [
-        "Sie hat das Kleid gekauft, aber..."
+        "Halten Sie die Steuerreform für einen Fehler?"
       ],
-      "explanation": "El 'aber...' insinúa que lamenta haber comprado el vestido."
+      "explanation": "La valoración deja de ser un hecho y pasa a ser la pregunta. 'für' rige acusativo: 'für einen Fehler', no 'für ein Fehler'."
     },
     {
-      "source": "Er hat die Aufgabe erledigt.",
-      "instruction": "Introduce una implicatura que sugiera que no fue fácil.",
+      "source": "Wie sehr hat Ihnen der Umzug aufs Land geschadet?",
+      "instruction": "Haz la pregunta neutral, sin suponer un daño. Empieza con 'Welche Folgen' y usa 'haben' en Präteritum y 'für Sie'.",
       "solutions": [
-        "Er hat die Aufgabe erledigt, aber..."
+        "Welche Folgen hatte der Umzug aufs Land für Sie?",
+        "Welche Folgen hatte für Sie der Umzug aufs Land?"
       ],
-      "explanation": "El 'aber...' implica que completar la tarea fue difícil."
+      "explanation": "'Wie sehr … geschadet' solo deja elegir el grado del daño. 'Folgen' admite efectos buenos y malos. Aquí es sujeto 'der Umzug', por eso 'hatte' va en singular."
     },
     {
-      "source": "Sie hat den Vertrag unterschrieben.",
-      "instruction": "Introduce una implicatura que sugiera duda.",
+      "source": "Jemand fragt Sie: ‚Haben Sie inzwischen aufgehört, Ihre Kunden zu belügen?‘",
+      "instruction": "Ni 'ja' ni 'nein' te salvan: contesta negando directamente el supuesto. Empieza con 'Ich habe' y usa 'nie' y el verbo 'belügen' en Perfekt.",
       "solutions": [
-        "Sie hat den Vertrag unterschrieben, obwohl..."
+        "Ich habe meine Kunden nie belogen.",
+        "Ich habe meine Kunden noch nie belogen.",
+        "Ich habe sie nie belogen.",
+        "Ich habe sie noch nie belogen."
       ],
-      "explanation": "La presuposición 'obwohl...' sugiere que tenía dudas al firmar."
+      "explanation": "Tanto 'sí' como 'no' admitirían que mentías. 'belügen' es transitivo (acusativo) y fuerte: 'belogen', sin 'ge-'."
     }
   ],
   "c2-05": [
     {
-      "source": "Die Forscher haben die Hypothese bestätigt.",
-      "instruction": "Reescribe la frase usando pasiva impersonal.",
+      "source": "Insgesamt habe ich 120 Studierende zu ihren Schlafgewohnheiten befragt.",
+      "instruction": "Quita el 'ich': ponla en pasiva (Präteritum), sin decir quién lo hizo. Empieza con 'Insgesamt'.",
       "solutions": [
-        "Es wurde die Hypothese bestätigt."
+        "Insgesamt wurden 120 Studierende zu ihren Schlafgewohnheiten befragt."
       ],
-      "explanation": "Se utiliza la pasiva impersonal para enfatizar el resultado en lugar de quién realizó la acción."
+      "explanation": "En la parte metodológica cuenta lo que se hizo, no quién. El acusativo pasa a sujeto plural, por eso 'wurden'."
     },
     {
-      "source": "Man vermutet, dass die Ergebnisse korrekt sind.",
-      "instruction": "Reescribe la frase usando nominalización.",
+      "source": "In der Forschung gehen wir heute davon aus, dass Schlafmangel das Gedächtnis beeinträchtigt.",
+      "instruction": "Quita el 'wir' con el pronombre 'man'. Empieza con 'In der Forschung' y conserva el resto.",
       "solutions": [
-        "Die Vermutung besteht, dass die Ergebnisse korrekt sind."
+        "In der Forschung geht man heute davon aus, dass Schlafmangel das Gedächtnis beeinträchtigt."
       ],
-      "explanation": "La nominalización transforma una acción o estado en un sustantivo, lo que densifica el texto."
+      "explanation": "'man' hace aquí el papel del 'se' español y siempre lleva el verbo en singular: 'geht'. 'davon' anuncia la oración con 'dass' y 'aus' cierra la principal."
     },
     {
-      "source": "Ich habe festgestellt, dass die Daten unvollständig sind.",
-      "instruction": "Reescribe la frase usando hedging.",
+      "source": "Aus diesen Befunden kann ich keine allgemeinen Schlüsse ziehen.",
+      "instruction": "Quita el 'ich' con 'lassen' + 'sich' en Präsens. Empieza con 'Aus diesen Befunden'.",
       "solutions": [
-        "Es wurde festgestellt, dass die Daten unvollständig sind."
+        "Aus diesen Befunden lassen sich keine allgemeinen Schlüsse ziehen."
       ],
-      "explanation": "El hedging mitiga la afirmación, haciéndola sonar más objetiva y científica."
+      "explanation": "'lassen' + 'sich' + infinitivo ya incluye la idea de 'können'. Concuerda con 'keine Schlüsse': 'lassen', no 'lässt'."
     },
     {
-      "source": "Die Wissenschaftler analysieren die Proben.",
-      "instruction": "Reescribe la frase usando pasiva impersonal.",
+      "source": "In dieser Arbeit untersuche ich, wie Mehrsprachigkeit das Arbeitsgedächtnis beeinflusst.",
+      "instruction": "Quita el 'ich' haciendo que el propio trabajo sea el sujeto. Empieza con 'Die vorliegende Arbeit' y conserva el verbo.",
       "solutions": [
-        "Es werden die Proben analysiert."
+        "Die vorliegende Arbeit untersucht, wie Mehrsprachigkeit das Arbeitsgedächtnis beeinflusst."
       ],
-      "explanation": "La pasiva impersonal se usa para centrar la atención en la acción más que en los agentes."
+      "explanation": "'El presente trabajo' es 'die vorliegende Arbeit', no 'die präsente Arbeit'. Con el trabajo de sujeto la frase sigue en activa y evita otra pasiva."
     },
     {
-      "source": "Man glaubt, dass die Theorie korrekt ist.",
-      "instruction": "Reescribe la frase usando nominalización.",
+      "source": "Ich gehe davon aus, dass der Effekt mit der Jahreszeit zusammenhängt.",
+      "instruction": "Quita el 'ich' con la construcción 'sein' + 'zu' + infinitivo. Empieza con 'Es ist' y conserva la subordinada.",
       "solutions": [
-        "Der Glaube besteht, dass die Theorie korrekt ist."
+        "Es ist davon auszugehen, dass der Effekt mit der Jahreszeit zusammenhängt."
       ],
-      "explanation": "La nominalización convierte la acción en un sustantivo, aportando formalidad al texto."
+      "explanation": "'sein' + 'zu' equivale aquí a una pasiva con modal. 'ausgehen' es separable: 'auszugehen'. Y 'davon' es obligatorio, aunque en español baste con 'partir de que'."
     },
     {
-      "source": "Ich habe die Ergebnisse überprüft.",
-      "instruction": "Reescribe la frase usando pasiva impersonal.",
+      "source": "Wir haben uns die Daten von drei Kliniken angeschaut.",
+      "instruction": "Pásala a estilo científico: cambia 'sich anschauen' por 'auswerten' y quita el 'wir' con la pasiva en Präteritum. Empieza con 'Die Daten'.",
       "solutions": [
-        "Es wurden die Ergebnisse überprüft."
+        "Die Daten von drei Kliniken wurden ausgewertet.",
+        "Die Daten dreier Kliniken wurden ausgewertet."
       ],
-      "explanation": "La pasiva impersonal se usa para presentar los resultados de manera neutral y objetiva."
+      "explanation": "'sich etwas anschauen' es coloquial y vago; 'auswerten' dice que los datos se analizaron. El sujeto es 'die Daten', plural: 'wurden'."
     },
     {
-      "source": "Man kann annehmen, dass die Hypothese richtig ist.",
-      "instruction": "Reescribe la frase usando nominalización.",
+      "source": "Bei der zweiten Messung ist etwas ganz anderes herausgekommen.",
+      "instruction": "Pásala a estilo científico con 'führen zu' en Präteritum, el adjetivo 'abweichend' reforzado con 'deutlich' y 'Ergebnis' en singular. Empieza con 'Die zweite Messung'.",
       "solutions": [
-        "Die Annahme besteht, dass die Hypothese richtig ist."
+        "Die zweite Messung führte zu einem deutlich abweichenden Ergebnis."
       ],
-      "explanation": "La nominalización densifica la información y aporta un tono académico al texto."
+      "explanation": "'herauskommen' y 'ganz anders' son de conversación. 'zu' rige dativo: 'zu einem … abweichenden Ergebnis'. 'deutlich' es adverbio y no se declina."
     },
     {
-      "source": "Ich habe beobachtet, dass die Reaktion langsam ist.",
-      "instruction": "Reescribe la frase usando hedging.",
+      "source": "Die Wasserqualität verbessert sich, weil die Kläranlagen modernisiert werden.",
+      "instruction": "Condensa la subordinada en un grupo nominal con 'durch' y el sustantivo del verbo. Empieza con 'Durch'.",
       "solutions": [
-        "Es wurde beobachtet, dass die Reaktion langsam ist."
+        "Durch die Modernisierung der Kläranlagen verbessert sich die Wasserqualität."
       ],
-      "explanation": "El hedging mitiga la afirmación, presentándola como una observación objetiva."
+      "explanation": "Los verbos en '-ieren' suelen dar sustantivos femeninos en '-ierung'. Lo que era sujeto de la pasiva pasa a genitivo: 'der Kläranlagen'."
     },
     {
-      "source": "Die Experten haben die Studie veröffentlicht.",
-      "instruction": "Reescribe la frase usando pasiva impersonal.",
+      "source": "Um Messfehler zu vermeiden, wurde jeder Versuch dreimal wiederholt.",
+      "instruction": "Condensa la oración final con 'zur' y el sustantivo del verbo. Empieza con 'Zur'.",
       "solutions": [
-        "Es wurde die Studie veröffentlicht."
+        "Zur Vermeidung von Messfehlern wurde jeder Versuch dreimal wiederholt."
       ],
-      "explanation": "La pasiva impersonal se utiliza para dar prioridad al hecho de la publicación sobre los autores."
+      "explanation": "'um … zu' se condensa en 'zu' + sustantivo. Un plural sin artículo no puede marcar el genitivo, por eso 'von Messfehlern' y no 'Vermeidung Messfehler'."
     },
     {
-      "source": "Man nimmt an, dass die Methode effektiv ist.",
-      "instruction": "Reescribe la frase usando nominalización.",
+      "source": "Nachdem die Proben entnommen worden waren, wurden sie bei minus 20 Grad gelagert.",
+      "instruction": "Condensa la subordinada con 'nach' y el sustantivo de 'entnehmen'. Empieza con 'Nach' y conserva el resto.",
       "solutions": [
-        "Die Annahme besteht, dass die Methode effektiv ist."
+        "Nach der Entnahme wurden die Proben bei minus 20 Grad gelagert.",
+        "Nach ihrer Entnahme wurden die Proben bei minus 20 Grad gelagert.",
+        "Nach der Entnahme der Proben wurden diese bei minus 20 Grad gelagert.",
+        "Nach der Entnahme der Proben wurden sie bei minus 20 Grad gelagert."
       ],
-      "explanation": "La nominalización convierte la suposición en un sustantivo, aportando formalidad al texto."
+      "explanation": "'nachdem' es conjunción y 'nach', preposición con dativo. El sustantivo de 'entnehmen' es irregular: 'die Entnahme', como 'aufnehmen' → 'die Aufnahme'."
     },
     {
-      "source": "Ich habe herausgefunden, dass die Daten fehlerhaft sind.",
-      "instruction": "Reescribe la frase usando hedging.",
+      "source": "Wenn die Temperatur steigt, nimmt die Löslichkeit dieses Salzes zu.",
+      "instruction": "Condensa la condición con 'bei' + Partizip I, sin artículo. Empieza con 'Bei' y conserva el resto.",
       "solutions": [
-        "Es wurde herausgefunden, dass die Daten fehlerhaft sind."
+        "Bei steigender Temperatur nimmt die Löslichkeit dieses Salzes zu."
       ],
-      "explanation": "El hedging suaviza la afirmación, haciéndola parecer más objetiva y menos personal."
+      "explanation": "'bei' expresa aquí la condición. Sin artículo, el Partizip I lleva la marca del dativo femenino: 'steigender'."
     },
     {
-      "source": "Die Forscher haben die Resultate interpretiert.",
-      "instruction": "Reescribe la frase usando pasiva impersonal.",
+      "source": "Obwohl die Stichprobe klein ist, sind die Ergebnisse aussagekräftig.",
+      "instruction": "Condensa la concesiva con 'trotz' y el adjetivo delante del sustantivo. Empieza con 'Trotz' y conserva el resto.",
       "solutions": [
-        "Es wurden die Resultate interpretiert."
+        "Trotz der kleinen Stichprobe sind die Ergebnisse aussagekräftig.",
+        "Trotz kleiner Stichprobe sind die Ergebnisse aussagekräftig."
       ],
-      "explanation": "La pasiva impersonal se emplea para centrar la atención en la acción en lugar de los agentes."
+      "explanation": "'trotz' rige genitivo en la lengua escrita y no lleva otra preposición: 'a pesar de' no es 'trotz von'. Detrás del grupo nominal viene directamente el verbo."
     },
     {
-      "source": "Man geht davon aus, dass die Theorie gültig ist.",
-      "instruction": "Reescribe la frase usando nominalización.",
+      "source": "Die Umfrage beweist, dass flexible Arbeitszeiten die Zufriedenheit der Beschäftigten steigern.",
+      "instruction": "Una encuesta no prueba tanto: rebaja la certeza con el verbo 'hindeuten auf'. Empieza con 'Die Umfrage' y conserva la subordinada.",
       "solutions": [
-        "Die Annahme besteht, dass die Theorie gültig ist."
+        "Die Umfrage deutet darauf hin, dass flexible Arbeitszeiten die Zufriedenheit der Beschäftigten steigern."
       ],
-      "explanation": "La nominalización transforma una acción en un sustantivo, aportando densidad al texto."
+      "explanation": "'hindeuten auf' habla de indicios, no de pruebas. Ante una subordinada con 'dass' la preposición se anuncia con 'darauf', y 'hin' se separa."
     },
     {
-      "source": "Ich habe erkannt, dass der Prozess ineffizient ist.",
-      "instruction": "Reescribe la frase usando hedging.",
+      "source": "Der Rückgang der Bienenbestände ist auf den Einsatz von Pestiziden zurückzuführen.",
+      "instruction": "Rebaja la certeza a 'probable' solo con el modal 'dürfen' en Konjunktiv II. Conserva el resto.",
       "solutions": [
-        "Es wurde erkannt, dass der Prozess ineffizient ist."
+        "Der Rückgang der Bienenbestände dürfte auf den Einsatz von Pestiziden zurückzuführen sein."
       ],
-      "explanation": "El hedging mitiga la afirmación, presentándola de manera más neutral y científica."
+      "explanation": "'dürfte' expresa aquí una suposición bien fundada, no permiso. Al entrar el modal, 'ist' pasa a infinitivo y cierra la frase: 'zurückzuführen sein'."
     },
     {
-      "source": "Die Wissenschaftler haben die Hypothese abgelehnt.",
-      "instruction": "Reescribe la frase usando pasiva impersonal.",
+      "source": "Ich habe nachgewiesen, dass das Verfahren auch bei niedrigen Temperaturen funktioniert.",
+      "instruction": "Quita el 'ich' sin rebajar la certeza: pasiva de 'nachweisen' con 'können' en Präteritum. Empieza con 'Es' y conserva la subordinada.",
       "solutions": [
-        "Es wurde die Hypothese abgelehnt."
+        "Es konnte nachgewiesen werden, dass das Verfahren auch bei niedrigen Temperaturen funktioniert."
       ],
-      "explanation": "La pasiva impersonal se usa para priorizar el hecho de la acción sobre los agentes."
+      "explanation": "Impersonal no es cauteloso: el autor desaparece, pero 'nachweisen' sigue siendo tajante. 'konnte' significa que se logró, no que quizá fuera así."
     },
     {
-      "source": "Man nimmt an, dass die Daten korrekt sind.",
-      "instruction": "Reescribe la frase usando nominalización.",
+      "source": "Es wurde nachgewiesen, dass der Wirkstoff das Tumorwachstum hemmt.",
+      "instruction": "Ya es impersonal, pero demasiado tajante: déjala en una sola oración con 'möglicherweise'. Empieza con 'Der Wirkstoff'.",
       "solutions": [
-        "Die Annahme besteht, dass die Daten korrekt sind."
+        "Der Wirkstoff hemmt möglicherweise das Tumorwachstum.",
+        "Der Wirkstoff hemmt das Tumorwachstum möglicherweise."
       ],
-      "explanation": "La nominalización convierte la acción en un sustantivo, lo que densifica el texto académico."
+      "explanation": "La pasiva quitaba al autor, no la certeza. La cautela la pone el adverbio, y con una marca basta: 'könnte möglicherweise' sería redundante."
     },
     {
-      "source": "Ich habe festgestellt, dass die Methode unzureichend ist.",
-      "instruction": "Reescribe la frase usando hedging.",
+      "source": "Die Daten belegen, dass zwischen Lärm und Bluthochdruck ein ursächlicher Zusammenhang besteht.",
+      "instruction": "Rebaja la certeza con 'nahelegen' y condensa la subordinada en un objeto directo con 'Zusammenhang'. Empieza con 'Die Daten'.",
       "solutions": [
-        "Es wurde festgestellt, dass die Methode unzureichend ist."
+        "Die Daten legen einen ursächlichen Zusammenhang zwischen Lärm und Bluthochdruck nahe."
       ],
-      "explanation": "El hedging suaviza la afirmación, haciéndola parecer más objetiva y menos personal."
+      "explanation": "'nahelegen' es más prudente que 'belegen', aunque se parezcan. Se separa y 'nahe' cierra la frase; el sujeto de antes pasa a acusativo: 'einen ursächlichen Zusammenhang'."
     },
     {
-      "source": "Die Experten haben die Analyse durchgeführt.",
-      "instruction": "Reescribe la frase usando pasiva impersonal.",
+      "source": "Brandl (2021) schreibt: ‚Der Unterschied ist statistisch nicht signifikant.‘",
+      "instruction": "Integra la cita en estilo indirecto con Konjunktiv I y sin 'dass'. Conserva el verbo introductor.",
       "solutions": [
-        "Es wurde die Analyse durchgeführt."
+        "Brandl (2021) schreibt, der Unterschied sei statistisch nicht signifikant."
       ],
-      "explanation": "La pasiva impersonal se utiliza para centrar la atención en la acción más que en los agentes."
+      "explanation": "'sei' deja claro que lo afirma Brandl y no tú. El español no tiene esta marca y usa el indicativo ('escribe que no es…'). Sin 'dass', el verbo va en segunda posición."
     },
     {
-      "source": "Man vermutet, dass die Ergebnisse zuverlässig sind.",
-      "instruction": "Reescribe la frase usando nominalización.",
+      "source": "Nach Ansicht der Autorin haben frühere Studien diesen Faktor unterschätzt.",
+      "instruction": "Pásala a estilo indirecto con Konjunktiv y sin 'dass'. Empieza con 'Die Autorin vertritt die Ansicht,'.",
       "solutions": [
-        "Die Vermutung besteht, dass die Ergebnisse zuverlässig sind."
+        "Die Autorin vertritt die Ansicht, frühere Studien hätten diesen Faktor unterschätzt."
       ],
-      "explanation": "La nominalización transforma una acción en un sustantivo, aportando formalidad al texto."
+      "explanation": "El Konjunktiv I 'haben' sería idéntico al indicativo, así que se sustituye por el Konjunktiv II: 'hätten'. Sigue siendo cita, no irrealidad."
     },
     {
-      "source": "Ich habe herausgefunden, dass die Theorie falsch ist.",
-      "instruction": "Reescribe la frase usando hedging.",
+      "source": "Die Autoren berichten: ‚Wir konnten den Effekt nicht replizieren.‘",
+      "instruction": "Integra la cita en estilo indirecto con 'dass' y el Konjunktiv de pasado. Conserva 'können' y cambia la persona.",
       "solutions": [
-        "Es wurde herausgefunden, dass die Theorie falsch ist."
+        "Die Autoren berichten, dass sie den Effekt nicht hätten replizieren können."
       ],
-      "explanation": "El hedging mitiga la afirmación, presentándola como una observación objetiva."
+      "explanation": "El pasado con modal lleva doble infinitivo: 'replizieren können'. En la subordinada el auxiliar no va al final, sino delante: 'hätten replizieren können'."
     }
   ],
   "c2-06": [
@@ -9806,652 +9879,744 @@
   ],
   "c2-07": [
     {
-      "source": "Guten Tag, wie kann ich Ihnen helfen?",
-      "instruction": "Reescribe el saludo usando un saludo bávaro.",
+      "source": "Heuer war der Jänner ungewöhnlich mild.",
+      "instruction": "Alemán estándar de Austria. Pásalo al estándar de Alemania: cambia las dos palabras austriacas y conserva el resto.",
       "solutions": [
-        "Grüß Gott, wie kann ich Ihnen helfen?",
-        "Servus, wie kann ich Ihnen helfen?"
+        "Dieses Jahr war der Januar ungewöhnlich mild.",
+        "In diesem Jahr war der Januar ungewöhnlich mild."
       ],
-      "explanation": "En Baviera y Austria se utilizan saludos como 'Grüß Gott' o 'Servus' en lugar de 'Guten Tag'."
+      "explanation": "'heuer' no tiene que ver con 'heute': significa 'este año' y se usa también en Baviera. 'Jänner' es la forma estándar austriaca de 'Januar', no un dialectalismo."
     },
     {
-      "source": "Im Januar beginnt das neue Semester an der Universität.",
-      "instruction": "Reescribe el mes usando el término austriaco.",
+      "source": "Die Erdäpfel gebe ich Ihnen in ein Sackerl.",
+      "instruction": "Lo dice una vendedora de Viena. Pásalo al estándar de Alemania: cambia los dos sustantivos austriacos y ajusta el artículo si hace falta.",
       "solutions": [
-        "Im Jänner beginnt das neue Semester an der Universität."
+        "Die Kartoffeln gebe ich Ihnen in eine Tüte.",
+        "Die Kartoffeln gebe ich Ihnen in einen Beutel."
       ],
-      "explanation": "En Austria, 'Jänner' se usa en lugar de 'Januar'."
+      "explanation": "'Erdäpfel' son 'Kartoffeln', y 'das Sackerl' es la bolsa. Al cambiar de palabra cambia el género: 'die Tüte' → 'in eine Tüte'."
     },
     {
-      "source": "Ich esse gerade mein Mittagessen.",
-      "instruction": "Reescribe la frase usando la forma suiza de 'estar comiendo'.",
+      "source": "Nach der Matura hat Hannes ein Jahr am Land gelebt.",
+      "instruction": "Alemán estándar de Austria. Pásalo al estándar de Alemania: cambia el nombre del examen y la preposición con 'Land'. Conserva el resto.",
       "solutions": [
-        "Ich bin am Essen mein Mittagessen."
+        "Nach dem Abitur hat Hannes ein Jahr auf dem Land gelebt.",
+        "Nach dem Abitur hat Hannes ein Jahr auf dem Lande gelebt."
       ],
-      "explanation": "En Suiza, se usa la forma 'am Essen sein' para indicar una acción en progreso."
+      "explanation": "'die Matura' equivale a 'das Abitur'. Para 'en el campo', en Austria se dice 'am Land'; en Alemania, 'auf dem Land'."
     },
     {
-      "source": "Das ist das Buch, das ich gestern gekauft habe.",
-      "instruction": "Reescribe la frase usando 'dat' en lugar de 'das' como en Plattdeutsch.",
+      "source": "Stell den Sessel bitte neben den Kasten im Vorzimmer.",
+      "instruction": "Lo dice una vienesa en su casa: habla de un asiento de madera sin brazos y de un mueble para la ropa. Pásalo al estándar de Alemania cambiando los tres sustantivos.",
       "solutions": [
-        "Dat ist dat Buch, dat ich gestern gekauft habe."
+        "Stell den Stuhl bitte neben den Schrank im Flur.",
+        "Stell den Stuhl bitte neben den Kleiderschrank im Flur.",
+        "Stell den Stuhl bitte neben den Schrank in der Diele.",
+        "Stell den Stuhl bitte neben den Kleiderschrank in der Diele."
       ],
-      "explanation": "En Plattdeutsch, 'dat' se usa en lugar de 'das'."
+      "explanation": "Falsos amigos dentro del alemán: en Austria 'Sessel' es la silla normal (en Alemania, el sillón), 'Kasten' es el armario y 'Vorzimmer', el recibidor."
     },
     {
-      "source": "Hallo, wie geht es dir?",
-      "instruction": "Reescribe el saludo usando un saludo suizo.",
+      "source": "Der Zug fährt erst um sieben, das geht sich für uns noch aus.",
+      "instruction": "Uso de Austria. Pásalo al estándar de Alemania: conserva la primera parte y expresa la segunda con 'schaffen' y el sujeto 'wir'.",
       "solutions": [
-        "Grüezi, wie geht es dir?"
+        "Der Zug fährt erst um sieben, das schaffen wir noch.",
+        "Der Zug fährt erst um sieben, den schaffen wir noch.",
+        "Der Zug fährt erst um sieben, wir schaffen das noch.",
+        "Der Zug fährt erst um sieben, wir schaffen ihn noch.",
+        "Der Zug fährt erst um sieben, wir schaffen es noch."
       ],
-      "explanation": "En Suiza, 'Grüezi' es un saludo común en lugar de 'Hallo'."
+      "explanation": "'Das geht sich aus' no habla de salir ni de apagarse: significa que algo alcanza o cabe, aquí de tiempo. En Alemania se dice 'das schaffen wir' o 'das reicht'."
     },
     {
-      "source": "Im Supermarkt kaufe ich Tomaten und Gurken.",
-      "instruction": "Reescribe 'Tomaten' usando el término austriaco.",
+      "source": "Seit wir nach Bern gezügelt sind, fahre ich mit dem Velo zur Arbeit.",
+      "instruction": "Alemán estándar de Suiza. Pásalo al estándar de Alemania: cambia el verbo de la subordinada y el nombre del vehículo. Conserva el resto.",
       "solutions": [
-        "Im Supermarkt kaufe ich Paradeiser und Gurken."
+        "Seit wir nach Bern umgezogen sind, fahre ich mit dem Fahrrad zur Arbeit.",
+        "Seit wir nach Bern gezogen sind, fahre ich mit dem Fahrrad zur Arbeit.",
+        "Seit wir nach Bern umgezogen sind, fahre ich mit dem Rad zur Arbeit.",
+        "Seit wir nach Bern gezogen sind, fahre ich mit dem Rad zur Arbeit."
       ],
-      "explanation": "En Austria, 'Paradeiser' se usa en lugar de 'Tomaten'."
+      "explanation": "En Suiza, 'zügeln' es mudarse de casa; en Alemania, refrenar o contener ('seine Wut zügeln'). 'Velo' es la palabra suiza para 'Fahrrad'."
     },
     {
-      "source": "Guten Morgen, wie war Ihr Wochenende?",
-      "instruction": "Reescribe el saludo usando un saludo del norte de Alemania.",
+      "source": "Die Traktandenliste wird den Mitgliedern innert zehn Tagen zugestellt.",
+      "instruction": "Alemán estándar de Suiza, estilo administrativo. Pásalo al estándar de Alemania: cambia el sujeto y la preposición, y conserva el resto.",
       "solutions": [
-        "Moin, wie war Ihr Wochenende?"
+        "Die Tagesordnung wird den Mitgliedern innerhalb von zehn Tagen zugestellt.",
+        "Die Tagesordnung wird den Mitgliedern binnen zehn Tagen zugestellt."
       ],
-      "explanation": "En el norte de Alemania, 'Moin' se usa como saludo en lugar de 'Guten Morgen'."
+      "explanation": "'Traktanden' son los puntos del orden del día. 'innert' marca un plazo máximo: 'innerhalb von' o 'binnen'. 'in zehn Tagen' querría decir que se envía cuando pasen diez días."
     },
     {
-      "source": "Ich habe im Januar Geburtstag.",
-      "instruction": "Reescribe el mes usando el término austriaco.",
+      "source": "Der Kurs beginnt um viertel neun und endet um drei viertel zehn.",
+      "instruction": "Así se dicen las horas en Leipzig o en Stuttgart. Exprésalas con 'nach' y 'vor', en palabras, y conserva el resto.",
       "solutions": [
-        "Ich habe im Jänner Geburtstag."
+        "Der Kurs beginnt um Viertel nach acht und endet um Viertel vor zehn."
       ],
-      "explanation": "En Austria, 'Jänner' se usa en lugar de 'Januar'."
+      "explanation": "Se cuenta la parte recorrida de la hora en curso, como en 'halb neun': 'viertel neun' es un cuarto de la novena hora (8.15) y 'drei viertel zehn', tres cuartos de la décima (9.45)."
     },
     {
-      "source": "Ich bin gerade dabei, meine Hausaufgaben zu machen.",
-      "instruction": "Reescribe la frase usando la forma suiza de 'estar haciendo'.",
+      "source": "Der Bub ist stundenlang am Fenster gestanden.",
+      "instruction": "Uso del sur de Alemania y de Austria. Pásalo al estándar del norte y centro de Alemania: cambia el sustantivo regional y el auxiliar, y mantén el Perfekt.",
       "solutions": [
-        "Ich bin am Machen meiner Hausaufgaben."
+        "Der Junge hat stundenlang am Fenster gestanden."
       ],
-      "explanation": "En Suiza, se usa la forma 'am Machen sein' para indicar una acción en progreso."
+      "explanation": "En el sur, en Austria y en Suiza, 'stehen', 'sitzen' y 'liegen' forman el Perfekt con 'sein', y allí es correcto. Más al norte se usa 'haben'. 'Bub' es 'Junge'."
     },
     {
-      "source": "Das ist das Auto, das ich kaufen möchte.",
-      "instruction": "Reescribe la frase usando 'dat' en lugar de 'das' como en Plattdeutsch.",
+      "source": "Heb mal kurz die Leiter, sonst fällt sie um!",
+      "instruction": "Lo dice un suabo subido a una escalera de mano. Pásalo al alemán estándar: cambia solo el verbo regional por el que corresponde a su sentido real.",
       "solutions": [
-        "Dat ist dat Auto, dat ich kaufen möchte."
+        "Halt mal kurz die Leiter, sonst fällt sie um!",
+        "Halte mal kurz die Leiter, sonst fällt sie um!",
+        "Halt mal kurz die Leiter fest, sonst fällt sie um!",
+        "Halte mal kurz die Leiter fest, sonst fällt sie um!"
       ],
-      "explanation": "En Plattdeutsch, 'dat' se usa en lugar de 'das'."
+      "explanation": "En Suabia 'heben' significa 'halten', sujetar. Quien lo entienda como en estándar levantará la escalera con el otro encima."
     },
     {
-      "source": "Guten Abend, wie war Ihr Tag?",
-      "instruction": "Reescribe el saludo usando un saludo bávaro.",
+      "source": "Mir war kalt, also hat mir die Oma einen Teppich über die Beine gelegt.",
+      "instruction": "Lo cuenta una mujer de Stuttgart. Pásalo al alemán estándar: cambia el sustantivo que en Suabia tiene otro sentido, ajusta el artículo y conserva el resto.",
       "solutions": [
-        "Grüß Gott, wie war Ihr Tag?",
-        "Servus, wie war Ihr Tag?"
+        "Mir war kalt, also hat mir die Oma eine Decke über die Beine gelegt.",
+        "Mir war kalt, also hat mir die Oma eine Wolldecke über die Beine gelegt."
       ],
-      "explanation": "En Baviera y Austria se utilizan saludos como 'Grüß Gott' o 'Servus' en lugar de 'Guten Abend'."
+      "explanation": "En suabo, 'Teppich' es también la manta para taparse. En estándar solo es la alfombra; la manta es 'die Decke', femenino: 'eine Decke'."
     },
     {
-      "source": "Im Februar fahren wir in den Urlaub.",
-      "instruction": "Reescribe el mes usando el término austriaco.",
+      "source": "Da habe ich nichts von gewusst.",
+      "instruction": "Uso coloquial del norte de Alemania. Pásalo al alemán estándar uniendo el adverbio que aparece partido. Empieza con ese adverbio.",
       "solutions": [
-        "Im Feber fahren wir in den Urlaub."
+        "Davon habe ich nichts gewusst."
       ],
-      "explanation": "En Austria, 'Feber' se usa en lugar de 'Februar'."
+      "explanation": "En el habla del norte 'davon', 'dafür' o 'damit' se parten: 'Da … von'. En la lengua escrita estándar van juntos."
     },
     {
-      "source": "Ich lese gerade ein spannendes Buch.",
-      "instruction": "Reescribe la frase usando la forma suiza de 'estar leyendo'.",
+      "source": "Stör mich nicht, ich bin die Steuererklärung am Machen.",
+      "instruction": "Uso coloquial de Renania. Pásalo al alemán estándar sin la construcción 'am' + infinitivo; usa 'gerade' para expresar la acción en curso.",
       "solutions": [
-        "Ich bin am Lesen ein spannendes Buch."
+        "Stör mich nicht, ich mache gerade die Steuererklärung.",
+        "Stör mich nicht, ich bin gerade dabei, die Steuererklärung zu machen."
       ],
-      "explanation": "En Suiza, se usa la forma 'am Lesen sein' para indicar una acción en progreso."
+      "explanation": "'Ich bin am Arbeiten' se oye en muchas regiones, pero con un objeto en acusativo delante es típico de Renania y su entorno. No sirve para calcar 'estoy haciendo' en un texto estándar."
     },
     {
-      "source": "Das ist das Haus, das wir renovieren werden.",
-      "instruction": "Reescribe la frase usando 'dat' en lugar de 'das' como en Plattdeutsch.",
+      "source": "Dat is meinem Vater sein Auto.",
+      "instruction": "Habla del Ruhr. Pásalo al alemán estándar escrito y expresa la posesión con un genitivo detrás del sustantivo.",
       "solutions": [
-        "Dat ist dat Haus, dat wir renovieren werden."
+        "Das ist das Auto meines Vaters."
       ],
-      "explanation": "En Plattdeutsch, 'dat' se usa en lugar de 'das'."
+      "explanation": "'dat' es 'das', también en el Ruhr y Renania, no solo en Platt. El dativo + posesivo ('meinem Vater sein Auto') es coloquial en muchas zonas; en la lengua escrita va genitivo."
     },
     {
-      "source": "Hallo, wie war dein Wochenende?",
-      "instruction": "Reescribe el saludo usando un saludo suizo.",
+      "source": "Mia san heit ned dahoam.",
+      "instruction": "Dialecto bávaro. Di la frase completa en alemán estándar.",
       "solutions": [
-        "Grüezi, wie war dein Wochenende?"
+        "Wir sind heute nicht zu Hause.",
+        "Wir sind heute nicht zuhause.",
+        "Wir sind heute nicht daheim.",
+        "Heute sind wir nicht zu Hause.",
+        "Heute sind wir nicht zuhause.",
+        "Heute sind wir nicht daheim."
       ],
-      "explanation": "En Suiza, 'Grüezi' es un saludo común en lugar de 'Hallo'."
+      "explanation": "Pistas bávaras: 'mia' = 'wir', 'san' = 'sind', 'ned' = 'nicht' y 'oa' donde el estándar tiene 'ei' ('dahoam' = 'daheim'). Ojo: 'mia' no es 'mir'."
     },
     {
-      "source": "Im Supermarkt kaufe ich Äpfel und Tomaten.",
-      "instruction": "Reescribe 'Tomaten' usando el término austriaco.",
+      "source": "I hob heit koa Zeit ned.",
+      "instruction": "Dialecto bávaro. Di la frase completa en alemán estándar, atendiendo a cuántas negaciones admite el estándar.",
       "solutions": [
-        "Im Supermarkt kaufe ich Äpfel und Paradeiser."
+        "Ich habe heute keine Zeit.",
+        "Heute habe ich keine Zeit."
       ],
-      "explanation": "En Austria, 'Paradeiser' se usa en lugar de 'Tomaten'."
+      "explanation": "En bávaro 'koa … ned' es una sola negación reforzada, como 'no tengo nada' en español. En estándar basta con 'keine'; añadir 'nicht' sería un error."
     },
     {
-      "source": "Guten Abend, wie war Ihr Tag?",
-      "instruction": "Reescribe el saludo usando un saludo del norte de Alemania.",
+      "source": "He is krank, he kann nich kamen.",
+      "instruction": "Bajo alemán (Plattdeutsch), norte de Alemania. Di la frase completa en alemán estándar.",
       "solutions": [
-        "Moin, wie war Ihr Tag?"
+        "Er ist krank, er kann nicht kommen."
       ],
-      "explanation": "En el norte de Alemania, 'Moin' se usa como saludo en lugar de 'Guten Abend'."
+      "explanation": "'he' es 'er', como en inglés. 'kamen' es aquí el infinitivo 'kommen', no el pretérito estándar 'sie kamen'."
     },
     {
-      "source": "Ich habe im März Geburtstag.",
-      "instruction": "Reescribe el mes usando el término austriaco.",
+      "source": "Wi snackt to Huus blots Platt.",
+      "instruction": "Bajo alemán (Plattdeutsch), norte de Alemania. Di la frase completa en alemán estándar con 'sprechen' y 'nur'.",
       "solutions": [
-        "Ich habe im März Geburtstag."
+        "Wir sprechen zu Hause nur Platt.",
+        "Wir sprechen zu Hause nur Plattdeutsch.",
+        "Wir sprechen zuhause nur Platt.",
+        "Wir sprechen zuhause nur Plattdeutsch.",
+        "Zu Hause sprechen wir nur Platt.",
+        "Zu Hause sprechen wir nur Plattdeutsch.",
+        "Zuhause sprechen wir nur Platt.",
+        "Zuhause sprechen wir nur Plattdeutsch."
       ],
-      "explanation": "En Austria, 'März' se mantiene igual que en el estándar, no hay cambio."
+      "explanation": "En buena parte del norte el plural del verbo acaba en '-t' en todas las personas: 'wi snackt' = 'wir sprechen'. 'Huus' conserva la 'u' larga que en estándar pasó a 'au'."
     },
     {
-      "source": "Ich bin gerade dabei, einen Artikel zu schreiben.",
-      "instruction": "Reescribe la frase usando la forma suiza de 'estar escribiendo'.",
+      "source": "Mir händ das geschter nöd besproche.",
+      "instruction": "Dialecto suizo (Zúrich). Di la frase completa en alemán estándar. Empieza con el sujeto y mantén el Perfekt.",
       "solutions": [
-        "Ich bin am Schreiben einen Artikel."
+        "Wir haben das gestern nicht besprochen."
       ],
-      "explanation": "En Suiza, se usa la forma 'am Schreiben sein' para indicar una acción en progreso."
+      "explanation": "'mir' es aquí el sujeto 'wir', no el dativo 'a mí': te lo indica el verbo 'händ' ('haben'). 'nöd' es la forma de Zúrich para 'nicht', y el participio pierde la '-n' final: 'besproche'."
     },
     {
-      "source": "Das ist das Projekt, das wir besprechen müssen.",
-      "instruction": "Reescribe la frase usando 'dat' en lugar de 'das' como en Plattdeutsch.",
+      "source": "Die Frau, wo da wohnt, isch Ärztin gsi.",
+      "instruction": "Dialecto suizo (Zúrich). Di la frase completa en alemán estándar, con el pronombre relativo que corresponde.",
       "solutions": [
-        "Dat ist dat Projekt, dat wir besprechen müssen."
+        "Die Frau, die da wohnt, war Ärztin.",
+        "Die Frau, die hier wohnt, war Ärztin.",
+        "Die Frau, die da wohnt, ist Ärztin gewesen.",
+        "Die Frau, die hier wohnt, ist Ärztin gewesen."
       ],
-      "explanation": "En Plattdeutsch, 'dat' se usa en lugar de 'das'."
+      "explanation": "En suizo alemán 'wo' es el relativo para personas y cosas, no solo para lugares; en estándar concuerda: 'die'. 'isch … gsi' es 'ist … gewesen', es decir, 'war'."
     }
   ],
   "c2-08": [
     {
-      "source": "Ich bin sicher, dass er kommt.",
-      "instruction": "Reescribe la frase usando 'Soweit ich weiß'.",
+      "source": "Ich glaube, zu diesem Thema gibt es noch keine Langzeitstudie, aber ganz sicher bin ich nicht.",
+      "instruction": "Relativiza la afirmación con una sola fórmula en lugar de 'ich glaube' y 'ganz sicher bin ich nicht'. Empieza con 'Soweit ich weiß'.",
       "solutions": [
-        "Soweit ich weiß, kommt er."
+        "Soweit ich weiß, gibt es zu diesem Thema noch keine Langzeitstudie.",
+        "Soweit ich weiß, gibt es noch keine Langzeitstudie zu diesem Thema."
       ],
-      "explanation": "Se utiliza 'Soweit ich weiß' para relativizar la certeza de la afirmación."
+      "explanation": "La fórmula ocupa la primera posición, así que detrás de la coma va el verbo: 'gibt es'. 'Soweit ich weiß, es gibt' es el calco típico del español."
     },
     {
-      "source": "Er hat das Buch gelesen, obwohl er es nicht mochte.",
-      "instruction": "Reescribe la frase usando 'Es scheint, als ob'.",
+      "source": "Ich bin kein Fachmann, aber die Übersetzung ist meiner Meinung nach sehr gelungen.",
+      "instruction": "Sustituye las dos salvedades por una sola fórmula. Empieza con 'Soweit ich das beurteilen kann' y conserva el resto.",
       "solutions": [
-        "Es scheint, als ob er das Buch gelesen hat, obwohl er es nicht mochte."
+        "Soweit ich das beurteilen kann, ist die Übersetzung sehr gelungen."
       ],
-      "explanation": "Se usa 'Es scheint, als ob' para distanciarse de la afirmación directa."
+      "explanation": "La fórmula ya dice que no eres experto y que es tu opinión. 'beurteilen' pide un objeto, por eso se dice 'das', aunque en español baste con 'hasta donde puedo juzgar'."
     },
     {
-      "source": "Die Ergebnisse sind nicht zufriedenstellend.",
-      "instruction": "Reescribe la frase usando 'Mit anderen Worten'.",
+      "source": "Ich finde, dass die Debatte am eigentlichen Problem vorbeigeht.",
+      "instruction": "Marca que es tu opinión con una fórmula más formal. Empieza con 'Meines Erachtens'.",
       "solutions": [
-        "Mit anderen Worten: Die Ergebnisse sind nicht zufriedenstellend."
+        "Meines Erachtens geht die Debatte am eigentlichen Problem vorbei."
       ],
-      "explanation": "Se emplea 'Mit anderen Worten' para reformular y clarificar la afirmación."
+      "explanation": "'Meines Erachtens' es un genitivo fijo, sin 'nach' ni coma detrás, y cuenta como primera posición. Al ser ya oración principal, 'vorbeigehen' se separa."
     },
     {
-      "source": "Das bedeutet, dass wir mehr Zeit brauchen.",
-      "instruction": "Reescribe la frase usando 'Das heißt'.",
+      "source": "Als Erstes spreche ich über die Ursachen der Wohnungsnot.",
+      "instruction": "Anuncia el punto con más elegancia: 'möchte', 'zunächst' y 'eingehen auf'. Empieza con 'Ich'.",
       "solutions": [
-        "Das heißt, dass wir mehr Zeit brauchen."
+        "Ich möchte zunächst auf die Ursachen der Wohnungsnot eingehen."
       ],
-      "explanation": "Se utiliza 'Das heißt' para introducir una explicación o clarificación."
+      "explanation": "'eingehen auf' + acusativo equivale a 'abordar' o 'referirse a'. 'zunächst' anuncia que vendrán más puntos; no significa 'próximamente'."
     },
     {
-      "source": "Man kann sagen, dass das Experiment erfolgreich war.",
-      "instruction": "Reescribe la frase usando 'Abschließend lässt sich sagen'.",
+      "source": "Jetzt spreche ich über meinen zweiten Punkt, die Finanzierung.",
+      "instruction": "Enlaza con lo anterior y pasa al punto siguiente. Empieza con 'Damit komme ich zu' y conserva la aposición.",
       "solutions": [
-        "Abschließend lässt sich sagen, dass das Experiment erfolgreich war."
+        "Damit komme ich zu meinem zweiten Punkt, der Finanzierung."
       ],
-      "explanation": "Se usa 'Abschließend lässt sich sagen' para concluir una argumentación."
+      "explanation": "'zu' rige dativo, y la aposición va en el mismo caso: 'meinem zweiten Punkt, der Finanzierung'. Dejar 'die Finanzierung' es el fallo habitual."
     },
     {
-      "source": "Es gibt Leute, die anderer Meinung sind.",
-      "instruction": "Reescribe la frase usando 'Man könnte einwenden'.",
+      "source": "Zum Schluss meines Vortrags möchte ich sagen: Die Vorteile überwiegen deutlich.",
+      "instruction": "Cierra con la fórmula impersonal. Empieza con 'Abschließend lässt sich sagen, dass'.",
       "solutions": [
-        "Man könnte einwenden, dass es Leute gibt, die anderer Meinung sind."
+        "Abschließend lässt sich sagen, dass die Vorteile deutlich überwiegen."
       ],
-      "explanation": "Se emplea 'Man könnte einwenden' para presentar una posible objeción."
+      "explanation": "'se puede decir' es 'lässt sich sagen', con 'sich' obligatorio. Con 'dass' el verbo pasa al final: 'überwiegen'."
     },
     {
-      "source": "Ich glaube, dass er Recht hat.",
-      "instruction": "Reescribe la frase usando 'Soweit ich weiß'.",
+      "source": "Unterm Strich hat sich die Reform trotz aller Mängel bewährt.",
+      "instruction": "Cambia la expresión inicial por la fórmula formal de balance. Empieza con 'Zusammenfassend lässt sich festhalten, dass' y conserva el resto.",
       "solutions": [
-        "Soweit ich weiß, hat er Recht."
+        "Zusammenfassend lässt sich festhalten, dass sich die Reform trotz aller Mängel bewährt hat.",
+        "Zusammenfassend lässt sich festhalten, dass die Reform sich trotz aller Mängel bewährt hat."
       ],
-      "explanation": "Se utiliza 'Soweit ich weiß' para expresar una creencia con cierta reserva."
+      "explanation": "Hay dos 'sich' distintos: uno es de 'lässt sich festhalten' y otro de 'sich bewähren' ('dar buen resultado'). No se puede ahorrar ninguno."
     },
     {
-      "source": "Er hat gesagt, dass er keine Zeit hat.",
-      "instruction": "Reescribe la frase usando 'Es scheint, als ob'.",
+      "source": "Manche werden jetzt sagen: ‚Ein Tempolimit bringt doch kaum etwas!‘",
+      "instruction": "Anticipa la objeción con la fórmula formal y quita la partícula 'doch'. Empieza con 'Man könnte einwenden, dass'.",
       "solutions": [
-        "Es scheint, als ob er keine Zeit hat."
+        "Man könnte einwenden, dass ein Tempolimit kaum etwas bringt.",
+        "Man könnte einwenden, dass ein Tempolimit kaum etwas bringe.",
+        "Man könnte einwenden, dass ein Tempolimit kaum etwas bringen würde."
       ],
-      "explanation": "Se usa 'Es scheint, als ob' para expresar la información de forma indirecta."
+      "explanation": "'könnte' presenta la objeción como posible, no como tuya. La partícula 'doch' pertenece a la réplica oral y sobra en la fórmula."
     },
     {
-      "source": "Das Projekt ist komplex und erfordert viel Planung.",
-      "instruction": "Reescribe la frase usando 'Mit anderen Worten'.",
+      "source": "Das überzeugt mich nicht, denn die Kosten sinken schon seit Jahren.",
+      "instruction": "Con 'das' se retoma una objeción: respóndela con la fórmula formal. Empieza con 'Dem ist entgegenzuhalten, dass' y conserva el resto.",
       "solutions": [
-        "Mit anderen Worten: Das Projekt ist komplex und erfordert viel Planung."
+        "Dem ist entgegenzuhalten, dass die Kosten schon seit Jahren sinken."
       ],
-      "explanation": "Se emplea 'Mit anderen Worten' para resumir o clarificar el contenido."
+      "explanation": "'Dem' es el dativo de 'das' y retoma toda la objeción, porque 'entgegenhalten' rige dativo. El 'denn' se convierte en una oración con 'dass'."
     },
     {
-      "source": "Das ist der Grund, warum wir die Strategie ändern müssen.",
-      "instruction": "Reescribe la frase usando 'Das heißt'.",
+      "source": "Ihre These überzeugt mich nicht: Sie lässt die ländlichen Regionen außer Acht.",
+      "instruction": "Formula la crítica de manera impersonal con 'lassen' + 'sich' + 'einwenden'. Empieza con 'Gegen Ihre These'.",
       "solutions": [
-        "Das heißt, dass wir die Strategie ändern müssen."
+        "Gegen Ihre These lässt sich einwenden, dass sie die ländlichen Regionen außer Acht lässt."
       ],
-      "explanation": "Se utiliza 'Das heißt' para simplificar y clarificar el motivo presentado."
+      "explanation": "'etwas gegen … einwenden' se construye con acusativo. Criticas la tesis y no a la persona; 'außer Acht lassen' va entero al final."
     },
     {
-      "source": "Man kann abschließend sagen, dass die Diskussion fruchtbar war.",
-      "instruction": "Reescribe la frase usando 'Abschließend lässt sich sagen'.",
+      "source": "Ein typisches Beispiel ist der alleinerziehende Vater: Er muss Beruf und Familie jeden Tag neu vereinbaren.",
+      "instruction": "Introduce el ejemplo con la fórmula del discurso oral. Empieza con 'Nehmen wir etwa' y conserva lo que sigue a los dos puntos.",
       "solutions": [
-        "Abschließend lässt sich sagen, dass die Diskussion fruchtbar war."
+        "Nehmen wir etwa den alleinerziehenden Vater: Er muss Beruf und Familie jeden Tag neu vereinbaren."
       ],
-      "explanation": "Se usa 'Abschließend lässt sich sagen' para concluir una discusión."
+      "explanation": "El ejemplo pasa a ser objeto de 'nehmen': acusativo, 'den alleinerziehenden Vater'. Aquí 'etwa' significa 'por ejemplo', no 'aproximadamente'."
     },
     {
-      "source": "Es gibt Argumente, die gegen diese Theorie sprechen.",
-      "instruction": "Reescribe la frase usando 'Man könnte einwenden'.",
+      "source": "Stellen Sie sich vor, morgen fiele in ganz Europa der Strom aus.",
+      "instruction": "Haz el gancho impersonal y más solemne, con 'man', 'einmal' y el Konjunktiv I. Empieza con 'Man' y conserva el resto.",
       "solutions": [
-        "Man könnte einwenden, dass es Argumente gibt, die gegen diese Theorie sprechen."
+        "Man stelle sich einmal vor, morgen fiele in ganz Europa der Strom aus."
       ],
-      "explanation": "Se emplea 'Man könnte einwenden' para introducir una posible objeción."
+      "explanation": "'man stelle' es un Konjunktiv I de invitación, como 'imagínese' o 'tómese' en español. Con 'stellt' sería una simple constatación."
     },
     {
-      "source": "Ich bin überzeugt, dass er die Wahrheit sagt.",
-      "instruction": "Reescribe la frase usando 'Soweit ich weiß'.",
+      "source": "Ob die Maßnahme wirklich nötig war, möchte ich hier nicht beurteilen.",
+      "instruction": "Deja la cuestión abierta con la fórmula fija 'dahingestellt sein' en Konjunktiv I. Empieza con 'Ob' y conserva la subordinada.",
       "solutions": [
-        "Soweit ich weiß, sagt er die Wahrheit."
+        "Ob die Maßnahme wirklich nötig war, sei dahingestellt.",
+        "Ob die Maßnahme wirklich nötig war, sei hier dahingestellt."
       ],
-      "explanation": "Se utiliza 'Soweit ich weiß' para expresar una opinión con cierta reserva."
+      "explanation": "'sei dahingestellt' equivale a 'queda por ver' o 'no entro en ello', y deja asomar una duda. La oración con 'ob' es el sujeto, así que 'sei' va justo detrás de la coma."
     },
     {
-      "source": "Er hat behauptet, dass er die Antwort kennt.",
-      "instruction": "Reescribe la frase usando 'Es scheint, als ob'.",
+      "source": "Die Kommission hat die Folgen offenbar unterschätzt.",
+      "instruction": "Distánciate de la afirmación con una comparación en Konjunktiv en lugar de 'offenbar'. Empieza con 'Es scheint, als ob'.",
       "solutions": [
-        "Es scheint, als ob er die Antwort kennt."
+        "Es scheint, als ob die Kommission die Folgen unterschätzt hätte.",
+        "Es scheint, als ob die Kommission die Folgen unterschätzt habe."
       ],
-      "explanation": "Se usa 'Es scheint, als ob' para expresar la información de forma indirecta."
+      "explanation": "La fórmula presenta el error como impresión tuya. Con 'als ob' el verbo va al final; sin 'ob' iría justo detrás de 'als': 'als hätte die Kommission…'."
     },
     {
-      "source": "Das Konzept ist schwer zu verstehen.",
-      "instruction": "Reescribe la frase usando 'Mit anderen Worten'.",
+      "source": "In dieser Stadt kommen auf jede freie Wohnung mehr als hundert Bewerber.",
+      "instruction": "Di qué significa ese dato con 'es gibt' y 'viel zu wenige Wohnungen'. Empieza con 'Mit anderen Worten:', conserva 'in dieser Stadt' y no repitas la cifra.",
       "solutions": [
-        "Mit anderen Worten: Das Konzept ist schwer zu verstehen."
+        "Mit anderen Worten: In dieser Stadt gibt es viel zu wenige Wohnungen.",
+        "Mit anderen Worten: Es gibt in dieser Stadt viel zu wenige Wohnungen.",
+        "Mit anderen Worten: Es gibt viel zu wenige Wohnungen in dieser Stadt."
       ],
-      "explanation": "Se emplea 'Mit anderen Worten' para resumir o clarificar el contenido."
+      "explanation": "Reformular es decir lo mismo de otra manera, no repetirlo. Se dice 'mit anderen Worten', no 'in anderen Worten', y tras los dos puntos empieza una oración nueva."
     },
     {
-      "source": "Das bedeutet, dass wir mehr Ressourcen benötigen.",
-      "instruction": "Reescribe la frase usando 'Das heißt'.",
+      "source": "Der Ausschuss hat die Entscheidung auf unbestimmte Zeit vertagt.",
+      "instruction": "Aclara qué implica eso en la práctica con la pasiva de 'entscheiden' en Präsens y 'vorerst nichts'. Empieza con 'Das heißt,'.",
       "solutions": [
-        "Das heißt, dass wir mehr Ressourcen benötigen."
+        "Das heißt, es wird vorerst nichts entschieden.",
+        "Das heißt, vorerst wird nichts entschieden.",
+        "Das heißt, dass vorerst nichts entschieden wird."
       ],
-      "explanation": "Se utiliza 'Das heißt' para simplificar y clarificar el motivo presentado."
+      "explanation": "Tras 'das heißt,' puede seguir una oración principal o una con 'dass', pero no mezcles los órdenes. 'vorerst' es 'por ahora', no 'primero'."
     },
     {
-      "source": "Man kann abschließend sagen, dass die Ergebnisse positiv sind.",
-      "instruction": "Reescribe la frase usando 'Abschließend lässt sich sagen'.",
+      "source": "Ihre Gesprächspartnerin sagt: ‚Ich habe Angst, dass Homeoffice den Zusammenhalt im Team schwächt.‘",
+      "instruction": "Retoma lo que ha dicho, dirigiéndote a ella. Empieza con 'Wenn ich Sie richtig verstehe' y usa el verbo 'befürchten'.",
       "solutions": [
-        "Abschließend lässt sich sagen, dass die Ergebnisse positiv sind."
+        "Wenn ich Sie richtig verstehe, befürchten Sie, dass Homeoffice den Zusammenhalt im Team schwächt.",
+        "Wenn ich Sie richtig verstehe, befürchten Sie, Homeoffice schwäche den Zusammenhalt im Team."
       ],
-      "explanation": "Se usa 'Abschließend lässt sich sagen' para concluir una discusión."
+      "explanation": "La subordinada con 'wenn' ocupa la primera posición y el verbo va detrás: 'befürchten Sie'. Retomar al otro antes de replicar evita malentendidos y da tiempo para pensar."
     },
     {
-      "source": "Es gibt Stimmen, die Zweifel an der Methode äußern.",
-      "instruction": "Reescribe la frase usando 'Man könnte einwenden'.",
+      "source": "Der Umbau kostet zunächst viel Geld. Langfristig spart er Energie.",
+      "instruction": "Concede lo primero y contrapón lo segundo en una sola frase con 'aber'. Empieza con 'Es ist zwar richtig, dass'.",
       "solutions": [
-        "Man könnte einwenden, dass es Stimmen gibt, die Zweifel an der Methode äußern."
+        "Es ist zwar richtig, dass der Umbau zunächst viel Geld kostet, aber langfristig spart er Energie.",
+        "Es ist zwar richtig, dass der Umbau zunächst viel Geld kostet, langfristig spart er aber Energie.",
+        "Es ist zwar richtig, dass der Umbau zunächst viel Geld kostet, aber er spart langfristig Energie.",
+        "Es ist zwar richtig, dass der Umbau zunächst viel Geld kostet, er spart aber langfristig Energie."
       ],
-      "explanation": "Se emplea 'Man könnte einwenden' para introducir una posible objeción."
+      "explanation": "'zwar' anuncia que viene un 'aber': es el 'si bien es cierto que…' español. 'aber' no ocupa posición, por eso detrás va 'langfristig spart er'."
     },
     {
-      "source": "Ich denke, dass er die richtige Entscheidung getroffen hat.",
-      "instruction": "Reescribe la frase usando 'Soweit ich weiß'.",
+      "source": "Nun möchte ich noch etwas zu einer anderen Frage sagen: Wer trägt die Kosten?",
+      "instruction": "Pasa al punto siguiente con 'sein' en Konjunktiv II y una pregunta indirecta. Empieza con 'Damit wären wir bei der Frage,'.",
       "solutions": [
-        "Soweit ich weiß, hat er die richtige Entscheidung getroffen."
+        "Damit wären wir bei der Frage, wer die Kosten trägt."
       ],
-      "explanation": "Se utiliza 'Soweit ich weiß' para expresar una opinión con cierta reserva."
+      "explanation": "'wären' no expresa irrealidad: suaviza la transición, como 'con esto llegaríamos a…'. En la pregunta indirecta el verbo va al final: 'trägt'."
     },
     {
-      "source": "Er sagte, dass er die Lösung gefunden hat.",
-      "instruction": "Reescribe la frase usando 'Es scheint, als ob'.",
+      "source": "Viele halten das Projekt für riskant. Aber ohne Risiko gibt es keinen Fortschritt.",
+      "instruction": "Presenta la objeción y respóndela en dos oraciones separadas por un punto: 'Man könnte einwenden, dass' (con 'riskant sein') y 'Dem ist jedoch entgegenzuhalten, dass'.",
       "solutions": [
-        "Es scheint, als ob er die Lösung gefunden hat."
+        "Man könnte einwenden, dass das Projekt riskant ist. Dem ist jedoch entgegenzuhalten, dass es ohne Risiko keinen Fortschritt gibt.",
+        "Man könnte einwenden, dass das Projekt riskant sei. Dem ist jedoch entgegenzuhalten, dass es ohne Risiko keinen Fortschritt gibt.",
+        "Man könnte einwenden, dass das Projekt riskant ist. Dem ist jedoch entgegenzuhalten, dass es keinen Fortschritt ohne Risiko gibt.",
+        "Man könnte einwenden, dass das Projekt riskant sei. Dem ist jedoch entgegenzuhalten, dass es keinen Fortschritt ohne Risiko gibt."
       ],
-      "explanation": "Se usa 'Es scheint, als ob' para expresar la información de forma indirecta."
+      "explanation": "Quien abre una objeción debe cerrarla. 'jedoch' sustituye a 'aber' y va detrás del verbo; en la última subordinada, 'es' pasa delante y 'gibt' cierra la frase."
     }
   ],
   "c2-09": [
     {
-      "source": "Das sollte eigentlich funktionieren.",
-      "instruction": "Reescribe la frase usando 'müsste eigentlich'.",
+      "source": "Nach meiner Rechnung reicht das Geld bis Ende des Monats, aber beschwören kann ich es nicht.",
+      "instruction": "Condensa las dos partes en una sola oración con 'müsste eigentlich'. Empieza con 'Das Geld'.",
       "solutions": [
-        "Das müsste eigentlich funktionieren."
+        "Das Geld müsste eigentlich bis Ende des Monats reichen.",
+        "Das Geld müsste bis Ende des Monats eigentlich reichen."
       ],
-      "explanation": "Se usa 'müsste eigentlich' para expresar que algo debería funcionar en principio, pero no es seguro."
+      "explanation": "'müsste' recoge la deducción ('según mis cuentas') y 'eigentlich' la reserva. Con 'muss' sonarías seguro del todo."
     },
     {
-      "source": "Es ist wahrscheinlich, dass er das weiß.",
-      "instruction": "Reescribe la frase usando 'dürfte wohl'.",
+      "source": "Aller Logik nach ist das Paket inzwischen angekommen, auch wenn ich nichts gehört habe.",
+      "instruction": "Sustituye 'aller Logik nach' por 'müsste eigentlich'. Empieza con 'Das Paket' y conserva la subordinada.",
       "solutions": [
-        "Er dürfte wohl das wissen."
+        "Das Paket müsste eigentlich inzwischen angekommen sein, auch wenn ich nichts gehört habe.",
+        "Das Paket müsste inzwischen eigentlich angekommen sein, auch wenn ich nichts gehört habe."
       ],
-      "explanation": "Se utiliza 'dürfte wohl' para expresar una suposición con cierta reserva sobre el conocimiento de alguien."
+      "explanation": "Deducción sobre algo ya ocurrido: modal + Partizip II + 'sein', porque 'ankommen' forma el Perfekt con 'sein'."
     },
     {
-      "source": "Er hätte das vielleicht vermeiden können.",
-      "instruction": "Reescribe la frase eliminando 'vielleicht'.",
+      "source": "Der Umsatzrückgang liegt wahrscheinlich an den gestiegenen Energiepreisen.",
+      "instruction": "Expresa la suposición con 'dürfte wohl' en lugar de 'wahrscheinlich'. Empieza con 'Der Umsatzrückgang'.",
       "solutions": [
-        "Er hätte das vermeiden können."
+        "Der Umsatzrückgang dürfte wohl an den gestiegenen Energiepreisen liegen."
       ],
-      "explanation": "El uso de 'hätte können' ya implica una posibilidad pasada, por lo que 'vielleicht' es redundante."
+      "explanation": "'dürfte wohl' es una estimación prudente y sustituye a 'wahrscheinlich'. No tiene nada que ver con 'tener permiso'."
     },
     {
-      "source": "Das ist wahrscheinlich nicht korrekt.",
-      "instruction": "Reescribe la frase usando 'dürfte wohl'.",
+      "source": "Ich rechne damit, dass die Entscheidung erst nach der Sommerpause fällt.",
+      "instruction": "Expresa la previsión de forma impersonal con 'dürfte wohl'. Empieza con 'Die Entscheidung'.",
       "solutions": [
-        "Das dürfte wohl nicht korrekt sein."
+        "Die Entscheidung dürfte wohl erst nach der Sommerpause fallen."
       ],
-      "explanation": "Se usa 'dürfte wohl' para expresar una estimación con reserva sobre la corrección de algo."
+      "explanation": "'dürfte' + infinitivo simple también mira al futuro: no hace falta 'werden'. Y el 'yo' desaparece, porque el modal ya marca que es una estimación."
     },
     {
-      "source": "Er sollte das wissen.",
-      "instruction": "Reescribe la frase usando 'müsste eigentlich'.",
+      "source": "Bei so viel Erfahrung ist zu erwarten, dass sie die Prüfung mühelos besteht.",
+      "instruction": "Exprésalo en una sola oración con 'müsste' y 'eigentlich'. Empieza con 'Eigentlich' y conserva 'bei so viel Erfahrung'.",
       "solutions": [
-        "Er müsste eigentlich das wissen."
+        "Eigentlich müsste sie die Prüfung bei so viel Erfahrung mühelos bestehen.",
+        "Eigentlich müsste sie bei so viel Erfahrung die Prüfung mühelos bestehen."
       ],
-      "explanation": "Con 'müsste eigentlich' se expresa que, en principio, se espera que alguien sepa algo."
+      "explanation": "Si 'eigentlich' abre la frase, ocupa la posición 1 y el verbo va justo detrás: 'Eigentlich müsste sie', nunca 'Eigentlich sie müsste'."
     },
     {
-      "source": "Das könnte vielleicht klappen.",
-      "instruction": "Reescribe la frase eliminando 'vielleicht'.",
+      "source": "Es ist kaum anzunehmen, dass der Stadtrat dem Abriss zustimmt.",
+      "instruction": "Exprésalo con 'dürfte wohl kaum' (las tres palabras pueden ir separadas). Empieza con 'Der Stadtrat'.",
       "solutions": [
-        "Das könnte klappen."
+        "Der Stadtrat dürfte dem Abriss wohl kaum zustimmen.",
+        "Der Stadtrat dürfte wohl kaum dem Abriss zustimmen."
       ],
-      "explanation": "El uso de 'könnte' ya implica una posibilidad, por lo que 'vielleicht' es redundante."
+      "explanation": "'kaum' ya niega: no añadas 'nicht'. El dativo 'dem Abriss' suele ir antes de 'wohl kaum', que queda junto a lo que matiza."
     },
     {
-      "source": "Es ist möglich, dass sie das tun kann.",
-      "instruction": "Reescribe la frase usando 'hätte können'.",
+      "source": "Es ist höchst unwahrscheinlich, dass sich der Zeitplan noch einhalten lässt.",
+      "instruction": "Exprésalo con 'dürfte', 'wohl kaum' y la construcción 'sich … lassen'. Empieza con 'Der Zeitplan'.",
       "solutions": [
-        "Sie hätte das tun können."
+        "Der Zeitplan dürfte sich wohl kaum noch einhalten lassen.",
+        "Der Zeitplan dürfte sich wohl kaum mehr einhalten lassen."
       ],
-      "explanation": "Se usa 'hätte können' para expresar una posibilidad pasada que no se realizó."
+      "explanation": "Dos infinitivos al final, con 'lassen' cerrando: 'einhalten lassen'. El reflexivo 'sich' va pegado al verbo conjugado."
     },
     {
-      "source": "Das ist wahrscheinlich richtig.",
-      "instruction": "Reescribe la frase usando 'dürfte wohl'.",
+      "source": "Man darf ja wohl erwarten, dass ein Ministerium in der Lage ist, eine einfache Anfrage innerhalb einer Woche zu beantworten!",
+      "instruction": "Expresa esa expectativa, con su punto de reproche, en una sola oración con 'sollte', 'doch eigentlich' y 'können'. Empieza con 'Ein Ministerium'.",
       "solutions": [
-        "Das dürfte wohl richtig sein."
+        "Ein Ministerium sollte eine einfache Anfrage doch eigentlich innerhalb einer Woche beantworten können.",
+        "Ein Ministerium sollte doch eigentlich eine einfache Anfrage innerhalb einer Woche beantworten können.",
+        "Ein Ministerium sollte eine einfache Anfrage innerhalb einer Woche doch eigentlich beantworten können.",
+        "Ein Ministerium sollte doch eigentlich innerhalb einer Woche eine einfache Anfrage beantworten können."
       ],
-      "explanation": "Se utiliza 'dürfte wohl' para expresar una suposición con reserva sobre la corrección de algo."
+      "explanation": "'sollte' expresa lo esperable; 'doch' apela a lo evidente y 'eigentlich' insinúa que la realidad es otra. El orden habitual es 'doch eigentlich'."
     },
     {
-      "source": "Er sollte das eigentlich wissen.",
-      "instruction": "Reescribe la frase usando 'müsste eigentlich'.",
+      "source": "Es ist ja wohl nicht zu viel verlangt, dass Erwachsene einander ausreden lassen.",
+      "instruction": "Expresa la misma expectativa con 'sollten' y 'doch eigentlich', sin más modales. Empieza con 'Erwachsene'.",
       "solutions": [
-        "Er müsste eigentlich das wissen."
+        "Erwachsene sollten einander doch eigentlich ausreden lassen.",
+        "Erwachsene sollten doch eigentlich einander ausreden lassen."
       ],
-      "explanation": "Con 'müsste eigentlich' se expresa que, en principio, se espera que alguien sepa algo."
+      "explanation": "El reproche queda insinuado: se dice lo que sería normal y el oyente entiende que no ocurre. 'ausreden lassen' es dejar terminar de hablar."
     },
     {
-      "source": "Das könnte vielleicht nicht funktionieren.",
-      "instruction": "Reescribe la frase eliminando 'vielleicht'.",
+      "source": "Es wäre ohne Weiteres möglich gewesen, die Anwohner früher zu informieren.",
+      "instruction": "Exprésalo en activa con 'hätte durchaus … können'. Empieza con 'Man'.",
       "solutions": [
-        "Das könnte nicht funktionieren."
+        "Man hätte die Anwohner durchaus früher informieren können.",
+        "Man hätte durchaus die Anwohner früher informieren können."
       ],
-      "explanation": "El uso de 'könnte' ya implica una posibilidad, por lo que 'vielleicht' es redundante."
+      "explanation": "Posibilidad real que se dejó pasar: 'hätte' + infinitivo + 'können'. 'durchaus' recoge el 'ohne Weiteres'. No se dice 'hätte … gekonnt' con otro infinitivo."
     },
     {
-      "source": "Es ist wahrscheinlich, dass er es getan hat.",
-      "instruction": "Reescribe la frase usando 'dürfte wohl'.",
+      "source": "Du hast mich nicht einmal angerufen, obwohl du Zeit dafür hattest.",
+      "instruction": "Convierte la frase en un reproche con 'hätte … können' y 'wenigstens'. Empieza con 'Du' y omite lo del tiempo.",
       "solutions": [
-        "Er dürfte wohl es getan haben."
+        "Du hättest mich wenigstens anrufen können."
       ],
-      "explanation": "Se utiliza 'dürfte wohl' para expresar una suposición con reserva sobre la acción de alguien."
+      "explanation": "Igual que 'al menos podrías haberme llamado': en alemán 'haben' va en Konjunktiv II y los dos infinitivos cierran la frase. 'Du könntest mich anrufen' sería una propuesta para ahora."
     },
     {
-      "source": "Das sollte doch möglich sein.",
-      "instruction": "Reescribe la frase usando 'müsste eigentlich'.",
+      "source": "Es war ein Fehler, dass ich ihm das Passwort verraten habe.",
+      "instruction": "Expresa el arrepentimiento con 'hätte … sollen' y 'nicht'. Empieza con 'Ich'.",
       "solutions": [
-        "Das müsste eigentlich möglich sein."
+        "Ich hätte ihm das Passwort nicht verraten sollen."
       ],
-      "explanation": "Con 'müsste eigentlich' se expresa que, en principio, algo debería ser posible."
+      "explanation": "'hätte nicht … sollen' = 'no debería haber'. 'nicht' va delante de los dos infinitivos, y el modal cierra."
     },
     {
-      "source": "Er hätte das vielleicht tun können.",
-      "instruction": "Reescribe la frase eliminando 'vielleicht'.",
+      "source": "Es war seine Pflicht, den Fehler sofort zu melden, aber er hat geschwiegen.",
+      "instruction": "Sustituye 'es war seine Pflicht' por 'hätte … müssen'. Empieza con 'Er' y conserva 'aber er hat geschwiegen'.",
       "solutions": [
-        "Er hätte das tun können."
+        "Er hätte den Fehler sofort melden müssen, aber er hat geschwiegen."
       ],
-      "explanation": "El uso de 'hätte können' ya implica una posibilidad pasada, por lo que 'vielleicht' es redundante."
+      "explanation": "'hätte … müssen' evalúa una obligación incumplida. 'Er musste den Fehler melden' daría a entender que lo hizo."
     },
     {
-      "source": "Es ist möglich, dass das stimmt.",
-      "instruction": "Reescribe la frase usando 'dürfte wohl'.",
+      "source": "Höchstwahrscheinlich war den Verantwortlichen das Risiko bekannt.",
+      "instruction": "Expresa la suposición sobre el pasado con 'dürfte', 'wohl' y el infinitivo de pasado. Empieza con 'Das Risiko'.",
       "solutions": [
-        "Das dürfte wohl stimmen."
+        "Das Risiko dürfte den Verantwortlichen wohl bekannt gewesen sein.",
+        "Das Risiko dürfte wohl den Verantwortlichen bekannt gewesen sein."
       ],
-      "explanation": "Se utiliza 'dürfte wohl' para expresar una suposición con reserva sobre la veracidad de algo."
+      "explanation": "Conjetura de hoy sobre el pasado: el modal queda en 'dürfte' y lo pasado lo marca 'gewesen sein'. 'hätte … müssen' sería un reproche, no una suposición."
     },
     {
-      "source": "Er sollte das tun.",
-      "instruction": "Reescribe la frase usando 'müsste eigentlich'.",
+      "source": "Ich nehme an, dass sie den Brief gar nicht gelesen hat.",
+      "instruction": "Expresa la suposición con 'dürfte' y 'wohl', sin 'ich nehme an'. Empieza con 'Sie' y conserva 'gar nicht'.",
       "solutions": [
-        "Er müsste eigentlich das tun."
+        "Sie dürfte den Brief wohl gar nicht gelesen haben."
       ],
-      "explanation": "Con 'müsste eigentlich' se expresa que, en principio, se espera que alguien haga algo."
+      "explanation": "Suposición sobre el pasado: 'dürfte … gelesen haben'. El objeto ya conocido ('den Brief') va antes de 'wohl', y 'gar nicht' detrás."
     },
     {
-      "source": "Das könnte vielleicht wahr sein.",
-      "instruction": "Reescribe la frase eliminando 'vielleicht'.",
+      "source": "Wahrscheinlich hat man die Unterlagen beim Umzug versehentlich entsorgt.",
+      "instruction": "Ponlo en pasiva y expresa la suposición con 'dürfte' y 'wohl'. Empieza con 'Die Unterlagen'.",
       "solutions": [
-        "Das könnte wahr sein."
+        "Die Unterlagen dürften beim Umzug wohl versehentlich entsorgt worden sein.",
+        "Die Unterlagen dürften wohl beim Umzug versehentlich entsorgt worden sein.",
+        "Die Unterlagen dürften wohl versehentlich beim Umzug entsorgt worden sein."
       ],
-      "explanation": "El uso de 'könnte' ya implica una posibilidad, por lo que 'vielleicht' es redundante."
+      "explanation": "Suposición + pasiva + pasado: 'entsorgt worden sein'. El modal concuerda con el sujeto plural: 'dürften'. En pasiva es 'worden', sin 'ge-'."
     },
     {
-      "source": "Es ist wahrscheinlich, dass sie das weiß.",
-      "instruction": "Reescribe la frase usando 'dürfte wohl'.",
+      "source": "Es wäre möglich gewesen, den Unfall durch regelmäßige Wartung zu verhindern.",
+      "instruction": "Exprésalo en pasiva con 'hätte … können'. Empieza con 'Der Unfall'.",
       "solutions": [
-        "Sie dürfte wohl das wissen."
+        "Der Unfall hätte durch regelmäßige Wartung verhindert werden können."
       ],
-      "explanation": "Se utiliza 'dürfte wohl' para expresar una suposición con reserva sobre el conocimiento de alguien."
+      "explanation": "Orden final de la pasiva con modal: Partizip II + 'werden' + 'können'. 'verhindert können werden' es el error típico."
     },
     {
-      "source": "Das sollte eigentlich nicht passieren.",
-      "instruction": "Reescribe la frase usando 'müsste eigentlich'.",
+      "source": "Man hat die Brücke nicht rechtzeitig saniert, obwohl das dringend nötig war.",
+      "instruction": "Di en una sola oración pasiva lo que era obligado y no se hizo, con 'hätte … müssen' y 'rechtzeitig'. Empieza con 'Die Brücke'.",
       "solutions": [
-        "Das müsste eigentlich nicht passieren."
+        "Die Brücke hätte rechtzeitig saniert werden müssen."
       ],
-      "explanation": "Con 'müsste eigentlich' se expresa que, en principio, algo no debería ocurrir."
+      "explanation": "'hätte … müssen' ya implica que no se hizo, así que sobran la negación y la concesiva. Al final: 'saniert werden müssen'."
     },
     {
-      "source": "Er hätte das vielleicht vermeiden können.",
-      "instruction": "Reescribe la frase eliminando 'vielleicht'.",
+      "source": "Mit etwas mehr Geduld wäre der Streit vermeidbar gewesen.",
+      "instruction": "Exprésalo con 'hätte sich … lassen' en lugar del adjetivo en '-bar'. Empieza con 'Mit etwas mehr Geduld'.",
       "solutions": [
-        "Er hätte das vermeiden können."
+        "Mit etwas mehr Geduld hätte sich der Streit vermeiden lassen.",
+        "Mit etwas mehr Geduld hätte der Streit sich vermeiden lassen."
       ],
-      "explanation": "El uso de 'hätte können' ya implica una posibilidad pasada, por lo que 'vielleicht' es redundante."
+      "explanation": "'sich vermeiden lassen' = poder evitarse. En este pasado se usan dos infinitivos, 'vermeiden lassen', no 'vermieden lassen' ni 'gelassen'."
     },
     {
-      "source": "Es ist möglich, dass das funktioniert.",
-      "instruction": "Reescribe la frase usando 'dürfte wohl'.",
+      "source": "Die Fachleute sind sich einig: Es wäre möglich gewesen, die Insolvenz abzuwenden.",
+      "instruction": "Une las dos partes con 'dass' y expresa la segunda en pasiva con 'hätte … können'. Empieza con 'Die Fachleute sind sich einig, dass die Insolvenz'.",
       "solutions": [
-        "Das dürfte wohl funktionieren."
+        "Die Fachleute sind sich einig, dass die Insolvenz hätte abgewendet werden können."
       ],
-      "explanation": "Se utiliza 'dürfte wohl' para expresar una suposición con reserva sobre el funcionamiento de algo."
+      "explanation": "Excepción al verbo final: en la subordinada 'hätte' se adelanta a todo el grupo verbal: 'hätte abgewendet werden können'."
     }
   ],
   "c2-10": [
     {
-      "source": "Ich habe den Artikel gelesen und fand ihn interessant.",
-      "instruction": "Reescribe la frase como apertura de Leserbrief.",
+      "source": "Ich schaue mir jetzt mal an, ob sich der Umbau des Bahnhofs lohnt.",
+      "instruction": "Conviértelo en la apertura de un Gutachten, sin 'ich' ni partículas. Empieza con 'Im Folgenden' y usa 'beurteilen' en pasiva.",
       "solutions": [
-        "Zu Ihrem Artikel vom … möchte ich anmerken, dass ich ihn interessant fand."
+        "Im Folgenden wird beurteilt, ob sich der Umbau des Bahnhofs lohnt.",
+        "Im Folgenden wird beurteilt, ob der Umbau des Bahnhofs sich lohnt."
       ],
-      "explanation": "La frase debe comenzar con una fórmula de apertura típica de un Leserbrief."
+      "explanation": "El dictamen anuncia su objeto en pasiva y sin primera persona. Tras 'Im Folgenden' va el verbo, sin coma; en la subordinada con 'ob', el verbo cierra."
     },
     {
-      "source": "Der Bericht wird zeigen, ob die Maßnahmen erfolgreich waren.",
-      "instruction": "Reescribe la frase como apertura de Gutachten.",
+      "source": "Am 14. Mai stand in Ihrer Zeitung ein Artikel über die Mietpreise. Darin werden die Nebenkosten gar nicht erwähnt.",
+      "instruction": "Conviértelo en la apertura de un Leserbrief, en una sola oración. Empieza con 'Zu Ihrem Artikel' (fecha y tema, en ese orden) y usa 'möchte ich anmerken, dass'.",
       "solutions": [
-        "Im Folgenden wird beurteilt, ob die Maßnahmen erfolgreich waren."
+        "Zu Ihrem Artikel vom 14. Mai über die Mietpreise möchte ich anmerken, dass die Nebenkosten gar nicht erwähnt werden.",
+        "Zu Ihrem Artikel vom 14. Mai über die Mietpreise möchte ich anmerken, dass darin die Nebenkosten gar nicht erwähnt werden.",
+        "Zu Ihrem Artikel vom 14. Mai über die Mietpreise möchte ich anmerken, dass die Nebenkosten darin gar nicht erwähnt werden."
       ],
-      "explanation": "La frase debe comenzar con una fórmula de apertura típica de un Gutachten."
+      "explanation": "'Zu Ihrem Artikel …' ocupa la posición 1, así que sigue 'möchte ich', sin la coma que pondrías tras 'Con respecto a su artículo'."
     },
     {
-      "source": "In dem Buch wird beschrieben, wie die Charaktere sich entwickeln.",
-      "instruction": "Reescribe la frase como parte de un Protokoll.",
+      "source": "Gestern haben wir nach langem Hin und Her entschieden, dass das Sommerfest am 5. Juli stattfindet.",
+      "instruction": "Conviértelo en el acuerdo de un Protokoll, en presente y sin 'gestern', 'wir' ni comentarios. Empieza con 'Die Mitgliederversammlung', usa 'beschließen' y conserva la frase con 'dass'.",
       "solutions": [
-        "In dem Buch wurde beschrieben, wie die Charaktere sich entwickeln."
+        "Die Mitgliederversammlung beschließt, dass das Sommerfest am 5. Juli stattfindet."
       ],
-      "explanation": "El Protokoll debe ser objetivo y usar pasado o presente, sin primera persona."
+      "explanation": "En el acta cuenta el acuerdo, no cómo se llegó a él: fuera 'nach langem Hin und Her'. El órgano sustituye a 'wir' y el presente es el tiempo habitual de los acuerdos."
     },
     {
-      "source": "Der Aufsatz endet mit einer Zusammenfassung der wichtigsten Punkte.",
-      "instruction": "Reescribe la frase como conclusión de un Essay.",
+      "source": "Herr Petrov hat versprochen, dass er sich bis zum 20. Oktober um drei Angebote kümmert.",
+      "instruction": "Conviértelo en el reparto de tareas de un Protokoll: una oración principal en presente con el verbo 'einholen'. Empieza con 'Herr Petrov'.",
       "solutions": [
-        "Der Aufsatz schließt mit einer Schlussfolgerung der wichtigsten Punkte."
+        "Herr Petrov holt bis zum 20. Oktober drei Angebote ein.",
+        "Herr Petrov holt drei Angebote bis zum 20. Oktober ein."
       ],
-      "explanation": "La conclusión de un Essay debe usar una fórmula de cierre típica."
+      "explanation": "En el acta la tarea se fija con persona, plazo y resultado, en presente. 'Angebote einholen' es la colocación para pedir presupuestos; 'ein' cierra la frase."
     },
     {
-      "source": "Der Leserbrief beginnt mit einer persönlichen Anekdote.",
-      "instruction": "Reescribe la frase como apertura de Leserbrief.",
+      "source": "In diesem Essay geht es darum, dass sich ausgerechnet in Großstädten viele Menschen einsam fühlen.",
+      "instruction": "Cambia este arranque plano por un gancho: una pregunta directa al lector, sin anunciar el tema. Empieza con 'Warum' y conserva 'ausgerechnet'.",
       "solutions": [
-        "Zu Ihrem Artikel vom … möchte ich anmerken, dass ich eine persönliche Anekdote habe."
+        "Warum fühlen sich ausgerechnet in Großstädten viele Menschen einsam?",
+        "Warum fühlen sich viele Menschen ausgerechnet in Großstädten einsam?",
+        "Warum fühlen sich ausgerechnet in Großstädten so viele Menschen einsam?",
+        "Warum fühlen sich so viele Menschen ausgerechnet in Großstädten einsam?"
       ],
-      "explanation": "La apertura de un Leserbrief debe referirse al artículo mencionado."
+      "explanation": "'In diesem Essay geht es um …' anuncia en vez de empezar. La pregunta entra en materia y 'ausgerechnet' ('precisamente') subraya la paradoja."
     },
     {
-      "source": "Der Gutachter wird die Daten analysieren und seine Meinung äußern.",
-      "instruction": "Reescribe la frase como apertura de Gutachten.",
+      "source": "Ich fand Ihren Bericht vom 3. September über das Handyverbot an Schulen interessant, kann ihm aber nicht ganz zustimmen.",
+      "instruction": "Dale la apertura clásica de un Leserbrief: empieza con 'Mit großem Interesse' y usa 'lesen' en Perfekt. Conserva la segunda parte.",
       "solutions": [
-        "Im Folgenden wird beurteilt, ob die Daten korrekt analysiert wurden."
+        "Mit großem Interesse habe ich Ihren Bericht vom 3. September über das Handyverbot an Schulen gelesen, kann ihm aber nicht ganz zustimmen.",
+        "Mit großem Interesse habe ich Ihren Bericht vom 3. September über das Handyverbot an Schulen gelesen, ich kann ihm aber nicht ganz zustimmen.",
+        "Mit großem Interesse habe ich Ihren Bericht vom 3. September über das Handyverbot an Schulen gelesen, aber ich kann ihm nicht ganz zustimmen."
       ],
-      "explanation": "La apertura de un Gutachten debe indicar que se evaluará algo."
+      "explanation": "'Mit großem Interesse habe ich … gelesen' sitúa el artículo con cortesía antes de discrepar. Tras el complemento inicial, el verbo va segundo: 'habe ich'."
     },
     {
-      "source": "In der Diskussion wurde festgestellt, dass die Ergebnisse positiv sind.",
-      "instruction": "Reescribe la frase como parte de un Protokoll.",
+      "source": "Frau Okafor sagte: „Ich habe die Rechnungen noch nicht geprüft.“",
+      "instruction": "Pásalo a un Protokoll: verbo introductorio 'berichten' en presente y estilo indirecto en Konjunktiv I, sin 'dass'. Empieza con 'Frau Okafor'.",
       "solutions": [
-        "In der Diskussion wurde festgestellt, dass die Ergebnisse positiv sind."
+        "Frau Okafor berichtet, sie habe die Rechnungen noch nicht geprüft."
       ],
-      "explanation": "El Protokoll debe ser objetivo, sin primera persona, usando pasado o presente."
+      "explanation": "El Konjunktiv I ('habe') marca que son palabras de ella y que quien redacta no las avala. 'ich' pasa a 'sie', y sin 'dass' el verbo va en segunda posición."
     },
     {
-      "source": "Der Aufsatz beginnt mit einer Einführung in das Thema.",
-      "instruction": "Reescribe la frase como introducción de un Essay.",
+      "source": "Herr Demir meinte: „Die Kosten sind viel zu niedrig angesetzt.“ Und da hat er völlig recht!",
+      "instruction": "Pásalo a un Protokoll, sin la opinión de quien escribe. Empieza con 'Herr Demir gibt zu bedenken, dass' y usa el Konjunktiv I.",
       "solutions": [
-        "Der Aufsatz beginnt mit einer Einleitung in das Thema."
+        "Herr Demir gibt zu bedenken, dass die Kosten viel zu niedrig angesetzt seien."
       ],
-      "explanation": "La introducción de un Essay debe usar una fórmula de apertura típica."
+      "explanation": "El acta no da la razón a nadie, así que el comentario desaparece. 'zu bedenken geben' es advertir de una objeción; el Konjunktiv I de 'sind' es 'seien'."
     },
     {
-      "source": "Der Leserbrief endet mit einer persönlichen Meinung.",
-      "instruction": "Reescribe la frase como cierre de Leserbrief.",
+      "source": "Frau Lindner fragte genervt: „Wann wird der Kopierer repariert?“",
+      "instruction": "Pásalo a un Protokoll: presente, pregunta indirecta en Konjunktiv I y sin comentar el tono. Empieza con 'Frau Lindner erkundigt sich'.",
       "solutions": [
-        "Abschließend möchte ich sagen, dass meine persönliche Meinung ist, dass..."
+        "Frau Lindner erkundigt sich, wann der Kopierer repariert werde."
       ],
-      "explanation": "El cierre de un Leserbrief debe incluir una fórmula de cierre adecuada."
+      "explanation": "'genervt' es una valoración y no cabe en un acta. La pregunta indirecta lleva el verbo al final, y el Konjunktiv I de 'wird' es 'werde'."
     },
     {
-      "source": "Der Gutachter wird seine Schlussfolgerungen am Ende präsentieren.",
-      "instruction": "Reescribe la frase como cierre de Gutachten.",
+      "source": "Die Stadt Kassel hat mich gebeten, den Zustand der Brücke zu prüfen, und das habe ich getan.",
+      "instruction": "Conviértelo en la frase inicial de un Gutachten, en pasiva, en Präteritum y sin primera persona. Empieza con 'Im Auftrag der Stadt Kassel'.",
       "solutions": [
-        "Abschließend wird im Gutachten beurteilt, ob die Schlussfolgerungen gerechtfertigt sind."
+        "Im Auftrag der Stadt Kassel wurde der Zustand der Brücke geprüft."
       ],
-      "explanation": "El cierre de un Gutachten debe usar una fórmula de cierre típica."
+      "explanation": "'Im Auftrag' + genitivo nombra a quien encarga el dictamen. La pasiva deja fuera al perito y 'den Zustand' pasa a sujeto: 'der Zustand'."
     },
     {
-      "source": "In dem Bericht wird deutlich, dass die Maßnahmen erfolgreich waren.",
-      "instruction": "Reescribe la frase como parte de un Protokoll.",
+      "source": "Deshalb rate ich davon ab, das Grundstück zu kaufen.",
+      "instruction": "Conviértelo en el dictamen final de un Gutachten, impersonal, con 'sein' + 'zu' + infinitivo. Empieza con 'Vom Kauf' y conserva el conector o usa 'daher'.",
       "solutions": [
-        "In dem Bericht wurde deutlich, dass die Maßnahmen erfolgreich waren."
+        "Vom Kauf des Grundstücks ist deshalb abzuraten.",
+        "Vom Kauf des Grundstücks ist daher abzuraten."
       ],
-      "explanation": "El Protokoll debe ser objetivo, sin primera persona, usando pasado o presente."
+      "explanation": "'ist abzuraten' recomienda sin 'ich'. El verbo rige 'von' + dativo ('vom Kauf') y, como es separable, 'zu' queda dentro: 'abzuraten'."
     },
     {
-      "source": "Der Aufsatz diskutiert die Vor- und Nachteile des Themas.",
-      "instruction": "Reescribe la frase como desarrollo de un Essay.",
+      "source": "Ich würde den Plan umsetzen, aber nur, wenn ein zweites Treppenhaus gebaut wird.",
+      "instruction": "Conviértelo en el dictamen de un Gutachten, sin 'ich'. Empieza con 'Die Umsetzung des Plans' y usa 'ist zu empfehlen' y 'nur unter der Bedingung, dass'.",
       "solutions": [
-        "Der Aufsatz argumentiert die Vor- und Nachteile des Themas."
+        "Die Umsetzung des Plans ist nur unter der Bedingung zu empfehlen, dass ein zweites Treppenhaus gebaut wird.",
+        "Die Umsetzung des Plans ist nur unter der Bedingung, dass ein zweites Treppenhaus gebaut wird, zu empfehlen."
       ],
-      "explanation": "El desarrollo de un Essay debe usar una fórmula de argumentación típica."
+      "explanation": "El dictamen recomienda con 'ist zu empfehlen' y deja clara la condición. Lo más elegante es cerrar el predicado antes de la frase con 'dass'."
     },
     {
-      "source": "Der Leserbrief bezieht sich auf die kürzlich veröffentlichten Statistiken.",
-      "instruction": "Reescribe la frase como apertura de Leserbrief.",
+      "source": "Ich habe mir die Zahlen angesehen und glaube nicht, dass der Verein pleitegeht.",
+      "instruction": "Conviértelo en la valoración de un Gutachten, sin 'ich'. Empieza con 'Nach Auswertung der Zahlen' y usa 'ist nicht davon auszugehen, dass' y 'zahlungsunfähig werden'.",
       "solutions": [
-        "Zu den kürzlich veröffentlichten Statistiken möchte ich anmerken, dass..."
+        "Nach Auswertung der Zahlen ist nicht davon auszugehen, dass der Verein zahlungsunfähig wird."
       ],
-      "explanation": "La apertura de un Leserbrief debe referirse a las estadísticas mencionadas."
+      "explanation": "La creencia personal pasa a conclusión apoyada en datos. 'pleitegehen' es coloquial; en un dictamen, 'zahlungsunfähig werden'. 'nicht' va delante de 'davon'."
     },
     {
-      "source": "Der Gutachter wird die Ergebnisse im Detail erläutern.",
-      "instruction": "Reescribe la frase como desarrollo de Gutachten.",
+      "source": "Ihr Autor schreibt: „Das Ehrenamt ist tot.“ Das sehe ich anders.",
+      "instruction": "Dale forma de Leserbrief en dos oraciones. La primera empieza con 'Ihr Autor behauptet' y sigue en Konjunktiv I sin 'dass'; la segunda, con 'Dem muss ich' y el verbo 'widersprechen'.",
       "solutions": [
-        "Im Folgenden wird im Gutachten im Detail erläutert, ob die Ergebnisse korrekt sind."
+        "Ihr Autor behauptet, das Ehrenamt sei tot. Dem muss ich widersprechen."
       ],
-      "explanation": "El desarrollo de un Gutachten debe usar una fórmula de evaluación típica."
+      "explanation": "'behauptet' y 'sei' dejan claro que la tesis es ajena. 'widersprechen' rige dativo: 'Dem muss ich widersprechen', no 'Das muss ich'."
     },
     {
-      "source": "In der Sitzung wurde beschlossen, dass die Vorschläge angenommen werden.",
-      "instruction": "Reescribe la frase como parte de un Protokoll.",
+      "source": "Sie haben für Ihren Kommentar leider mit keinem einzigen Betroffenen gesprochen.",
+      "instruction": "Formula la crítica al modo de un Leserbrief, desde lo que echas en falta. Empieza con 'In Ihrem Kommentar' y usa 'vermissen' y 'die Stimme' con genitivo.",
       "solutions": [
-        "In der Sitzung wurde beschlossen, dass die Vorschläge angenommen werden."
+        "In Ihrem Kommentar vermisse ich die Stimme der Betroffenen.",
+        "In Ihrem Kommentar vermisse ich die Stimmen der Betroffenen."
       ],
-      "explanation": "El Protokoll debe ser objetivo, sin primera persona, usando pasado o presente."
+      "explanation": "En la carta al director la primera persona sí cabe. 'vermisse ich' critica el texto sin acusar a quien lo firma; 'Betroffene' se declina como adjetivo: 'der Betroffenen'."
     },
     {
-      "source": "Der Aufsatz schließt mit einer kritischen Betrachtung des Themas.",
-      "instruction": "Reescribe la frase como conclusión de un Essay.",
+      "source": "Fragen Sie doch endlich mal auch die Pflegekräfte!",
+      "instruction": "Conviértelo en la petición final de un Leserbrief, firme pero cortés. Empieza con 'Ich würde mir wünschen, dass Ihre Zeitung' y usa 'künftig auch' y 'zu Wort kommen lassen'.",
       "solutions": [
-        "Der Aufsatz schließt mit einer Schlussfolgerung zur kritischen Betrachtung des Themas."
+        "Ich würde mir wünschen, dass Ihre Zeitung künftig auch die Pflegekräfte zu Wort kommen lässt.",
+        "Ich würde mir wünschen, dass Ihre Zeitung künftig auch Pflegekräfte zu Wort kommen lässt."
       ],
-      "explanation": "La conclusión de un Essay debe usar una fórmula de cierre típica."
+      "explanation": "El Leserbrief suele cerrar con una petición concreta. 'würde mir wünschen' suaviza el imperativo, y en la subordinada 'lässt' va al final: 'zu Wort kommen lässt'."
     },
     {
-      "source": "Der Leserbrief endet mit einer Aufforderung an die Leser.",
-      "instruction": "Reescribe la frase como cierre de Leserbrief.",
+      "source": "Vierzehn Mitglieder waren für den Antrag, zwei waren dagegen, und eines wollte sich nicht festlegen.",
+      "instruction": "Conviértelo en el resultado de una votación en un Protokoll: pasiva en presente con 'annehmen' y el esquema 'mit … bei … und …'. Usa 'Gegenstimme' y 'Enthaltung'. Empieza con 'Der Antrag'.",
       "solutions": [
-        "Abschließend möchte ich die Leser dazu auffordern, dass..."
+        "Der Antrag wird mit vierzehn Stimmen bei zwei Gegenstimmen und einer Enthaltung angenommen.",
+        "Der Antrag wird mit vierzehn Ja-Stimmen bei zwei Gegenstimmen und einer Enthaltung angenommen.",
+        "Der Antrag wird mit vierzehn Jastimmen bei zwei Gegenstimmen und einer Enthaltung angenommen.",
+        "Der Antrag wird mit 14 Stimmen bei zwei Gegenstimmen und einer Enthaltung angenommen.",
+        "Der Antrag wird mit 14 Ja-Stimmen bei zwei Gegenstimmen und einer Enthaltung angenommen.",
+        "Der Antrag wird mit 14 Stimmen bei 2 Gegenstimmen und 1 Enthaltung angenommen.",
+        "Der Antrag wird mit 14 Ja-Stimmen bei 2 Gegenstimmen und 1 Enthaltung angenommen.",
+        "Der Antrag wird mit 14 Jastimmen bei zwei Gegenstimmen und einer Enthaltung angenommen."
       ],
-      "explanation": "El cierre de un Leserbrief debe incluir una fórmula de cierre adecuada."
+      "explanation": "Es la fórmula fija de las actas: 'mit' + votos a favor, 'bei' + votos en contra y abstenciones, todo en dativo. 'Abstención' es aquí 'Enthaltung'."
     },
     {
-      "source": "Der Gutachter wird seine Analyse der Daten abschließen.",
-      "instruction": "Reescribe la frase como cierre de Gutachten.",
+      "source": "Viele sagen, dass das Homeoffice die Arbeit flexibler macht. Das stimmt, aber es macht auch einsam.",
+      "instruction": "Conviértelo en una concesión argumentativa de Essay, en una sola oración con 'zwar' y 'doch', sin 'viele sagen' ni 'das stimmt'. Empieza con 'Zwar'.",
       "solutions": [
-        "Abschließend wird im Gutachten analysiert, ob die Daten korrekt sind."
+        "Zwar macht das Homeoffice die Arbeit flexibler, doch es macht auch einsam.",
+        "Zwar macht das Homeoffice die Arbeit flexibler, doch macht es auch einsam."
       ],
-      "explanation": "El cierre de un Gutachten debe usar una fórmula de cierre típica."
+      "explanation": "'zwar' ya concede, así que 'das stimmt' sobra. Tras 'Zwar' va el verbo; 'doch' admite los dos órdenes: 'doch es macht' o 'doch macht es'."
     },
     {
-      "source": "In dem Bericht wird festgestellt, dass die Maßnahmen erfolgreich sind.",
-      "instruction": "Reescribe la frase como parte de un Protokoll.",
+      "source": "In diesem Aufsatz möchte ich zeigen, dass wir heute so viel kommunizieren wie nie zuvor, einander aber selten zuhören.",
+      "instruction": "Cambia este arranque plano por un gancho en forma de contraste, sin anunciar el texto. Empieza con 'Noch nie', en Perfekt, y opón la segunda parte con 'und doch'.",
       "solutions": [
-        "In dem Bericht wurde festgestellt, dass die Maßnahmen erfolgreich sind."
+        "Noch nie haben wir so viel kommuniziert wie heute, und doch hören wir einander selten zu.",
+        "Noch nie haben wir so viel kommuniziert wie heute und doch hören wir einander selten zu.",
+        "Noch nie haben wir so viel kommuniziert wie heute, und doch hören wir uns selten zu.",
+        "Noch nie haben wir so viel kommuniziert wie heute und doch hören wir uns selten zu."
       ],
-      "explanation": "El Protokoll debe ser objetivo, sin primera persona, usando pasado o presente."
+      "explanation": "La paradoja engancha más que el anuncio. 'Noch nie' y 'und doch' piden el verbo justo detrás: 'haben wir', 'hören wir'. La coma ante 'und doch' es opcional."
     },
     {
-      "source": "Der Aufsatz beginnt mit einer allgemeinen Einführung.",
-      "instruction": "Reescribe la frase como introducción de un Essay.",
+      "source": "Zusammenfassend kann man sagen, dass Einsparungen bei der Bildung später hohe Folgekosten verursachen.",
+      "instruction": "Cambia este cierre de Essay por una frase sentenciosa, sin 'zusammenfassend'. Empieza con 'Wer an der Bildung spart' y usa 'später' y 'einen hohen Preis zahlen'.",
       "solutions": [
-        "Der Aufsatz beginnt mit einer Einleitung in das Thema."
+        "Wer an der Bildung spart, zahlt später einen hohen Preis.",
+        "Wer an der Bildung spart, zahlt später einen hohen Preis dafür.",
+        "Wer an der Bildung spart, zahlt dafür später einen hohen Preis.",
+        "Wer an der Bildung spart, der zahlt später einen hohen Preis.",
+        "Wer an der Bildung spart, zahlt später dafür einen hohen Preis."
       ],
-      "explanation": "La introducción de un Essay debe usar una fórmula de apertura típica."
+      "explanation": "Un buen Essay acaba con una idea que se recuerda, no con un resumen. La frase con 'Wer' ocupa la posición 1: coma y verbo, 'zahlt'. 'sparen an' rige dativo."
     }
   ],
   "b1-11": [

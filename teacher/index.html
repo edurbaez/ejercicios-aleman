@@ -12,6 +12,7 @@
   <script src="clases-a2.js"></script>
   <script src="clases-b1.js"></script>
   <script src="clases-b2.js"></script>
+  <script src="clases-c1.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f7; color: #222; margin: 0; min-height: 100vh; }
@@ -175,7 +176,7 @@
     { key: 'a2', label: 'A2', grammarKey: 'A2', available: true },
     { key: 'b1', label: 'B1', grammarKey: 'B1', available: true },
     { key: 'b2', label: 'B2', grammarKey: 'B2', available: true },
-    { key: 'c1', label: 'C1', grammarKey: 'C1', available: false },
+    { key: 'c1', label: 'C1', grammarKey: 'C1', available: true },
     { key: 'c2', label: 'C2', grammarKey: 'C2', available: false },
   ];
 
@@ -200,7 +201,7 @@
     document.getElementById('level-selector').innerHTML = TEACHER_LEVELS.map(l => `
       <button class="level-btn ${l.key === currentLevel ? 'active' : ''}"
         ${l.available ? '' : 'disabled'}
-        title="${l.available ? '' : 'Aún no disponible — plan.js de este nivel pendiente'}"
+        title="${l.available ? '' : 'Aún no disponible — clases de este nivel pendientes'}"
         onclick="selectLevel('${l.key}')">${l.label}</button>
     `).join('');
   }
@@ -287,7 +288,7 @@
       <div class="class-detail">
         ${cls.ruleIds.map(renderRule).join('')}
         ${renderContenido(cls.contenido)}
-        <a class="tarea-link" href="/teacher/tareas.html?nivel=${currentLevel}&rules=${encodeURIComponent(cls.ruleIds.join(','))}">📝 Generar tarea con estas reglas</a>
+        ${cls.ruleIds.length || cls.day > 1 ? `<a class="tarea-link" href="/teacher/tareas.html?nivel=${currentLevel}&rules=${encodeURIComponent(cls.ruleIds.join(','))}">📝 Generar tarea con estas reglas</a>` : ''}
       </div>
     </div>`;
   }

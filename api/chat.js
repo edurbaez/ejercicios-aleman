@@ -1,7 +1,10 @@
 import { verifyJWT, createRateLimiter, checkAccess, fetchWithRetry, validateProxyMessages } from './_lib.js';
 import { KASUS_VERIFY_SYSTEM, buildKasusPrompt, normalizeKasusItem, validKasusItem, kasusVerified, validateKasusRequest, kasusRuleId } from './_kasus.js';
 import { normalizeTask, countWords, weightedScore, writingEvalSystem, writingEvalUser, saveSubmission } from './_writing.js';
-import { PRACTICE_SYSTEM_PROMPT, findRule, buildPracticePrompt, cleanSentence } from './_practice.js';
+import {
+    PRACTICE_SYSTEM_PROMPT, PRACTICE_REVIEW_SYSTEM, PRACTICE_EXERCISE_COUNT, PRACTICE_MIN_VALID,
+    findRule, buildPracticePrompt, normalizePracticeItems, buildPracticeReviewPrompt, applyPracticeReview, cleanSentence,
+} from './_practice.js';
 import { SENTENCES_MODEL, SENTENCES_REVIEW_MODEL, SENTENCES_SYSTEM_PROMPT, SENTENCES_REVIEW_SYSTEM, normalizeSentenceRequest, assignRules, buildSentencesPrompt, buildReviewPrompt as buildSentencesReviewPrompt, validateSentences, applySentenceReview } from './_sentences.js';
 import { GENERATION_SYSTEM as REFORMULACIONES_SYSTEM, levelGuide as reformulacionesGuide, buildGuidedPrompt, buildReviewPrompt, filterCandidates, applyReview } from './_reformulaciones.js';
 import { TEMAS, PERSONAS, LUGARES, TONOS, MOMENTOS, CONFLICTOS, READING_SPECS, READING_TEILE_SPECS, READING_CALIDAD, pick } from './_reading-topics.js';
@@ -348,6 +351,10 @@ Luego genera 4 preguntas de comprensión de selección múltiple. Responde SOLO 
     }
 }
 
+const PRACTICE_MODEL = 'gpt-6-luna';
+// A second generate + review round must still fit in maxDuration 60 s.
+const PRACTICE_RETRY_BEFORE_MS = 25_000;
+
 // Generates practice sentences for a grammar rule (gramatica.html) and stores them
 // server-side in grammar_practice_exercises so other users can reuse the same set
 // instead of triggering a new OpenAI call each time.
@@ -379,57 +386,24 @@ async function generatePractice(req, res) {
     } catch { /* best-effort — a failed lookup shouldn't block generation */ }
 
     try {
-        const aiRes = await fetchWithRetry('https://api.openai.com/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                model: 'gpt-6-luna',
-                max_completion_tokens: 1500,
-                reasoning_effort: 'none',
-                messages: [
-                    { role: 'system', content: PRACTICE_SYSTEM_PROMPT },
-                    { role: 'user', content: buildPracticePrompt(rule, level, extraUsed) },
-                ],
-            }),
-        });
-        if (!aiRes.ok) {
-            const err = await aiRes.json().catch(() => ({}));
-            return res.status(aiRes.status).json({ error: err?.error?.message || 'Error de OpenAI' });
+        // Unreviewed sentences are never stored: the set is shared by every student.
+        const started = Date.now();
+        let oraciones = [];
+        for (let intento = 0; intento < 2 && oraciones.length < PRACTICE_EXERCISE_COUNT; intento++) {
+            if (intento && Date.now() - started > PRACTICE_RETRY_BEFORE_MS) break;
+            const used = [...extraUsed, ...oraciones.map(o => o.de)];
+            try {
+                const items = normalizePracticeItems(
+                    await openaiJson(PRACTICE_MODEL, PRACTICE_SYSTEM_PROMPT, buildPracticePrompt(rule, level, used), 4000));
+                if (!items.length) continue;
+                const review = await openaiJson(PRACTICE_MODEL, PRACTICE_REVIEW_SYSTEM, buildPracticeReviewPrompt(rule, level, items), 6000, 'low');
+                oraciones.push(...applyPracticeReview(items, review).filter(o => !used.includes(o.de)));
+            } catch { continue; }
         }
-        const aiData = await aiRes.json();
-        const reply = aiData.choices[0].message.content || '';
-
-        let oraciones;
-        try {
-            oraciones = JSON.parse(reply);
-        } catch {
-            const arrMatch = reply.match(/\[[\s\S]*\]/);
-            if (!arrMatch) return res.status(502).json({ error: 'La IA devolvió un formato inesperado' });
-            try { oraciones = JSON.parse(arrMatch[0]); } catch { return res.status(502).json({ error: 'La IA devolvió un formato inesperado' }); }
+        if (oraciones.length < PRACTICE_MIN_VALID) {
+            return res.status(502).json({ error: 'Los ejercicios no superaron la verificación' });
         }
-        const valid = Array.isArray(oraciones) && oraciones.length > 0
-            && oraciones.every(o => o && typeof o.de === 'string' && typeof o.es === 'string');
-        if (!valid) return res.status(502).json({ error: 'La IA devolvió un formato inesperado' });
-
-        // Los distractores de par mínimo son opcionales: se guardan solo si vienen completos,
-        // para que el cliente pueda distinguirlos de las filas antiguas (que no los tienen).
-        const cleanList = arr => (Array.isArray(arr) ? arr : []).map(x => cleanSentence(x)).filter(Boolean);
-        oraciones = oraciones.slice(0, 10).map(o => {
-            const row = { de: cleanSentence(o.de), es: cleanSentence(o.es) };
-            const ds = cleanList(o.distractores).filter(d => d !== row.de);
-            if (ds.length >= 3) {
-                row.distractores = ds.slice(0, 3);
-                const ws = cleanList(o.por_que_mal);
-                if (ws.length >= 3) row.por_que_mal = ws.slice(0, 3);
-            }
-            const ordenes = cleanList(o.ordenes_validos);
-            if (ordenes.length) row.ordenes_validos = ordenes.slice(0, 3);
-            return row;
-        }).filter(o => o.de && o.es);
-        if (!oraciones.length) return res.status(502).json({ error: 'La IA devolvió un formato inesperado' });
+        oraciones = oraciones.slice(0, PRACTICE_EXERCISE_COUNT);
 
         const insertRes = await fetch(`${process.env.SUPABASE_URL}/rest/v1/grammar_practice_exercises`, {
             method: 'POST',

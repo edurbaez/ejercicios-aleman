@@ -659,7 +659,8 @@ function renderQuizQuestion() {
     const opts = q.options.map(o =>
       '<button class="gram-quiz-opt" data-val="' + safeAttr(o) + '" onclick="checkQuizAnswer(this.dataset.val)">' + esc(o) + '</button>'
     ).join('');
-    bodyHtml = '<div class="gram-quiz-question"><small>' + (q.prompt || 'Completa con el artículo correcto:') + '</small>' + esc(q.sentence) + '</div>' +
+    bodyHtml = '<div class="gram-quiz-question"><small>' + (q.prompt || 'Completa con el artículo correcto:') + '</small>' + esc(q.sentence) +
+      (q.type === 'hueco' && q.example.es ? '<small class="gram-quiz-q-hint">' + esc(q.example.es) + '</small>' : '') + '</div>' +
       '<div class="gram-quiz-options gram-quiz-opts-4">' + opts + '</div>';
   } else if (q.type === 'escribir_hueco') {
     bodyHtml = '<div class="gram-quiz-question"><small>Escribe la forma correcta en el hueco:</small>' + esc(q.sentence) +

@@ -13963,7 +13963,7 @@
       "solutions": [
         "Der Umweltaktivist sagte, sie müssten sofort handeln, um den Klimawandel zu stoppen."
       ],
-      "explanation": "La declaración y la orden se han transformado usando 'müssen' en Konjunktiv I para expresar necesidad."
+      "explanation": "La declaración pasa a estilo indirecto con 'müssten' (Konjunktiv II), porque el Konjunktiv I 'müssen' coincide con el indicativo."
     },
     {
       "source": "Die Lehrerin sagte zu den Schülern: \"Lest das Buch bis nächste Woche und bereitet eine Präsentation vor!\"",
@@ -13979,7 +13979,7 @@
       "solutions": [
         "Der Politiker sagte, sie würden die Steuern senken, sobald es möglich sei."
       ],
-      "explanation": "La declaración se ha transformado usando el Konjunktiv I para expresar un plan futuro condicionado."
+      "explanation": "Se usa 'würden' (Konjunktiv II) porque el Konjunktiv I 'werden' coincide con el indicativo; 'sei' es Konjunktiv I."
     }
   ],
   "c1-10": [
@@ -13989,7 +13989,7 @@
       "solutions": [
         "Die Wissenschaftler haben die Ergebnisse der Studie in einer internationalen Konferenz vorgestellt, um die neuesten Erkenntnisse zu teilen."
       ],
-      "explanation": "Se usa 'vorgestellt' en lugar de 'präsentiert', ya que 'vorstellen' es un verbo inseparable en este contexto."
+      "explanation": "Se usa 'vorgestellt' en lugar de 'präsentiert'. 'vorstellen' es un verbo separable: en el Partizip II, 'ge' va entre el prefijo y la raíz."
     },
     {
       "source": "Der Politiker kündigte an, dass die neuen Maßnahmen zur Förderung der Wirtschaft bald umgesetzt werden. (bekanntgeben)",
@@ -14013,7 +14013,7 @@
       "solutions": [
         "Die Aktivisten haben ihre Forderungen im Umweltausschuss durchgesetzt, indem sie ihre Argumente klar darlegten."
       ],
-      "explanation": "Se usa 'durchgesetzt' en lugar de 'haben es geschafft', ya que 'durchsetzen' es un verbo inseparable en este contexto."
+      "explanation": "Se usa 'durchgesetzt' en lugar de 'haben es geschafft'. Aquí 'durchsetzen' es separable: en el Partizip II, 'ge' va entre el prefijo y la raíz."
     }
   ],
   "c1-11": [
@@ -14217,7 +14217,7 @@
       "solutions": [
         "Der Wissenschaftler sagte, die Ergebnisse der Studie seien eindeutig und würden das Verständnis der Materie revolutionieren."
       ],
-      "explanation": "Se usó Konjunktiv I para 'seien' y 'würden revolutionieren' para expresar el futuro en discurso indirecto."
+      "explanation": "'seien' es Konjunktiv I. Para el futuro se usa 'würden' (Konjunktiv II), porque el Konjunktiv I 'werden' coincide con el indicativo."
     },
     {
       "source": "Die Ministerin versicherte: „Wir haben alle erforderlichen Maßnahmen ergriffen, um die Krise zu bewältigen.“",

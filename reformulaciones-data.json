@@ -9717,164 +9717,172 @@
   ],
   "c2-06": [
     {
-      "source": "Es wurde Licht.",
-      "instruction": "Reescribe la frase usando el pretérito arcaico de 'werden'.",
+      "source": "Es ward still im Saal, als der alte König eintrat.",
+      "instruction": "Pásala al alemán actual: cambia solo la forma antigua del verbo.",
       "solutions": [
-        "Es ward Licht."
+        "Es wurde still im Saal, als der alte König eintrat."
       ],
-      "explanation": "La forma arcaica 'ward' se usa en lugar de 'wurde' en textos clásicos."
+      "explanation": "'ward' es el Präteritum antiguo de 'werden' en singular. No lo confundas con 'war': aquí hay un cambio, el salón se queda en silencio."
     },
     {
-      "source": "Er soll gesegnet werden.",
-      "instruction": "Reescribe la frase usando el Konjunktiv I desiderativo.",
+      "source": "Nach drei Tagen ward der Ritter von seiner Wunde geheilt.",
+      "instruction": "Pásala al alemán actual: cambia solo la forma antigua del verbo auxiliar.",
       "solutions": [
-        "Er sei gesegnet."
+        "Nach drei Tagen wurde der Ritter von seiner Wunde geheilt."
       ],
-      "explanation": "El Konjunktiv I desiderativo 'sei' se usa para expresar un deseo o bendición."
+      "explanation": "Aquí 'ward' es el auxiliar de la pasiva: 'ward geheilt' = 'wurde geheilt'. Con 'war geheilt' describirías el resultado, no el proceso."
     },
     {
-      "source": "Er möge in Frieden ruhen.",
-      "instruction": "Reescribe la frase usando el optativo arcaico.",
+      "source": "Am Tore stund ein Bettler und bat um Brot.",
+      "instruction": "Pásala al alemán actual: cambia la forma antigua del verbo y quita la terminación antigua del dativo. Conserva el resto.",
       "solutions": [
-        "Möge er in Frieden ruhen."
+        "Am Tor stand ein Bettler und bat um Brot."
       ],
-      "explanation": "La forma 'möge' se usa para expresar un deseo en un registro literario."
+      "explanation": "'stund' es el Präteritum antiguo de 'stehen'. La '-e' del dativo ('am Tore') hoy solo queda en expresiones fijas, como 'im Grunde'."
     },
     {
-      "source": "Es wurde Frieden.",
-      "instruction": "Reescribe la frase usando el pretérito arcaico de 'werden'.",
+      "source": "Der Alte hub an zu erzählen.",
+      "instruction": "Pásala al alemán actual: sustituye 'hub an' por el Präteritum de 'beginnen'. Conserva el resto.",
       "solutions": [
-        "Es ward Frieden."
+        "Der Alte begann zu erzählen."
       ],
-      "explanation": "La forma arcaica 'ward' reemplaza 'wurde' en textos antiguos."
+      "explanation": "'anheben' significaba empezar a hablar o a cantar, y 'hub' es el Präteritum antiguo de 'heben'. Nada que ver aquí con levantar algo."
     },
     {
-      "source": "Er soll in Frieden ruhen.",
-      "instruction": "Reescribe la frase usando el optativo arcaico.",
+      "source": "Der Himmel behüte dich!",
+      "instruction": "Expresa el mismo deseo en alemán actual con 'sollen' en Präsens. Empieza con 'Der Himmel'.",
       "solutions": [
-        "Möge er in Frieden ruhen."
+        "Der Himmel soll dich behüten."
       ],
-      "explanation": "El optativo 'möge' se utiliza para expresar deseos en un estilo elevado."
+      "explanation": "'behüte' es Konjunktiv I de deseo, como 'que el cielo te proteja'. Con el indicativo 'behütet' sería una afirmación."
     },
     {
-      "source": "Sein Wille soll geschehen.",
-      "instruction": "Reescribe la frase usando el Konjunktiv I desiderativo.",
+      "source": "Lang lebe die Königin!",
+      "instruction": "Expresa el mismo deseo en alemán actual con 'sollen' en Präsens. Empieza con 'Die Königin'.",
       "solutions": [
-        "Sein Wille geschehe."
+        "Die Königin soll lange leben.",
+        "Die Königin soll lang leben."
       ],
-      "explanation": "El Konjunktiv I desiderativo se usa para expresar un deseo o mandato."
+      "explanation": "Es un Konjunktiv I de deseo con el verbo delante del sujeto: '¡viva la reina!'. La fórmula sigue viva; fuera de expresiones así, hoy se dice de otra manera."
     },
     {
-      "source": "Er wurde König.",
-      "instruction": "Reescribe la frase usando el pretérito arcaico de 'werden'.",
+      "source": "Möge euch auf der Reise kein Unglück widerfahren!",
+      "instruction": "Dilo como se lo dirías hoy a unos amigos, con 'passieren' en Präsens. Empieza con 'Hoffentlich' y conserva el resto.",
       "solutions": [
-        "Er ward König."
+        "Hoffentlich passiert euch auf der Reise kein Unglück.",
+        "Hoffentlich passiert euch kein Unglück auf der Reise."
       ],
-      "explanation": "La forma 'ward' es un pretérito arcaico usado en literatura clásica."
+      "explanation": "'möge' expresa un deseo solemne; no significa 'gustar' ni 'quizá'. En la conversación actual ese papel lo hace 'hoffentlich'."
     },
     {
-      "source": "Das Licht soll kommen.",
-      "instruction": "Reescribe la frase usando el Konjunktiv I desiderativo.",
+      "source": "Schweig, auf dass uns niemand höre!",
+      "instruction": "Pásala al alemán actual: sustituye 'auf dass' por 'damit' y pon el verbo en indicativo. Conserva el resto.",
       "solutions": [
-        "Das Licht komme."
+        "Schweig, damit uns niemand hört!",
+        "Schweig, damit niemand uns hört!"
       ],
-      "explanation": "El uso del Konjunktiv I desiderativo expresa un deseo o mandato."
+      "explanation": "'auf dass' introduce una finalidad, igual que 'damit'. El Konjunktiv I ('höre') era normal en estas oraciones; hoy se usa el indicativo."
     },
     {
-      "source": "Er wurde befreit.",
-      "instruction": "Reescribe la frase usando el pretérito arcaico de 'werden'.",
+      "source": "Er reichte ihr die Hand, auf dass sie nicht stürze.",
+      "instruction": "Pásala al alemán actual: sustituye 'auf dass' por 'damit' y pon el verbo en indicativo. Conserva el resto.",
       "solutions": [
-        "Er ward befreit."
+        "Er reichte ihr die Hand, damit sie nicht stürzte.",
+        "Er reichte ihr die Hand, damit sie nicht stürzt."
       ],
-      "explanation": "La forma 'ward' es un pretérito arcaico que se encuentra en textos antiguos."
+      "explanation": "Finalidad: 'para que no se cayera'. El español pide subjuntivo tras 'para que'; el alemán actual, indicativo tras 'damit'."
     },
     {
-      "source": "Die Wahrheit soll ans Licht kommen.",
-      "instruction": "Reescribe la frase usando el Konjunktiv I desiderativo.",
+      "source": "Der Graf fragte den Knecht: ‚Hat Er die Pferde gefüttert?‘",
+      "instruction": "Di solo la pregunta del conde, como se la haría hoy un jefe a un empleado al que trata de usted.",
       "solutions": [
-        "Die Wahrheit komme ans Licht."
+        "Haben Sie die Pferde gefüttert?"
       ],
-      "explanation": "El Konjunktiv I desiderativo se utiliza para expresar un deseo en un registro literario."
+      "explanation": "'Er' con mayúscula era un tratamiento para inferiores, no una tercera persona: el conde habla con el propio criado. Hoy se dice 'Sie'."
     },
     {
-      "source": "Es wurde Nacht.",
-      "instruction": "Reescribe la frase usando el pretérito arcaico de 'werden'.",
+      "source": "Der Wirt sprach: ‚Was führt Euch zu so später Stunde hierher, Herr Doktor?‘",
+      "instruction": "Di solo la pregunta del posadero con el tratamiento de cortesía actual. Conserva el resto.",
       "solutions": [
-        "Es ward Nacht."
+        "Was führt Sie zu so später Stunde hierher, Herr Doktor?"
       ],
-      "explanation": "La forma 'ward' es un pretérito arcaico usado para narrar en textos clásicos."
+      "explanation": "'Ihr' y 'Euch' con mayúscula se dirigían con respeto a una sola persona, como el antiguo 'vos'. Hoy corresponde 'Sie'."
     },
     {
-      "source": "Er soll die Prüfung bestehen.",
-      "instruction": "Reescribe la frase usando el Konjunktiv I desiderativo.",
+      "source": "Des Müllers Tochter war weit und breit die Klügste.",
+      "instruction": "Pásala al alemán actual: coloca el genitivo detrás del sustantivo. Empieza con 'Die Tochter'.",
       "solutions": [
-        "Er bestehe die Prüfung."
+        "Die Tochter des Müllers war weit und breit die Klügste."
       ],
-      "explanation": "El Konjunktiv I desiderativo expresa un deseo o mandato en un registro elevado."
+      "explanation": "El genitivo delante es propio de los cuentos y de la poesía. Hoy solo es normal con nombres propios: 'Annas Tochter'."
     },
     {
-      "source": "Der Frieden soll herrschen.",
-      "instruction": "Reescribe la frase usando el Konjunktiv I desiderativo.",
+      "source": "Er war reicher denn alle seine Brüder.",
+      "instruction": "Pásala al alemán actual: cambia solo la palabra que introduce la comparación.",
       "solutions": [
-        "Der Frieden herrsche."
+        "Er war reicher als alle seine Brüder."
       ],
-      "explanation": "El uso del Konjunktiv I desiderativo en esta frase expresa un deseo."
+      "explanation": "'denn' tras comparativo equivale a 'als', no a 'porque'. Hoy sobrevive en 'mehr denn je' y para evitar un doble 'als'."
     },
     {
-      "source": "Er wurde ein Held.",
-      "instruction": "Reescribe la frase usando el pretérito arcaico de 'werden'.",
+      "source": "Sie wollte fliehen, allein die Tür war verschlossen.",
+      "instruction": "Pásala al alemán actual: sustituye 'allein' por 'aber'. Conserva el resto.",
       "solutions": [
-        "Er ward ein Held."
+        "Sie wollte fliehen, aber die Tür war verschlossen.",
+        "Sie wollte fliehen, die Tür war aber verschlossen."
       ],
-      "explanation": "La forma 'ward' es un pretérito arcaico que se usa en un contexto literario."
+      "explanation": "Al principio de una oración, 'allein' era una conjunción que equivale a 'pero'. Quien lo lee como 'sola' o 'solamente' pierde el sentido."
     },
     {
-      "source": "Das Königreich soll bestehen.",
-      "instruction": "Reescribe la frase usando el Konjunktiv I desiderativo.",
+      "source": "Mich dünkt, wir haben uns verirrt.",
+      "instruction": "Dilo en alemán actual con 'glauben' en Präsens. Empieza con 'Ich glaube' y conserva el resto.",
       "solutions": [
-        "Das Königreich bestehe."
+        "Ich glaube, wir haben uns verirrt.",
+        "Ich glaube, dass wir uns verirrt haben."
       ],
-      "explanation": "El Konjunktiv I desiderativo se emplea para expresar un deseo o mandato."
+      "explanation": "'mich dünkt' es impersonal, como 'me parece'. Hoy se usa sobre todo en broma o para sonar antiguo."
     },
     {
-      "source": "Er wurde ein Meister.",
-      "instruction": "Reescribe la frase usando el pretérito arcaico de 'werden'.",
+      "source": "Noch im hohen Alter gedachte sie ihrer Jugendliebe.",
+      "instruction": "Dilo en alemán actual con 'denken an' en Präteritum. Conserva el comienzo.",
       "solutions": [
-        "Er ward ein Meister."
+        "Noch im hohen Alter dachte sie an ihre Jugendliebe."
       ],
-      "explanation": "La forma 'ward' es un pretérito arcaico utilizado en textos clásicos."
+      "explanation": "'gedenken' con genitivo es aquí 'recordar', no 'tener la intención de'. Hoy se reserva para homenajes: 'der Opfer gedenken'."
     },
     {
-      "source": "Die Gerechtigkeit soll siegen.",
-      "instruction": "Reescribe la frase usando el Konjunktiv I desiderativo.",
+      "source": "Der Kranke bedurfte der Ruhe.",
+      "instruction": "Dilo en alemán actual con 'brauchen' en Präteritum y sin artículo ante 'Ruhe'.",
       "solutions": [
-        "Die Gerechtigkeit siege."
+        "Der Kranke brauchte Ruhe."
       ],
-      "explanation": "El Konjunktiv I desiderativo se usa para expresar un deseo o mandato en un registro literario."
+      "explanation": "'bedürfen' rige genitivo ('der Ruhe'), y aún se lee en textos cultos. 'brauchen' lleva acusativo. No es una forma de 'dürfen'."
     },
     {
-      "source": "Er wurde ein Weiser.",
-      "instruction": "Reescribe la frase usando el pretérito arcaico de 'werden'.",
+      "source": "Der Brief, so ihm der Bote gebracht, war ohne Siegel.",
+      "instruction": "Pásala al alemán actual: cambia 'so' por el pronombre relativo que corresponde y añade el auxiliar que falta, en Plusquamperfekt.",
       "solutions": [
-        "Er ward ein Weiser."
+        "Der Brief, den ihm der Bote gebracht hatte, war ohne Siegel.",
+        "Der Brief, den der Bote ihm gebracht hatte, war ohne Siegel."
       ],
-      "explanation": "La forma 'ward' es un pretérito arcaico que se encuentra en literatura clásica."
+      "explanation": "En textos antiguos 'so' podía ser un relativo invariable. Además, el auxiliar se omitía al final de la subordinada: 'gebracht' = 'gebracht hatte'."
     },
     {
-      "source": "Die Hoffnung soll niemals enden.",
-      "instruction": "Reescribe la frase usando el Konjunktiv I desiderativo.",
+      "source": "Nachdem er die Botschaft vernommen, ward ihm das Herz schwer.",
+      "instruction": "Pásala al alemán actual: añade el auxiliar que falta y cambia la forma antigua del verbo. Conserva el resto.",
       "solutions": [
-        "Die Hoffnung ende niemals."
+        "Nachdem er die Botschaft vernommen hatte, wurde ihm das Herz schwer."
       ],
-      "explanation": "El uso del Konjunktiv I desiderativo expresa un deseo en un estilo elevado."
+      "explanation": "Dos rasgos en una frase: el auxiliar omitido ('vernommen hatte') y 'ward' por 'wurde'. 'vernehmen' es aquí oír o enterarse de algo."
     },
     {
-      "source": "Er wurde ein König.",
-      "instruction": "Reescribe la frase usando el pretérito arcaico de 'werden'.",
+      "source": "Erbarme dich meiner, auf dass ich nicht verzweifle!",
+      "instruction": "Dilo en alemán actual con 'Mitleid haben mit' en imperativo (trato de 'du') y 'damit' en lugar de 'auf dass'.",
       "solutions": [
-        "Er ward ein König."
+        "Hab Mitleid mit mir, damit ich nicht verzweifle!",
+        "Habe Mitleid mit mir, damit ich nicht verzweifle!"
       ],
-      "explanation": "La forma 'ward' es un pretérito arcaico usado en textos clásicos para narrar eventos."
+      "explanation": "'meiner' es el genitivo de 'ich', no un posesivo: lo pide 'sich erbarmen'. En la primera persona, 'verzweifle' es igual en indicativo."
     }
   ],
   "c2-07": [

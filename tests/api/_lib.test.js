@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createHmac } from 'crypto';
 import { verifyJWT, createRateLimiter, fetchWithRetry } from '../../api/_lib.js';
 
+const USER_ID = '00000000-0000-4000-8000-000000000001';
+
 function makeHS256Token(payload, secret) {
     const b64url = (obj) => Buffer.from(JSON.stringify(obj)).toString('base64url');
     const header = b64url({ alg: 'HS256', typ: 'JWT' });
@@ -16,19 +18,26 @@ describe('verifyJWT', () => {
     afterEach(() => { delete process.env.SUPABASE_JWT_SECRET; });
 
     it('accepts a validly signed HS256 token', async () => {
-        const token = makeHS256Token({ sub: 'user-1', exp: Math.floor(Date.now() / 1000) + 3600 }, secret);
+        const token = makeHS256Token({ sub: USER_ID, role: 'authenticated', exp: Math.floor(Date.now() / 1000) + 3600 }, secret);
         const decoded = await verifyJWT(token);
-        expect(decoded?.sub).toBe('user-1');
+        expect(decoded?.sub).toBe(USER_ID);
     });
 
     it('rejects a token signed with the wrong secret', async () => {
-        const token = makeHS256Token({ sub: 'user-1', exp: Math.floor(Date.now() / 1000) + 3600 }, 'wrong-secret');
+        const token = makeHS256Token({ sub: USER_ID, role: 'authenticated', exp: Math.floor(Date.now() / 1000) + 3600 }, 'wrong-secret');
         expect(await verifyJWT(token)).toBeNull();
     });
 
     it('rejects an expired token', async () => {
-        const token = makeHS256Token({ sub: 'user-1', exp: Math.floor(Date.now() / 1000) - 10 }, secret);
+        const token = makeHS256Token({ sub: USER_ID, role: 'authenticated', exp: Math.floor(Date.now() / 1000) - 10 }, secret);
         expect(await verifyJWT(token)).toBeNull();
+    });
+
+    it('rejects signed tokens that do not belong to a user', async () => {
+        const exp = Math.floor(Date.now() / 1000) + 3600;
+        expect(await verifyJWT(makeHS256Token({ role: 'anon', exp }, secret))).toBeNull();
+        expect(await verifyJWT(makeHS256Token({ sub: USER_ID, role: 'service_role', exp }, secret))).toBeNull();
+        expect(await verifyJWT(makeHS256Token({ sub: 'user-1', role: 'authenticated', exp }, secret))).toBeNull();
     });
 
     it('rejects a malformed token', async () => {

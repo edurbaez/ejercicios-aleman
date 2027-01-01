@@ -2,11 +2,13 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createHmac } from 'crypto';
 
 const SECRET = 'test-secret';
+const USER_ID = '00000000-0000-4000-8000-000000000001';
+const RATE_LIMITED_USER_ID = '00000000-0000-4000-8000-000000000002';
 
-function makeToken(sub = 'user-1', expiresInSec = 3600) {
+function makeToken(sub = USER_ID, expiresInSec = 3600) {
     const b64url = (obj) => Buffer.from(JSON.stringify(obj)).toString('base64url');
     const header = b64url({ alg: 'HS256', typ: 'JWT' });
-    const body = b64url({ sub, exp: Math.floor(Date.now() / 1000) + expiresInSec });
+    const body = b64url({ sub, role: 'authenticated', exp: Math.floor(Date.now() / 1000) + expiresInSec });
     const sig = createHmac('sha256', SECRET).update(`${header}.${body}`).digest('base64url');
     return `${header}.${body}.${sig}`;
 }
@@ -139,7 +141,7 @@ describe('api/chat.js handler', () => {
             ok: true,
             json: async () => ({ choices: [{ message: { content: 'ok' } }] }),
         });
-        const token = makeToken('rate-limited-user');
+        const token = makeToken(RATE_LIMITED_USER_ID);
         const body = { messages: [{ role: 'user', content: 'hola' }] };
         let lastRes;
         for (let i = 0; i < 21; i++) {
